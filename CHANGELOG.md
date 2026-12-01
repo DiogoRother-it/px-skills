@@ -3,6 +3,15 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.31.2 — 2026-12-01
+
+**O dev não decide regra de negócio sozinho.** Até aqui, o `lacunas.md` mandava o dev decidir, anotar e seguir. No teste da Vitrine, das 30 lacunas apontadas pelo dev, 14 eram de regra, dado, comportamento ou texto, e uma delas virou uma tela que a regra proibia.
+
+- **`px-handoff`: lacuna tem tipo, e o tipo diz se o dev trava ou segue.** Regra de negócio ou dado, e comportamento ou texto: **trava**, o dev chama o PX. Visual coberto pelo @cit ou pela referência, e montagem ou defeito do pacote: **segue** e anota. Na dúvida, trava.
+- **O PX responde e decide,** inclusive sobre regra de negócio: o PX é o dono do produto. Sai o "confirme com o PO" da história desatualizada.
+- **`lacunas.md`:** nova coluna Tipo (Negócio, Comportamento, Visual, Montagem) e "Resposta do PX". Lacuna Visual que precisou ser refeita tem o Tipo corrigido, para a contagem ajustar o critério.
+- **`COMECE-AQUI.md`:** a seção "Achou lacuna ou contradição?" traz a tabela dos quatro tipos e o que fazer em cada um.
+
 ## 1.31.0 — 2026-12-01
 
 **O comercial procurou no ARK a matriz de oferta, os argumentos de venda e o guia, e não achou.** Na vitrine eles existiam; na primeira versão da `ark-produto`, não.
