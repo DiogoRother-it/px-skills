@@ -3,6 +3,18 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.31.0 — 2026-12-01
+
+**O comercial procurou no ARK a matriz de oferta, os argumentos de venda e o guia, e não achou.** Na vitrine eles existiam; na primeira versão da `ark-produto`, não.
+
+- **Matriz de ofertas, uma por produto:** "Planos e preços" vira "Planos e matriz de ofertas". Com `dados.compare`, o gerador monta a seção "Compare recursos" (uma tabela por categoria, planos nas colunas) e a `dados.nota` no fim.
+- **Guia de posicionamento vira duas páginas restritas,** no formato do Hyper Agents: **Posicionamento e pitch** (A0 + A1 do Kit GTM) e **Argumentos de venda** (Cartão de bolso + A2c + A1). A matriz usa o A2a junto com `produtos.json`.
+- **Obrigatórias, com opção de incluir depois:** sem Guia, as páginas entram com "Em preparação" e o responsável; Guia incompleto vira o que existe mais a lista do que faltou; nada é inventado.
+- **PDF não é anexado:** o arquivo enviado ao ARK abre sem login mesmo em página restrita. O conteúdo vira markdown, extraído com o novo `scripts/extrair-texto-pdf.swift`.
+- **PM, PX, status e versão:** a skill confirma com o PX quem são o PM e o PX responsáveis (nome e e-mail), o status e a versão, e tudo entra na ficha da Visão geral. Campo vazio ou "A definir" vira pergunta; divergência de versão ou categoria entre `dados` e `detalhe` faz o gerador parar e pedir o valor confirmado; status fora de venda e contato exposto em página pública geram aviso.
+- **PDF da proposta no ARK:** o time do ARK está liberando a impressão nas páginas HTML. A skill manda manter a detecção e testar o "Baixar PDF" no portal depois de subir, em vez de dar o PDF como impossível.
+- **Onde estão os dados:** a skill aponta para a vitrine no `px-projects` (`vitrine/vitrine-web/andaime/dados/produtos.json`) e avisa que o `dados-matriz-mock.ts` está desatualizado.
+
 ## 1.30.0 — 2026-12-01
 
 **O ARK substitui a vitrine, e cada PM e PX precisa levar o próprio produto para lá.** O formato foi fechado no Hyper Agents (espaço `hyperagents`, página "Conheça o produto"); esta versão empacota o caminho para os outros produtos.

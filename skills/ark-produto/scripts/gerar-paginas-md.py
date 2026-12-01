@@ -24,6 +24,11 @@ ap.add_argument("--espaco", required=True, help="slug do espaço do produto no A
 ap.add_argument("--produto", help="matrizId do produto, quando o JSON é uma lista")
 ap.add_argument("--banner", default="", help="URL do banner devolvida pelo upload_media")
 ap.add_argument("--perfis-preco", default="", help="ids dos perfis que veem preço, separados por vírgula")
+ap.add_argument("--pm", help="PM responsável confirmado com o PX, como 'Nome <email>' (padrão: dados.po)")
+ap.add_argument("--categoria", help="categoria confirmada com o PX (obrigatória se dados.categoria e detalhe.categoria divergirem)")
+ap.add_argument("--px", help="PX responsável confirmado, como 'Nome <email>' (padrão: detalhe.ux)")
+ap.add_argument("--status", help="status confirmado com o PX (padrão: dados.status ou detalhe.status)")
+ap.add_argument("--versao", help="versão confirmada com o PX (obrigatória se dados.versao e detalhe.versao divergirem)")
 a = ap.parse_args()
 
 with open(a.dados, encoding="utf-8") as f:
@@ -43,6 +48,34 @@ nome = d.get("nome") or p.get("nome")
 if not nome:
     sys.exit("O produto não tem nome (detalhe.nome).")
 perfis = [x.strip() for x in a.perfis_preco.split(",") if x.strip()]
+
+
+def unico(campo, informado):
+    """Valor confirmado: o informado na linha de comando, ou o dos dados quando não há divergência."""
+    v1, v2 = str(cfg.get(campo) or "").strip(), str(d.get(campo) or "").strip()
+    if informado:
+        return informado
+    if v1 and v2 and v1 != v2:
+        sys.exit(f"dados.{campo} ({v1}) e detalhe.{campo} ({v2}) divergem. Pergunte ao PX qual vale "
+                 f"e passe --{campo} <valor>.")
+    return v1 or v2
+
+
+versao = unico("versao", a.versao)
+categoria = unico("categoria", a.categoria)
+status = a.status or str(cfg.get("status") or d.get("status") or "").strip()
+po = cfg.get("po") or {}
+pm = a.pm or (f"{po.get('nome', '')} <{po.get('email', '')}>" if po.get("nome") else str(d.get("po") or "").strip())
+px = a.px or str(d.get("ux") or "").strip()
+for rotulo, valor, flag in (("PM", pm, "--pm"), ("PX", px, "--px"), ("status", status, "--status")):
+    if not valor or re.search(r"a definir", valor, re.I):
+        sys.exit(f"{rotulo} está '{valor or 'vazio'}'. Pergunte ao PX e passe {flag} <valor>.")
+for rotulo, informado, valor in (("PM", a.pm, pm), ("PX", a.px, px), ("status", a.status, status)):
+    if not informado:
+        print(f"[ark-md] {rotulo} usado: '{valor}'. Confirme com o PX.")
+if not re.search(r"lan[cç]ad|dispon[ií]vel|venda|ativo|produ[cç][aã]o|melhoria", status, re.I):
+    print(f"[ark-md] atenção: status '{status}' não parece de venda e vai na Visão geral, que é pública.")
+print("[ark-md] PM e PX (nome e e-mail) vão na Visão geral, que é pública: confirme que podem aparecer sem login.")
 espaco = a.espaco
 os.makedirs(a.saida, exist_ok=True)
 escritas = []
@@ -110,11 +143,14 @@ pagina("visao-geral", "Visão geral", f"""
 
 | | |
 |---|---|
-| Categoria | {d.get("categoria", "")} |
+| Categoria | {categoria} |
 | Segmento | {d.get("segmento", "")} |
 | Mercado-alvo | {d.get("mercadoAlvo", "")} |
 | Público-alvo | {d.get("publicoAlvo", "")} |
-| Versão | {d.get("versao", "")} (anterior: {d.get("versaoAnterior", "")}) |
+| Versão | {versao} (anterior: {d.get("versaoAnterior", "")}) |
+| Status | {status} |
+| PM responsável | {pm} |
+| PX responsável | {px} |
 | Usa IA | {"Sim" if d.get("temIA") else "Não"} |
 """, descricao=f"O que é o {nome}, como funciona e o problema que resolve.")
 
@@ -175,15 +211,47 @@ for pl in cfg.get("planos") or []:
 Para: {pl.get("publicoAlvo", "")}
 
 {lista((pl.get("funcionalidades") or []) + (pl.get("limitacoes") or []))}""")
+
+
+def celula(v):
+    if v is True:
+        return "Sim"
+    if v is False:
+        return "Não"
+    return str(v).replace("|", "\\|")
+
+
+compare = []
+nomes_planos = [pl["nome"] for pl in cfg.get("planos") or []]
+for cat in cfg.get("compare") or []:
+    cab = "| Recurso | " + " | ".join(celula(n) for n in nomes_planos) + " |"
+    sep = "|---|" + "---|" * len(nomes_planos)
+    rows = []
+    for r in cat.get("rows") or []:
+        vals = list(r.get("valores") or [])
+        vals += [""] * (len(nomes_planos) - len(vals))
+        rows.append(f"| {celula(r.get('nome', ''))} | " +" | ".join(celula(v) for v in vals[:len(nomes_planos)]) + " |")
+    compare.append(f"### {cat.get('nome', '')}\n\n{cab}\n{sep}\n" + "\n".join(rows))
+secao_compare = ("## Compare recursos\n\n" + (chr(10) * 2).join(compare)) if compare else ""
+aviso_compare = ("A seção \"Compare recursos\", no fim, mostra plano a plano o que cada recurso inclui." if compare
+                 else "A comparação de recursos plano a plano entra numa seção \"Compare recursos\" quando esses dados estiverem disponíveis.")
+nota = f"> {cfg['nota']}" if cfg.get("nota") else ""
+
 if planos:
-    pagina("planos-e-precos", "Planos e preços", f"""
+    pagina("planos-e-precos", "Planos e matriz de ofertas", f"""
 > [!note]
 > Página restrita aos perfis que veem preço.
+
+Esta é a matriz de ofertas do {nome}: os planos, o preço de venda de cada um e o que cada plano inclui. {aviso_compare}
 
 Modelo de cobrança: **{cfg.get("modeloCobranca", "")}** · Contratação: **{cfg.get("modalidadeContratacao", "")}**
 
 {(chr(10)*2).join(planos)}
-""", visibilidade="restricted", descricao=f"Planos e preços do {nome}.")
+
+{secao_compare}
+
+{nota}
+""", visibilidade="restricted", descricao=f"Planos, preços e matriz de ofertas do {nome}.")
 
 print(f"[ark-md] {a.saida}: " + ", ".join(escritas))
 if planos and not perfis:

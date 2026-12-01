@@ -223,6 +223,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.31.0": [
+    "ark-produto: apoio comercial no ARK. Matriz de ofertas junto de Planos,",
+    "  Posicionamento e pitch e Argumentos de venda (do Guia, obrigatorios ou",
+    "  Em preparacao); PM, PX, status e versao na Visao geral.",
+  ],
   "1.30.0": [
     "Nova: ark-produto leva o produto para o ARK no formato do Hyper Agents",
     "  (paginas markdown, demo e calculadora em HTML, check-in, preco restrito)",
