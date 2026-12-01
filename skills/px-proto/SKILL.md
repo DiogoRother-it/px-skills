@@ -17,9 +17,9 @@ Esta skill cria o protótipo da tela **dentro do sandbox `@cit`**, usando os com
 
 > ⛔ **HTML standalone (vanilla ou via CDN) não é aproximação aceitável: é a causa raiz medida da divergência.** Em 2026-09-18 o time de dev do SmartCity mostrou o que recebia: HTML de 3.407 linhas sem uma classe Tailwind e sem uma fronteira de componente, enquanto o repo deles tinha a nossa biblioteca inteira, byte a byte. A LLM do dev precisou reinterpretar cada região, e cada dev obteve um resultado diferente. Uma tela que existe só como `.html` **não é protótipo desta skill e não é aprovável** (Passo 9). Se o líder pedir "gera um HTML", a resposta é: o proto nasce em TSX aqui; o HTML pra PO sai depois pelo `px-preview`.
 
-> **Este fonte vai ser COPIADO por outro time, não lido.** Quando o dev implementa na mesma stack, a `px-handoff` entrega `src/<produto>/` com a instrução de copiar e editar só a integração (a regra está na `px-handoff`). Escreva pensando nisso: nome de variável que se explica, `// INTEGRATION BOUNDARY:` nas fronteiras, e nenhum truque que você não queira ver rodando em produção. É o que permite fidelidade 1:1 sem ninguém redesenhar a partir de screenshot, e sem ninguém redigitar centenas de decisões visuais.
+> **Este fonte é a origem da especificação.** A `px-handoff` gera do preview dele as medidas, os tokens e as imagens de referência que o dev recebe, em qualquer stack; o código em si só viaja como consulta opcional, quando a engenharia pede. Valor fora de token aqui vira `⚠ sem token` no handoff, e estado sem simulador na demo vira estado sem referência. Escreva pensando nisso: nome de variável que se explica, `// INTEGRATION BOUNDARY:` nas fronteiras, e nenhum truque que você não queira ver rodando em produção. É o que permite fidelidade 1:1 sem ninguém redesenhar a partir de screenshot, e sem ninguém redigitar centenas de decisões visuais.
 >
-> **Se o dev precisar mudar o que o usuário vê (layout, componentes, comportamento, campos, textos, tokens) para rodar no projeto dele, é defeito nosso** e conserta-se na origem. Ajustar a integração (eventos, tipos, dados, imports, carregamento e erro do back) é trabalho dele. A demo é outra história: `src/proto/` não é biblioteca, não é pacote, não vai para produção, e o PX não mantém. A fronteira de propriedade está registrada na `px-handoff`.
+> **Se o dev precisar mudar o que o usuário vê (layout, componentes, comportamento, campos, textos, tokens) para rodar no projeto dele, é defeito nosso** e conserta-se na origem. Stack, estrutura, integração e testes são dele. A demo é outra história: `src/proto/` não é biblioteca, não é pacote, não vai para produção, e o PX não mantém. A fronteira de propriedade está registrada na `px-handoff`.
 
 **Por que obrigatório:** spec textual não substitui revisão visual. Erros de hierarquia, densidade, estados e copy só aparecem quando você vê a tela. Corrigir aqui é grátis; corrigir depois do dev é caro.
 
@@ -92,7 +92,7 @@ Este mapeamento é **público** — mostre ao PX antes de codar.
 
 | Widget da spec | Candidatos (1a) | Escolhido | O que o `.tsx` já entrega | O que os comentários dele já decidiram | O que a doc acrescenta | Instalar? |
 |---|---|---|---|---|---|---|
-| Bloco colapsável de tarefa | `accordion`, `collapsible` | `accordion.tsx` | `AccordionItem/Trigger/Content`, `type="single"`, `collapsible` | "cada item é um card idêntico a uma row da tabela (variante spaced)"; "corpo clicável = a row: px-4, py-4" | sem entrada própria → **o componente é a spec** | não |
+| Bloco colapsável de tarefa | `accordion`, `collapsible` | `accordion.tsx` | `AccordionItem/Trigger/Content`, `multiple` só quando o modo registrado no `px-request` for vários abertos (sem registro, pergunte: um por vez ou vários) | "cada item é um card idêntico a uma row da tabela (variante spaced)"; "corpo clicável = a row: px-4, py-4" | sem entrada própria → **o componente é a spec** | não |
 | Rodapé de paginação | `pagination` | `pagination.tsx` → `TablePagination` | contagem, seletor de itens por página, elipse, anatomia por variant | "no card do spaced a borda sai: o card já é a moldura" | §Pagination: elipse obrigatória, default 10, texto "Mostrando X a Y de Z" | não |
 | Seleção múltipla com busca | `multi-select`, `combobox` | `multi-select.tsx` | `variant`, `countLabel`, `maxVisible`, **`filter`**, `readOnly`, `aria-label` | "o `cmdk` filtra por correspondência difusa: passe `filter` quando a lista for grande" | sem entrada própria → **o componente é a spec** | não |
 
@@ -131,7 +131,7 @@ Componentes que **sempre** existem no `@cit` e **nunca** devem ser reimplementad
 | Loading de bloco | `Skeleton` |
 | Toast / feedback | `Sonner` (toast) |
 | Confirmação destrutiva | `AlertDialog` |
-| Qualquer overlay | `Dialog`, `Sheet` (drawer), `Popover` — nunca div posicionada |
+| Qualquer overlay | `Dialog`, `Sheet`, `AlertDialog`, `Popover` — nunca div posicionada (o Drawer saiu do DS) |
 
 ---
 
@@ -259,7 +259,7 @@ se cumpre com uma frase escrita, nunca com silêncio.
 | Accordion / Collapsible | Item de lista com anatomia de row (`accordion`) · primitivo cru (`collapsible`) |
 | Date Picker | Single · Range · Date Time |
 | Upload | Campo simples · Dropzone · Multi-arquivo |
-| Overlay | Drawer · Modal · Dialog · AlertDialog · Popover |
+| Overlay | Sheet · Dialog · AlertDialog · Popover |
 
 ---
 
@@ -447,7 +447,7 @@ export function ProtoPageNome() {
 - **Mock data realista** — nomes, datas, valores plausíveis. Sem "Lorem Ipsum", sem "Usuário 1".
 - **Switcher de estado obrigatório** — cobrir todos os estados do B7.
 - **Sem scroll horizontal** — colapsar colunas secundárias se necessário.
-- **Um overlay por vez** — drawer pode abrir modal; nunca empilhar overlay sobre overlay.
+- **Um overlay por vez** (Guia 3): só o Sheet pode abrir Dialog ou Alert Dialog por cima. Confirmação destrutiva dentro de Dialog é um Alert Dialog que substitui o Dialog. Popover pode abrir dentro de Dialog ou Sheet.
 - **Âncoras de onboarding (`data-onb`)** — toda candidata a âncora do B5 do request recebe `data-onb="<id>"` no **invólucro visível**, nunca no controle nativo (Input com ícone, Select e Combobox repassam `data-*` ao elemento interno e o recorte do guia abraçaria só ele: envolva num `<div data-onb>` do tamanho do controle). Sem âncora no proto, o `px-tour` não tem alvo.
 - **Copy sem travessão nem caixa alta.** Todo texto novo ou alterado — labels, placeholders, mensagens de estado vazio/erro, títulos — deve respeitar: proibido `—` (em dash) e `–` (en dash); proibida caixa alta total em labels/títulos. Verificar antes de marcar o proto como aprovado.
 
@@ -478,7 +478,7 @@ Com o pane do navegador **visível** (oculto, as animações não terminam), exe
 - [ ] Cada ação primária e secundária foi clicada e produz um resultado visível (nenhum botão inerte)
 - [ ] Inputs e selects editados, com o estado refletido na tela
 - [ ] Teclado: ordem do Tab, foco visível, Enter e Espaço acionam, Escape fecha overlays
-- [ ] Clique fora fecha menus, popovers e drawers que devem fechar
+- [ ] Clique fora fecha menus, popovers e Sheets que devem fechar
 - [ ] Dropdown e popover não são cortados pela borda da tela nem pelo container
 - [ ] Viewport estreito (≈375px) e largo: sem scroll horizontal, e cada região tem um único dono de scroll
 - [ ] Conteúdo longo (nome extenso, lista grande) quebra ou rola dentro do próprio container, sem vazar
@@ -507,7 +507,7 @@ Cada ajuste é aplicado direto, sem perguntar. O PX vê e manda mais ou aprova.
 
 ## Passo 8b — Registrar a anatomia do que foi construído (obrigatório antes de aprovar)
 
-**Por que importa (só no caminho de referência visual, legado sem shadcn; no caminho do fonte, ver a Dispensa abaixo):** quando o protótipo é entregue como **referência visual**, o dev reimplementa na stack dele. Todo valor que você decidiu enquanto construía — altura, padding, sombra, espessura de anel, largura de drawer, se um componente é o default da lib ou um override — existe **só no seu código** até ser escrito. Se não for registrado agora, alguém terá que fazer engenharia reversa do CSS depois, sob pressão de entrega e sem o contexto da decisão. Foi exatamente o que custou a correção da entrega SmartCity semana-33.
+**Por que importa:** o dev recebe especificação, não código, e reimplementa na stack dele. Todo valor que você decidiu enquanto construía — altura, padding, sombra, espessura de anel, largura de Sheet, se um componente é o default da lib ou um override — existe **só no seu código** até ser escrito. Se não for registrado agora, alguém terá que fazer engenharia reversa do CSS depois, sob pressão de entrega e sem o contexto da decisão. Foi exatamente o que custou a correção da entrega SmartCity semana-33.
 
 **Este é o momento barato de registrar.** A informação está na sua mão; depois ela vira arqueologia.
 
@@ -515,12 +515,12 @@ Cada ajuste é aplicado direto, sem perguntar. O PX vê e manda mais ou aprova.
 
 | Campo | O que registrar |
 |---|---|
-| **Região/componente** | header, moldura da tabela, linha, drawer, dropdown, card de KPI, chart… |
+| **Região/componente** | header, moldura da tabela, linha, Sheet, dropdown, card de KPI, chart… |
 | **Valores exatos** | altura, padding, gap, raio, sombra, fonte/peso, largura. Números, não adjetivos. |
 | **Origem** | **Boilerplate** (default da lib já correto — *não customizar*) × **Override do projeto** (identidade própria — *aplicar*) |
 | **Base apurada** | Commit do `ds-upstream` e data, conforme o Passo 3A. Preencher com o valor real, nunca "atual" |
 | **Componente da lib** | qual componente/hook cobre a região (`Table variant="spaced"`, `sheet.tsx`, `useTableSort`…) |
-| **Intenção**, quando não for óbvia | *ex: "body do drawer em `--surface-soft` e footer em `--surface` separa conteúdo de ações — não uniformizar"* |
+| **Intenção**, quando não for óbvia | *ex: "body do Sheet em `--surface-soft` e footer em `--surface` separa conteúdo de ações — não uniformizar"* |
 
 **Registrar também, sempre que aplicável:**
 - **Bespoke sem equivalente na lib** — diga como foi composto e o que preservar se o dev trocar de abordagem (*ex: donut via `conic-gradient`; se usar lib de chart, manter anel de 20px e as cores do dicionário de status*).
@@ -529,9 +529,9 @@ Cada ajuste é aplicado direto, sem perguntar. O PX vê e manda mais ou aprova.
 
 > ⛔ **A coluna "Origem" é indeterminável sem o registry.** Classificar um valor como "DS — não customizar" exige comparar com o componente real de `@cit`. Se o Passo 3A não passou, você não tem esse referencial: preenchida por dedução, a coluna não fica vazia — fica **afirmativamente errada**, e manda o dev preservar exatamente o que ele precisa substituir. Sem o Passo 3A verde, marque cada linha como `Origem: NÃO APURADA` e registre a pendência com dono. É pior errar aqui do que deixar em branco.
 >
-> **Trava:** componente no inventário do Passo 1 sem entrada na anatomia **bloqueia a aprovação**. A `px-handoff` cobra a completude deste arquivo no DoD dela — se ficar para lá, já é tarde.
+> **Trava:** componente no inventário do Passo 1 sem entrada na anatomia **bloqueia a aprovação**. A `px-handoff` gera as medidas por script, mas o **porquê** de cada override (o que é DS e o que é identidade do produto) só existe aqui, e é dele que saem as specs de componente.
 >
-> **Dispensa:** se a entrega ao dev for de **componentes reais na mesma stack** dele, registre "N/A — entrega em componentes" e siga. Nesse caso o componente **é** a spec.
+> **Sem dispensa:** a entrega ao dev é sempre especificação, em qualquer stack, então a anatomia vale para todo protótipo.
 
 ## Passo 9 — Aprovação e encerramento
 

@@ -1,0 +1,22 @@
+{
+  "base": "file:///CAMINHO/preview/proto.html",
+  "esconder": ".barra-da-demo",
+  "storage": { "<chave do papel>": "<papel padrão>", "<chave do tema>": "light" },
+  "substituir": { "<Nome Real>": "Pessoa Exemplo", "<email.real@empresa.com.br>": "pessoa@exemplo.com" },
+  "dados": [
+    { "arquivo": "<recurso>.json", "fixture": "src/proto/dados/<recurso>.json" }
+  ],
+  "estados": [
+    { "nome": "casca-menu-celular", "caminho": "#/<rota>", "largura": 375, "antes": [{ "clicar": "button:Abrir menu" }], "confirmar": "link:<item do menu>" },
+    { "nome": "<tela>-default", "caminho": "#/<rota>", "confirmar": "heading:<título da tela>" },
+    { "nome": "<tela>-loading", "caminho": "?sim=lento#/<rota>", "esperar": 600, "confirmar": "texto:Carregando" },
+    { "nome": "<tela>-erro", "caminho": "?sim=500#/<rota>", "confirmar": "button:Tentar de novo" },
+    { "nome": "<tela>-vazio", "caminho": "?sim=vazio#/<rota>" },
+    { "nome": "<tela>-tablet", "caminho": "#/<rota>", "largura": 768 },
+    { "nome": "<tela>-mobile", "caminho": "#/<rota>", "largura": 375 },
+    { "nome": "<tela>-dark", "caminho": "#/<rota>", "tema": "dark", "storage": { "<chave do tema>": "dark" } },
+    { "nome": "<componente>-hover", "caminho": "#/<rota>", "antes": [{ "passar": "button:<nome do item>" }], "recorte": "button:<nome do item>", "subir": "cartao" },
+    { "nome": "<tela>-filtro-aberto", "caminho": "#/<rota>", "antes": [{ "clicar": "combobox:<rótulo>" }], "confirmar": "option:<primeira opção>" },
+    { "nome": "<tela>-dialogo", "caminho": "#/<rota>", "antes": [{ "clicar": "button:<nome do botão>" }], "confirmar": "dialog:<título do diálogo>" }
+  ]
+}

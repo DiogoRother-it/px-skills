@@ -3,6 +3,40 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.29.0 — 2026-12-01
+
+**O handoff mandava código e, com ele, decisões que são da engenharia.** Quando o dev usava React com shadcn, o pacote levava o fonte do protótipo para copiar, e junto iam roteador, bibliotecas, estrutura e critérios de entrega. No CIT Contracts isso virou ruído, e a engenharia pediu um handoff que funcione em qualquer stack (reunião de 2026-11-25 e o parecer "Fronteiras do Design System").
+
+- **`px-handoff`: um formato só, independente de stack.** O pacote leva tokens como delta sobre o `@cit` (CSS e JSON), uma spec por tela e por componente (estrutura, medidas, comportamento, estados, pop-ups, textos), medidas e imagens de referência geradas do preview, dados de exemplo, histórias, regras, personas e flows. Sai a inspeção de stack do repo do dev, o caminho do fonte (`<produto>/`, `proto/`, `index.css`, `ui-kit.md`, `pre-requisitos.md`), o lint e o `tsc` no repo do dev e a tabela de dependências.
+- **Gerado, não escrito:** novos `scripts/gerar-tokens.mjs` (delta sobre o `@cit`), `scripts/referencias.mjs` (`capturar` cada estado, `medir` cada peça com o token de cada valor, `conferir` a implementação contra as referências) e `scripts/cit-css-puro.mjs` (o CSS do `@cit` só com variáveis, para stacks sem Tailwind). Novo BLOCO 3 da skill.
+- **Lacunas voltam como correção:** `lacunas.md` no pacote, onde o dev anota o que a spec não respondeu; a UX corrige na origem e a linha fecha na entrega seguinte.
+- **Código só como consulta, e só combinado com a engenharia:** em `consulta/`, fora do pacote, com o aviso de que não é entrega.
+- **Sem `CHANGELOG.md` nem `entregas/` na branch de UX `ux/ui`:** o histórico é o do Git, e o resumo vai na descrição do MR (`templates/mr-descricao.md`).
+- **Portão de especificação** no lugar do portão de forma: reprova código, seletor ou rota na spec, token faltando, referência citada e ausente, medida sem token e hex solto. Testado contra erros plantados.
+- **"Tronco" passa a se chamar "branch de UX" (`ux/ui`)**, a palavra que o dev já usa. O modelo não muda: uma branch separada do produto, uma branch por entrega, MR e tag, como no ITSM e no myHub.
+- **Accordion: um por vez ou vários abertos é escolha do designer** (decisão da UX de 2026-11-26). O `px-request` pergunta o modo no Bloco 6 e registra no artefato; o `px-proto` deixa de fixar `type="single"` e usa `multiple` quando o modo for vários abertos.
+- **Sobreposições seguem o Guia 3 do DS** (validado pela UX em 2026-11-26): `px-request`, `px-proto` e `px-migrar-ds` passam a dizer que só o Sheet abre Dialog ou Alert Dialog por cima, que a confirmação destrutiva dentro de um Dialog é um Alert Dialog que o substitui (e não mais resolvida no próprio modal), que Popover pode abrir dentro de Dialog ou Sheet, e que o Drawer saiu do DS (vira Sheet).
+- **`px-request` pergunta sobre processamento demorado** (Bloco 7): quando uma ação manda algo para ser processado e o resultado não volta na hora (análise com IA, importação, relatório), a entrevista registra o que a pessoa vê enquanto espera, se pode sair da tela, como fica sabendo do resultado, se pode cancelar e o que vê se falhar. Só a intenção: a técnica fica com o dev, como no `px-handoff`.
+- **Novos modelos:** `tela.md`, `componente.md`, `lacunas.md`, `comece-aqui.md`, `mr-descricao.md`, `estados.exemplo.json`.
+- **Corrigido depois de duas simulações de entrega na Vitrine** (UX e dev independentes):
+  - **Seletores pelo que o usuário vê** (`papel:nome`, `texto:`, `rotulo:`; classe, id e `data-*` são recusados), para a mesma lista de estados conferir a implementação em outra stack. Recorte de card com `"subir": "cartao"`.
+  - **`confirmar`** prova que o estado está na tela antes do ✔; captura com ação usa a janela; `--so` recaptura um estado; recorte abaixo da dobra.
+  - **`substituir`** troca dado real nas imagens e nos dados; **comando `dados`** exporta as fixtures que o preview usa, para dado e imagem baterem.
+  - **`medir`:** tokens do @cit (`"cit"`), opacidade (`--success a 15%`), `"aceitos"` com dono, coluna "Elemento medido", erro quando a peça não existe, `"antes"` para hover e foco.
+  - **Comando `icones`:** lista os ícones de cada estado e grava os SVGs do Lucide.
+  - **`gerar-tokens.mjs`** lista os tokens novos.
+  - **Skill:** casca do portal obrigatória, ícones na spec, história desatualizada (o preview vence, com o PO quando muda regra), estado sem como capturar, dado pessoal no preview; portão compatível com zsh, que aceita `⚠ aceito`, procura em `assets/` e confere a ordem só pelas definições de CA.
+- **Terceira rodada, depois da segunda simulação:**
+  - **Comando `textos`:** a árvore de acessibilidade de cada estado (`textos/<estado>.yml`), com todo texto visível e o nome de cada controle, tooltip e toast.
+  - **`medir` por largura** (`"larguras"`, `"colunas"`): o tamanho das peças e as colunas das grades nos pontos de quebra.
+  - **`dados` avisa campo com valores diferentes no mesmo item** ("um campo, um valor").
+  - **Spec:** toda peça descrita tem medida, o que está fora da leva diz o que a tela mostra, e o campo que identifica cada item.
+  - **Pacote mais enxuto:** sem pastas vazias de personas, flows e tours; o processo interno da UX vai para `planning/<iniciativa>/handoff/fechamento.md`, fora do pacote.
+  - **Roteiro rápido** com os comandos em ordem no topo da skill.
+- **Checagem de coerência (`scripts/coerencia.mjs`), depois da terceira simulação:** cruza a spec escrita à mão com o que foi gerado. Texto citado contra `textos/` (com "..." × "…"), "não aparece" e "desabilitado" contra os estados citados, "Quem vê o quê" por papel, nome acessível citado e texto visível com nome diferente, ícone contra `assets/icones/` (só nomes que existem no Lucide), números do `handoff.md`, tokens contra o @cit e travessão vindo do protótipo. No pacote da terceira rodada, pegou 5 das 6 contradições que o dev encontrou e mais 7 que ele não registrou. Também: `textos` inclui os tooltips nativos (`title`) e `gerar-tokens.mjs` diz "N valores em M tokens".
+- **`px-migrar-ds`:** trabalha no protótipo, nunca no código de produção; o componente do `@cit` é regra do protótipo, não do produto; as Engineering Directives orientam o protótipo e não viram exigência para a engenharia.
+- **`px-proto`, `px-preview`, `px-tour`:** deixam de dizer que o fonte é copiado pelo dev; a anatomia passa a valer para todo protótipo.
+
 ## 1.28.0 — 2026-11-24
 
 **Produto que chegava de outra área não tinha caminho para o `@cit`.** A adequação ao DS e a identidade do produto (logo, cores, fonte, ícones) eram feitas à mão, sem régua de regressão e sem método para a marca.

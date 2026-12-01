@@ -1,6 +1,6 @@
 ---
 name: px-preview
-description: Opcional. Avalia o projeto e decide o melhor formato para compartilhar as telas construídas com PO e stakeholders que não têm acesso ao localhost — HTML standalone (duplo clique), deploy em Netlify/Vercel, ou Artifact do claude.ai. Detecta a stack e executa o caminho correto. Quem constrói sempre usa o localhost (Vite); o px-preview é só sobre como levar o que foi construído para fora. ⛔ Não é entrega para engenharia: o artefato é um build, não é implementável, e o dev recebe o FONTE pela px-handoff. Use quando o líder disser: "quero mandar pro PO ver", "gerar o HTML pro PO", "subir numa URL", "link pro product owner", "empacotar pra revisão".
+description: Opcional. Avalia o projeto e decide o melhor formato para compartilhar as telas construídas com PO e stakeholders que não têm acesso ao localhost — HTML standalone (duplo clique), deploy em Netlify/Vercel, ou Artifact do claude.ai. Detecta a stack e executa o caminho correto. Quem constrói sempre usa o localhost (Vite); o px-preview é só sobre como levar o que foi construído para fora. ⛔ Não é entrega para engenharia: o artefato é um build, não é implementável, e o dev recebe a especificação pela px-handoff. Use quando o líder disser: "quero mandar pro PO ver", "gerar o HTML pro PO", "subir numa URL", "link pro product owner", "empacotar pra revisão".
 compatibility: claude-code
 metadata:
   audience: px-ux

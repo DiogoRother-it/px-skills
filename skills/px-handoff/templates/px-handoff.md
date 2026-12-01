@@ -4,38 +4,31 @@
 
 ## 1. Escopo desta entrega
 
-| Fluxo | História | Rota / referência | Entra? |
+| Fluxo | História | Tela (spec) | Entra? |
 |---|---|---|---|
-| `<fluxo-a>` | `<título>` | `<rota do proto>` | Sim |
-| `<fluxo-b>` | `<título>` | `<rota do proto>` | Sim |
+| `<fluxo-a>` | `<título>` | `telas/<tela>.md` | Sim |
+| `<fluxo-b>` | `<título>` | `telas/<tela>.md` | Sim |
 
 **Fica pra próxima leva (e por quê):**
 -
 
-## 2. Referência visual e UI Kit
+## 2. Especificação visual (independente de stack)
 
 | Arquivo | O que cobre |
 |---|---|
-| `../preview/proto.html` | **Caminho do fonte:** referência visual e navegável, fora do pacote. Só para olhar e comparar; o código é `<produto>/` |
-| `prototipo/` | **Caminho da referência visual (legado):** HTML unificado single-file **ou** build do protótipo (ver `README.md`) |
-| `ui-kit.md` | Tokens de cor, tipografia, status e identidade do produto |
+| `tokens/` | `cit.version` (commit do @cit), `<produto>.css` e `<produto>.tokens.json`: só o que muda em relação ao DS |
+| `telas/<tela>.md` | Estrutura, medidas, comportamento, estados, pop-ups e textos de cada tela |
+| `componentes/<componente>.md` | Componentes do produto que não existem no @cit |
+| `medidas/*.md` | Medidas reais do preview, com o token de cada valor (gerado) |
+| `interacoes.md` | Componentes do @cit usados, tooltip, toast, foco, tema |
+| `referencia/*.png` | Um PNG por estado e largura, capturado do preview desta entrega (gerado) |
+| `dados/*.json` | Respostas de exemplo no formato real da API |
+| `../preview/proto.html` | Protótipo navegável, fora do pacote. Referência para sentir o fluxo, não é código |
 
-> Caminho do fonte: não há HTML nem build **dentro** do pacote; o preview fica em `preview/` na raiz da branch, com README dizendo que não é código. Legado: se o `prototipo/` é o build (não single-file), o HTML unificado com `data-story` fica como pendência (via `px-preview`). Registrar aqui.
 
-## 2a. Forma do protótipo (verificada no repo do dev, nunca perguntada)
+## 2a. Código do protótipo para consulta
 
-**Repo inspecionado:** `<URL · branch>` · **Data da inspeção:** `<AAAA-MM-DD>`
-
-| Verificação | Achado |
-|---|---|
-| `package.json` (tailwind, primitiva, cva) | `<linhas coladas do grep, com o caminho do arquivo>` |
-| Pasta `components/ui` do dev | `<caminho> · <N> componentes · faltam no dev: <lista> · faltam no sandbox: <lista>` |
-| Alias de import da biblioteca no app de destino | `<@/ | @smart-gov/shared/ | …>` |
-| CSS de tokens | `<arquivo global> (+ <tema por app>, se houver)` |
-
-**Veredito:** `<FONTE (obrigatório) | Referência visual — Stack do dev verificada: sem shadcn>`
-**Regra de tradução de import aplicada no pacote:** `<from "@/components/ui/" → from "<alias-dev>/components/ui/" | nenhuma, alias igual>`
-**Primitiva:** `<Radix, igual à nossa | Base UI: ver props que mudam em pre-requisitos.md>`
+`<Não incluído | Incluído em ../consulta/, só para consulta: não é entrega nem exigência de stack>`
 
 ## 3. Histórias, regras de negócio e specs (por fluxo)
 
@@ -58,7 +51,7 @@ O BDD completo (feliz + vazio + erro + permissão) e os critérios de usabilidad
 
 Os **critérios de usabilidade** de cada história saíram destas rodadas. Ao mudar a tela na implementação, a régua é a persona, não a preferência de quem implementa. Para revalidar depois de pronto, ver `personas/personas.md`.
 
-**Flows entregues** (`flows/`) — jornada multi-tela em ações de interface, com ponto de verificação por passo. É o artefato que o **Playwright automatiza**: o BDD cobre um comportamento por tela, o flow cobre a travessia entre elas.
+**Flows entregues** (`flows/`) — jornada multi-tela em ações de interface, com ponto de verificação por passo. O BDD cobre um comportamento por tela, o flow cobre a travessia entre elas. Como automatizar é decisão da engenharia.
 
 | Jornada | Público | Telas na ordem | Observação |
 |---|---|---|---|
@@ -79,15 +72,14 @@ Os **critérios de usabilidade** de cada história saíram destas rodadas. Ao mu
 - ⚑ **Boundary:** `<dependência>` — `<o que precisa ser substituído>`
 - (ou) Nenhuma — opera sobre dados já mockados/carregados.
 
-## 6. Definition of Done (resumo)
-- Biblioteca de componentes: `<@cit obrigatória | dev adapta à stack>`.
-- Referência visual: `<preview/proto.html fora do pacote, com README (caminho do fonte) | HTML single-file com data-story | build em prototipo/ (single-file pendente)>`.
-- Pacote self-contained: 0 referência a caminho externo; RNs e specs referenciadas incluídas.
-- Personas e flows: `<P personas em personas/ e J jornadas em flows/ | nenhuma rodou nesta leva, motivo declarado>`.
-- Tours: `<N tours de fluxo + global em tours/ | nenhum nesta leva, motivo declarado>`.
+## 6. Pronto, do lado da UX
+- A tela bate com `referencia/` em todos os estados e larguras, dentro da tolerância da seção "Conferência" de cada spec.
+- Valor visual por token; o DS vence o protótipo onde os dois divergem.
+- Como o time de engenharia verifica, testa e entrega é decisão dele.
+- Lacunas: registradas em `lacunas.md` e respondidas na próxima entrega.
 
 ## Perguntas em aberto
 - `<pendência>` — dono: `<nome>` · aguardando: `<o que falta>`
 - (ou) Nenhuma.
 
-<!-- Salvar em: handoff-ux/handoff.md (tronco ux/ui); a nota desta entrega vai em handoff-ux/entregas/<label>.md -->
+<!-- Salvar em: handoff-ux/handoff.md (branch de UX ux/ui). O resumo da entrega vai na descrição do MR (templates/mr-descricao.md). -->

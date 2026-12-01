@@ -141,8 +141,9 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 - **`internal-control`** — modal de controle interno com abas Atualizações, Backlog PX e Backlog Arquitetura. Visível só em homologação; em produção exibe apenas a Nota de Atualização. Integrado à Navbar do design system (confira no `src/components/ui/` do sandbox). Usar quando a tela precisar expor rastreabilidade de entrega — **não criar componente customizado** para esse fim.
 
 **Alertas obrigatórios ao ancorar a variação (dispare quando a família for a do caso):**
-- **Tabela → alerte sobre rolagem horizontal.** Ao recomendar qualquer variação de Table, avise o UX: *uma tabela idealmente não tem scroll horizontal*. Se as colunas levantadas no Bloco 4 sugerem que não cabem, a **sugestão é sempre reduzir colunas** — priorizar as essenciais e realocar o secundário (Table com Expansão, tooltip, ou Drawer de detalhe ao clicar na linha), nunca ativar `overflow-x`. Registre no artefato quais colunas são essenciais × secundárias. Ver Table família em `ds-components_v4.md`.
-- **Modal/Drawer/Popover → alerte sobre empilhamento.** Ao recomendar um overlay, avise que **não se empilha overlay**: proibido Modal sobre Modal, Popover sobre Modal e Popover sobre Drawer — nesses casos é *switch* (fecha um, abre o outro). A **única** sobreposição aceita é **Drawer disparando Modal/Dialog** (ex: formulário no Drawer → confirmação). Confirmação destrutiva dentro de um Modal resolve-se **inline**, não com Dialog por cima. Se o fluxo desta tela abrir um overlay a partir de outro, registre qual é o padrão (switch × Drawer→Modal). Ver Overlay/Surface em `ds-components_v4.md`.
+- **Accordion → pergunte o modo de abertura.** O DS aceita os dois, e a escolha é do designer (decisão da UX de 2026-11-26). Pergunte com `AskUserQuestion`: **vários abertos** (cada bloco abre e fecha sozinho; recomende quando a pessoa trabalha em mais de um bloco ou compara blocos, como seções de detalhe e grupos de filtro) ou **um por vez** (abrir um fecha o anterior; recomende quando cada bloco se lê sozinho ou o espaço é contido, como perguntas frequentes, Sheet e Popover). Registre o modo no artefato; o `px-proto` usa `multiple` no `Accordion` quando for vários abertos.
+- **Tabela → alerte sobre rolagem horizontal.** Ao recomendar qualquer variação de Table, avise o UX: *uma tabela idealmente não tem scroll horizontal*. Se as colunas levantadas no Bloco 4 sugerem que não cabem, a **sugestão é sempre reduzir colunas** — priorizar as essenciais e realocar o secundário (Table com Expansão, tooltip, ou Sheet de detalhe ao clicar na linha), nunca ativar `overflow-x`. Registre no artefato quais colunas são essenciais × secundárias. Ver Table família em `ds-components_v4.md`.
+- **Dialog/Sheet/Popover → alerte sobre empilhamento (Guia 3 do DS, validado pela UX em 2026-11-26).** Ao recomendar um overlay, avise que é **um overlay por vez**: nada de Dialog sobre Dialog nem Sheet sobre Sheet; nesses casos é *troca* (fecha um, abre o outro). A **única** sobreposição aceita é o **Sheet abrindo um Dialog ou um Alert Dialog** por cima (ex: formulário no Sheet → confirmação). **Confirmação destrutiva dentro de um Dialog é um Alert Dialog que substitui o Dialog** (troca): o Dialog fecha, o Alert Dialog abre no lugar e, ao cancelar, o Dialog volta com os dados preenchidos. Nunca resolva a confirmação dentro do próprio Dialog. **Popover** pode abrir dentro de Dialog ou Sheet (as listas dos campos dependem disso), mas nunca abre outro overlay. O **Drawer saiu do DS**: painel lateral é Sheet, pela direita. Se o fluxo desta tela abrir um overlay a partir de outro, registre qual é o padrão (troca × Sheet→Dialog).
 
 ## BLOCO 7 — Estados e suas mensagens (o que acontece quando...)
 **Decidir:** o comportamento e o texto de CADA estado. Este bloco é onde as entregas costumam furar.
@@ -150,6 +151,12 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 **Perguntar, estado por estado (não pule nenhum):**
 - **default** — como é no caso normal e cheio?
 - **loading** — o que aparece enquanto carrega? *default: Skeleton que preserva o layout.*
+- **processamento demorado** — *só quando alguma ação manda algo para ser processado e o resultado não volta na hora (análise com IA, importação de arquivo, geração de relatório).* Pergunte a intenção, nunca a técnica (WebSocket, polling e fila são do dev):
+  - o que a pessoa vê enquanto espera: carregamento no botão (Guia 8), um status na própria área ("Analisando…") ou uma barra com andamento, quando o andamento é conhecido;
+  - se ela pode sair da tela ou continuar trabalhando enquanto processa;
+  - como fica sabendo do resultado: aparece na área quando pronto, notificação no sistema ou e-mail;
+  - se pode cancelar, e o que vê se o processamento falhar.
+  *default: status na própria área, a pessoa pode sair da tela e o resultado aparece ali quando pronto, com notificação se ela saiu.* Registre como intenção ("ao enviar, a análise roda em segundo plano e o resultado aparece nesta área quando pronto"), que é como o `px-handoff` passa ao dev.
 - **empty** — não há nada ainda: qual a mensagem e qual o próximo passo/CTA? *nunca deixar tela morta.*
 - **error** — deu erro: qual a mensagem (explicando como resolver) e a ação de recuperação? *ex: "Tentar de novo".*
 - **disabled / read-only** — quando/para quem fica só-leitura?
@@ -322,7 +329,7 @@ bloco protege contra o que existe e é usado divergente.
 | **Composição à mão** onde existe componente pronto | rodapé montado peça a peça em vez de `TablePagination` |
 | **Ícone fora da convenção** | chevron duplo (`ChevronsUpDown`) onde o DS usa o simples |
 | **Padrão de ajuda trocado** | tooltip de seção onde a regra pede tooltip por campo |
-| **Hierarquia de ação invertida** | ação primária à esquerda no rodapé de um drawer |
+| **Hierarquia de ação invertida** | ação primária à esquerda no rodapé de um Sheet |
 
 **Formato:**
 

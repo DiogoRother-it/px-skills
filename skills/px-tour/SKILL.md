@@ -69,7 +69,7 @@ Leia, nesta ordem, e ecoe o que herdou antes de qualquer proposta:
 | Flow | Não descreva a jornada aqui. Chame `ux-flows` (modo compilar) e volte |
 | Relatório de persona | Passos pela ação principal de cada tela; marque cada um como **Premissa: sem evidência de Descoberta** |
 | Rota (B3 e mapa) | Pergunte uma vez, registre no request; sem resposta vira **pendência com dono** |
-| Chave de permissão (`rbac-*.md`, S6, B5) | Passo sem `permission`, marcado **Pendência: chave de permissão a definir pelo dev** em `pre-requisitos.md` |
+| Chave de permissão (`rbac-*.md`, S6, B5) | Passo sem `permission`, marcado **Pendência: chave de permissão a definir pelo dev** nas Perguntas em aberto do handoff |
 | Proto aprovado ou fonte com `data-onb` | Liste as âncoras que faltam como diff para o `px-proto`/dev; não aprove o tour sem alvo |
 | História de alguma tela do flow | Tela não entregue nesta leva: **marque** o passo, não o remova (mesma regra do `flows/`) |
 
@@ -146,7 +146,7 @@ O modelo de código de cada arquivo está em `templates/onboarding-tela.md`. Reg
 - `id` do guia único no produto: `<produto>-<fluxo-slug>` e `<produto>-global`. `versao` começa em 1; **subir a versão** sempre que passos mudarem, para reexibir uma vez a quem já viu.
 - Persistência: default do componente (`localStorage`, prefixo `centralit`). Produto que quer estado no servidor troca o adapter (`jaViu` + `marcarComoVisto`): fronteira de integração.
 - `TooltipProvider` na árvore (o componente exige).
-- Todas as âncoras `data-onb` referenciadas nos passos **existem no fonte** (`proto/` ou `src/`). As que faltam vão como diff para o `px-proto` ou como item de `pre-requisitos.md`.
+- Todas as âncoras `data-onb` referenciadas nos passos **existem no fonte** (`proto/` ou `src/`). As que faltam vão como diff para o `px-proto` ou como Pergunta em aberto no handoff.
 
 ## Passo 7 — Verificar (portão executável)
 
@@ -188,7 +188,7 @@ Depois, o teste que importa: abra o app, rode o tour de cada fluxo e o global; r
 
 ## Encadeamento
 
-Com os tours gerados, ofereça: "Quer rodar o `ux-persona` novato no flow com o tour ativo agora?" Em seguida, `px-handoff`: o pacote leva `tours/` (a spec `tours.md` mais os arquivos de `src/onboarding/` no caminho do fonte) e o GATE confere as âncoras.
+Com os tours gerados, ofereça: "Quer rodar o `ux-persona` novato no flow com o tour ativo agora?" Em seguida, `px-handoff`: o pacote leva `tours/` (a spec `tours.md`; o código de `src/onboarding/` não vai, é decisão da engenharia como implementar) e o GATE confere as âncoras.
 
 ## Quando NÃO usar
 

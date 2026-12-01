@@ -222,6 +222,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.29.0": [
+    "px-handoff sem stack: spec por tela e componente, tokens como delta do",
+    "  @cit, medidas e imagens geradas do preview; codigo so como consulta.",
+    "  A UX diz o que, a engenharia decide o como. Tronco vira branch de UX.",
+  ],
   "1.28.0": [
     "Novas: px-migrar-ds leva um produto de outra area para o @cit sem",
     "  redesenhar (baseline das telas, plano e passos com ok do UX) e chama a",

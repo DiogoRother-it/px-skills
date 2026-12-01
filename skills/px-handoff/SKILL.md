@@ -1,6 +1,6 @@
 ---
 name: px-handoff
-description: Skill de FECHAMENTO da cadeia PX. Monta o pacote de handoff pro dev a partir das histórias já ready. Quando o dev implementa na MESMA stack do protótipo, entrega o FONTE em duas pastas com instrução oposta: a UI (copiar; o dev edita só a integração) e a demo do protótipo (descartar), mais os tokens — é o que garante fidelidade visual, porque elimina a reescrita; quando a stack é diferente, entrega referência visual navegável + anatomia. Sempre acompanha o UI Kit do produto, as histórias de negócio (BDD), as regras de negócio por fluxo e as specs referenciadas, tudo self-contained e organizado por fluxo. Não envia config de build nem artefatos internos. Oferece dois modelos de entrega, Tradicional (branch órfã) e Novo (tronco ux/ui), e recomenda um depois de analisar o repo do dev. Use ao fechar um lote de telas prontas pra levar pro dev — "fechar o handoff", "preparar a entrega pro dev", "empacotar pro desenvolvimento", "qual sprint essa entrega entra", "finalizar o fluxo".
+description: Skill de FECHAMENTO da cadeia PX. Monta o pacote de handoff pro dev a partir das histórias já ready, num formato único que serve a qualquer stack — a stack, a arquitetura e o processo de entrega são decisão da engenharia. O pacote leva tokens como delta sobre o @cit (CSS e JSON), uma spec por tela e por componente (estrutura, medidas, comportamento, estados, pop-ups, textos), medidas e imagens de referência GERADAS por script do preview da versão aprovada, dados de exemplo da API, histórias de negócio (BDD), regras de negócio, personas e flows, e um registro de lacunas para o dev devolver o que a spec não respondeu. O protótipo navegável viaja ao lado, só para sentir o fluxo; o código do protótipo pode ir como consulta opcional, nunca como entrega. Oferece dois modelos de entrega, Tradicional (branch órfã) e Novo (branch de UX ux/ui, com o histórico na descrição do MR), e recomenda um depois de analisar o repo do dev. Use ao fechar um lote de telas prontas pra levar pro dev — "fechar o handoff", "preparar a entrega pro dev", "empacotar pro desenvolvimento", "qual sprint essa entrega entra", "finalizar o fluxo".
 compatibility: claude-code
 metadata:
   audience: px-ux
@@ -9,131 +9,88 @@ metadata:
 
 # px-handoff — o fechamento da cadeia (entrega pro dev)
 
-Esta skill **fecha** o ciclo de uma entrega: pega as histórias que já estão *ready* (saíram do `px-story`) e monta o **pacote de handoff** que o dev vai consumir — referência visual navegável, UI Kit, histórias de negócio, regras de negócio e specs referenciadas, organizadas por fluxo.
+## Roteiro rápido
 
-**Contrato de entrega:** o dev recebe um pacote **self-contained** (nada aponta para fora dele):
-- **Referência de implementação ou referência visual** — depende de uma **inspeção do repo do dev**, nunca de pergunta; ver "Forma do protótipo" abaixo. **Verifique isto antes de montar o pacote.**
-- **UI Kit** do produto (`ui-kit.md`, tokens reais).
-- **Histórias de negócio** por fluxo (`stories/`, BDD + CA + estados).
-- **Personas de usabilidade** (`personas/`) — quem julgou a tela e com que régua, no estado em que foram usadas (com os ajustes de contexto do projeto aplicados). Os critérios de usabilidade dos CA nasceram delas; entregar o critério sem a persona é entregar a regra sem a razão, e a primeira "simplificação" de implementação desfaz o que ela protegia.
-- **Flows de validação** (`flows/`) — a jornada multi-tela como o público real a percorre, em ações de interface. É o que o **Playwright do dev automatiza** e o que a persona percorre na revalidação. Sem o flow, o dev tem o BDD tela a tela e nenhuma descrição da travessia entre elas — e a jornada é justamente onde o defeito de fluxo aparece.
-- **Regras de negócio** — um **único** `regras-negocio.md` na **raiz do pacote**, com todas as RNs da entrega numeradas `RN-<SIGLA>-<DOMÍNIO>-<NN>`. As RNs NÃO podem ficar só no request interno, e também não podem ser **reescritas por fluxo** (ver BLOCO 5).
-- **Specs referenciadas** por qualquer história (ex.: spec de aba/componente) — copiadas para dentro do fluxo.
-- **README.md** do pacote (como ver, como está organizado), com a tabela **preservar versus reescrever**.
-- **No caminho do fonte:** `mapa-de-telas.md` (visão geral + rastreabilidade) e `pre-requisitos.md` (o que o app do dev precisa ter).
-
-Ela **não desenha tela** (isso é `px-request`/`px-story`): fecha o ciclo, monta o pacote e (quando há repo do dev) executa o push.
-
-### Forma do protótipo — verificada no repo do dev, nunca perguntada
-
-> ⛔ **Isto já foi pergunta, e a resposta errada custou meses.** Na SmartCity semana-37 o `handoff.md` declarou "stack diferente" e entregou HTML vanilla de 3.407 linhas sem uma classe Tailwind; na CIT Contracts, 34 mil linhas. O dev usava a **mesma biblioteca que nós**, componente por componente (o `button.tsx` deles é o nosso, byte a byte fora o alias de import). A LLM do dev leu o HTML inteiro, reinterpretou cada região, e cada dev obteve um resultado diferente. **A forma da entrega sai de uma inspeção, com a evidência colada no `handoff.md`.**
-
-**Inspecionar, no repo do dev** (clone local, ou `git show <remote>/<branch>:<arquivo>` e `git ls-tree` sem precisar de checkout):
-
-1. **Primitiva e utilitários** — em todo `package.json` de app e pacote:
-   `grep -E '"(tailwindcss|radix-ui|@radix-ui/react-[a-z-]+|@base-ui-components/react|@base-ui/react|class-variance-authority|tailwind-merge)"'`
-2. **Biblioteca** — `find . -type d -path "*components/ui" -not -path "*/node_modules/*"`, contar os `.tsx` e comparar a lista com `src/components/ui/` do sandbox (`comm -3`). Anotar o que falta de um lado e do outro.
-3. **Alias de import** — `resolve.alias` no `vite.config.*` ou `paths` no `tsconfig`: por qual prefixo o app de destino importa `components/ui` (ex.: `@/`, `@smart-gov/shared/`, `~/`).
-4. **CSS de tokens** — qual arquivo importa `tailwindcss` e declara o `:root` (ex.: `packages/shared/src/styles/globals.css`), e se há tema por app sobrepondo (ex.: `tema-cidadao.css`). É onde os tokens do pacote precisam ser conferidos.
-
-**Veredito, e só há dois:**
-
-| Achado | Forma | O que muda no pacote |
-|---|---|---|
-| Tailwind **e** shadcn (Radix ou Base UI) **e** pasta `components/ui` com a biblioteca | **FONTE, obrigatório** | UI em TSX com os imports reescritos pro alias do dev. Primitiva diferente da nossa (Base UI × Radix) **não muda a forma**: entra em `pre-requisitos.md` com a lista de props que mudam (`asChild` → `render`) |
-| Sem Tailwind ou sem shadcn (legado, outra stack) | Referência visual + anatomia | Único caso. A evidência (as linhas do `package.json` que provam a ausência) vai **escrita no `handoff.md`**, seção "Forma do protótipo", com a frase literal `Stack do dev verificada: sem shadcn` |
-
-⛔ **"Stack diferente" sem as linhas de evidência é declaração inválida**, e o portão executável reprova o pacote (ver "Portão de forma"). **Sem repo do dev ainda:** a forma default é FONTE (o `@cit` é a stack de referência da casa) e o alias fica `@/` até o repo aparecer.
-
-**FONTE → entregue o fonte do protótipo.** Copie `src/<produto>/**` para `<produto>/` e `src/proto/**` para `proto/` no pacote, junto com o `src/index.css` (tokens aplicados).
-
-**Reescrever o alias de import pro do dev (mecânico, no pacote, nunca no sandbox):**
+Cada passo é detalhado nos blocos abaixo. `<skill>` é a pasta desta skill; os scripts rodam de dentro do sandbox.
 
 ```bash
-# ex.: o dev importa a biblioteca por @smart-gov/shared/ ; o sandbox usa @/
-grep -rl 'from "@/' <produto>/ proto/ | xargs sed -i \
-  -e 's#from "@/components/ui/#from "@smart-gov/shared/components/ui/#g' \
-  -e 's#from "@/lib/utils"#from "@smart-gov/shared/lib/utils"#g' \
-  -e 's#from "@/hooks/#from "@smart-gov/shared/hooks/#g'
-grep -rn 'from "@/' <produto>/ proto/   # o que sobrar é import interno do pacote: vira relativo
+# 0. preview da versão aprovada
+npm run build:standalone && cp dist-standalone/index.html <clone da ux/ui>/preview/proto.html
+# 1. tokens (delta sobre o @cit)
+node <skill>/scripts/gerar-tokens.mjs <@cit>/registry/cit/theme/brands.css src/index.css handoff-ux/tokens --produto <slug>
+git -C <@cit> rev-parse --short HEAD > handoff-ux/tokens/cit.version
+# 2. lista de estados (de templates/estados.exemplo.json) em planning/<iniciativa>/handoff/estados.json, e então:
+node <skill>/scripts/referencias.mjs dados    planning/<iniciativa>/handoff/estados.json handoff-ux/dados
+node <skill>/scripts/referencias.mjs capturar planning/<iniciativa>/handoff/estados.json handoff-ux/referencia
+node <skill>/scripts/referencias.mjs textos   planning/<iniciativa>/handoff/estados.json handoff-ux/textos
+node <skill>/scripts/referencias.mjs icones   planning/<iniciativa>/handoff/estados.json handoff-ux/assets/icones
+# 3. medidas, um medidas-<tela>.json por tela (com "cit" e "larguras")
+node <skill>/scripts/referencias.mjs medir planning/<iniciativa>/handoff/medidas-<tela>.json handoff-ux/medidas/<tela>.md
+# 4. specs (templates/tela.md, componente.md), COMECE-AQUI, mapa de telas, lacunas, handoff.md
+# 5. coerência: o que a spec escrita afirma contra o que foi gerado
+node <skill>/scripts/coerencia.mjs handoff-ux --estados planning/<iniciativa>/handoff/estados.json --papel <chave do papel no storage> --cit <@cit>/registry/cit/theme/brands.css
+# 6. portão de especificação (com bash) e GATE
 ```
 
-Registre a regra de tradução em `pre-requisitos.md` item 5 e no `handoff.md`. O que **não** é biblioteca (tela importando tela, `tipos.ts`, `fixtures.ts`) vira import **relativo** dentro do pacote. Se o alias do dev for `@/`, não há nada a reescrever, e isso também se escreve.
+Esta skill **fecha** o ciclo de uma entrega: pega as histórias que já estão *ready* (saíram do `px-story`) e monta o **pacote de handoff** que o dev vai consumir — a especificação visual e de comportamento de cada tela, as referências, as histórias, as regras de negócio, as personas e os flows, organizados por fluxo.
 
-**Formatar o pacote com o lint do dev (mecânico, depois do alias):** copie a pasta da UI e a demo para dentro do repo do dev (um clone ou worktree descartável), rode o `eslint --fix` **deles** sobre ela e traga os arquivos de volta. Medido em 2026-09-18: o sandbox indenta com 2 espaços e o `smart-gov-next` exige 4; sem este passo o dev recebe 591 erros de lint num pacote que compila e renderiza igual, e o primeiro reflexo dele é "reescrever". Confira com `diff -w` que só espaço em branco mudou, e cole no `README.md` do pacote que ele já passa no lint de destino. Aviso de `react-refresh/only-export-components` em arquivo da UI se resolve na origem (função utilitária sai do arquivo de componente), não no pacote.
+## A fronteira: a UX diz o quê, a engenharia decide o como
 
-> ⛔ **O build compilado NÃO entra dentro do pacote, mas viaja junto, ao lado dele.** No caminho do fonte a entrega leva **dois artefatos com papéis opostos**: `handoff-ux/` é o código (copiar) e `preview/proto.html` é a **referência visual e navegável** (só olhar). O preview é um bundle single-file gerado por `npm run build:standalone` no sandbox: custa zero token, um arquivo cobre todas as telas da entrega (rota por hash, `#/proto/<slug>`) e a demo dá acesso a todos os estados. Fica **fora** de `handoff-ux/`, na raiz da branch, com um `preview/README.md` que diz, nesta ordem: abre com dois cliques; é a referência do que comparar; **não é código para reaproveitar**, porque entregar HTML no lugar do fonte foi o que quebrou a paridade. Sem essa separação e sem esse aviso, o dev trata o HTML como entrega. `px-preview` continua existindo para o PO (e-mail, URL pública); aqui o build é passo do fechamento (BLOCO 6).
+> **Por que esta skill mudou (1.29.0).** Até a 1.28.0, quando o dev usava React com shadcn, o pacote levava o **código** do protótipo para copiar. No CIT Contracts isso virou ruído: o handoff passou a carregar roteador, bibliotecas, estrutura de pastas e critérios de engenharia, decisões que não são da UX. A engenharia (Dener, Robson, 2026-11-25) pediu um DS e um handoff que funcionem em **qualquer** stack, e o parecer "Fronteiras do Design System" fixou o limite. Este formato foi testado na Vitrine: um dev sem contexto implementou a tela de Catálogo em HTML puro a partir do pacote e chegou entre 0,2% e 4% de diferença visual da versão aprovada.
 
-- **Por que:** a `px-proto` constrói o protótipo com os componentes reais e os mesmos aliases (`@/components/ui/...`). No repo do dev esses caminhos resolvem sem tradução. Entregar só o build obriga a rededuzir espaçamento, sombra, elevação e troca de estado a partir de screenshot — trabalho já feito uma vez, e a principal fonte de divergência visual.
-- **Documente no README** de onde vem cada import do proto (registry `@cit`, base do sandbox, interno ao pacote) e que **não há dependência nova a instalar**.
-- **`mapa-de-telas.md` (obrigatório neste caminho):** uma linha por tela, com `# | ID | Fluxo | Tela | Rota | Arquivo da UI | História | Depende de`. Resolve quatro coisas de uma vez: dá a visão geral que um repo não dá de graça, aponta onde cada tela vive, carrega a rastreabilidade história ↔ componente **em arquivo separado**, e **expressa a ordem de implementação**.
-  - A coluna `#` é a ordem, **com o motivo escrito em prosa logo abaixo da tabela**. Ordem sem motivo o dev ignora na primeira pressão de prazo.
-  - A coluna `ID` é um identificador **estável por tela** — uma linha, um ID, uma história —, repetido no cabeçalho da história. Formato `<PROD>-<FLUXO>-<TELA>` (ex: `VIT-CAT-LISTA`, `VIT-CAT-DET`); quando a iniciativa tem um fluxo só, o segmento do meio cai (`VIT-LISTA`). Estável significa: sobrevive a reordenação e a inserção de história no meio — o ID nasce com a tela, nunca é renumerado nem reaproveitado.
-  - ⛔ **Não use o fluxo como ID.** `VIT-CAT` para duas telas do mesmo fluxo produz dois IDs iguais e quebra exatamente a rastreabilidade história ↔ código que esta tabela existe para dar. Se uma tela for quebrada em duas mais tarde, a nova recebe ID novo e a antiga mantém o seu.
-  - **Inclua também um inventário de peças** (arquivo → o que é → em quais fluxos aparece). É o que responde "onde isto vive" quando o critério de aceite fala de um card, um modal, uma linha ou um selo, em vez de da tela inteira. Isso só é útil se a UI estiver em arquivos separados; num arquivo único de 600 linhas o ponteiro não ajuda ninguém.
-- **`pre-requisitos.md` (obrigatório neste caminho):** o que precisa existir no app do dev para o `proto/` renderizar igual. Cada item é conferível, e o que falta aparece antes de virar retrabalho:
-  1. Mesma major do framework e do Tailwind do protótipo
-  2. O arquivo de tokens do pacote presente no CSS do app (não uma cópia antiga)
-  3. Fonte carregada no HTML (o token `--font-sans` viaja, o arquivo da fonte não)
-  4. Plugin de animação, se o proto usa classes de entrada/saída
-  5. Alias de import resolvendo (`@/` ou o equivalente do projeto)
-  6. Mesma estratégia de dark mode (variante por classe ou por preferência do sistema)
-  7. Nenhuma classe utilitária montada por concatenação de string — o Tailwind só compila o que enxerga
-- **Anatomia visual:** não se aplica. O componente **é** a especificação.
+| Da UX (vai no pacote) | Da engenharia (nunca vai no pacote) |
+|---|---|
+| Identidade visual, tokens, componentes do DS a usar | Stack, framework, bibliotecas, roteamento |
+| Layout, medidas, estados, pop-ups, textos, comportamento | Estrutura de arquivos, módulos, integração com o back |
+| Regras de negócio e critérios de aceite | Testes, ferramentas, branches do produto, Definition of Done |
+| Personas e jornadas a validar | Como automatizar a validação |
+| — | Manutenção do código |
 
-**Não → entregue referência visual + anatomia.** HTML unificado single-file (com âncoras `#view-*`/`data-story`) ou o build em `prototipo/`, **mais** o `anatomia-visual.md` e o `mapa-de-consumo.md` (ver a seção da Definition of Done).
+O handoff **descreve a intenção** ("ao enviar, a análise roda em segundo plano e o resultado aparece nesta área quando pronto") e **nunca prescreve a técnica** (WebSocket, polling, rota, hook). Quando o comportamento depende de uma decisão técnica, a spec diz o que o usuário vê em cada momento e deixa o como para o dev.
 
-- **Quando isto acontece:** protótipo em stack diferente da implementação (típico de projeto que começou **antes de existir o sandbox padrão**, ou de produto legado). Aqui nenhum componente atravessa a fronteira — só imagem e texto — e o visual **precisa** virar documento.
-- Diga no pacote, com franqueza, que documentação **reduz** divergência mas não elimina; 1:1 estrutural só vem de componente compartilhado.
+### A perda conhecida, e como ela é reduzida
 
-> ⛔ **Nunca entregue apenas o build quando o fonte serviria.** Um bundle compilado é tão impossível de importar quanto HTML vanilla: ninguém faz `import` de `assets/index-abc123.js`. É o erro mais caro e mais silencioso deste passo, porque o pacote *parece* completo.
+Sem o código, o dev **reconstrói** a tela em vez de copiar. Isso custa fidelidade (no teste, até 4%) e abre lacunas: o que a spec não diz, o dev decide (no teste, 15 decisões em uma tela). Três práticas, todas obrigatórias, reduzem essa perda:
+
+1. **Gerar, não escrever.** Tokens, medidas e imagens de referência saem por script do **preview da versão aprovada** (`scripts/`), nunca de página avulsa nem de memória. No primeiro teste da Vitrine, a spec foi escrita a partir de uma página desatualizada e o dev implementou um modal que a regra de negócio proíbe. Spec e protótipo divergirem é a falha mais cara deste formato.
+2. **Lacuna é parte do processo.** O pacote leva `lacunas.md`. O dev não para: decide, anota e avisa. A UX corrige a spec na origem e a linha fecha na entrega seguinte. As primeiras entregas de um produto têm mais lacunas; elas caem quando as respostas viram spec.
+3. **Código como consulta, opcional.** Se o PX e a engenharia combinarem, o código do protótipo vai em `consulta/`, **fora** do pacote, rotulado como "não é entrega, não é exigência de stack". Serve a um time que já usa o @cit em React e quer ver como uma tela foi montada. Nunca é o contrato: o contrato é a spec.
+
+**Contrato de entrega:** o dev recebe um pacote **self-contained** (nada aponta para fora dele):
+- **Tokens** (`tokens/`): o commit do @cit usado e o delta do produto, em CSS e JSON (W3C Design Tokens).
+- **Textos** (`textos/<estado>.yml`): a árvore de acessibilidade de cada estado, gerada do preview, com todo texto visível e o papel e nome de cada controle (botão, aba, campo, tooltip, toast). É de onde o dev copia textos e nomes, sem redigitar da imagem.
+- **Specs de tela e de componente** (`telas/`, `componentes/`), a partir dos modelos `templates/tela.md` e `templates/componente.md`, com as **medidas geradas** em `medidas/`.
+- **`interacoes.md`:** medidas dos componentes do @cit usados (para quem não usa o @cit), tooltip, toast, foco e tema.
+- **Referências** (`referencia/*.png`): um PNG por estado, largura e tema, gerado do preview.
+- **Dados de exemplo** (`dados/*.json`): respostas da API no formato real, sem dado pessoal.
+- **Histórias de negócio** por fluxo (`stories/`, BDD + CA + estados).
+- **Personas de usabilidade** (`personas/`, só quando houve rodada) — quem julgou a tela e com que régua, no estado em que foram usadas (com os ajustes de contexto do projeto aplicados). Os critérios de usabilidade dos CA nasceram delas; entregar o critério sem a persona é entregar a regra sem a razão, e a primeira "simplificação" de implementação desfaz o que ela protegia.
+- **Flows de validação** (`flows/`, só quando há jornada registrada) — a jornada multi-tela como o público real a percorre, em ações de interface. É o roteiro para conferir a travessia entre telas, que o BDD tela a tela não cobre. Como automatizar é decisão da engenharia.
+- **Regras de negócio** — um **único** `regras-negocio.md` na **raiz do pacote**, com todas as RNs da entrega numeradas `RN-<SIGLA>-<DOMÍNIO>-<NN>`. As RNs NÃO podem ficar só no request interno, e também não podem ser **reescritas por fluxo** (ver BLOCO 1).
+- **Specs referenciadas** por qualquer história (ex.: spec de aba/componente) — copiadas para dentro do fluxo.
+- **`COMECE-AQUI.md`** (de `templates/comece-aqui.md`): o que tem no pacote, como montar os tokens, os combinados e como devolver lacunas.
+- **`lacunas.md`** (de `templates/lacunas.md`), com as linhas abertas de entregas anteriores.
+- **`mapa-de-telas.md`:** uma linha por tela, `# | ID | Fluxo | Tela | Spec | História | Depende de`. Sem rota e sem arquivo de código: onde a tela vive no produto é decisão do dev.
+- **`ferramentas/cit-css-puro.mjs`**, cópia de `scripts/`, para stacks sem Tailwind gerarem o CSS do @cit só com variáveis.
+
+**Ao lado do pacote**, nunca dentro: `preview/proto.html` (protótipo navegável, para sentir o fluxo) e, se combinado, `consulta/`.
+
+Ela **não desenha tela** (isso é `px-request`/`px-story`): fecha o ciclo, gera a especificação a partir do que foi aprovado, monta o pacote e (quando há repo do dev) executa o push.
 
 ### Sem acesso ao repo do dev: é impedimento, não é formato de entrega
 
-**O que acontece na prática quando não se diz isto:** em 2026-09-21 uma UX sem acesso ao GitLab mandou o protótipo e as histórias por chat e pediu ao dev que subisse por ela. O que viajou foi um HTML de 4,7 MB, que é o build, enquanto o fonte estava pronto no repo do PX. A entrega chegou sem versão, sem branch e sem procedência, e ninguém consegue dizer depois qual versão foi implementada. Ela não errou: a cadeia só conhecia "tem repo" e "não tem repo", e a `px-preview` dizia que HTML se manda por Teams.
+**O que acontece na prática quando não se diz isto:** em 2026-09-21 uma UX sem acesso ao GitLab mandou o protótipo e as histórias por chat e pediu ao dev que subisse por ela. O que viajou foi um HTML de 4,7 MB, que é o build, enquanto o pacote podia ser montado no repo do PX. A entrega chegou sem versão, sem branch e sem procedência, e ninguém consegue dizer depois qual versão foi implementada. Ela não errou: a cadeia só conhecia "tem repo" e "não tem repo", e a `px-preview` dizia que HTML se manda por Teams.
 
 **A regra:** falta de acesso é **impedimento a destravar**, com dono e data, nunca um canal alternativo de entrega.
 
 1. **Registre como impedimento** no `handoff.md`, em *Perguntas em aberto*, com dono (quem concede o acesso) e a data do pedido. Acesso é ticket, não workaround.
 2. **Monte o pacote completo do mesmo jeito**, em `handoff-ux/`, com `procedencia.md` e todos os portões. O pacote não muda porque o canal está travado.
-3. **Enquanto o acesso não sai**, se a entrega não pode esperar, o pacote vai **inteiro e compactado** (`handoff-ux/` + `preview/` + `CHANGELOG.md`), com o `handoff.md` dentro, por um canal que aceite arquivo. Nunca um arquivo solto, nunca só o HTML, nunca a UI sem o `procedencia.md`.
+3. **Enquanto o acesso não sai**, se a entrega não pode esperar, o pacote vai **inteiro e compactado** (`handoff-ux/` + `preview/`), com o `handoff.md` dentro, por um canal que aceite arquivo. Nunca um arquivo solto, nunca só o HTML, nunca o pacote sem o `procedencia.md`.
 4. **Quem sobe registra o que subiu.** Se outra pessoa faz o push por você, o commit cita o rótulo da entrega e o `procedencia.md` viaja junto. Sem isso, a rastreabilidade morre no ato.
 5. **A pendência de acesso não fecha sozinha.** Ela sai do `handoff.md` quando o acesso existir e o push for feito por quem produziu o pacote.
 
-⛔ **O que nunca é aceitável:** mandar o protótipo por chat porque o repo está fora de alcance. O canal travado não muda o formato: o dev continua precisando do fonte, e o build continua não sendo implementável.
+⛔ **O que nunca é aceitável:** mandar o protótipo por chat porque o repo está fora de alcance. O canal travado não muda o formato: o dev continua precisando do pacote inteiro, e o HTML sozinho não é especificação.
 
-### Entregar o fonte NÃO é assumir o trabalho do dev
-
-Preocupação legítima quando existe área de desenvolvimento própria: "se mandarmos código, estamos fazendo o front deles". **Protótipo é sobre propriedade, não sobre formato de arquivo.** Registre a fronteira no pacote, nestes termos:
-
-| Do dev | Do PX |
-|---|---|
-| Código de produção e arquitetura | Definição visual e de interação |
-| Integração (API, estado, persistência) | Fluxos, estados de UI, copy |
-| Testes, performance, build de produção | Aderência ao design system |
-| **Manutenção** | — |
-
-O fonte do proto remove **uma** etapa: redesenhar pixel a partir de imagem, que não é o valor que a engenharia entrega. Todo o resto continua do dev.
-
-**O que realmente cruzaria a linha** (e nunca é necessário): publicar pacote versionado que o dev passe a **depender**, entregar o app de produção com roteamento e integração, ou commitar dentro do código deles. Rotule sempre como protótipo — pasta `proto/`, sem SLA, sem manutenção nossa.
-
-### O recorte: o que preservar, o que reescrever
-
-A tabela acima diz de quem é cada responsabilidade. Esta diz o que acontece com o
-**código entregue** — é ela que faz o resultado sair igual, e precisa estar escrita no
-`README.md` do pacote, não só aqui.
-
-| Preservar como está | Livre para reescrever |
-|---|---|
-| Markup e hierarquia dos elementos | Roteamento e navegação |
-| Classes utilitárias e tokens | Integração (API, estado, persistência) |
-| Estrutura dos estados de UI (loading, vazio, erro, disabled) | Organização de arquivos e nomes de módulo |
-| Breakpoints e comportamento responsivo | Testes, performance, build |
-
-**Por que importa:** reusar é mecânico, reinterpretar não. Toda vez que markup ou classe é
-reescrito, alguém decide de novo um valor que já estava decidido, e a decisão pode ser de
-uma IA que não pergunta quando fica em dúvida. Preservar essas quatro linhas é o que troca
-"parecido" por "igual". O resto muda à vontade: não afeta o visual.
 
 **Público desta skill:** o líder UX/PX. Seja direto: monte o pacote a partir do que já existe, pergunte só o que muda a decisão, confirme e feche.
 
@@ -143,39 +100,39 @@ Contexto inicial via slash: `$ARGUMENTS` (rótulo da entrega, lista de fluxos, o
 
 Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões enumeráveis; livre pra nota de release. Toda decisão traz o porquê + default recomendado; eco antes de despachar.
 
+
 ## Pré-requisito (checar antes de montar)
 
 - **Histórias ready:** já passaram pelo `px-story` (BDD *ready*). Se alguma ainda está em `px-request`, avise que o handoff nasce incompleto e ofereça fechar a `px-story` faltante antes.
-- **Referência visual (em camadas — não bloqueie cedo demais):**
-  - **Caminho do FONTE:** a referência visual é o **preview standalone** gerado no fechamento (BLOCO 6, `npm run build:standalone`), em `preview/` na raiz da branch, fora do pacote. Pré-requisito aqui é só o sandbox buildar: `npm run build` verde.
-  - **Caminho da referência visual (legado sem shadcn):**
-    1. **Ideal:** HTML unificado single-file (via `px-preview`), com `#view-*` por fluxo e `data-story` por elemento acionador.
-    2. **Fallback aceitável:** o projeto é um app React/Vite sem single-file → usar o **build de produção** (`dist/`) copiado para `prototipo/` (servir via servidor estático). Marcar o single-file + `data-story` como **pendência** (não bloqueia a entrega).
-    3. **Último recurso:** só link do localhost (registrar no README que a referência visual é o dev server).
-  Só bloqueie se não houver **nenhuma** referência visual possível.
-- **Delta automático:** compare com a última entrega aceita no tronco (`git diff <tag-anterior>..origin/ux/ui -- handoff-ux/` e as histórias *ready* ainda não entregues) para montar o delta desta leva. O PX confirma o que entra.
+- **Preview da versão aprovada:** o sandbox builda (`npm run build` verde) e gera o single-file (`npm run build:standalone`). É dele que saem as referências e as medidas. Se o protótipo não tem um jeito de mostrar cada estado (carregando, erro, vazio, sem permissão), crie o simulador na **demo** (`src/proto/`, ex.: `?sim=lento|vazio|500`) antes de gerar: estado sem referência é estado que o dev vai inventar.
+- **`playwright` no sandbox** (para `scripts/referencias.mjs`). `pngjs` e `pixelmatch` só se for usar o `conferir`.
+- **História desatualizada em relação ao preview:** o preview aprovado vence. Reescreva a história como `vN · <label>` (cada linha afirma só o que o preview faz hoje), registre no "Histórico de versões" o que mudou e por quê, e ponha a divergência na descrição do MR. Se a mudança alterou uma regra de negócio, confirme com o PO antes: preview que contradiz regra é Pergunta em aberto, não reescrita silenciosa.
+- **Não dá para rebuildar o preview agora** (simulador de estado faltando, dado pessoal no fixture): o estado sem referência entra na spec descrito em texto, marcado **"sem referência nesta entrega"**, e vira Pergunta em aberto com dono. Nunca desenhe a referência à mão.
+- **Preview recebido pronto, sem o sandbox:** a procedência sai do `procedencia.md` da entrega de onde o preview veio; se não houver, `Procedência: NÃO AUDITÁVEL`, com dono.
+- **Repositório do @cit** acessível (clone local), para o `brands.css` que o `gerar-tokens.mjs` compara.
+- **Delta automático:** compare com a última entrega aceita na branch de UX (`git diff <tag-anterior>..origin/ux/ui -- handoff-ux/` e as histórias *ready* ainda não entregues) para montar o delta desta leva. O PX confirma o que entra.
 
 **Perguntas obrigatórias antes de montar o pacote (`AskUserQuestion`):**
-> 1. **Não é pergunta.** A forma do protótipo sai da inspeção do repo do dev ("Forma do protótipo"). Apresente ao PX o veredito **com a evidência** (linhas do `package.json`, contagem e diferenças de `components/ui`, alias) e peça só a confirmação de que o repo inspecionado é o de destino. DoD interno: FONTE → uso obrigatório dos componentes da biblioteca; referência visual → só com `Stack do dev verificada: sem shadcn` no `handoff.md`.
-> 2. "Já existe o repositório oficial do dev para receber a entrega, e você consegue escrever nele?" (três respostas, não duas)
->    **Sim, existe e eu alcanço** → peça o caminho local/URL; o push roda no BLOCO 6.
->    **Não existe ainda** → organize o pacote **localmente** em `handoff-ux/` na raiz do projeto atual e **pule o push** (fica pendente para quando o repo existir). Registre isso no `handoff.md`.
->    **Existe, mas eu não tenho acesso** → ver "Sem acesso ao repo" abaixo. ⛔ **Não improvise o canal.**
-> 3. "Além do repo do dev, este projeto também mantém um repositório CENTRAL do PX (um monorepo/núcleo onde vivem produto, planning e docs de várias iniciativas)?"
->    **Sim** → ao final deste handoff, ofereça rodar `px-sync` pra espelhar o estado completo de trabalho nesse repo central. **É um destino independente do handoff**: o pacote reduzido (aqui) vai pro dev; o espelho completo (`px-sync`) vai pro núcleo — um não substitui o outro, e não bloqueia o push do BLOCO 6.
+> 1. "Já existe o repositório oficial do dev para receber a entrega, e você consegue escrever nele?" (três respostas, não duas)
+>    **Sim, existe e eu alcanço** → peça o caminho local/URL; o push roda no BLOCO 7.
+>    **Não existe ainda** → organize o pacote **localmente** em `handoff-ux/` na raiz do projeto atual e **pule o push** (fica pendente para quando o repo existir). Registre isso no `planning/<iniciativa>/handoff/fechamento.md`.
+>    **Existe, mas eu não tenho acesso** → ver "Sem acesso ao repo" acima. ⛔ **Não improvise o canal.**
+> 2. "Além do repo do dev, este projeto também mantém um repositório CENTRAL do PX (um monorepo/núcleo onde vivem produto, planning e docs de várias iniciativas)?"
+>    **Sim** → ao final deste handoff, ofereça rodar `px-sync` pra espelhar o estado completo de trabalho nesse repo central. **É um destino independente do handoff**: o pacote reduzido (aqui) vai pro dev; o espelho completo (`px-sync`) vai pro núcleo — um não substitui o outro, e não bloqueia o push do BLOCO 7.
 >    **Não** → seguir só com o destino dev; não oferecer `px-sync` no fechamento.
-> 4. **Modelo de entrega: Tradicional ou Novo.** Não pergunte no escuro: analise o repo do dev primeiro (ver "Modelo de entrega" abaixo), apresente a evidência e a recomendação, e só então peça a escolha com `AskUserQuestion`, a recomendada primeiro.
+> 3. **Modelo de entrega: Tradicional ou Novo.** Não pergunte no escuro: analise o repo do dev primeiro (ver "Modelo de entrega" abaixo), apresente a evidência e a recomendação, e só então peça a escolha com `AskUserQuestion`, a recomendada primeiro.
+> 4. **Código para consulta:** "A engenharia deste produto combinou receber o código do protótipo como consulta opcional?" Padrão recomendado: **Não**. Só **Sim** quando a engenharia pediu, e o combinado vai escrito no `planning/<iniciativa>/handoff/fechamento.md` (quem pediu, data). A resposta não muda nada dentro do pacote.
 
 ### Modelo de entrega: Tradicional ou Novo (decidir antes do BLOCO 1)
 
 Estamos em adequação: os dois modelos valem, e a escolha é por repo.
 
-| | **Handoff Tradicional** (branch órfã) | **Handoff Novo** (tronco `ux/ui`) |
+| | **Handoff Tradicional** (branch órfã) | **Handoff Novo** (branch de UX `ux/ui`) |
 |---|---|---|
-| Branch | Uma branch órfã nova por entrega, `ux/<label>` | Uma branch `ux/entrega-<label>` tirada do tronco `ux/ui`, MR de volta, tag depois do merge |
+| Branch | Uma branch órfã nova por entrega, `ux/<label>` | Uma branch `ux/entrega-<label>` tirada da branch de UX `ux/ui`, MR de volta, tag depois do merge |
 | Pasta | `handoff-ux/<label>/` (a versão no nome) | `handoff-ux/` estável, atualizada no lugar |
 | Preview | `preview/<label>-proto.html` | `preview/proto.html` (nome fixo) |
-| O que mudou | O dev compara as duas pastas | `CHANGELOG.md` acumulativo + `entregas/<label>.md` + diff entre tags |
+| O que mudou | O dev compara as duas pastas | Descrição do MR + diff entre tags (o Git é o histórico) |
 | Custo para o dev | Relê o pacote inteiro a cada entrega | Lê só o diff |
 
 **Analise o repo do dev antes de recomendar** (só leitura, sem checkout no repo dele):
@@ -187,26 +144,29 @@ Para cada `ux/*`: `git rev-list --max-parents=0 origin/ux/<x>` (se não tem base
 
 | O que a análise mostra | Recomendação |
 |---|---|
-| O tronco `ux/ui` já existe | **Novo.** Custo zero: siga o tronco |
-| Nenhuma branch `ux/*` (primeira entrega neste repo) | **Novo.** Custo baixo: o tronco nasce nesta entrega |
-| Entregas órfãs anteriores, e nenhum sinal de custo abaixo | **Novo**, migrando: o tronco nasce da última órfã (ver BLOCO 6) |
+| A branch de UX `ux/ui` já existe | **Novo.** Custo zero: siga a branch de UX |
+| Nenhuma branch `ux/*` (primeira entrega neste repo) | **Novo.** Custo baixo: a branch de UX nasce nesta entrega |
+| Entregas órfãs anteriores, e nenhum sinal de custo abaixo | **Novo**, migrando: a branch de UX nasce da última órfã (ver BLOCO 7) |
 | Entregas órfãs anteriores **e** qualquer sinal de custo | **Tradicional**, e registre a migração como pendência com dono |
 
 **Sinais de custo** (basta um):
 - uma entrega órfã ainda está sendo consumida pelo dev agora, ou a entrega anterior não foi aplicada;
 - o dev não conhece ou não aceitou receber por MR, ou o PX não tem permissão para criar branch `ux/*` e abrir MR no repo dele;
 - script, CI ou documentação do dev depende do caminho `handoff-ux/<label>/` (o `git grep` acima);
-- a entrega precisa sair agora e a migração (montar o tronco, converter a pasta, escrever o CHANGELOG inicial) não cabe no prazo.
+- a entrega precisa sair agora e a migração (montar a branch de UX, converter a pasta) não cabe no prazo.
 
-Apresente ao PX: as branches `ux/*` encontradas (órfãs ou do tronco), o padrão da pasta, os sinais de custo encontrados e a recomendação. Registre a escolha e a evidência no `handoff.md`.
+Apresente ao PX: as branches `ux/*` encontradas (órfãs ou da branch de UX), o padrão da pasta, os sinais de custo encontrados e a recomendação. Registre a escolha e a evidência no `planning/<iniciativa>/handoff/fechamento.md`.
 
-> ⛔ **Handoff Novo: chamar o líder de UX (Diogo Queiroz) é obrigatório** enquanto o repo não tem uma entrega aceita pelo tronco, ou seja, na criação ou na migração do tronco e na primeira entrega por ele. Antes do primeiro push, **pare** e peça ao PX que chame o Diogo para acompanhar. O push só segue depois que o PX confirmar, e a confirmação vai no `handoff.md` (`Acompanhamento: Diogo Queiroz, <data>`). A partir da segunda entrega aceita pelo tronco no mesmo repo, não é mais obrigatório.
+> ⛔ **Handoff Novo: chamar o líder de UX (Diogo Queiroz) é obrigatório** enquanto o repo não tem uma entrega aceita pela branch de UX, ou seja, na criação ou na migração da branch de UX e na primeira entrega por ela. Antes do primeiro push, **pare** e peça ao PX que chame o Diogo para acompanhar. O push só segue depois que o PX confirmar, e a confirmação vai no `planning/<iniciativa>/handoff/fechamento.md` (`Acompanhamento: Diogo Queiroz, <data>`). A partir da segunda entrega aceita pela branch de UX no mesmo repo, não é mais obrigatório.
+
+---
+
 
 ---
 
 # Os blocos do handoff
 
-> Não é entrevista de descoberta (isso já foi feito). É **consolidação**: puxe do que existe, sanitize, confirme, carimbe. Avance na ordem. Registre no template `templates/px-handoff.md`.
+> Não é entrevista de descoberta (isso já foi feito). É **consolidação**: puxe do que existe, gere o que é mecânico, sanitize, confirme, carimbe. Avance na ordem. Registre no template `templates/px-handoff.md`.
 
 ## BLOCO 1 — Escopo da entrega (o que entra nesta leva)
 **Decidir:** quais histórias prontas vão neste handoff — e o que viaja junto de cada uma.
@@ -216,7 +176,7 @@ Apresente ao PX: as branches `ux/*` encontradas (órfãs ou do tronco), o padrã
 - Marque o que **fica pra depois** (e por quê) — vira a próxima leva.
 - **Para CADA fluxo que entra, o pacote leva:**
   - a **história** (`stories/<historia>.md`);
-  - as **regras de negócio** — extraídas da seção "Regras de negócio" dos requests de origem, **sanitizadas** (ver BLOCO 6), e consolidadas num **único `regras-negocio.md` na raiz do pacote**. Sem isso o dev fica com os CA mas sem a fonte das regras;
+  - as **regras de negócio** — extraídas da seção "Regras de negócio" dos requests de origem, **sanitizadas** (ver BLOCO 7), e consolidadas num **único `regras-negocio.md` na raiz do pacote**. Sem isso o dev fica com os CA mas sem a fonte das regras;
     - ⛔ **Uma RN tem um enunciado só, num lugar só.** Se o pacote tiver um `regras-negocio.md` por fluxo com o texto da regra repetido, a mesma regra passa a existir em N versões que divergem na primeira correção — e a mesma numeração local (`RN-02` em cinco fluxos) aponta para cinco regras diferentes. Foi o que aconteceu na Vitrine: "dark mode" com **5 IDs distintos** e o lifecycle de status escrito por extenso em 3 histórias.
     - **Proximidade por fluxo é opcional e só como índice:** se o fluxo tiver um `regras-negocio.md`, ele lista **apenas os IDs** que aquele fluxo usa, com uma linha de resumo e ponteiro para o arquivo da raiz. Nunca o enunciado completo;
   - toda **spec referenciada** pela história (ex.: "ver `spec-da-aba.md`") — copiada para o fluxo e sanitizada.
@@ -224,47 +184,103 @@ Apresente ao PX: as branches `ux/*` encontradas (órfãs ou do tronco), o padrã
   - **Como descobrir quais foram:** os relatórios em `e2e/reports/<flow-slug>__<persona-slug>.md` nomeiam o par fluxo × persona. A persona custom vive em `e2e/personas/<slug>.md`; a bundled, em `templates/persona-<slug>.md` da `ux-persona`.
   - **A customização é parte do artefato.** Persona bundled que foi ajustada ao contexto do projeto viaja **com o ajuste aplicado no arquivo** e com o ajuste **declarado** no índice (o que mudou e o que no produto/público exigiu). Persona usada sem ajuste: escrever "usada sem ajuste". Diferença não declarada vira uma régua que só existe na cabeça de quem rodou.
   - **O relatório NÃO entra** — diário e diagnóstico são material interno. Entra a persona, o que ela encontrou e onde isso virou CA.
-  - **Nenhum fluxo desta leva passou por `ux-persona`** → escrever isso no índice, com o motivo. **Ausência declarada é diferente de ausência silenciosa:** sem a linha, o dev não distingue "não foi validado com persona" de "esqueceram de mandar".
+  - **Nenhum fluxo desta leva passou por `ux-persona`** → escrever isso no `handoff.md` (seção 4), com o motivo, **sem criar a pasta**: pasta que só diz que está vazia é peso morto para o dev. **Ausência declarada é diferente de ausência silenciosa:** sem a linha, o dev não distingue "não foi validado com persona" de "esqueceram de mandar".
 - **Uma vez por pacote: os flows de validação.** Copiar para `flows/` cada `e2e/flows/<slug>.md` que cobre uma jornada das telas desta leva. Persona e flow são um par — a persona diz *com que régua*, o flow diz *que travessia*; entregar um sem o outro deixa a revalidação incompleta.
-  - **O flow é o que o Playwright do dev automatiza.** Ele é escrito em ações de interface, nunca rota, e cada passo já carrega o ponto de verificação observável. Não peça ao dev que reconstitua a jornada a partir de N arquivos de BDD tela a tela: o BDD cobre um comportamento por vez, o flow cobre a travessia — e é entre telas que o defeito de fluxo aparece.
-  - **Sanitizar os ponteiros do flow** (ver BLOCO 6): "Telas envolvidas" aponta pra `planning/<projeto>/stories/<slug>.md` e o `origem:` do frontmatter aponta pras px-story. Dentro do pacote, os dois viram `../<fluxo>/stories/<historia>.md`.
+  - **O flow é o roteiro de conferência da jornada.** Ele é escrito em ações de interface, nunca rota, e cada passo já carrega o ponto de verificação observável. Não peça ao dev que reconstitua a jornada a partir de N arquivos de BDD tela a tela: o BDD cobre um comportamento por vez, o flow cobre a travessia — e é entre telas que o defeito de fluxo aparece.
+  - **Sanitizar os ponteiros do flow** (ver BLOCO 7): "Telas envolvidas" aponta pra `planning/<projeto>/stories/<slug>.md` e o `origem:` do frontmatter aponta pras px-story. Dentro do pacote, os dois viram `../<fluxo>/stories/<historia>.md`.
   - **Jornada que cruza tela fora desta leva** → mantenha o flow inteiro e **marque o passo** como "tela não entregue nesta leva". Cortar o passo faz a jornada mentir; deixar sem marca faz o dev procurar tela que não existe.
-  - **Nenhum flow registrado** (telas isoladas, sem jornada multi-tela) → declarar isso, pelo mesmo motivo das personas.
-- **Uma vez por pacote: os tours de onboarding.** Copiar `planning/<iniciativa>/tours/tours.md` para `tours/tours.md` e, no caminho do fonte, `src/onboarding/` para `tours/onboarding/`. Conferir que toda âncora `data-onb` dos passos existe no `proto/`. Nenhum tour gerado nesta leva → a **declaração disso**, com motivo (mesma regra de personas e flows).
+  - **Nenhum flow registrado** (telas isoladas, sem jornada multi-tela) → declarar no `handoff.md`, sem criar a pasta.
+- **Uma vez por pacote: os tours de onboarding.** Copiar `planning/<iniciativa>/tours/tours.md` para `tours/tours.md` e descrever cada passo pelo elemento da tela (o mesmo nome usado na spec), não pelo seletor do protótipo. Nenhum tour gerado nesta leva (declare no `handoff.md`, sem pasta) → a **declaração disso**, com motivo (mesma regra de personas e flows).
 - **Recorte dev-facing vs. interno:** aplicar o `templates/handoff-manifest.md`. Entram também **decisões de produto canônicas** (`decisoes/*.md`) e **mapa de permissões/triggers** (`rbac-*.md`) quando existirem. Ficam de fora **os arquivos** de checkpoint (`PX-PROGRESS`), prompts de continuidade, discovery/auditoria, épicos e requests **como arquivos** — mas o **conteúdo essencial** deles (RNs, specs referenciadas) é extraído para os `.md` do pacote. Se a iniciativa tiver muitos `.md` internos, gravar/atualizar `planning/<iniciativa>/HANDOFF-MANIFEST.md` e confirmar o recorte com o PX.
+
 
 ## BLOCO 2 — Carimbo da entrega (o "quando/qual versão")
 **Decidir:** o rótulo desta entrega.
-- **Handoff Novo:** nomeia a branch `ux/entrega-<label>`, a nota `handoff-ux/entregas/<label>.md`, a seção do `CHANGELOG.md` e a tag anotada depois do merge. **Nunca o nome da pasta:** `handoff-ux/` é estável, e é isso que deixa o diff entre entregas mostrar só o que mudou.
+- **Handoff Novo:** nomeia a branch `ux/entrega-<label>`, o título do MR e a tag anotada depois do merge. **Nunca o nome da pasta:** `handoff-ux/` é estável, e é isso que deixa o diff entre entregas mostrar só o que mudou.
 - **Handoff Tradicional:** nomeia a branch órfã `ux/<label>`, a pasta `handoff-ux/<label>/` e o `preview/<label>-proto.html`.
 **Fazer (`AskUserQuestion` para o rótulo):**
 - Aceita **`semana-<NN>`** (ex.: `semana-41`), com sufixo quando a semana tem mais de uma entrega (`semana-41.consulta-servidor`), **ou** **`v<N>`** quando o time versiona por entrega.
 - Use o rótulo que o PX indicar; se ele já disse no contexto inicial, não repergunte.
 
-## BLOCO 3 — Definition of Done (checklist interna — não vai no pacote do dev)
-**Por que importa:** a régua que o PX usa pra confirmar que o pacote está completo *antes* de fechar.
-**Verificar antes de avançar pro BLOCO 4:**
+
+## BLOCO 3 — Gerar a especificação (do preview, nunca de memória)
+
+**Por que importa:** é aqui que o formato ganha ou perde fidelidade. Tudo o que pode ser medido é **gerado por script** a partir do preview desta entrega; só o que é intenção (comportamento, regra, texto) é escrito. Spec escrita à mão a partir de página avulsa foi o que fez o primeiro teste da Vitrine errar.
+
+**Fazer, nesta ordem (rodar os scripts de dentro do sandbox, que tem o `playwright`):**
+
+1. **Build do preview:** `npm run build:standalone` e copiar o single-file para `preview/proto.html`. É a única fonte das etapas seguintes.
+2. **Tokens:**
+   ```bash
+   node <skill>/scripts/gerar-tokens.mjs <repo do @cit>/registry/cit/theme/brands.css src/index.css handoff-ux/tokens --produto <slug> [--brand centralit]
+   git -C <repo do @cit> rev-parse --short HEAD > handoff-ux/tokens/cit.version
+   ```
+   Saem `<slug>.css` e `<slug>.tokens.json` só com o que difere do @cit. Token novo (que não existe no DS) aparece marcado: confirme com o PX que é intencional.
+3. **Referências:** copie `templates/estados.exemplo.json` para `planning/<iniciativa>/handoff/estados.json` e liste **todo** estado de toda tela da leva (a tabela de estados de `templates/tela.md` diz quais: carregando, erro, vazio, default por papel, sem permissão, tablet, celular, escuro, hover/foco/tooltip dos componentes do produto, diálogos e toasts). Depois:
+   ```bash
+   node <skill>/scripts/referencias.mjs capturar planning/<iniciativa>/handoff/estados.json handoff-ux/referencia
+   ```
+   O comando sai com erro se algum estado falhar; não entregue com estado faltando. Regras da lista de estados:
+   - **Seletores pelo que o usuário vê** (`button:Novo Produto`, `rotulo:Buscar produto`, `texto:Nenhum produto`). Classe, id e `data-*` são recusados pelo script: são do código do protótipo e não existem na stack do dev, e a mesma lista precisa servir para conferir a implementação dele. Recorte de card ou painel: o alvo pelo nome mais `"subir": "cartao"`.
+   - **`confirmar` em todo estado com ação** (menu aberto, diálogo, tooltip, aba): o seletor que prova que o estado está na tela. Sem ele, uma captura errada sai marcada como certa.
+   - **`substituir` com todo dado real** (nome, e-mail, cliente) que aparece no preview. O script troca na página antes de capturar e nos dados exportados, para imagem e JSON mostrarem o mesmo texto de exemplo. O comando `dados` avisa quando ainda sobra e-mail que parece real.
+   - **Recapturar um estado só:** `--so <nome>`.
+4. **Medidas:** um `medidas.json` por tela (peças com seletor), e
+   ```bash
+   node <skill>/scripts/referencias.mjs medir planning/<iniciativa>/handoff/medidas-<tela>.json handoff-ux/medidas/<tela>.md
+   ```
+   **Toda peça que a spec descreve tem medida**: se a spec fala do quadrado do ícone, das miniaturas, do número do KPI ou do tooltip, essa peça está no `medidas.json` (o tooltip com `"antes"` que o abre). Ponha `"larguras": [375, 768, 1024, 1280, 1440]` para sair a tabela de tamanho por largura (banner, grade com `"colunas": true`, painéis laterais): é o que responde "o que acontece entre 1024 e 1279". Ponha `"cit": "<repo do @cit>/registry/cit/theme/brands.css"` no `medidas.json`: assim um valor igual ao do @cit sai com o nome do token (`--sh-flat (@cit)`) mesmo quando o preview não declara a variável. Para medir hover, foco ou menu aberto, use `"antes"` como no `estados.json`. Cada valor sai com o token correspondente; cor com opacidade sai como `--success a 15%`. A coluna "Elemento medido" mostra o que o seletor pegou: confira, porque `texto:Ativo` também acha "Ativos". `⚠ sem token` é **defeito do protótipo**: corrija no sandbox e gere de novo, ou aceite em `"aceitos"` do `medidas.json` (`"<valor>": "<motivo e dono>"`), que sai como `⚠ aceito` e passa no portão. Quando dois tokens têm o mesmo valor (`--card ou --popover`), escolha na spec o que tem o papel certo. O comando sai com erro se uma peça não for encontrada ou sobrar valor sem token.
+5. **Specs:**
+   - **A casca do portal primeiro:** `telas/casca.md` com cabeçalho, menu (inclusive o de celular aberto e os itens por papel), banner, logo e rodapé, com referências próprias. Tudo o que aparece em toda tela fica aqui, e o banner, o logo e as imagens de marca vão em `assets/`. Na primeira simulação, a casca ficou fora do pacote e o topo de toda tela nunca fechou a tolerância.
+   - **Ícones:** a spec diz o nome Lucide de **cada** ícone que aparece (inclusive o de cada item de lista, como o de cada produto) e de onde ele vem. Se o dado traz outra coisa (emoji, código), a spec diz como mapear. Os SVGs usados vão em `assets/icones/<nome>.svg`, para quem não tem o pacote do Lucide, gerados por
+     ```bash
+     node <skill>/scripts/referencias.mjs icones planning/<iniciativa>/handoff/estados.json handoff-ux/assets/icones
+     ```
+     que lista os ícones de cada estado e grava os SVGs a partir do `lucide-react` do sandbox (ou de `"lucide"` no `estados.json`), resolvendo os nomes antigos.
+   - **O que aparece e está fora da leva** (abas sem conteúdo especificado, itens de menu sem tela, links para outros módulos): a spec diz o que a tela mostra no lugar (o link vai para onde, a aba fica desabilitada ou mostra o quê). Na segunda simulação, 4 das 28 lacunas eram isso.
+   - Uma `telas/<tela>.md` por tela (de `templates/tela.md`) e uma `componentes/<componente>.md` por componente do produto que não existe no @cit (de `templates/componente.md`). As medidas vêm de `medidas/`, os estados apontam para `referencia/`, as regras citam IDs de RN. Componente do @cit não ganha spec: entra em `interacoes.md` com as medidas, para quem não usa o @cit em React.
+6. **Textos:** `node <skill>/scripts/referencias.mjs textos planning/<iniciativa>/handoff/estados.json handoff-ux/textos` grava a árvore de acessibilidade de cada estado. Tooltip, toast e diálogo só entram se houver um estado com eles abertos: crie esses estados na lista. A spec cita textos curtos; os completos o dev tira de `textos/`.
+7. **Dados, exportados e nunca escritos à mão:** liste em `estados.json` → `"dados"` o arquivo de fixture que o preview usa (`"fixture"`) ou a URL (`"url"`, quando o mock intercepta `fetch`), e rode
+   ```bash
+   node <skill>/scripts/referencias.mjs dados planning/<iniciativa>/handoff/estados.json handoff-ux/dados
+   ```
+   Assim os dados de exemplo são os mesmos que geraram as referências, com as mesmas substituições. **Um campo, um valor:** o comando avisa quando o mesmo campo tem valores diferentes dentro do mesmo item (na Vitrine, o produto aparecia na raiz, em `dados` e em `detalhe`, com versão, selo de IA e tagline diferentes). Reconcilie no fixture antes de exportar; se não puder, a spec diz qual valor a tela mostra. A spec também diz **qual campo identifica** cada item na navegação (ex.: o produto abre pelo `matrizId`). JSON escrito à mão divergiu das imagens na primeira simulação (versão, PM, selo de IA) e virou 6 das 21 lacunas do dev. Toda entidade que aparece numa referência precisa estar nos dados (o detalhe de **cada** produto mostrado, não só de um).
+8. **Coerência, por script:** a spec é a única parte escrita à mão, e é onde o pacote se contradiz. Na terceira simulação, 6 das 29 lacunas do dev eram a spec dizendo uma coisa e as imagens e os textos mostrando outra ("Novo Produto" que "não aparece" mas está na referência, botão "desabilitado" que a imagem mostra ativo, nome acessível diferente, ícone citado e ausente). Rode
+   ```bash
+   node <skill>/scripts/coerencia.mjs handoff-ux --estados planning/<iniciativa>/handoff/estados.json --papel <chave do papel> --cit <@cit>/registry/cit/theme/brands.css
+   ```
+   Ele confere: todo texto entre aspas da spec existe nos `textos/` (e avisa "..." × "…"); "não aparece" e "desabilitado" contra os estados que a spec cita; "Quem vê o quê" contra os estados de cada papel; nome acessível citado contra o nome real do controle; ícone citado contra `assets/icones/`; números do `handoff.md` contra os arquivos; tokens citados contra o @cit e o styleguide; travessão vindo do protótipo. Texto entre aspas que não é da tela vai entre «». Cada ✖ se resolve corrigindo a spec ou o protótipo, nunca o texto gerado à mão. Quando a decisão desta entrega difere da imagem (o botão que fica para a próxima leva), gere a referência sem ele ou descreva a exceção sem contradizer a imagem.
+9. **Conferência cruzada:** releia cada spec contra o preview aberto, estado por estado. Texto, ordem e comportamento da spec batem com o que o preview mostra? Divergência é corrigida na spec (se o preview é o aprovado) ou vira Pergunta em aberto.
+
+**Opcional, mas recomendado na primeira entrega de um produto:** peça a alguém (ou a um subagente sem contexto) para implementar uma tela só com o pacote e rode `referencias.mjs conferir referencia/ <capturas dele>`. As lacunas que aparecerem vão para `lacunas.md` já respondidas. Foi assim que a Vitrine fechou 15 lacunas antes da entrega.
+
+## BLOCO 4 — Definition of Done do pacote (checklist interna — não vai no pacote do dev)
+**Por que importa:** a régua que o PX usa pra confirmar que o pacote está completo *antes* de fechar. É a DoD **da UX**; a da engenharia é da engenharia e não entra no pacote.
+**Verificar antes de avançar:**
 - [ ] **`procedencia.md` presente na raiz do pacote** (ver abaixo). Sem ele o pacote não sai.
-- [ ] **Forma do protótipo verificada no repo do dev**, com a evidência escrita no `handoff.md` (FONTE por padrão; referência visual só com prova de ausência de shadcn/Tailwind). Ver "Forma do protótipo".
-- [ ] **Caminho do FONTE: imports reescritos pro alias do dev** — `grep -rn 'from "@/' <produto>/ proto/` no pacote = zero quando o alias do dev não é `@/`; regra de tradução registrada em `pre-requisitos.md` e `handoff.md`.
-- [ ] **Mesma stack: `proto/` com o FONTE** (`src/proto/**` + `index.css` com os tokens) presente no pacote, e o README dizendo de onde vem cada import e que não há dependência nova.
-- [ ] **Caminho do FONTE: `preview/proto.html` + `preview/README.md` presentes na raiz da branch, fora de `handoff-ux/`**, o README dizendo que é só referência visual e navegável, e o `handoff.md` apontando para ele. Um bundle cobre todas as telas da entrega.
-- [ ] Caminho da referência visual (legado): HTML unificado single-file **ou** build em `prototipo/`.
-- [ ] Se HTML single-file: cobre todos os estados (default/loading/empty/error/disabled/read-only/hover/foco/responsivo) e breakpoints (Mobile/Tablet/Desktop/Widescreen). Se build: idem coberto pelo próprio app.
-- [ ] UI Kit do produto presente e atualizado (tokens reais de cor, tipografia, identidade).
-- [ ] **Fronteira de propriedade registrada** no pacote (o que é do dev × o que é do PX), rotulando o material como protótipo — sem SLA, sem manutenção do PX.
-- [ ] **`anatomia-visual.md` presente** quando a entrega atravessa fronteira de tecnologia (ver abaixo). Na mesma stack, marcar **N/A — o componente é a especificação**.
-- [ ] **`mapa-de-consumo.md` presente** quando o dev usa a mesma biblioteca de componentes que nós (ver abaixo).
+- [ ] `tokens/cit.version`, `<slug>.css` e `<slug>.tokens.json` gerados nesta entrega (não copiados da anterior).
+- [ ] Toda tela da leva tem `telas/<tela>.md`, e todo estado da tabela de estados tem o PNG em `referencia/`.
+- [ ] Todo componente do produto que não existe no @cit tem `componentes/<componente>.md`.
+- [ ] `medidas/` gerado nesta entrega, sem `⚠ sem token` (cada exceção em `aceitos`, com dono).
+- [ ] `coerencia.mjs` verde (saída colada no `fechamento.md`).
+- [ ] `textos/` gerado nesta entrega, com um estado para cada tooltip, toast e diálogo que a spec cita.
+- [ ] Toda peça descrita na spec medida em `medidas/`, com a tabela por largura.
+- [ ] `dados/` exportado pelo comando `dados`, sem aviso de campo com valores diferentes (ou a spec diz qual vale), com toda entidade que aparece nas referências e sem dado pessoal (nem nas imagens).
+- [ ] `telas/casca.md` e `assets/` com banner, logo e os SVGs dos ícones usados.
+- [ ] `estados.json` sem seletor de código do protótipo e com `confirmar` em todo estado com ação.
+- [ ] Nenhum código no pacote: sem `.tsx`, `.ts`, `.jsx`, `import`, nome de arquivo do sandbox, rota de URL ou nome de biblioteca exigida (a não ser o @cit e o Lucide, que são do DS).
+- [ ] `COMECE-AQUI.md`, `lacunas.md` (com as linhas abertas trazidas da entrega anterior) e `ferramentas/cit-css-puro.mjs` presentes.
+- [ ] `preview/proto.html` fora do pacote; `consulta/` só se a pergunta 4 foi Sim, com o README de "não é entrega".
 - [ ] Histórias com BDD completo (feliz + vazio + erro + permissão).
-- [ ] **`personas/` presente**, com o arquivo de cada persona usada e o índice `personas.md` (origem, público representado, jornada percorrida, customização declarada, achado → CA). Nenhuma persona rodou nesta leva → a **declaração disso**, com motivo, no lugar da pasta.
-- [ ] **`flows/` presente**, com cada jornada que cobre as telas desta leva, ponteiros sanitizados e passo de tela não entregue marcado. Nenhum flow registrado → a **declaração disso**, com motivo.
-- [ ] **`tours/` presente**, com `tours.md` e, no caminho do fonte, `onboarding/`; toda âncora `data-onb` referenciada existe no `proto/`. Nenhum tour → a **declaração disso**, com motivo.
+- [ ] **`personas/`** com cada persona usada e o índice `personas.md`, **ou** a declaração de que nenhuma rodou, com motivo, no `handoff.md` (sem pasta vazia).
+- [ ] **`flows/`** com cada jornada desta leva, ponteiros sanitizados e passo de tela não entregue marcado, **ou** a declaração no `handoff.md`, sem pasta.
+- [ ] **`tours/`** com `tours.md`, **ou** a declaração no `handoff.md`, sem pasta.
 - [ ] `regras-negocio.md` **único, na raiz do pacote**, com todas as RNs em `RN-<SIGLA>-<DOMÍNIO>-<NN>`. Índice por fluxo, se houver, cita só IDs.
 - [ ] Toda spec referenciada por uma história está incluída no pacote.
 - [ ] **Conferência de completude executada** — nenhuma decisão ou história citada ficou fora (ver abaixo).
-- [ ] Nomes de arquivo sem prefixos numéricos (`historia-nome.md`, não `01-...`) **e a ordem expressa no `mapa-de-telas.md`**. As duas coisas andam juntas: número em nome de arquivo envelhece na primeira história que entra no meio e passa a mentir, mas tirar o número sem colocar a ordem em outro lugar deixa o dev sem saber por onde começar. Foi exatamente essa a reclamação que chegou do time de desenvolvimento.
-- [ ] Critérios de aceite em **ordem crescente** dentro de cada história (ver o comando no portão executável). Quando um delta acrescenta critérios a uma história já escrita, eles tendem a entrar no fim da numeração mas no meio da tabela. **Reordenar sem renumerar:** o identificador é referenciado pelos cenários BDD e pelas regras de negócio, então renumerar quebra rastreabilidade.
-- [ ] Copy sem travessão (— / –) e sem caixa alta total em toda a referência visual e nos `.md`.
+- [ ] Nomes de arquivo sem prefixos numéricos **e a ordem expressa no `mapa-de-telas.md`**, com o motivo da ordem em prosa logo abaixo da tabela. Número em nome de arquivo envelhece na primeira história que entra no meio; ordem sem lugar nenhum deixa o dev sem saber por onde começar.
+- [ ] Critérios de aceite em **ordem crescente** dentro de cada história. **Reordenar sem renumerar:** o identificador é referenciado pelos cenários BDD e pelas regras de negócio.
+- [ ] Copy sem travessão (— / –) e sem caixa alta total nas specs, nas histórias e no preview.
 
 ### Procedência — `procedencia.md` (obrigatório em todo pacote)
 
@@ -282,48 +298,17 @@ O `procedencia.md` é a linha que torna isso **detectável na entrega** e **audi
 | Registry | Alcançado no `px-proto` Passo 3A? | `@cit — alcançado` |
 | Componentes | Instalados via `@cit/*`? Listar os que não | `todos via registry` |
 | Versão das skills | `.claude/skills/.px-skills-version` | `1.14.0` |
-| Tokens | `src/index.css` do UI Kit do projeto ou o tema do registry `@cit` | `UI Kit do projeto` |
+| Tokens | `tokens/cit.version` + o delta gerado de `src/index.css` | `delta de 14 tokens sobre @cit 7376281` |
 
 **Origem dos dados:** o `px-proto` apura no Passo 3A e registra no `PX-PROGRESS`. Aqui você **transcreve e valida**, não investiga do zero.
 
 **Estados que bloqueiam a saída:**
 - ⛔ **Procedência indeterminável** (sandbox sem `ds-upstream`, nem o nome antigo `boilerplate-upstream`) → declare `Procedência: NÃO AUDITÁVEL` **em destaque no `handoff.md`**, com dono, e avise o líder. Não omita: um pacote sem procedência que não se declara é indistinguível de um pacote conforme.
-- ⛔ **Componente instalado fora do registry** → listar quais. O dev precisa saber exatamente onde a anatomia não é confiável.
-- ⛔ **`anatomia-visual.md` com `Origem: NÃO APURADA`** em qualquer linha → resolver ou registrar como Pergunta em aberto com dono.
+- ⛔ **Componente instalado fora do registry** → listar quais. O dev precisa saber exatamente onde as medidas não seguem o @cit.
+- ⛔ **Valor sem token em `medidas/`** (`⚠ sem token`) → corrigir no protótipo e gerar de novo, ou registrar como Pergunta em aberto com dono.
 
 **Base velha não bloqueia** — só precisa estar escrita. A distância do `main` é informação para o dev, não veto.
 
-### Anatomia visual — obrigatória quando o handoff cruza tecnologia
-
-**Quando aplica:** sempre que a referência visual entregue estiver em **tecnologia diferente** da que o dev implementa (caso típico: proto HTML/CSS/JS vanilla → dev em React/shadcn). Nesse cenário **nenhum componente atravessa** — só imagem e prosa — e o visual precisa de um artefato determinístico. Se a entrega for de componentes reais na mesma stack, registre "N/A — entrega em componentes" (o componente **é** a spec).
-
-**Por que importa:** o UI Kit diz *quais são os tokens*; a anatomia diz *onde cada token é aplicado, com qual valor, em qual componente da biblioteca*. Sem ela, o dev acerta a regra de negócio e erra o visual — foi o que aconteceu na entrega SmartCity semana-33.
-
-**Origem:** a anatomia é escrita **incrementalmente pela `px-proto`** (Passo 8b), componente a componente, no momento em que cada um é construído. Aqui você **consolida e valida completude**, não redige do zero. Se chegou vazia, o proto não cumpriu o Passo 8b — reconstituí-la agora custa engenharia reversa do CSS.
-
-**Conteúdo mínimo, região por região** (header, container, título, abas, toolbar, moldura de tabela, cabeçalho, linha, botões, chips, paginação, overlays, formulários, indicadores, ícones, espaçamento/motion):
-- **Valores exatos extraídos do CSS real** (altura, padding, raio, sombra, fonte/peso, gap) — nunca estimados.
-- **Coluna "Origem"** classificando cada item: **Boilerplate** (default já correto, não customizar) × **Override do projeto**.
-- **Mapa de-para de componente** — qual componente/hook da biblioteca cobre cada região.
-- **Equivalência de biblioteca** quando diferem (ex: Material Symbols → Lucide): semântica, não cópia de glifo.
-- **Desvios do proto a NÃO replicar** — valor fora da escala de 8px, corte numérico inconsistente, delay artificial de mock.
-- **Checklist de fidelidade** no fim, item por item verificável.
-
-### Mapa de consumo — quando dev e PX usam a mesma biblioteca
-
-**Quando aplica:** o dev tem acesso à mesma biblioteca de componentes que nós (ex: ambos no `@cit`). Aí a pergunta que trava a implementação não é "qual o valor", é **"isto já existe ou eu preciso construir?"**.
-
-**Fazer:** cruzar as regiões da tela com o inventário real da biblioteca e classificar cada uma:
-
-| Marca | Significado | Instrução ao dev |
-|---|---|---|
-| 🟢 **DIRETO** | Existe e o default já bate | Importar e usar. **Não customizar** |
-| 🟡 **DIRETO + OVERRIDE** | Existe, mas a identidade exige ajuste | Importar + aplicar **só** o override da anatomia |
-| 🔴 **COMPOR** | Não existe na biblioteca | Único caso que autoriza construir |
-
-Incluir também: **fluxo de decisão** ("está 🟢 ou 🟡? então existe, não reescreva") e a **lista de componentes da biblioteca disponíveis e ainda não usados**, para não reinventarem o que está à mão.
-
-> **Por que importa:** sem esse mapa o dev reconstrói do zero coisas que a lib já entrega (tabela, paginação, ordenação, drawer, toast, skeleton, multiselect, date picker) e ao mesmo tempo assume como padrão da lib o que é identidade nossa. Os dois erros aconteceram na semana-33.
 
 ### Conferência de completude do pacote (trava)
 
@@ -331,39 +316,40 @@ Incluir também: **fluxo de decisão** ("está 🟢 ou 🟡? então existe, não
 
 **Fazer:** comparar a lista de `decisoes/` e `stories/` da **origem** (planning) com a do **pacote**, arquivo por arquivo. Cada ausência precisa de justificativa explícita. Divergência não justificada **bloqueia** a entrega.
 
-## BLOCO 4 — Fronteiras de integração (onde acaba o mock, começa o real)
+
+## BLOCO 5 — Fronteiras de integração (onde acaba o mock, começa o real)
 **Fazer:**
 - Consolide as `⚑ Boundary` das histórias: cada dependência de API/low-code/storage/terceiro, com o que precisa ser substituído.
 - Sem dependência → "Nenhuma — opera sobre dados já mockados/carregados."
 
-## BLOCO 5 — Perguntas em aberto (confirmar com o PX antes de enviar)
+## BLOCO 6 — Perguntas em aberto (confirmar com o PX antes de enviar)
 **Fazer (`AskUserQuestion` para cada item):**
 - Para cada pendência: **"Isso já tem resposta ou dono confirmado?"**
   - **Tem resposta** → resolve inline. **Tem dono sem resposta** → entra com `dono: <nome>`. **Sem dono e sem resposta** → **não envia**; bloqueia até resolver ou descartar.
 - Sem pendências → omitir a seção.
 
-## BLOCO 6 — Fechar: sanitizar, montar, confirmar e despachar
+
+## BLOCO 7 — Fechar: sanitizar, montar, confirmar e despachar
 
 **Fazer, nesta ordem:**
 
 1. **Sanitizar TUDO que entra no pacote** (cópias de stories, RNs extraídas, specs referenciadas, personas copiadas). Passo não-negociável — é o que separa "pacote self-contained" de "pacote com links quebrados":
-   - **Referências mortas:** nenhum caminho para `planning/`, `src/`, `epics/`, `requests/` que não exista **dentro do pacote**. Reescrever para caminho relativo ao pacote (`../regras-negocio.md`, `../../prototipo/`, `../../ui-kit.md`, `../<spec>.md`) ou remover a linha. Verificação: `grep -r` por `planning/`, `src/proto`, `epics/` no pacote deve dar **zero**.
+   - **Referências mortas:** nenhum caminho para `planning/`, `src/`, `epics/`, `requests/` que não exista **dentro do pacote**. Reescrever para caminho relativo ao pacote (`../regras-negocio.md`, `../telas/<tela>.md`, `../<spec>.md`) ou remover a linha. Verificação: `grep -r` por `planning/`, `src/proto`, `epics/` no pacote deve dar **zero**.
    - **Terminologia superada:** substituir termos que mudaram pela nomenclatura canônica atual do produto (ex.: papéis antigos → papéis atuais; rótulos de status renomeados). Verificação: `grep` pelos termos antigos = zero.
    - **Copy:** sem travessão (— / –) e sem caixa alta total.
    - **Persona custom:** o campo `origem:` do frontmatter aponta pra `publico-alvo.md#<público>`, que não viaja no pacote. Reescrever pro público por extenso (`origem: público "auditor externo", levantado no kickoff`) — ref morta em persona quebra pelo mesmo motivo que ref morta em história.
    - **Flow:** a seção "Telas envolvidas" e o `origem:` do frontmatter apontam pra `planning/<projeto>/stories/<slug>.md`. Reescrever pra `../<fluxo>/stories/<historia>.md`. Os ponteiros de passo (`ver BDD: <cenário> em <story>`) idem. Tela que não entrou nesta leva: **não** apague o passo, marque-o.
-2. **Referência visual:**
-   - **Caminho do FONTE →** `npm run build:standalone` no sandbox; copiar `dist-standalone/index.html` para `preview/proto.html` na raiz da branch e escrever `preview/README.md` (abre com dois cliques · referência visual e navegável · não é código para copiar). Conferir que o `App.tsx` do sandbox abre o protótipo direto em `file://` e aceita rota por hash; senão o arquivo abre numa lista de links que não funcionam.
-   - HTML unificado → plantar `data-story="<ID>"` em cada elemento acionador (estático: no próprio elemento; gerado por JS: no HTML que a função geradora constrói).
-   - Build → copiar o `dist/` viável (index + assets, sem registry/config) para `prototipo/`; documentar no README como servir.
-3. **Montar** o `handoff.md` (template) + o `README.md` do pacote.
-4. **Reconciliar doc:** README e handoff.md devem descrever o conteúdo **real** do pacote (referência visual = HTML single-file ou build; RNs por fluxo; specs incluídas). Nada de "HTML não gerado" se o `prototipo/` está lá.
-5. Passar pelo **GATE** — só avança se tudo verde.
-6. Apresentar o eco final ao líder e aguardar aceite explícito.
-7. **Despachar (condicional ao repo do dev):**
+   - **Specs:** nenhum nome de arquivo do sandbox (`src/...`, `*.tsx`), nenhuma rota de URL, nenhum `data-slot`/seletor. A spec descreve a tela pelo que o usuário vê.
+2. **Preview:** o `proto.html` viaja com as fixtures dentro. Se elas têm dado pessoal (nome, e-mail, cliente), troque nas fixtures do sandbox pelo mesmo texto do `substituir` e gere o preview de novo, para preview, referências e dados mostrarem a mesma coisa. Sem como rebuildar agora: Pergunta em aberto com dono, e o README do preview avisa que ele contém dado real de uso interno. `preview/proto.html` (gerado no BLOCO 3) e `preview/README.md` dizendo, nesta ordem: abre com dois cliques; serve para sentir o fluxo e os estados; a especificação é o pacote; não é código.
+3. **Consulta (só se a pergunta 4 foi Sim):** copie `src/<produto>/` para `consulta/<produto>/` com um `consulta/README.md`: "Código do protótipo, só para consulta. Não é entrega, não é exigência de stack nem de estrutura. Em qualquer divergência, vale a spec em `handoff-ux/`."
+4. **Montar** o `handoff.md` (template), o `COMECE-AQUI.md`, o `mapa-de-telas.md` e o `lacunas.md` (linhas abertas da entrega anterior + as respondidas nesta).
+5. **Reconciliar doc:** COMECE-AQUI e handoff.md descrevem o conteúdo **real** do pacote.
+6. Passar pelo **PORTÃO** e pelo **GATE** — só avança se tudo verde.
+7. Apresentar o eco final ao líder e aguardar aceite explícito.
+8. **Despachar (condicional ao repo do dev):**
    - **Sem repo do dev** → o pacote já está organizado em `handoff-ux/` na raiz do projeto; **não há push**. Mostrar a árvore final e registrar no `handoff.md` que o push fica pendente.
-   - **Repo existe, sem acesso** → seguir "Sem acesso ao repo do dev" (impedimento com dono e data no `handoff.md`; pacote inteiro e compactado se não puder esperar; nunca arquivo solto). **Não** despachar por chat.
-   - **Com repo do dev, Handoff Tradicional (branch órfã)** → montar `handoff-ux/<label>/` e `preview/<label>-proto.html` **na raiz do repo do dev**, mostrar a árvore, e push numa branch órfã nova (sem herdar histórico do sandbox):
+   - **Repo existe, sem acesso** → seguir "Sem acesso ao repo do dev". **Não** despachar por chat.
+   - **Com repo do dev, Handoff Tradicional (branch órfã)** → montar `handoff-ux/<label>/` e `preview/<label>-proto.html` **na raiz do repo do dev**, mostrar a árvore, e push numa branch órfã nova:
      ```
      git checkout --orphan ux/<label>
      git rm -rf .
@@ -371,126 +357,112 @@ Incluir também: **fluxo de decisão** ("está 🟢 ou 🟡? então existe, não
      git commit -m "ux(<label>): handoff <resumo>"
      git push origin ux/<label>
      ```
-     No `README.md` do pacote, diga ao dev como ver o que mudou desde a entrega anterior: `git diff --stat origin/ux/<anterior>:handoff-ux/<anterior>/ origin/ux/<label>:handoff-ux/<label>/`. Confirmar o push com o hash. **Push só com o aceite explícito do PX.**
-   - **Com repo do dev, Handoff Novo (tronco `ux/ui`)** → o tronco é separado do produto (só `handoff-ux/`, `preview/` e `CHANGELOG.md`); o dev aplica cada entrega no `src/` dele. Nada de branch órfã por entrega nem de versão no nome da pasta: é o que deixa o diff mostrar só o que mudou (medido no ITSM: 239 arquivos no diff das órfãs para 18 mudanças reais). **Na criação ou migração do tronco e na primeira entrega por ele, o Diogo acompanha** (ver "Modelo de entrega").
-     - **Tronco ainda não existe, sem entregas anteriores:** crie `ux/ui` **uma única vez**, sem o histórico do produto, com `handoff-ux/`, `preview/` e `CHANGELOG.md`.
+     No `COMECE-AQUI.md`, diga ao dev como ver o que mudou desde a entrega anterior: `git diff --stat origin/ux/<anterior>:handoff-ux/<anterior>/ origin/ux/<label>:handoff-ux/<label>/`. Confirmar o push com o hash. **Push só com o aceite explícito do PX.**
+   - **Com repo do dev, Handoff Novo (branch de UX `ux/ui`)** → a branch de UX é separada do produto (só `handoff-ux/`, `preview/` e, se combinado, `consulta/`); o dev leva cada entrega para o código dele. O histórico é o do Git: **não há `CHANGELOG.md` nem `entregas/`**, porque um registro escrito à mão diverge do que o commit mostra (decisão de 2026-11-25). **Na criação ou migração da branch de UX e na primeira entrega por ela, o Diogo acompanha** (ver "Modelo de entrega").
+     - **Branch de UX ainda não existe, sem entregas anteriores:** crie `ux/ui` **uma única vez**, sem o histórico do produto.
        ```
        git switch --orphan ux/ui
        ```
-     - **Tronco ainda não existe, com entregas órfãs anteriores (migração):** o tronco nasce da **última órfã**, para não perder o que o dev já recebeu. No primeiro commit, a pasta perde a versão no nome (`git mv handoff-ux/<última>/* handoff-ux/`) e o preview ganha o nome fixo; marque essa base com a tag `<última>`. As órfãs antigas ficam intocadas.
+     - **Branch de UX ainda não existe, com entregas órfãs anteriores (migração):** a branch de UX nasce da **última órfã**, para não perder o que o dev já recebeu. No primeiro commit, a pasta perde a versão no nome (`git mv handoff-ux/<última>/* handoff-ux/`) e o preview ganha o nome fixo; marque essa base com a tag `<última>`. As órfãs antigas ficam intocadas.
        ```
        git switch -c ux/ui origin/ux/<última>
        ```
-     - **Toda entrega:** uma branch `ux/entrega-<label>`, tirada do **merge mais recente** do tronco, nunca de outra branch de entrega. Se a entrega anterior ainda não entrou, monte local e refaça a branch depois do merge.
+     - **Branch de UX com o formato antigo (código em `handoff-ux/`):** na primeira entrega neste formato, um commit próprio remove `<produto>/`, `proto/`, `index.css`, `ui-kit.md`, `pre-requisitos.md`, `CHANGELOG.md` e `entregas/`, com o motivo na mensagem, e outro acrescenta a especificação. A descrição do MR explica a mudança de formato ao dev.
+     - **Toda entrega:** uma branch `ux/entrega-<label>`, tirada do **merge mais recente** da branch de UX, nunca de outra branch de entrega.
        ```
        git fetch origin
        git switch -c ux/entrega-<label> origin/ux/ui
        ```
-     - **Atualize no lugar:** copie o conteúdo novo por cima de `handoff-ux/` e `preview/proto.html`. A UI é cópia **byte a byte** do `src/<produto>/` do sandbox.
-     - **Commits por assunto**, cada um com `git add` e `git commit` na mesma chamada: componentes e telas · tokens · preview · **remoções** (commit próprio, com o motivo na mensagem) · histórias e specs · documentação do pacote · nota da entrega com o `CHANGELOG.md`.
-     - **Antes do push:** aplique a entrega num **clone limpo da branch do produto do dev**, como ele vai receber, e exija que o `tsc -b` não ganhe erro novo (anote os erros de base que já existiam).
-     - **Push com a MR para o tronco**, e cole na descrição o `git diff --stat origin/ux/ui...HEAD`. O push só leva uma linha de descrição; a descrição longa fica num arquivo para o PX colar.
+     - **Atualize no lugar:** a especificação gerada por cima de `handoff-ux/`, e `preview/proto.html`.
+     - **Commits por assunto**, cada um com `git add` e `git commit` na mesma chamada: tokens · referências e medidas · specs de tela e componente · **remoções** (commit próprio, com o motivo) · histórias e regras · documentação do pacote. A mensagem de cada commit diz o que mudou e por quê: é o histórico que o dev vai ler.
+     - **Push com o MR para a branch de UX**, com a descrição montada de `templates/mr-descricao.md` (Novo · Alterado · Removido · Lacunas respondidas · Perguntas em aberto · `git diff --stat origin/ux/ui...HEAD`). O push leva uma linha; a descrição longa fica num arquivo para o PX colar.
        ```
        git push -u origin ux/entrega-<label> -o merge_request.create -o merge_request.target=ux/ui -o merge_request.title="ux(<label>): <resumo>"
        ```
-     - **Depois do merge:** tag anotada com o rótulo, no commit do merge. Os comandos do "Como atualizar" usam o diff entre as tags.
+     - **Depois do merge:** tag anotada com o rótulo, no commit do merge.
        ```
        git tag -a <label> <commit-do-merge> -m "<label>: <resumo>"
        git push origin <label>
        ```
-     Confirmar cada passo com o hash. **Push, MR e tag só com o aceite explícito do PX, a cada vez.**
-   - **Se a pergunta 3 confirmou repo central** → depois de despachar (ou mesmo sem repo do dev ainda), oferecer rodar `px-sync` pra espelhar o estado completo de trabalho no núcleo. Não é o mesmo push: `px-sync` sobe produto + `planning/` + `docs/` inteiros no `main` do repo central, fast-forward e gated — nunca dispare sem passar pelo próprio gate do `px-sync`.
+     Confirmar cada passo com o hash. **Push, MR e tag só com o aceite explícito do PX, a cada vez.** Quem aprova o MR é a engenharia.
+   - **Se a pergunta 2 confirmou repo central** → depois de despachar, oferecer rodar `px-sync`. Não é o mesmo push: `px-sync` sobe produto + `planning/` + `docs/` inteiros no `main` do repo central, fast-forward e gated.
 
-**Estrutura do tronco `ux/ui` (pasta estável, igual em toda entrega):**
+**Estrutura da branch de UX `ux/ui` (pasta estável, igual em toda entrega):**
 ```
-CHANGELOG.md                     # acumulativo, a entrega mais recente no topo (formato abaixo)
-handoff-ux/                      # nunca leva a versão no nome
-    ├── COMECE-AQUI.md           # fixo: como aplicar uma entrega e o que o dev pode editar na UI
-    ├── entregas/
-    │   └── <label>.md           # a nota de cada entrega: resumo + passo a passo do "Como atualizar"
-    ├── handoff.md
-    ├── README.md                # inclui a tabela "preservar versus reescrever"
-    ├── ui-kit.md
-    │
-    │   # Caminho do FONTE (stack igual):
-    ├── <produto>/               # a UI: cópia byte a byte do src/<produto>/ (copiar; o dev edita só a integração)
-    ├── locales/                 # os textos de cada idioma, quando o produto tem i18n
-    ├── index.css                # os tokens aplicados
-    ├── proto/                   # a demo: seletores e fixtures (descartar)
-    ├── mapa-de-telas.md         # Tela | Rota | Arquivo | Histórias (visão geral + rastreabilidade)
-    ├── pre-requisitos.md        # os 7 itens conferíveis no app do dev
-    │                            # (build compilado NÃO entra aqui: vai em preview/, irmão de handoff-ux/)
-    │
-    │   # Caminho da REFERÊNCIA VISUAL (stack diferente):
-    ├── prototipo/               # HTML unificado single-file OU build navegável
-    │
-    ├── regras-negocio.md        # ÚNICO, na raiz: todas as RNs da entrega
-    │
-    ├── personas/                # quem julgou a usabilidade desta entrega
-    │   ├── personas.md          # índice: origem, público, jornada, customização, achado → CA
-    │   └── <persona-slug>.md    # a persona no estado em que foi usada
-    │
-    ├── flows/                   # a jornada que a persona percorreu e o Playwright automatiza
-    │   └── <jornada-slug>.md    # ações de interface, ponteiros já reescritos pro pacote
-    │
-    ├── tours/                   # onboarding guiado: um tour por fluxo lógico + o global (px-tour)
-    │   ├── tours.md             # spec legível: guias, passos por tela, permissões, decisões
-    │   └── onboarding/          # caminho do FONTE: cópia de src/onboarding/ (passos, guias, hook)
-    │
+preview/
+├── README.md                # "abre com dois cliques; serve para sentir o fluxo; a especificação é o pacote"
+└── proto.html               # nome fixo; single-file do sandbox, todas as telas por hash
+consulta/                    # SÓ se combinado com a engenharia: código do protótipo, "não é entrega"
+handoff-ux/                  # nunca leva a versão no nome
+    ├── COMECE-AQUI.md       # o que tem aqui, montar os tokens, combinados, lacunas
+    ├── handoff.md           # o retrato da entrega atual
+    ├── procedencia.md
+    ├── mapa-de-telas.md     # # | ID | Fluxo | Tela | Spec | História | Depende de
+    ├── lacunas.md           # o que a spec não respondeu, e a resposta
+    ├── tokens/              # cit.version, <produto>.css, <produto>.tokens.json (gerados)
+    ├── telas/<tela>.md      # uma spec por tela
+    ├── componentes/<x>.md   # componentes do produto que não existem no @cit
+    ├── medidas/<tela>.md    # gerado: medida real + token de cada valor
+    ├── interacoes.md        # componentes do @cit usados, tooltip, toast, foco, tema
+    ├── referencia/*.png     # gerado: um por estado, largura e tema
+    ├── dados/*.json         # respostas de exemplo da API
+    ├── assets/              # imagens e ícones de marca
+    ├── ferramentas/         # cit-css-puro.mjs
+    ├── regras-negocio.md    # ÚNICO, na raiz: todas as RNs da entrega
+    ├── personas/            # personas.md + <persona-slug>.md
+    ├── flows/<jornada>.md   # ações de interface, ponteiros reescritos pro pacote
+    ├── tours/tours.md       # onboarding guiado (px-tour)
     └── <fluxo>/
-        ├── stories/
-        │   └── <historia>.md
+        ├── stories/<historia>.md
         ├── regras-negocio.md        # OPCIONAL: só a lista de IDs usados neste fluxo
         └── <spec-referenciada>.md   # quando a história referenciar
 ```
-E, **ao lado** do pacote, no caminho do fonte:
-```
-preview/
-├── README.md                # "abre com dois cliques; é referência visual; NÃO é código para copiar"
-└── proto.html               # nome fixo; bundle single-file do sandbox (build:standalone), todas as telas por hash
-```
 
-**No Handoff Tradicional**, o mesmo conteúdo vai dentro de `handoff-ux/<label>/` e o preview se chama `preview/<label>-proto.html`; não há `CHANGELOG.md`, `entregas/` nem tag. O resto desta seção vale só para o Handoff Novo.
+**No Handoff Tradicional**, o mesmo conteúdo vai dentro de `handoff-ux/<label>/` e o preview se chama `preview/<label>-proto.html`; não há tag.
 
-**`CHANGELOG.md`: uma seção por entrega, no topo.** Novo · Alterado (antes e depois) · Removido · Quebra de contrato (props exportadas que mudaram) · Componentes do DS · Como atualizar (comandos com o diff entre a tag anterior e esta, aplicado com `git apply --3way`, porque o dev pode ter editado a integração). A nota em `entregas/<label>.md` repete o resumo e traz o passo a passo.
-
-**Histórias e specs versionadas no lugar.** No topo: `**Versão:** vN · <label> · **Status:** <status>`; no fim, "Histórico de versões". Trecho que a entrega tornou falso é **reescrito no lugar**, marcado com `(vN)`, e o texto antigo vai só para o histórico. Cada linha afirma só o que o código faz hoje.
-`handoff-ux/` sempre na raiz. Uma pasta por fluxo. Use só o bloco do caminho decidido na "Forma do protótipo" — os dois nunca coexistem no mesmo pacote. O `preview/` nunca entra dentro de `handoff-ux/`.
+**Histórias e specs versionadas no lugar.** No topo: `**Versão:** vN · <label> · **Status:** <status>`; no fim, "Histórico de versões". Trecho que a entrega tornou falso é **reescrito no lugar**, marcado com `(vN)`, e o texto antigo vai só para o histórico. Cada linha afirma só o que o protótipo aprovado faz hoje.
 
 ## PORTÃO EXECUTÁVEL — o pacote não sai se um destes falhar
 
-> Antes desta seção existir, o gate do handoff conferia apenas **presença de
-> arquivo**. Um pacote foi montado com uma tela que não compilava e ficou cinco
-> dias registrado como verde, porque nada nunca foi executado. Presença de arquivo
-> não é verificação.
+> Presença de arquivo não é verificação. Um pacote já saiu com uma tela que não compilava e ficou cinco dias registrado como verde, porque nada foi executado.
 
-Rode, **na ordem**, e cole a saída no eco final:
+Antes do portão, a coerência (BLOCO 3, passo 8) tem de estar verde. No sandbox, antes de gerar (o preview precisa estar são):
 
 ```bash
-npx tsc --noEmit -p tsconfig.app.json   # typecheck do fonte entregue
-npm run lint:spacing                    # grid de 8px
-npm run lint:travessao                  # travessão em copy visível
-npm run lint:caixa-alta                 # caixa alta total
-npm run lint:camadas                    # separação UI / demo
-npm run lint:tipografia                 # escala de tipografia e altura de controle
-npm run build                           # build a partir de cópia limpa
+npm run lint:spacing      # grid de 8px
+npm run lint:travessao    # travessão em copy visível
+npm run lint:caixa-alta   # caixa alta total
+npm run lint:tipografia   # escala de tipografia e altura de controle
+npm run build             # o preview builda
 ```
 
-Dentro da pasta do pacote, o **portão de forma**. Ele existe porque um pacote só de HTML passou em todos os outros itens deste portão e saiu para o dev como se fosse completo:
+Dentro da pasta do pacote, o **portão de especificação**. Rode com `bash` (cole num arquivo e `bash portao.sh`): no zsh, padrão do macOS, a expansão de `*` quebra o bloco.
 
 ```bash
-# portão de forma — rodar dentro da pasta do pacote
-( tsx=$(find . -path ./prototipo -prune -o -name "*.tsx" -print | wc -l)
-  html=$(find ./prototipo -name "*.html" 2>/dev/null | wc -l)
-  if [ "$tsx" -eq 0 ]; then
-    grep -q "Stack do dev verificada: sem shadcn" handoff.md \
-      || { echo "✖ pacote sem fonte TSX e sem prova de ausência de shadcn no handoff.md"; exit 1; }
-  fi
-  for f in $(find ./prototipo -name "*.html" 2>/dev/null); do
-    n=$(grep -c 'class="[^"]*\(flex\|px-\|py-\|rounded-\|text-sm\)' "$f")
-    [ "$n" -gt 0 ] || echo "⚠ $f não tem classe Tailwind: é HTML vanilla, vale só como preview"
-  done
-  echo "✔ portão de forma: $tsx arquivos .tsx de fonte, $html html de preview" )
+# portão de especificação — rodar dentro de handoff-ux/
+( f=0
+  # 1. nenhum código nem detalhe de implementação no pacote
+  n=$(find . -type f \( -name "*.tsx" -o -name "*.ts" -o -name "*.jsx" -o -name "*.vue" \) | wc -l)
+  [ "$n" -eq 0 ] || { echo "✖ $n arquivo(s) de código no pacote"; f=1; }
+  grep -rlE 'from "@/|src/(proto|components)|data-slot=|\.tsx\b' --include='*.md' . && { echo "✖ spec citando código do sandbox"; f=1; }
+  grep -rlE '/url:|#/[a-z]' textos 2>/dev/null && { echo "✖ textos com rota: gere de novo com referencias.mjs textos"; f=1; }
+  # 2. tokens gerados
+  for x in tokens/cit.version tokens/*.css tokens/*.tokens.json; do [ -s "$x" ] || { echo "✖ falta $x"; f=1; }; done
+  # 3. toda referência citada nas specs existe
+  for r in $(grep -rhoE '[a-z0-9-]+\.png' telas componentes | sort -u); do
+    [ -f "referencia/$r" ] || [ -n "$(find assets -name "$r" 2>/dev/null)" ] || { echo "✖ referência citada e ausente: $r"; f=1; }; done
+  # 4. medidas sem valor solto
+  grep -l "⚠ sem token" medidas/*.md 2>/dev/null && { echo "✖ medidas com valor sem token (corrigir ou aceitar com dono em \"aceitos\")"; f=1; }
+  grep -l "✖ não encontrado" medidas/*.md 2>/dev/null && { echo "✖ medidas com peça não encontrada"; f=1; }
+  # 6. dado pessoal nos dados de exemplo
+  grep -rhoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' dados 2>/dev/null | grep -v exemplo | sort -u | grep . && { echo "✖ e-mail que parece real em dados/"; f=1; }
+  # 7. casca e ícones
+  [ -f telas/casca.md ] || { echo "✖ falta telas/casca.md"; f=1; }
+  [ -n "$(ls textos/*.yml 2>/dev/null)" ] || { echo "✖ falta textos/ (referencias.mjs textos)"; f=1; }
+  for d in personas flows tours; do [ -d "$d" ] && [ -z "$(find "$d" -name '*.md' -size +300c)" ] && { echo "✖ $d/ só com declaração de ausência: declare no handoff.md e apague a pasta"; f=1; }; done
+  # 5. hex solto nas specs
+  grep -rnoE '#[0-9a-fA-F]{6}\b' telas componentes interacoes.md && { echo "✖ cor em hex na spec: use o token"; f=1; }
+  [ "$f" -eq 0 ] && echo "✔ portão de especificação" || exit 1 )
 ```
 
 E a ordem dos critérios de aceite:
@@ -499,7 +471,8 @@ E a ordem dos critérios de aceite:
 # ordem dos critérios de aceite — rodar dentro da pasta do pacote
 ( falhas=0
   for f in $(find . -path "*/stories/*.md"); do
-    seq=$(grep -oE "CA-[0-9]+" "$f" | sed 's/CA-//' | awk '!v[$0]++' | tr '\n' ' ')
+    # só as definições (linha de tabela, item ou título que começa com CA-NN), não as menções no texto
+    seq=$(grep -oE '^(\| *|- \*\*|#+ )CA-[0-9]+' "$f" | grep -oE '[0-9]+$' | awk '!v[$0]++' | tr '\n' ' ')
     ord=$(echo "$seq" | tr ' ' '\n' | grep -v '^$' | sort -n | tr '\n' ' ')
     [ "$seq" = "$ord" ] || { echo "FORA DE ORDEM: $f"; falhas=$((falhas + 1)); }
   done
@@ -510,134 +483,91 @@ E a ordem dos critérios de aceite:
 O `exit` está dentro de parênteses de propósito: o bloco é feito para ser colado
 num terminal e precisa devolver código de saída sem derrubar a sessão de quem colou.
 
-### O `-p` não é detalhe
-
-`npx tsc --noEmit` **sem** o `-p` compila **zero arquivo** e sai com sucesso, porque o `tsconfig.json` da raiz do sandbox tem `"files": []` e só `references`. Medido: com um erro de tipo plantado, o comando sem `-p` retorna exit 0 e nenhuma linha de saída; com `-p tsconfig.app.json` retorna exit 2 e a mensagem do erro.
-
-**Um gate que não pode falhar não é gate.** Ao introduzir um gate novo, rode-o uma vez contra um erro plantado e registre a mensagem. Sem essa prova, não conte o gate.
-
-### `lint:camadas` derruba duas coisas, não uma
-
-Ele **não é mais opt-in.** Projeto com `src/proto/` e nenhuma pasta declarando `camada: ui` no README **falha**, em vez de imprimir "nenhuma camada declarada" e sair com sucesso. Se existe demo, a UI dele mora em algum lugar; ou está separada e não foi declarada, ou continua misturada, e nos dois casos o portão não pode passar.
-
-Ele também **mede o tamanho dos arquivos da demo**, porque a regra de import sozinha fica verde num projeto onde a UI nunca foi extraída: se está tudo dentro da demo, não existe import da UI para fora e nada falha. Demo é seletor de papel, seletor de estado, tema e semeadura de mock — 100 a 150 linhas, independente do tamanho da tela que ele hospeda. O gate reprova acima de 300. Fixtures ficam de fora: são dados puros e crescerem é esperado.
-
-Se o gate acusar tamanho, a correção **não é** subir o limite. É mover a interface para a camada de UI e deixar na demo só a demonstração.
-
-### Tabela de dependências: derivada, nunca escrita
-
-A tabela "o que o `proto/` depende, e de onde vem" **não é redigida à mão**. Escrever à mão garante que vai divergir do código, e as entradas que faltarem serão justamente as que quebram o build do dev. Derive:
-
-```bash
-grep -rhoE 'from "@/(components|hooks|lib|assets)[^"]*"' src/<produto>/ src/proto/ | sort -u
-```
-
-Toda linha da saída precisa aparecer na tabela, com a origem (registry `@cit`, base do sandbox, ou arquivo dentro do pacote). Asset importado por módulo **entra no pacote** e a tabela diz para onde copiar.
-
 ## GATE — Barreira de saída (verificar antes do eco final)
 
 **Qualquer item com ✗ bloqueia** — resolver ou declarar como Pergunta em aberto com dono.
 
-**Procedência (novo na 1.14.0 — nenhum outro item deste portão verifica origem)**
+**Procedência**
 - [ ] `procedencia.md` na **raiz do pacote**, com os 7 campos preenchidos com valor real
 - [ ] Commit e data da base são valores concretos — `grep -E "atual|última|latest|TBD|<" procedencia.md` = **zero**
 - [ ] Registry `@cit` declarado como alcançado **ou** a exceção listada componente a componente
-- [ ] Nenhuma linha da `anatomia-visual.md` com `Origem: NÃO APURADA` — ou pendência com dono registrada
 - [ ] Se a procedência é indeterminável: `Procedência: NÃO AUDITÁVEL` **em destaque no `handoff.md`**, com dono
 
-**Self-contained (o coração da otimização)**
-- [ ] `grep` por caminhos internos (`planning/`, `epics/`, `requests/`, e `src/proto` como *referência de import*) no pacote = **zero** referência morta. Não confundir com os arquivos do proto copiados para `proto/`, que **devem** estar lá no caminho do fonte.
+**Gerado, não escrito**
+- [ ] `coerencia.mjs` sem ✖: spec, textos, ícones, tokens e números batem
+- [ ] `tokens/`, `referencia/` e `medidas/` gerados pelos scripts **nesta entrega**, a partir do `preview/proto.html` que vai junto
+- [ ] Conferência cruzada spec × preview feita, estado por estado (BLOCO 3, passos 8 e 9)
+
+**Self-contained**
+- [ ] `grep` por caminhos internos (`planning/`, `epics/`, `requests/`, `src/`) no pacote = **zero**
 - [ ] `grep` pelos termos de terminologia superada = **zero**
 - [ ] Toda spec referenciada por uma história está **incluída** no pacote
-- [ ] `regras-negocio.md` **único, na raiz do pacote**, com todas as RNs em `RN-<SIGLA>-<DOMÍNIO>-<NN>`
-- [ ] **Nenhum ID de RN repetido** apontando para regras diferentes, e **nenhuma regra repetida** apontando para IDs diferentes
-- [ ] Índice de RN por fluxo (se existir) cita **só IDs**, sem reescrever o enunciado
-- [ ] README.md e handoff.md batem com o conteúdo real (referência visual, RNs, specs)
+- [ ] `regras-negocio.md` **único, na raiz do pacote**, sem ID repetido para regras diferentes nem regra repetida com IDs diferentes
+- [ ] COMECE-AQUI e handoff.md batem com o conteúdo real
+
+**Fronteira**
+- [ ] **Portão de especificação** verde: nenhum código, nenhuma rota, nenhum seletor no pacote
+- [ ] Nenhuma exigência de engenharia no pacote: biblioteca além do @cit e do Lucide, ferramenta de teste, branch do produto, cobertura, DoD de engenharia
+- [ ] Comportamento que depende de técnica descrito como intenção (o que o usuário vê), não como solução
+- [ ] `consulta/` só com o combinado registrado no `planning/<iniciativa>/handoff/fechamento.md`, fora de `handoff-ux/`, com o README de "não é entrega"
 
 **Pacote**
-- [ ] **Portão de forma** passou: fonte TSX presente, **ou** `Stack do dev verificada: sem shadcn` no `handoff.md` com as linhas do `package.json` coladas
-- [ ] **Caminho do FONTE** (stack igual): **duas pastas com instrução oposta** — `<produto>/` (a UI: copiar; o dev edita só a integração) e `proto/` (a demo: descartar). Nenhum arquivo repetido entre as duas. `index.css` com os tokens aplicados vai junto
-- [ ] **Caminho do FONTE:** `<produto>/README.md` presente, declarando `camada: ui` e explicando o que entra por parâmetro (dados, papel, estado de carga, navegação)
-- [ ] **Caminho do FONTE:** a camada de UI não tem **nenhum** import de `@/proto/*` (`npm run lint:camadas` verde)
-- [ ] **Caminho do FONTE:** conteúdo de exemplo numa fixture única em `proto/fixtures.ts`, de dados puros, e o README dizendo para semear o ambiente de teste a partir dela
-- [ ] **Caminho do FONTE:** tabela de dependências **derivada** por grep, não escrita à mão
-- [ ] **Caminho do FONTE:** nenhum build compilado **dentro** de `handoff-ux/`; `preview/proto.html` e `preview/README.md` presentes na raiz da branch, e o `handoff.md` aponta para eles
-- [ ] **Caminho do FONTE:** `mapa-de-telas.md` presente (Tela / Rota / Arquivo / Histórias) e `pre-requisitos.md` com os 7 itens conferíveis
-- [ ] **Caminho do FONTE:** tabela "preservar versus reescrever" no `README.md` do pacote
-- [ ] **Caminho da REFERÊNCIA VISUAL** (stack diferente): HTML single-file **ou** build em `prototipo/`, mais `anatomia-visual.md` e `mapa-de-consumo.md`.
-- [ ] Se HTML single-file: `data-story="<ID>"` em cada elemento acionador
-- [ ] UI Kit presente e atualizado
-- [ ] `paridade/` presente: matriz de estados enumerada, spec de comparação visual, adaptador com o ponto de sessão a preencher, `excecoes.md` com a ordem de precedência e `gates.md` com a saída real dos comandos
-- [ ] `excecoes.md` declara a precedência: **o contrato do DS vence o protótipo**, e diff nesse ponto não é falha de paridade. Sem essa linha, o aceite "harness verde" obriga o dev a reimportar defeito nosso para o teste passar
 - [ ] `handoff.md` sem campos `<placeholder>` vazios
-- [ ] **Modelo de entrega** registrado no `handoff.md` com a evidência da análise do repo (branches `ux/*`, padrão da pasta, sinais de custo) e a recomendação
-- [ ] **Só no Handoff Novo, na criação ou migração do tronco e na primeira entrega por ele:** `Acompanhamento: Diogo Queiroz, <data>` no `handoff.md`
-- [ ] **Só no Handoff Novo:** a branch `ux/entrega-<label>` saiu de `origin/ux/ui` no merge mais recente; nenhuma pasta com a versão no nome; o `git diff --stat origin/ux/ui...HEAD` está colado na descrição da MR e mostra só o que mudou
-- [ ] **Só no Handoff Novo:** seção desta entrega no topo do `CHANGELOG.md` e `entregas/<label>.md` presente; remoções em commit próprio, com motivo
-- [ ] **Só no Handoff Novo:** histórias e specs tocadas com `Versão: vN · <label>` no topo e a linha nova no "Histórico de versões"
-- [ ] **Só no Handoff Novo:** a entrega aplicada num clone limpo da branch do produto não acrescentou erro ao `tsc -b`
+- [ ] **Modelo de entrega** registrado no `planning/<iniciativa>/handoff/fechamento.md` com a evidência da análise do repo e a recomendação
+- [ ] **Só no Handoff Novo, na criação ou migração da branch de UX e na primeira entrega por ela:** `Acompanhamento: Diogo Queiroz, <data>` no `planning/<iniciativa>/handoff/fechamento.md`
+- [ ] **Só no Handoff Novo:** a branch `ux/entrega-<label>` saiu de `origin/ux/ui` no merge mais recente; nenhuma pasta com a versão no nome; a descrição do MR (de `templates/mr-descricao.md`) com o `git diff --stat`; remoções em commit próprio, com motivo
+- [ ] Histórias e specs tocadas com `Versão: vN · <label>` no topo e a linha nova no "Histórico de versões"
 
 **Histórias**
 - [ ] BDD completo (feliz + vazio + erro + permissão) em cada história
-- [ ] Rastreabilidade em arquivo separado: no caminho do FONTE, história ↔ componente no `mapa-de-telas.md`; no caminho da referência visual, descrição em texto + anchor `data-story` no HTML single-file
-- [ ] Nomes de arquivo sem prefixos numéricos
+- [ ] Rastreabilidade história ↔ tela no `mapa-de-telas.md`
 - [ ] Nenhuma story técnica interna do PX — apenas histórias de negócio
-- [ ] Copy sem travessão e sem caixa alta total
-
-**Perguntas em aberto**
-- [ ] Toda pendência tem dono confirmado
 
 **O que nunca deve sair como arquivo** (ver `templates/handoff-manifest.md`)
-- [ ] Nenhuma **config de build**: `vite.config`, `tsconfig`, `package.json`, `.env`
-- [ ] Nenhum código de componente **fora do caminho do fonte**. No caminho do fonte, `proto/**` e `index.css` entram — é o artefato principal, não exceção. Nos dois casos, nada de `src/components/ui/**`: esses vêm do registry `@cit`, não do pacote.
-- [ ] Nenhum artefato interno: checkpoint (`PX-PROGRESS`), prompt de continuidade, discovery/auditoria, épicos, requests, scratchpad, memória
-- [ ] Nenhum **relatório de walkthrough** (`e2e/reports/*.md`) — diário e diagnóstico são internos. O que atravessa é a **persona** e a fricção já convertida em CA, no `personas/`
+- [ ] Nenhum código do protótipo dentro de `handoff-ux/` e nenhuma config de build
+- [ ] Nenhum artefato interno: checkpoint (`PX-PROGRESS`), prompt de continuidade, discovery/auditoria, épicos, requests, scratchpad, memória, os `estados.json`/`medidas-*.json` de geração
+- [ ] Nenhum **relatório de walkthrough** (`e2e/reports/*.md`)
 
 **O que deve entrar**
-- [ ] `personas/` com **cada persona que rodou** nos fluxos desta leva, no estado em que foi usada, mais o índice `personas.md` (origem, público representado, jornada, customização declarada, fricção → CA). Nenhuma rodou → a declaração disso com motivo. **Ausência silenciosa reprova**
-- [ ] `flows/` com **cada jornada** que cobre as telas desta leva. `grep` por `planning/` dentro de `flows/` = **zero**; passo de tela não entregue **marcado**, nunca removido. Nenhum flow → a declaração disso com motivo
-- [ ] `tours/` com `tours.md` (+ `onboarding/` no caminho do fonte). Portão: toda âncora `data-onb` dos passos existe no `proto/` (`grep`); chaves de permissão pendentes listadas em `pre-requisitos.md`. Nenhum tour → a declaração disso com motivo
-- [ ] Regras de negócio por fluxo + specs referenciadas (extraídas/sanitizadas)
+- [ ] `personas/`, `flows/` e `tours/` quando existem; quando não, a declaração no `handoff.md`, sem pasta vazia. **Ausência silenciosa reprova**
 - [ ] Decisões de produto canônicas (`decisoes/*.md`) e mapa de permissões (`rbac-*.md`) quando existirem
+- [ ] `lacunas.md` com as linhas abertas da entrega anterior
 
 ## Eco final
 
-Antes de fechar, repita em 3–4 linhas: *"Handoff **<label>**: **N** histórias em **M** fluxos, cada fluxo com regras de negócio e specs referenciadas incluídas, referência visual = **<HTML single-file | build em prototipo/>**, UI Kit incluído, **P** personas em `personas/`, **J** jornadas em `flows/` e **T** tours em `tours/` **<ou: nenhuma rodou nesta leva, motivo declarado>**, **X** fronteiras de integração. Pacote self-contained (0 referência morta). Base: **<commit> de <data>, <N> commits atrás do main, registry alcançado | ⚠️ NÃO AUDITÁVEL>**. Perguntas em aberto: `<N ou nenhuma>`. **<Handoff Novo: branch `ux/entrega-<label>` com MR para o tronco `ux/ui`, tag depois do merge, acompanhado por <Diogo | não obrigatório> | Handoff Tradicional: branch órfã `ux/<label>`, motivo: <sinal de custo> | Sem repo ainda: organizado localmente, push pendente>**. **<Repo central: rodar px-sync em seguida | Sem repo central>** — confirma?"*. Só então feche.
+Antes de fechar, repita em 3–4 linhas: *"Handoff **<label>**: **N** histórias em **M** fluxos, **T** telas especificadas com **R** referências e **K** componentes do produto; tokens: **D** diferenças sobre o @cit `<commit>`; medidas sem token: **<0 | N com dono>**; **P** personas, **J** jornadas, **O** tours **<ou: ausência declarada>**; **L** lacunas respondidas e **A** abertas; **X** fronteiras de integração. Pacote self-contained, sem código. Base: **<commit> de <data>, <N> commits atrás do main | ⚠️ NÃO AUDITÁVEL>**. Consulta: **<não | sim, combinado com <quem>>**. Perguntas em aberto: `<N ou nenhuma>`. **<Handoff Novo: branch `ux/entrega-<label>` com MR para `ux/ui`, tag depois do merge, acompanhado por <Diogo | não obrigatório> | Handoff Tradicional: branch órfã `ux/<label>`, motivo: <sinal de custo> | Sem repo ainda: organizado localmente, push pendente>**. **<Repo central: rodar px-sync em seguida | Sem repo central>** — confirma?"*. Só então feche.
 
 ## Onde salvar
 
-**Handoff Novo:** `handoff-ux/handoff.md` (o retrato da entrega atual) e `handoff-ux/entregas/<label>.md` (a nota desta entrega), no tronco `ux/ui`. **Handoff Tradicional:** `handoff-ux/<label>/handoff.md`.
+**Interno, fora do pacote:** `planning/<iniciativa>/handoff/fechamento.md`, com o que é processo da UX e não serve a quem implementa: a análise do repo e o modelo de entrega escolhido, o acompanhamento do Diogo, o combinado sobre `consulta/`, a saída do portão e do GATE e o eco final. O `handoff.md` do pacote fica só com o que o dev usa: escopo, onde está cada coisa, fronteiras de integração e perguntas em aberto.
+
+**Handoff Novo:** `handoff-ux/handoff.md` na branch de UX `ux/ui`; o resumo da entrega na descrição do MR. **Handoff Tradicional:** `handoff-ux/<label>/handoff.md`. Os arquivos de geração (`estados.json`, `medidas-*.json`) ficam em `planning/<iniciativa>/handoff/`, para a próxima entrega rodar de novo.
 
 ## Regras
 
+- **A UX diz o quê, a engenharia decide o como.** Nada no pacote escolhe stack, biblioteca, rota, estrutura, teste ou processo de entrega. Se uma frase da spec só faz sentido numa stack, ela está errada.
+- **Gerado, não escrito.** Tokens, medidas e referências saem dos scripts, do preview da versão aprovada. Spec à mão a partir de página avulsa é o defeito mais caro deste formato.
+- **O DS vence o protótipo.** Onde os dois divergem, a spec segue o @cit e o desvio do protótipo vira correção na origem.
+- **Lacuna volta como correção.** O dev decide, anota em `lacunas.md` e avisa; a UX corrige a spec e a linha fecha na entrega seguinte. A mesma lacuna duas vezes é falha do processo, não do dev.
+- **Código só como consulta, e só combinado.** Fora do pacote, com o aviso de que não é entrega. Nunca é o contrato.
 - **Nada sai sem o portão executável passar.** Presença de arquivo não é verificação.
-- **Forma verificada, nunca perguntada.** O repo do dev é inspecionado (`package.json`, `components/ui`, alias, CSS de tokens) e o veredito vai com a evidência no `handoff.md`. HTML vanilla nunca é referência de implementação para dev com shadcn: é preview.
-- **Nada sai sem procedência.** Coerência interna do pacote não diz nada sobre a base em que ele foi construído — foram as duas coisas confundidas que deixaram meses de entrega divergirem em silêncio. Se a procedência não é apurável, ela é **declarada como não apurável**; o que não existe é sair sem dizer.
-- **A UI vai com instrução de copiar e editar só a integração; a demo com instrução de descartar.** A regra fica escrita no `COMECE-AQUI.md`:
-  - **O dev pode mudar na UI:** a integração (eventos, tipos, mapeamento de dados, imports, carregamento e erro vindos do back) e a correção de estado ou comportamento que **já existe** e não funciona como a spec, **avisando o PX**.
-  - **Passa pelo PX:** criar o que não existe ou mudar o que o usuário vê (layout, componentes, comportamento, campos, textos, tokens).
-  - Como o dev edita, a entrega seguinte se aplica pelo diff, nunca sobrescrevendo a pasta: no Handoff Novo, o diff entre as tags com `git apply --3way`; no Tradicional, o diff entre a pasta da entrega anterior e a desta. Arquivo da UI que ainda diz "copie sem editar" no cabeçalho está velho: reescreva ao tocar.
-  - Se o dev precisar mudar o que o usuário vê para rodar no projeto dele, é defeito nosso e conserta-se na origem.
-
-- **Pacote self-contained.** Nenhuma referência a caminho fora do pacote — refs mortas são reescritas para relativas ou removidas na sanitização (BLOCO 6).
-- **Critério de usabilidade viaja com quem o julgou, e com a jornada em que foi julgado.** Personas (`personas/`) e flows (`flows/`) entram no pacote como par: a persona é a régua, o flow é a travessia, e o flow é também o que o Playwright do dev automatiza. O que fica de fora é o **relatório** da rodada, não a régua nem a jornada: sem eles, o CA de usabilidade chega ao dev como preferência de quem escreveu, e é a primeira coisa que se perde numa refatoração de tela.
-- **RNs e specs referenciadas viajam junto**, extraídas do interno e sanitizadas. O request fica de fora como arquivo; seu conteúdo essencial, não.
-- **Terminologia canônica.** Termos superados são substituídos pela nomenclatura atual do produto na sanitização.
-- **Código e preview viajam juntos, em pastas irmãs, com instruções opostas.** No caminho do fonte, `handoff-ux/` se copia e `preview/proto.html` só se olha. O preview é build, não texto: custa zero token e um arquivo serve N telas. Nunca dentro do pacote, nunca sem o README que diz que não é código. No caminho de referência visual (legado), vale a escala antiga: single-file com `data-story` é o alvo, build em `prototipo/` é fallback, localhost é último recurso.
-- **Doc reconciliada.** README/handoff.md descrevem o que o pacote realmente contém.
-- **Push condicional, no modelo escolhido.** Sem repo do dev, organiza localmente e o push fica pendente. Com repo, o modelo sai da análise do repo (ver "Modelo de entrega"): **Handoff Novo** (branch `ux/entrega-<label>` tirada do `ux/ui`, MR e tag, com o Diogo acompanhando a criação ou migração do tronco e a primeira entrega) ou **Handoff Tradicional** (branch órfã `ux/<label>`), este só quando migrar for custoso agora. Nunca misture os dois no mesmo repo: depois que o tronco existe, toda entrega vai por ele.
-- **Falta de acesso é impedimento, não canal.** Registra com dono e data, monta o pacote igual, e se precisar sair antes do acesso, sai o pacote inteiro compactado. Protótipo solto por chat não é entrega: é o formato errado no canal errado.
-- **Não desenha tela** e **não inventa boundary.** Consolida o que `px-request`/`px-story` produziram; o que faltar vira Pergunta em aberto com dono.
-- **Nunca executa o push sem aceite explícito do PX.**
-- **`handoff-ux/` sempre na raiz e sempre com o mesmo nome.** HTML é sempre unificado — nunca separado por funcionalidade.
+- **Nada sai sem procedência.** Se a procedência não é apurável, ela é **declarada como não apurável**.
+- **Pacote self-contained.** Nenhuma referência a caminho fora do pacote.
+- **Critério de usabilidade viaja com quem o julgou, e com a jornada em que foi julgado.** Personas e flows entram no pacote como par; o relatório da rodada fica de fora.
+- **RNs e specs referenciadas viajam junto**, extraídas do interno e sanitizadas.
+- **Terminologia canônica.** Termos superados são substituídos na sanitização.
+- **Histórico no Git.** Na branch de UX, o que mudou está nos commits e na descrição do MR; não existe changelog paralelo.
+- **Push condicional, no modelo escolhido.** Sem repo do dev, organiza localmente. Com repo, Novo ou Tradicional conforme a análise; depois que a branch de UX existe, toda entrega vai por ela.
+- **Falta de acesso é impedimento, não canal.**
+- **Não desenha tela** e **não inventa boundary.** O que faltar vira Pergunta em aberto com dono.
+- **Nunca executa o push sem aceite explícito do PX.** Quem aprova o MR é a engenharia.
+- **`handoff-ux/` sempre na raiz e sempre com o mesmo nome.**
 
 ## Relação com o fluxo
 
 ```
-                            ┌─→ dev (fonte da UI no alias do dev; visual só em legado sem shadcn)   [Novo: ux/entrega-<label> → MR no tronco ux/ui → tag | Tradicional: branch órfã ux/<label>]
-px-request → px-story → px-handoff ─┤
+                            ┌─→ dev (especificação independente de stack + preview)   [Novo: ux/entrega-<label> → MR na branch de UX ux/ui → tag | Tradicional: branch órfã ux/<label>]
+px-request → px-story → px-handoff ─┤                     ↑ lacunas.md volta para a UX
                             └─→ px-sync → repo CENTRAL do PX     [espelho completo, main fast-forward]
                             ^ você está aqui
-                            (fecha a cadeia: referência visual + UI Kit + histórias + RNs + specs, por fluxo, self-contained)
 ```
-
