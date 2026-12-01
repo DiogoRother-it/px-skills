@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.31.3 — 2026-12-01
+
+- **`ark-produto`: o PDF da proposta abre no ARK.** As páginas HTML do portal ganharam `allow-modals`, e o "Baixar PDF" passa a abrir o diálogo de impressão. A skill deixa de tratar isso como limite e manda conferir no portal, logado, depois de subir.
+
 ## 1.31.2 — 2026-12-01
 
 **O dev não decide regra de negócio sozinho.** Até aqui, o `lacunas.md` mandava o dev decidir, anotar e seguir. No teste da Vitrine, das 30 lacunas apontadas pelo dev, 14 eram de regra, dado, comportamento ou texto, e uma delas virou uma tela que a regra proibia.

@@ -190,8 +190,8 @@ Leia as duas páginas do Hyper Agents com `get_page` (o formato padrão devolve 
 **Montar proposta**
 - Calculadora e proposta para o cliente. O motor de preço é **1:1 com o protótipo do produto**: ache no código dele (arquivos de dados e de calculadora) e transcreva os números e as regras, citando a fonte num comentário no topo.
 - **Não invente preço, faixa, desconto nem regra.** Sem calculadora no protótipo, não crie a página; avise a pessoa.
-- Comportamento igual ao do Hyper Agents: **"Gerar proposta"** troca a tela inteira pela proposta (sem modal); no topo, **"Editar valores"** (volta) e **"Baixar PDF"** (`window.print()` com CSS de impressão A4). O "Baixar PDF" tem de funcionar dentro do ARK: o time do ARK está liberando a impressão nas páginas HTML (dezembro de 2026). Mantenha a detecção do Hyper Agents (mede o tempo da chamada a `print()` e só mostra o aviso se ela voltar na hora). Depois de subir, teste no portal: se o diálogo de impressão abrir, o PDF está liberado; se aparecer o aviso, a liberação ainda não chegou ao tenant e a página continua utilizável.
-- Teste localmente: abra no navegador, gere a proposta, volte, confira os números contra o protótipo. Para simular o ARK, ponha a página num `<iframe srcdoc sandbox="allow-scripts allow-forms">`.
+- Comportamento igual ao do Hyper Agents: **"Gerar proposta"** troca a tela inteira pela proposta (sem modal); no topo, **"Editar valores"** (volta) e **"Baixar PDF"** (`window.print()` com CSS de impressão A4). O "Baixar PDF" funciona dentro do ARK: desde dezembro de 2026 as páginas HTML têm `allow-modals`, e `window.print()` abre o diálogo de impressão. Mantenha a detecção do Hyper Agents como proteção (mede o tempo da chamada a `print()` e só mostra um aviso se ela voltar na hora). Depois de subir, peça à pessoa, logada no portal, para gerar uma proposta, clicar em Baixar PDF e conferir se aparece "Salvar como PDF".
+- Teste localmente: abra no navegador, gere a proposta, volte, confira os números contra o protótipo. Para simular o ARK, ponha a página num `<iframe srcdoc sandbox="allow-scripts allow-forms allow-modals">`.
 - Esta página é restrita: preço não vai em página pública.
 
 ## 6. Subir, revisar e publicar
@@ -207,7 +207,7 @@ Leia as duas páginas do Hyper Agents com `get_page` (o formato padrão devolve 
 6. Depois de publicar, passe os links das páginas no portal e diga o que ficou de fora.
 
 **Limites do ARK:**
-- Página HTML roda num iframe `srcdoc` com `sandbox="allow-scripts allow-forms"`: sem `allow-modals` até a liberação da impressão chegar (enquanto faltar, `print`, `alert` e `confirm` são ignorados e o PDF não abre; teste no portal), sem `allow-downloads`, sem `allow-popups`. Links para fora vão em página markdown.
+- Página HTML roda num iframe `srcdoc` com `sandbox="allow-scripts allow-forms allow-modals"`: agora com `allow-modals` (`print`, `alert` e `confirm` funcionam), mas sem `allow-same-origin`, sem `allow-downloads`, sem `allow-popups`. Links para fora vão em página markdown.
 - A CSP bloqueia fetch externo e iframes de fora: o HTML tem de ser autocontido (CSS, JS, dados e imagens embutidos; nada de CDN, API ou fonte externa).
 - A página HTML não sabe quem está vendo. Não faça login nem "modo editor" dentro dela; use o acesso por perfil do ARK.
 - A busca e a IA do ARK não leem o texto de páginas HTML.
