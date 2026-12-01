@@ -27,8 +27,10 @@ Tudo é opcional, menos `detalhe.nome`. Campos ausentes viram seções vazias; r
 | `detalhe.cases[]` | Cases | `cliente`, `segmento`, `problema`, `resultado`, `metricas[]` (`label`, `valor`) |
 | `detalhe.funcionalidades`, `requisitosFuncionais`, `requisitosNaoFuncionais` | Funcionalidades e escopo | listas |
 | `detalhe.integracoes[]` | Integrações | `nome`, `categoria`, `descricao`, `direcao` (`entrada`, `saida`, `bidirecional`), `status` (`ativa` ou outro) |
-| `dados.modeloCobranca`, `dados.modalidadeContratacao` | Planos e preços | |
-| `dados.planos[]` | Planos e preços | `nome`, `preco`, `complemento`, `publicoAlvo`, `destaque`, `funcionalidades[]`, `limitacoes[]`. Sem planos, a página não é gerada. |
+| `dados.modeloCobranca`, `dados.modalidadeContratacao` | Planos e matriz de ofertas | |
+| `dados.planos[]` | Planos e matriz de ofertas | `nome`, `preco`, `complemento`, `publicoAlvo`, `destaque`, `funcionalidades[]`, `limitacoes[]`. Sem planos, a página não é gerada. |
+| `dados.compare[]` | Planos e matriz de ofertas, seção "Compare recursos" | Opcional. Cada item: `nome` (categoria) e `rows[]` com `nome` (recurso) e `valores[]`, um por plano, na ordem de `dados.planos`. `true` vira "Sim", `false` vira "Não", texto fica como está. Sem `compare`, a seção não é gerada. |
+| `dados.nota` | Planos e matriz de ofertas, fim da página | Opcional. Regra de negócio da matriz (ex.: troca de faixa, itens cobrados à parte). |
 
 ## Exemplo (fictício)
 
