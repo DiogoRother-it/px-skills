@@ -13,6 +13,8 @@ Um produto chegou de outra área, com o visual dele. Esta skill o adequa ao desi
 
 Ela trabalha em par com a **`styleguide-de-produto`**: esta skill cuida da base (tokens, componentes, estados) e chama a outra na etapa 2 para a camada de marca (logo do produto, marca de cada módulo, cores, tipografia de marca, ícones de marca, banners e animações, em qualquer estilo).
 
+**Onde se trabalha:** no **protótipo** do produto (o sandbox da UX), nunca no código de produção. O time de engenharia leva a migração para o produto a partir do handoff, que sai pela `px-handoff` no formato independente de stack: tokens como delta sobre o `@cit`, specs, medidas e referências geradas do protótipo migrado. A UX define o visual; como aplicar no produto é com a engenharia.
+
 Siga o **Protocolo de Interação UX** e as **Skill Prompting Conventions** do `docs/px-protocol.md` (uma pergunta de cada vez, `AskUserQuestion` para escolhas, eco antes de avançar). Contexto via slash: `$ARGUMENTS` (produto, repositório, URL). Se vazio, pergunte qual produto e como acessar o código.
 
 ## Fontes oficiais
@@ -21,11 +23,12 @@ Siga o **Protocolo de Interação UX** e as **Skill Prompting Conventions** do `
 - **Identidade do produto:** o styleguide da `styleguide-de-produto` (`planning/<produto>/marcas/`: `produtos.json`, `tokens.css`, SVGs e a página).
 - **Protocolo:** `docs/px-protocol.md`, com as regras inegociáveis.
 - **Em conflito:** o CSS real do DS vale para valor visual; os documentos valem para regra e comportamento.
+- **`Engineering-directives_v4.md`** orienta como o protótipo é construído. Não vira exigência para o time de engenharia do produto: stack, bibliotecas, testes e processo de entrega são decisão deles.
 
 ## Regras (valem em todas as etapas)
 
 1. **Nada de comportamento muda.** Regra de negócio, dados, APIs, integrações, rotas, fluxos, textos, campos, ações, estados, hierarquia e posição dos elementos ficam como estão.
-2. **Reuse o DS.** Use o componente oficial do `@cit` (via `npx shadcn add`), sem solução paralela, sem recriar o que existe e sem dependência nova fora do DS.
+2. **Reuse o DS no protótipo.** No sandbox, use o componente oficial do `@cit` (via `npx shadcn add`), sem solução paralela, sem recriar o que existe e sem dependência nova fora do DS. Isso vale para o protótipo; no produto, a engenharia escolhe como reproduzir o componente (o handoff leva as medidas para quem não usa o `@cit` em React).
 3. **Mapeie pela função, não pela aparência.** Nenhuma troca global de cor, classe ou estilo sem saber onde e para que cada uma é usada. Vermelho de erro vira o token de erro, e não "o vermelho mais parecido".
 4. **Acessibilidade e responsividade não pioram.** O contraste novo passa (4.5:1 em texto e 3:1 em elemento gráfico); foco, teclado e o comportamento no celular continuam funcionando.
 5. **Conflito entre "preservar" e uma regra inegociável do DS** (tabela com rolagem horizontal, overlay empilhado, mais de um botão primário, caixa alta, ícone fora do Lucide, espaçamento fora da grade de 8): não corrija por conta própria. Liste como decisão do UX, com o risco e uma proposta. Veja [`references/conflitos-com-o-ds.md`](references/conflitos-com-o-ds.md).
@@ -38,13 +41,13 @@ Esta skill não roda git: a branch `ux/migracao-ds-<produto>` e os commits ficam
 
 Siga [`references/diagnostico.md`](references/diagnostico.md). Em resumo:
 
-1. **O produto hoje:** stack, estrutura, onde estão tokens, estilos globais e componentes compartilhados, como os estilos são aplicados.
+1. **O produto hoje:** onde estão tokens, estilos globais e componentes compartilhados, e como os estilos são aplicados. A stack entra só como contexto para a recomendação de profundidade; não é algo que a migração muda.
 2. **Baseline:** capturas de todas as telas e estados (default, hover, foco, vazio, erro, loading, desabilitado), no desktop e no celular, com [`scripts/baseline.mjs`](scripts/baseline.mjs) (como usar em [`references/baseline.md`](references/baseline.md)). É a régua de "não regrediu". Sem baseline, a etapa 4 não começa.
 3. **Mapa de lacunas:** cada token, cor e componente atual com o destino no `@cit` (troca direta, adaptação, sem equivalente ⚠️, ou conflito com regra inegociável).
 4. **Identidade:** o que o produto já tem de marca (logo, cores, fonte, ícones, banners) e se existe styleguide. Isso alimenta a etapa 2.
 5. **Profundidade** (`AskUserQuestion`, a decisão é do UX):
-   - **Só tokens** (Recomendado quando a stack não é React/shadcn e reescrever não está no escopo): troca cores, fonte, raio, espaçamento e sombra por variáveis do DS; os componentes continuam os do produto.
-   - **Tokens + componentes** (Recomendado quando a stack é React): troca também os componentes pelos do `@cit`.
+   - **Só tokens** (Recomendado quando a engenharia do produto não vai trocar componentes agora): troca cores, fonte, raio, espaçamento e sombra por variáveis do DS; os componentes continuam os do produto.
+   - **Tokens + componentes**: troca também os componentes pelos do `@cit` no protótipo. O handoff descreve cada um pelas medidas, então serve a qualquer stack; confirme com a engenharia que a troca cabe no planejamento dela.
    - **Reescrita no sandbox `@cit`**: quando o produto não comporta o DS. Sai do escopo desta skill e vira `px-audit` → `px-epic`.
 6. **Riscos de regressão** e a estratégia recomendada.
 
@@ -84,7 +87,7 @@ Para cada passo: o que muda, arquivos, componentes, dependências, riscos e como
 
 ## Entrega
 
-Relatório final em `planning/<produto>/migracao-ds/relatorio.md` (modelo em [`references/relatorio.md`](references/relatorio.md#relatório-final)): arquivos alterados, tokens e componentes trocados ou adaptados, telas impactadas, antes e depois, testes, problemas resolvidos, decisões (com quem aprovou), pendências, o que precisa de validação manual e o link do styleguide. Depois, o fechamento segue pela `px-handoff`.
+Relatório final em `planning/<produto>/migracao-ds/relatorio.md`, para a UX (o dev recebe o pacote da `px-handoff`, não este relatório) (modelo em [`references/relatorio.md`](references/relatorio.md#relatório-final)): arquivos alterados, tokens e componentes trocados ou adaptados, telas impactadas, antes e depois, testes, problemas resolvidos, decisões (com quem aprovou), pendências, o que precisa de validação manual e o link do styleguide. Depois, o fechamento segue pela `px-handoff`.
 
 ## Pronto quando
 

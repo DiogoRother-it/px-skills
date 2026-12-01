@@ -48,7 +48,7 @@ Serve pra três coisas concretas:
 |---|---|---|---|---|
 | `<jornada>.md` | `<público>` | `<tela 1>` → `<tela 2>` | `<slug>` | `<passo N: tela não entregue nesta leva, se houver>` |
 
-O flow é escrito em **ações de interface, nunca rota** — cada passo já traz o ponto de verificação observável. É o mesmo artefato que o **Playwright automatiza**: o BDD das histórias cobre um comportamento por tela, o flow cobre a travessia entre elas, que é onde o defeito de fluxo aparece.
+O flow é escrito em **ações de interface, nunca rota** — cada passo já traz o ponto de verificação observável. O BDD das histórias cobre um comportamento por tela, o flow cobre a travessia entre elas, que é onde o defeito de fluxo aparece.
 
 > Jornada que atravessa tela **não entregue nesta leva**: o passo permanece no flow, **marcado**. Cortar o passo faz a jornada mentir; deixar sem marca faz procurar tela que não existe.
 
