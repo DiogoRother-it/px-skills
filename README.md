@@ -9,6 +9,7 @@ traz só a stack de componentes; as skills não vêm com ela).
 - **13 skills de entrevista** (`px-*`) em `.claude/skills/`: `px-setup`, `px-start`, `px-audit`, `px-intake`, `px-kickoff`, `px-epic`, `px-proto`, `px-request`, `px-story`, `px-tour`, `px-handoff`, `px-preview`, `px-sync`
 - **2 skills de execução** (`ux-*`): `ux-flows` (registra uma jornada real como flow executável) e `ux-persona` (percorre o flow simulando uma persona — sente e depois diagnostica pela rubrica de usabilidade). Diferente das `px-*`, não são entrevista: rodam sobre o produto ao vivo (repo local ou URL), dentro do `px-audit` ou depois do handoff, junto do Playwright do dev.
 - **2 skills de migração e identidade:** `px-migrar-ds` (leva um produto de outra área para o `@cit` sem redesenhar, com baseline visual e passos validados) e `styleguide-de-produto` (logo, marcas dos módulos, cores, tipografia e ícones de marca, banners e animações, em qualquer estilo; também roda sozinha). Os scripts precisam de `python3`; a baseline usa o `playwright` do projeto.
+- **1 skill de documentação:** `ark-produto` (leva o conteúdo comercial de um produto para o ARK no formato do Hyper Agents: páginas markdown, demo e calculadora em HTML, check-in, preço restrito e os banners do ecossistema CITSmart AI). Precisa do MCP do ARK conectado e de `python3`.
 - **Docs de design system** em `docs/design-system/` (foundations, components, patterns, engineering), **do design system `@cit`**, com um `ORIGEM.md` dizendo de onde vieram
 - **Protocolo** em `docs/px-protocol.md` (Protocolo de Interação UX + Skill Prompting Conventions)
 - Um ponteiro pro protocolo no `CLAUDE.md` do repo (cria se não existir)
@@ -68,6 +69,7 @@ npx @centralit/px-skills
 Depois, abra o Claude Code nesse repo — as skills aparecem no menu `/`:
 `/px-setup · /px-start · /px-audit · /px-intake · /px-kickoff · /px-epic · /px-proto · /px-request · /px-story · /px-tour · /px-handoff · /px-preview · /px-sync`
 `/px-migrar-ds · /styleguide-de-produto`
+`/ark-produto`
 `/ux-flows · /ux-persona`
 
 ## Pré-requisito

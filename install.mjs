@@ -215,6 +215,7 @@ log(`\n${c.g}Pronto.${c.x} Abra o Claude Code neste repo e as skills aparecem no
 log(`${c.d}  /px-setup · /px-start · /px-audit · /px-intake · /px-kickoff · /px-epic · /px-proto${c.x}`)
 log(`${c.d}  /px-request · /px-change · /px-story · /px-tour · /px-handoff · /px-preview · /px-sync${c.x}`)
 log(`${c.d}  /px-migrar-ds · /styleguide-de-produto${c.x} ${c.y}(produto de outra área: DS @cit + identidade)${c.x}`)
+log(`${c.d}  /ark-produto${c.x} ${c.y}(conteúdo comercial do produto no ARK)${c.x}`)
 log(`${c.d}  /ux-flows · /ux-persona${c.x} ${c.y}(execução — rodam sobre o produto ao vivo)${c.x}`)
 log(`\n${c.y}Pré-requisito de UI:${c.x} a biblioteca de componentes (src/components/ui + tokens) precisa`)
 log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pacote de skills.${c.x}`)
@@ -222,6 +223,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.30.0": [
+    "Nova: ark-produto leva o produto para o ARK no formato do Hyper Agents",
+    "  (paginas markdown, demo e calculadora em HTML, check-in, preco restrito)",
+    "  e traz os banners prontos dos 7 produtos do ecossistema CITSmart AI.",
+  ],
   "1.29.0": [
     "px-handoff sem stack: spec por tela e componente, tokens como delta do",
     "  @cit, medidas e imagens geradas do preview; codigo so como consulta.",

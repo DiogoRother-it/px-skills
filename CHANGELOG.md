@@ -3,6 +3,15 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.30.0 — 2026-12-01
+
+**O ARK substitui a vitrine, e cada PM e PX precisa levar o próprio produto para lá.** O formato foi fechado no Hyper Agents (espaço `hyperagents`, página "Conheça o produto"); esta versão empacota o caminho para os outros produtos.
+
+- **Nova skill `ark-produto`.** Pré-requisito do MCP do ARK, as perguntas antes de criar (produto, espaço, cases com cliente nomeado, banner, calculadora, check-in), a estrutura das 8 páginas com ordem e acesso, a regra da IA de cada produto (o Hyper Agents reduzido ao contexto do produto), demo e calculadora em HTML, revisão do que fica público antes de publicar e os limites do ARK.
+- **Gerador de páginas** em `scripts/gerar-paginas-md.py`: lê os dados do produto de um JSON (o `produtos.json` do protótipo ou um montado com a pessoa, formato em `references/formato-dos-dados.md`) e avisa travessão vindo dos dados.
+- **Banners prontos** em `assets/banners/` para Hyper Agents, ITSM, Agility, Aura, Autonomous, GRCS e Hive. Produto fora da lista não ganha banner inventado: segue sem ou passa pela `styleguide-de-produto`.
+- Sem dados do tenant no pacote: endereço do ARK e ids de perfil são descobertos pelo MCP na hora.
+
 ## 1.29.0 — 2026-12-01
 
 **O handoff mandava código e, com ele, decisões que são da engenharia.** Quando o dev usava React com shadcn, o pacote levava o fonte do protótipo para copiar, e junto iam roteador, bibliotecas, estrutura e critérios de entrega. No CIT Contracts isso virou ruído, e a engenharia pediu um handoff que funcione em qualquer stack (reunião de 2026-11-25 e o parecer "Fronteiras do Design System").
