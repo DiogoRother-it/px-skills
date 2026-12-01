@@ -50,9 +50,22 @@ de produção nem exigência técnica.
 
 ## Achou lacuna ou contradição?
 
-É defeito nosso. Não parem: tomem a decisão que fizer mais sentido, anotem em `lacunas.md` (tela,
-o que faltou, o que vocês fizeram) e avisem a UX responsável. A resposta vem como correção da spec
-na próxima entrega, e a linha fecha quando a correção estiver na branch de UX.
+É defeito nosso. Antes de seguir, vejam de que tipo é:
+
+| Tipo | Exemplos | O que fazer |
+|---|---|---|
+| **Regra de negócio ou dado** | o que conta num KPI, de onde vem um sinal, opções fixas ou derivadas, formato do erro | **Trava.** Chamem o PX |
+| **Comportamento ou texto** | para onde leva, o que abre, o que aparece em cada estado, o que está escrito | **Trava.** Chamem o PX |
+| **Visual coberto pelo @cit ou pela referência** | atraso do tooltip, toast, sombra, layout no mobile | **Segue.** Usem o @cit e a imagem, e anotem |
+| **Montagem ou defeito do pacote** | token que quebra o tema, nome de ícone, mock curto | **Segue.** Resolvam na stack de vocês e anotem |
+
+**Trava:** segurem aquele ponto, sigam com o que não depende dele e chamem o PX responsável (issue
+ou canal do produto), com a tela e o que faltou ou contradisse. O PX é o dono do produto: responde,
+registra em `lacunas.md` e corrige na origem. **Regra de negócio nunca é decidida pelo dev.**
+
+**Segue:** anotem em `lacunas.md` o que faltou e o que vocês fizeram, para corrigirmos a origem.
+
+Na dúvida entre os dois, trava. A linha fecha quando a correção estiver na branch de UX.
 
 ## Ver o que mudou
 
