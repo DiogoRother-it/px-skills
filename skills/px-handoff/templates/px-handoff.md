@@ -8,6 +8,10 @@
 |---|---|---|---|
 | `<fluxo-a>` | `<título>` | `telas/<tela>.md` | Sim |
 | `<fluxo-b>` | `<título>` | `telas/<tela>.md` | Sim |
+| `<fluxo-c>` | existente, sem mudança de comportamento | `telas/<tela>.md` | Sim |
+
+**Telas que já existem no produto e só recebem o DS ou ajuste visual** (sem história nova: o comportamento é o que o produto já faz, e as histórias de negócio continuam as dele):
+- `<tela>`: <o que muda no visual>
 
 **Fica pra próxima leva (e por quê):**
 -

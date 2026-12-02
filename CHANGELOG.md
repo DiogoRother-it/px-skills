@@ -3,6 +3,13 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.31.4 — 2026-12-02
+
+**Tela que já existe não ganha história nova só por receber o DS.** Na primeira aplicação em telas existentes, a `px-handoff` pediu BDD para telas que só recebiam o DS ou um ajuste visual e criou uma segunda história de negócio para o que o produto já fazia (relato da Mariana, 2026-12-01).
+
+- **`px-handoff`, pergunta 5: "Esta tela já existe no produto?"**, tela por tela, antes de varrer as histórias. Nova: história com BDD completo. Existente com mudança de comportamento ou regra: a história existente é atualizada (`vN`), nunca duplicada. Existente só com DS ou ajuste visual: sem história nova; a tela entra com spec, referências e medidas, marcada no `mapa-de-telas.md` e declarada no `handoff.md`.
+- **Modelos:** o `handoff.md` lista as telas existentes que só recebem o DS, e o campo História da `tela.md` aceita "existente, sem mudança de comportamento".
+
 ## 1.31.3 — 2026-12-01
 
 - **`ark-produto`: o PDF da proposta abre no ARK.** As páginas HTML do portal ganharam `allow-modals`, e o "Baixar PDF" passa a abrir o diálogo de impressão. A skill deixa de tratar isso como limite e manda conferir no portal, logado, depois de subir.
