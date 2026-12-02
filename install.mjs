@@ -223,6 +223,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.31.4": [
+    "px-handoff pergunta se a tela ja existe: so DS ou ajuste visual entra sem",
+    "  historia nova; mudanca de comportamento atualiza a historia existente.",
+  ],
   "1.31.2": [
     "px-handoff: lacuna tem tipo. Regra, dado, comportamento e texto travam e",
     "  o dev chama o PX, que decide; visual do @cit e montagem seguem e anotam.",

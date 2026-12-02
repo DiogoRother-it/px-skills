@@ -1,6 +1,6 @@
 # Tela · <nome da tela>
 
-**ID:** `<PROD>-<FLUXO>-<TELA>` · **História:** `../<fluxo>/stories/<historia>.md` · **Versão:** vN · <label>
+**ID:** `<PROD>-<FLUXO>-<TELA>` · **História:** `../<fluxo>/stories/<historia>.md` (ou `existente, sem mudança de comportamento`) · **Versão:** vN · <label>
 **Onde fica:** <de onde o usuário chega e para onde vai; descreva o destino, nunca a URL ou o arquivo>
 **Identifica o item pelo campo:** `<campo do dado, ex.: matrizId>`
 **Dados:** `dados/<arquivo>.json` (formato real da API). <O que vem pronto do back e o que a tela calcula.>

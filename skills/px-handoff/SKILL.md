@@ -106,7 +106,7 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 
 ## Pré-requisito (checar antes de montar)
 
-- **Histórias ready:** já passaram pelo `px-story` (BDD *ready*). Se alguma ainda está em `px-request`, avise que o handoff nasce incompleto e ofereça fechar a `px-story` faltante antes.
+- **Histórias ready, só onde o comportamento é novo ou mudou:** já passaram pelo `px-story` (BDD *ready*). Se alguma ainda está em `px-request`, avise que o handoff nasce incompleto e ofereça fechar a `px-story` faltante antes. Tela que já existe no produto e só recebe o DS ou um ajuste visual **não pede história** (pergunta 5).
 - **Preview da versão aprovada:** o sandbox builda (`npm run build` verde) e gera o single-file (`npm run build:standalone`). É dele que saem as referências e as medidas. Se o protótipo não tem um jeito de mostrar cada estado (carregando, erro, vazio, sem permissão), crie o simulador na **demo** (`src/proto/`, ex.: `?sim=lento|vazio|500`) antes de gerar: estado sem referência é estado que o dev vai inventar.
 - **`playwright` no sandbox** (para `scripts/referencias.mjs`). `pngjs` e `pixelmatch` só se for usar o `conferir`.
 - **História desatualizada em relação ao preview:** o preview aprovado vence. Reescreva a história como `vN · <label>` (cada linha afirma só o que o preview faz hoje), registre no "Histórico de versões" o que mudou e por quê, e ponha a divergência na descrição do MR. Se a mudança alterou uma regra de negócio, a decisão é do PX, como dono do produto: decida antes de reescrever e registre a decisão na descrição do MR. Enquanto não houver decisão, é Pergunta em aberto, nunca reescrita silenciosa.
@@ -125,6 +125,11 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 >    **Não** → seguir só com o destino dev; não oferecer `px-sync` no fechamento.
 > 3. **Modelo de entrega: Tradicional ou Novo.** Não pergunte no escuro: analise o repo do dev primeiro (ver "Modelo de entrega" abaixo), apresente a evidência e a recomendação, e só então peça a escolha com `AskUserQuestion`, a recomendada primeiro.
 > 4. **Código para consulta:** "A engenharia deste produto combinou receber o código do protótipo como consulta opcional?" Padrão recomendado: **Não**. Só **Sim** quando a engenharia pediu, e o combinado vai escrito no `planning/<iniciativa>/handoff/fechamento.md` (quem pediu, data). A resposta não muda nada dentro do pacote.
+> 5. **Para cada tela da entrega: "Esta tela já existe no produto?"** Pergunte antes de varrer as histórias, tela por tela (ou por grupo, quando o PX disser que todas estão no mesmo caso):
+>    **Não, é nova** → precisa de história *ready* com BDD completo, como sempre.
+>    **Sim, e muda comportamento ou regra** → a história de negócio **existente** é atualizada (`vN · <label>`), nunca duplicada. Se o produto não tem história escrita dessa tela, a `px-story` escreve **só o que muda**.
+>    **Sim, só aplicação do DS ou ajuste visual** → **sem história nova.** O comportamento é o que o produto já faz, e as histórias de negócio continuam as dele. A tela entra com spec, referências e medidas; no `mapa-de-telas.md` a coluna História diz `existente, sem mudança de comportamento`, e o `handoff.md` declara isso com a lista das telas. Se no caminho aparecer uma mudança de comportamento (um estado que o produto não tinha, um texto que muda o que o usuário entende), a tela passa para a resposta de cima.
+>    **Por que importa:** na primeira aplicação em telas existentes (2026-12-01), a skill pediu BDD para telas que só recebiam o DS e criou uma segunda história de negócio para o que o produto já fazia. Duas histórias para o mesmo comportamento divergem na primeira correção, e o dev não sabe qual vale.
 
 ### Modelo de entrega: Tradicional ou Novo (decidir antes do BLOCO 1)
 
@@ -178,7 +183,7 @@ Apresente ao PX: as branches `ux/*` encontradas (órfãs ou da branch de UX), o 
 - Varrer as histórias *ready* ainda não entregues. Apresentar a lista ao PX e confirmar quais entram. Excluir histórias **obsoletas/tombstoned** (telas mortas).
 - Marque o que **fica pra depois** (e por quê) — vira a próxima leva.
 - **Para CADA fluxo que entra, o pacote leva:**
-  - a **história** (`stories/<historia>.md`);
+  - a **história** (`stories/<historia>.md`), nova ou atualizada. Tela existente só com DS ou ajuste visual não leva história (pergunta 5): leva spec, referências e medidas, e a declaração no `handoff.md`;
   - as **regras de negócio** — extraídas da seção "Regras de negócio" dos requests de origem, **sanitizadas** (ver BLOCO 7), e consolidadas num **único `regras-negocio.md` na raiz do pacote**. Sem isso o dev fica com os CA mas sem a fonte das regras;
     - ⛔ **Uma RN tem um enunciado só, num lugar só.** Se o pacote tiver um `regras-negocio.md` por fluxo com o texto da regra repetido, a mesma regra passa a existir em N versões que divergem na primeira correção — e a mesma numeração local (`RN-02` em cinco fluxos) aponta para cinco regras diferentes. Foi o que aconteceu na Vitrine: "dark mode" com **5 IDs distintos** e o lifecycle de status escrito por extenso em 3 histórias.
     - **Proximidade por fluxo é opcional e só como índice:** se o fluxo tiver um `regras-negocio.md`, ele lista **apenas os IDs** que aquele fluxo usa, com uma linha de resumo e ponteiro para o arquivo da raiz. Nunca o enunciado completo;
@@ -274,7 +279,7 @@ Apresente ao PX: as branches `ux/*` encontradas (órfãs ou da branch de UX), o 
 - [ ] Nenhum código no pacote: sem `.tsx`, `.ts`, `.jsx`, `import`, nome de arquivo do sandbox, rota de URL ou nome de biblioteca exigida (a não ser o @cit e o Lucide, que são do DS).
 - [ ] `COMECE-AQUI.md`, `lacunas.md` (com as linhas abertas trazidas da entrega anterior) e `ferramentas/cit-css-puro.mjs` presentes.
 - [ ] `preview/proto.html` fora do pacote; `consulta/` só se a pergunta 4 foi Sim, com o README de "não é entrega".
-- [ ] Histórias com BDD completo (feliz + vazio + erro + permissão).
+- [ ] Histórias com BDD completo (feliz + vazio + erro + permissão) em toda tela nova ou com mudança de comportamento; tela existente só com DS ou ajuste visual sem história nova, marcada no `mapa-de-telas.md` e declarada no `handoff.md`.
 - [ ] **`personas/`** com cada persona usada e o índice `personas.md`, **ou** a declaração de que nenhuma rodou, com motivo, no `handoff.md` (sem pasta vazia).
 - [ ] **`flows/`** com cada jornada desta leva, ponteiros sanitizados e passo de tela não entregue marcado, **ou** a declaração no `handoff.md`, sem pasta.
 - [ ] **`tours/`** com `tours.md`, **ou** a declaração no `handoff.md`, sem pasta.
@@ -523,6 +528,7 @@ num terminal e precisa devolver código de saída sem derrubar a sessão de quem
 
 **Histórias**
 - [ ] BDD completo (feliz + vazio + erro + permissão) em cada história
+- [ ] Nenhuma história duplicando o comportamento de tela que já existe no produto (pergunta 5)
 - [ ] Rastreabilidade história ↔ tela no `mapa-de-telas.md`
 - [ ] Nenhuma story técnica interna do PX — apenas histórias de negócio
 
