@@ -85,6 +85,29 @@ Pares que já produziram defeito e que quase sempre aparecem juntos na varredura
 | Overlay lateral | `sheet` **e** `responsive-dialog` |
 | Confirmação | `dialog` **e** `alert-dialog` |
 | Grupo de botões alternáveis | `toggle-group` **e** `button-group` |
+| O que a IA fez (raciocínio, fontes, etapas) | `trace` **e** `accordion` |
+
+**Nomes que mudaram no DS.** Se a spec ou o líder pedir um destes, é o da direita. O `@cit` resolve sozinho (`add @cit/drawer` instala o Sheet), mas o inventário já registra o nome do DS:
+
+| Pediram | No DS é |
+|---|---|
+| Drawer | `sheet` (pela direita; a esquerda só para navegação) |
+| Toast | `sonner` |
+| Spinner | `loading` (em botão, o carregando do próprio `Button`) |
+| Native Select | `select` |
+
+**Telas de IA.** Conversa, campo de pergunta e ações de agente usam os 8 blocos do `@cit`, montados com 7 peças. A prancha 05 da vitrine do `@cit` tem os 8 prontos; parta dela, não do AI Elements cru do shadcn.
+
+| Bloco | Peças |
+|---|---|
+| Chat | `message-scroller` + `message` + `bubble` (pessoa `secondary`, IA `ghost`) |
+| Message | `message` com as ações no `MessageFooter`: copiar, resposta boa ou ruim, gerar de novo |
+| Prompt Input | `input-group` + `attachment`: Enter envia, Shift + Enter quebra a linha, Enviar vira Parar enquanto responde |
+| Suggestion | `button` Secundário `sm`, em fila que rola de lado |
+| Reasoning | `trace`: "Pensando" aberto enquanto pensa, "Pensou por N s" fechado ao terminar |
+| Sources | `trace`: "Usou N fontes", links ao abrir |
+| Task | `trace`: título no presente enquanto roda, uma linha por etapa com status |
+| Confirmation | `item` `outline`: Recusar (Secundário) antes e a aprovação nomeada pela ação (Primário) à direita, nunca "Aprovar" |
 
 ### 1b — O inventário lê o COMPONENTE, não a doc
 

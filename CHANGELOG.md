@@ -3,6 +3,13 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.31.5 — 2026-12-15
+
+**Telas de IA e nomes que mudaram no DS.** O `@cit` ganhou as peças de IA (base AI Elements do shadcn, ajustada ao DS) e trocou quatro nomes do shadcn pelos do DS.
+
+- **`px-proto`, inventário:** tabela "Nomes que mudaram no DS" (Drawer é `sheet`, Toast é `sonner`, Spinner é `loading`, Native Select é `select`) e tabela "Telas de IA" com os 8 blocos (Chat, Message, Prompt Input, Suggestion, Reasoning, Sources, Task e Confirmation) e as peças de cada um. Parte da prancha 05 da vitrine do `@cit`.
+- **Par novo na varredura:** "o que a IA fez" devolve `trace` e `accordion`.
+
 ## 1.31.4 — 2026-12-02
 
 **Tela que já existe não ganha história nova só por receber o DS.** Na primeira aplicação em telas existentes, a `px-handoff` pediu BDD para telas que só recebiam o DS ou um ajuste visual e criou uma segunda história de negócio para o que o produto já fazia (relato da Mariana, 2026-12-01).
