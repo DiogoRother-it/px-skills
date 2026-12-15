@@ -57,7 +57,7 @@ Existe coleção de itens da mesma entidade / usuário precisa visualizar dados 
 [ Área de busca e filtros ]
   Campo de busca principal
   Filtros rápidos (chips ou toggles)
-  Acesso a filtros avançados (Drawer/Modal)
+  Acesso a filtros avançados (Sheet)
 
 [ Ações em massa ] (quando aplicável)
   Seleção múltipla com checkbox
@@ -75,7 +75,7 @@ Existe coleção de itens da mesma entidade / usuário precisa visualizar dados 
 ```
 
 **Componentes utilizados**
-Page Header, Button, Table / Card List, Search Input, Filter Bar / Filter Drawer, Checkbox, Pagination, Empty State, Skeleton (loading), Dropdown Menu (ações por item), Toast.
+Page Header, Button, Table / Card List, Search Input, Filter Bar / filtros avançados em Sheet, Checkbox, Pagination, Empty State, Skeleton (loading), Dropdown Menu (ações por item), Toast.
 
 **Fluxo de interações**
 1. Usuário acessa a listagem
@@ -149,7 +149,7 @@ Usuário precisa visualizar informações completas de um registro / entidade co
 ```
 
 **Componentes utilizados**
-Page Header, Badge/Status, Button, Tabs, Card, Data display (labels, key-value pairs), Table (dados relacionados), Breadcrumb, Modal/Drawer (ações), Empty State, Loading/Skeleton.
+Page Header, Badge/Status, Button, Tabs, Card, Data display (labels, key-value pairs), Table (dados relacionados), Breadcrumb, Dialog/Sheet (ações), Empty State, Loading/Skeleton.
 
 **Fluxo de interações**
 1. Usuário acessa a partir de uma listagem
@@ -211,7 +211,7 @@ Input Text, Textarea, Select, Checkbox, Radio, Switch, Date Picker, Upload, Butt
 
 **Regras de organização**
 - Agrupar campos relacionados em seções com título claro
-- Campos obrigatórios claramente indicados (asterisco ou label explícito)
+- Campos obrigatórios sempre com asterisco, em todo formulário. Opcionais ficam sem marca (decisão 14 da UX, 2026-11-26)
 - Ordem dos campos deve seguir fluxo natural de preenchimento
 - Campos mais importantes e simples primeiro
 - Não exigir mais dados do que o necessário
@@ -219,14 +219,14 @@ Input Text, Textarea, Select, Checkbox, Radio, Switch, Date Picker, Upload, Butt
 **Validação**
 - Mostrar erros próximos ao campo (nunca apenas no topo)
 - Mensagem de erro específica: "CPF inválido" e não "campo inválido"
-- Validação em tempo real para formatos conhecidos
-- Validação ao submeter para regras de negócio
+- O erro aparece quando a pessoa sai do campo e some assim que o valor fica válido. Em tempo real, só a máscara (decisão 14 da UX)
+- Ao enviar, valida tudo, inclusive as regras de negócio, e mostra o resumo de erros
 - Alert de resumo de erros quando houver múltiplos campos inválidos
 
 **Variações**
 - Formulário em página dedicada (fluxo complexo)
 - Formulário em Modal (criação rápida)
-- Formulário em Drawer (edição contextual)
+- Formulário em Sheet pela direita (edição contextual)
 - Formulário multi-step (→ Wizard/Stepper)
 
 **Boas práticas**
@@ -234,7 +234,6 @@ Input Text, Textarea, Select, Checkbox, Radio, Switch, Date Picker, Upload, Butt
 - Usar defaults inteligentes
 - Fornecer exemplos no helper text quando o formato não é óbvio
 - Manter botão de salvar sempre acessível
-- Indicar campos opcionais em vez de obrigatórios quando a maioria é obrigatória
 
 **O que evitar**
 - Formulários longos sem agrupamento ou seções
@@ -486,7 +485,7 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 [ Barra de busca e filtros ]
   Campo de busca principal (à esquerda)
   Filtros rápidos (chips ou dropdowns inline)
-  Acesso a filtros avançados (Drawer)
+  Acesso a filtros avançados (Sheet)
   Indicação de filtros ativos (chips com remoção individual)
   "Limpar filtros" (quando há filtros ativos)
 
@@ -502,11 +501,11 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 ```
 
 **Componentes utilizados**
-Search Input, Button, Filter Chip, Drawer (filtros avançados), Table com Interações, Pagination, Badge (contador de filtros ativos), Empty State.
+Search Input, Button, Filter Chip, Sheet (filtros avançados), Table com Interações, Pagination, Badge (contador de filtros ativos), Empty State.
 
 **Regras**
-- Filtros rápidos (os mais usados) ficam expostos; filtros avançados vão para Drawer
-- Atualizar resultado em tempo real ou com botão "Aplicar" (definir padrão e manter consistente)
+- Filtros rápidos (os mais usados) ficam na barra acima da tabela e aplicam na hora
+- Filtros avançados ficam no Sheet pela direita e aplicam com o botão "Aplicar" (decisão 14 da UX)
 - Indicar claramente quantos filtros estão ativos
 - Permitir remoção individual de filtros e limpeza total
 - Resultados zero devem mostrar o que foi buscado e oferecer "Limpar filtros"
@@ -525,7 +524,7 @@ Ciclo completo de **Criar, Ler, Editar e Excluir** registros. Define como as qua
 | **Listar (Read)** | Página de Listagem |
 | **Detalhar (Read)** | Página de Detalhe |
 | **Criar (Create)** | Modal (rápido) ou Página dedicada (complexo) |
-| **Editar (Update)** | Drawer (contextual) ou Página dedicada (complexo) |
+| **Editar (Update)** | Sheet pela direita (contextual) ou Página dedicada (complexo) |
 | **Excluir (Delete)** | Dialog de confirmação |
 
 **Fluxo padrão**
@@ -534,7 +533,7 @@ Ciclo completo de **Criar, Ler, Editar e Excluir** registros. Define como as qua
 Listagem
   → Criar novo → Modal / Página de formulário
   → Ver detalhe → Página de Detalhe
-      → Editar → Drawer / Página de formulário
+      → Editar → Sheet / Página de formulário
       → Excluir → Dialog de confirmação
   → Ações em massa → Dialog de confirmação
 ```
@@ -658,13 +657,13 @@ Grande volume de dados com necessidade de segmentação / usuário combina crit�
 ```
 [ Área de ativação dos filtros ]
   Filtros rápidos expostos (os mais usados)
-  Botão "Filtros avançados" → abre Drawer
+  Botão "Filtros avançados" → abre o Sheet pela direita
 
 [ Filtros rápidos ]
   Chips de seleção direta
   Aplicação imediata
 
-[ Filtros avançados (Drawer) ]
+[ Filtros avançados (Sheet) ]
   Conjunto expandido de critérios
   Tipos: Select, Date Picker, Checkbox, Range
   Botões: Aplicar / Limpar
@@ -676,7 +675,7 @@ Grande volume de dados com necessidade de segmentação / usuário combina crit�
 
 **Variações**
 - Filtros simples (rápidos, diretos)
-- Filtros avançados (múltiplos critérios em Drawer)
+- Filtros avançados (múltiplos critérios em Sheet, aplicados com "Aplicar")
 - Filtros persistentes (mantêm estado entre navegações)
 - Filtros temporários (resetam ao sair da página)
 - Filtros por data (intervalos e períodos)

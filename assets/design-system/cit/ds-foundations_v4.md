@@ -26,7 +26,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - **Feedback / Error** → erros e estados destrutivos
 - **Feedback / Warning** → alertas e atenção necessária
 - **Feedback / Info** → informações complementares
-- **Disabled** → papel próprio, não é "a cor original com opacidade reduzida". Testado e aprovado: fundo `gray-100` / texto e ícone `gray-400` (escala Tailwind), sempre igual independente da variante do componente (um botão Primary desabilitado fica com a mesma aparência que um Danger desabilitado)
+- **Disabled** → misto (decisão 4 da UX, 2026-11-26). **Campos** (Input, Select, Textarea e os outros de digitar ou escolher) usam as cores próprias de desabilitado: fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, para dizer "não editável". **Botões e controles** (Button, Checkbox, Radio, Switch) ficam com opacidade de 50%. A paleta recomendada CITSmart (ADR-0015) pede estados sem opacidade; essa regra está em revisão pela UX
 
 ### Regras de uso
 - Usar cores por papel semântico, não por aparência ("quero essa cor porque é bonita" não é critério)
@@ -34,7 +34,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - Garantir contraste mínimo WCAG AA entre texto e fundo
 - Não usar cor como único indicador de estado — sempre combinar com texto ou ícone
 - Limitar número de cores competindo na mesma tela
-- **Disabled nunca é "reduzir a opacidade da cor original"** — trocar para o papel Disabled (`gray-100`/`gray-400`) explicitamente
+- **Disabled:** campo com as cores de desabilitado; botão e controle com 50% de opacidade (ver acima)
 
 ### Hierarquia visual por cor
 - Alta ênfase → cores mais fortes (primary)
@@ -107,15 +107,17 @@ Sistema de colunas, margens e espaçamentos horizontais que define como elemento
 
 ### Breakpoints
 
-**Mobile (390–480px)**
-- 4 colunas | Margin: 16px | Gutter: 16px
-- Layouts simples e lineares, preferir coluna única
+Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** (`sm`), **768** (`md`), **1024** (`lg`) e **1280** (`xl`). **Celular é abaixo de 768.**
 
-**Tablet (481–1024px)**
+**Celular (abaixo de 768px)**
+- 4 colunas | Margin: 16px | Gutter: 16px
+- Layouts simples e lineares, preferir coluna única. A partir de 640px dá para usar duas colunas de cards
+
+**Tablet (768 a 1023px)**
 - 8 colunas | Margin: 24px | Gutter: 24px
 - Distribuição equilibrada, cards em múltiplas colunas
 
-**Desktop Base (1025–1440px)**
+**Desktop (1024px ou mais; a partir de 1280px, largo)**
 - 12 colunas | Margin: 40px | Gutter: 24px
 - Quando houver sidebar: fixa em 256px, subtraída da área de conteúdo
 - Layouts complexos (dashboards, sistemas) costumam usar sidebar — não é obrigatória
@@ -151,9 +153,11 @@ Biblioteca **Lucide** como padrão único para todos os produtos. Três tamanhos
 
 | Tamanho | Uso |
 |---|---|
-| **16px (Small)** | Elementos densos: tabelas, chips, metadados, ações secundárias |
-| **20px (Medium)** | Uso padrão: botões, inputs, menus, listas |
-| **24px (Large)** | Destaque: navegação principal, headers, empty states |
+| **16px** | Dentro de controles: botões, campos, chips, itens de menu e de tabela |
+| **20px** | Ícone solto (fora de controle) e navegação |
+| **24px** | Destaque: estado vazio, cabeçalho de seção, ícone de alerta grande |
+
+Decisão 7 da UX (2026-11-26).
 
 ### Regras de uso
 - Sempre usar Lucide (`lucide-react`) — nunca ícone inline customizado fora da biblioteca, nunca emoji
@@ -173,8 +177,8 @@ Biblioteca **Lucide** como padrão único para todos os produtos. Três tamanhos
 | **0px** | Sem arredondamento — elementos rígidos, tabelas |
 | **4px** | Leve — pequenos elementos |
 | **8px** | Padrão — botões, cards simples, inputs |
-| **12px** | Intermediário — cards destacados, containers |
-| **16px** | Alto — modais, elementos de destaque |
+| **12px** | Intermediário: cards, containers e **modais** (Dialog, Alert Dialog), igual ao card (decisão 8 da UX, 2026-11-26) |
+| **16px** | Alto: elementos de destaque. Modal não usa 16px |
 | **999px / full** | Total — chips, avatars, badges |
 
 ### Regras de uso
@@ -194,8 +198,10 @@ Biblioteca **Lucide** como padrão único para todos os produtos. Três tamanhos
 |---|---|---|---|
 | `--sh-flat` | `shadow-flat` | `0 1px 2px rgba(0,0,0,.05)` | Elementos discretos, sem elevação visível |
 | `--sh-card` | `shadow-card` | `0 2px 6px rgba(0,0,0,.08)` | Cards padrão, leve separação do fundo |
-| `--sh-priority` | `shadow-priority` | `0 4px 12px rgba(0,0,0,.10)` | Cards em destaque, elevação moderada |
-| `--sh-modal` | `shadow-modal` | `0 8px 32px rgba(0,0,0,.14)` | Modais e drawers, máxima elevação |
+| `--sh-priority` | `shadow-priority` | `0 4px 12px rgba(0,0,0,.10)` | Cards em destaque, menus, popovers, listas e elementos flutuantes (Tour, botão flutuante) |
+| `--sh-modal` | `shadow-modal` | `0 8px 32px rgba(0,0,0,.14)` | Dialog, Alert Dialog e Sheet, máxima elevação |
+
+No tema escuro, as sombras ficam mais densas (de 0,3 a 0,6 de opacidade) para continuarem visíveis sobre fundo escuro. Fora do `centralit` (run2biz, apigate), as sombras, os status e o desabilitado valem igual: ficam no `:root` do tema.
 
 ### Regras de uso
 - Sombra comunica hierarquia e elevação — usar de forma consistente
@@ -217,6 +223,12 @@ Animações e transições que indicam mudanças de estado, orientam o usuário 
 | Transições padrão (dropdown, tooltip) | 150–250ms |
 | Componentes maiores (modal, drawer) | 250–400ms |
 | Entradas/saídas de bloco grande | 300–500ms |
+
+### Tokens
+
+Durações: `--duration-fast` (150ms), `--duration-base` (200ms), `--duration-slow` (300ms) e `--duration-slower` (500ms). Curvas: `ease-standard` (mudança de estado), `ease-enter` (entrada) e `ease-exit` (saída). Os `@keyframes` do Progress indeterminado e do Tour ficam no tema (`brands.css`) e invertem o sentido em telas da direita para a esquerda.
+
+Outros números que viraram token no tema: anel de foco (`--focus-ring-width`, 3px), altura de controle (`--control-h-xs` a `--control-h-lg`: 24, 32, 40 e 48), camadas (`--z-base` a `--z-tour`) e fundo de overlay (`--overlay-scrim`: preto a 50% no claro e 65% no escuro).
 
 ### Princípios
 - **Rapidez** — animações não devem atrasar interação
@@ -328,7 +340,7 @@ Cinco tokens de série para gráficos e mapas de categoria (papel de usuário, t
 
 | Token | Classe Tailwind | Valor padrão | Papel |
 |---|---|---|---|
-| `--chart-1` | `text-chart-1` / `bg-chart-1` | `#145d61` (primary do projeto) | Série principal |
+| `--chart-1` | `text-chart-1` / `bg-chart-1` | `#2e7d0d` (primary do projeto) | Série principal |
 | `--chart-2` | `text-chart-2` / `bg-chart-2` | `#16a34a` | Série 2 |
 | `--chart-3` | `text-chart-3` / `bg-chart-3` | `#f59e0b` | Série 3 |
 | `--chart-4` | `text-chart-4` / `bg-chart-4` | `#ef4444` | Série 4 |

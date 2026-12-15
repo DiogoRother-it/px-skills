@@ -14,13 +14,16 @@
 // Não entra no pacote publicado (fica fora de "files" no package.json).
 
 import { execFileSync } from "node:child_process"
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs"
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..")
-const ARQUIVOS = ["ds-foundations_v4.md", "ds-components_v4.md", "ds-patterns.md", "Engineering-directives_v4.md"]
+const ARQUIVOS = ["ds-foundations_v4.md", "ds-components_v4.md", "ds-patterns.md", "Engineering-directives_v4.md", "guias-de-escolha.md", "decisoes-ux.md"]
+// Pasta inteira, espelhada: ficha que sai da fonte sai daqui também.
+const PASTAS = ["fichas"]
+const mdsDe = (d) => (existsSync(d) ? readdirSync(d).filter((x) => x.endsWith(".md")).sort() : [])
 
 export const FONTES = {
   cit: {
@@ -73,6 +76,12 @@ for (const [ds, f] of Object.entries(FONTES)) {
       if (!existsSync(novo)) throw new Error(`${f.rotulo}: falta ${f.caminho}/${a} na fonte`)
       return !existsSync(atual) || readFileSync(novo, "utf8") !== readFileSync(atual, "utf8")
     })
+    for (const p of PASTAS) {
+      const fp = join(dir, f.caminho, p), dp = join(destino, p)
+      if (!existsSync(fp)) throw new Error(`${f.rotulo}: falta ${f.caminho}/${p}/ na fonte`)
+      const a = mdsDe(fp), b = mdsDe(dp)
+      if (a.join() !== b.join() || a.some((x) => readFileSync(join(fp, x), "utf8") !== readFileSync(join(dp, x), "utf8"))) diferentes.push(`${p}/`)
+    }
 
     if (verificar) {
       if (diferentes.length) {
@@ -84,6 +93,12 @@ for (const [ds, f] of Object.entries(FONTES)) {
 
     mkdirSync(destino, { recursive: true })
     for (const a of ARQUIVOS) copyFileSync(join(dir, f.caminho, a), join(destino, a))
+    for (const p of PASTAS) {
+      const dp = join(destino, p)
+      rmSync(dp, { recursive: true, force: true })
+      mkdirSync(dp, { recursive: true })
+      for (const x of mdsDe(join(dir, f.caminho, p))) copyFileSync(join(dir, f.caminho, p, x), join(dp, x))
+    }
     const origem = { ds, rotulo: f.rotulo, repo: f.repo, ref: f.ref, caminho: f.caminho, commit, data, versao }
     writeFileSync(join(destino, "ORIGEM.json"), JSON.stringify(origem, null, 2) + "\n")
     console.log(`✓ ${f.rotulo}: ${commit.slice(0, 7)}${versao ? ` (v${versao})` : ""}, ${diferentes.length ? `mudou ${diferentes.join(", ")}` : "sem mudança"}`)

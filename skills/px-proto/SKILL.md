@@ -113,11 +113,11 @@ Pares que já produziram defeito e que quase sempre aparecem juntos na varredura
 
 Este mapeamento é **público** — mostre ao PX antes de codar.
 
-| Widget da spec | Candidatos (1a) | Escolhido | O que o `.tsx` já entrega | O que os comentários dele já decidiram | O que a doc acrescenta | Instalar? |
+| Widget da spec | Candidatos (1a) | Escolhido | O que o `.tsx` já entrega | O que os comentários dele já decidiram | O que a ficha acrescenta | Instalar? |
 |---|---|---|---|---|---|---|
-| Bloco colapsável de tarefa | `accordion`, `collapsible` | `accordion.tsx` | `AccordionItem/Trigger/Content`, `multiple` só quando o modo registrado no `px-request` for vários abertos (sem registro, pergunte: um por vez ou vários) | "cada item é um card idêntico a uma row da tabela (variante spaced)"; "corpo clicável = a row: px-4, py-4" | sem entrada própria → **o componente é a spec** | não |
+| Bloco colapsável de tarefa | `accordion`, `collapsible` | `accordion.tsx` | `AccordionItem/Trigger/Content`, `multiple` só quando o modo registrado no `px-request` for vários abertos (sem registro, pergunte: um por vez ou vários) | "cada item é um card idêntico a uma row da tabela (variante spaced)"; "corpo clicável = a row: px-4, py-4" | ficha `accordion`: vários blocos do mesmo tipo, nunca um bloco só nem campo obrigatório escondido (Guia 7) | não |
 | Rodapé de paginação | `pagination` | `pagination.tsx` → `TablePagination` | contagem, seletor de itens por página, elipse, anatomia por variant | "no card do spaced a borda sai: o card já é a moldura" | §Pagination: elipse obrigatória, default 10, texto "Mostrando X a Y de Z" | não |
-| Seleção múltipla com busca | `multi-select`, `combobox` | `multi-select.tsx` | `variant`, `countLabel`, `maxVisible`, **`filter`**, `readOnly`, `aria-label` | "o `cmdk` filtra por correspondência difusa: passe `filter` quando a lista for grande" | sem entrada própria → **o componente é a spec** | não |
+| Seleção múltipla com busca | `multi-select`, `combobox` | `multi-select.tsx` | `variant`, `countLabel`, `maxVisible`, **`filter`**, `readOnly`, `aria-label` | "o `cmdk` filtra por correspondência difusa: passe `filter` quando a lista for grande" | ficha `multi-select`: busca só a partir de 8 opções ou quando vem do servidor (Guia 1); com busca ativa, "Selecionar os N encontrados" | não |
 
 **Como preencher as três colunas do meio (é aqui que o passo tem valor):**
 
@@ -127,10 +127,9 @@ Este mapeamento é **público** — mostre ao PX antes de codar.
 - **O que os comentários dele já decidiram** — os componentes desta biblioteca são
   comentados decisão por decisão, e **essas decisões não estão em lugar nenhum além do
   arquivo**. É a régua mais precisa que existe, e ela é invisível para quem lê só a doc.
-- **O que a doc acrescenta** — o "quando usar / não usar", a variação, o proibido. **Se não
-  houver entrada no `ds-components_v4.md`, escreva literalmente "sem entrada própria → o
-  componente é a spec"** e siga. Metade da biblioteca está nessa situação, e tratar ausência
-  de entrada como ausência de régua foi exatamente o buraco por onde os defeitos passaram.
+- **O que a ficha acrescenta**: abra `docs/design-system/fichas/<nome>.md` e traga o "Use quando / Não use quando", o guia do grupo (Guia N, em `guias-de-escolha.md`) e as regras de conteúdo, estados e acessibilidade que valem para esta tela. Componente sem ficha: o `fichas/README.md` diz onde está a regra dele (a seção do `ds-components_v4.md` ou a ficha de outro componente). Escreva qual foi a fonte. **Todo componente do catálogo tem regra**; não achar a ficha é sinal de nome errado, nunca de ausência de régua.
+- **Ponto "A decidir pela UX" na ficha, e a tela depende dele?** É regra de negócio de interface: **pergunte ao PX** (`AskUserQuestion`), que é o dono do produto, registre a resposta no `px-request` da tela e avise que a ficha precisa ser atualizada no @cit. Nunca escolha em silêncio.
+- **"O que muda no código" da ficha** lista o que o componente ainda não segue. Não corrija no projeto: use o componente como está e, se a falha aparece na tela, registre como débito externo no `PX-PROGRESS` (é do @cit).
 
 ⛔ **Trava:** linha com qualquer das três colunas do meio vazia **reprova o inventário**.
 "Não li o arquivo" não é preenchimento válido, e "é óbvio" também não.
@@ -215,7 +214,7 @@ próxima sessão, e é ela que o `px-story` e o `px-handoff` vão citar.
 
 4. Servidor rodando? Se não, `npm run dev` em background.
 5. `src/index.css` tem os tokens do UI KIT? Se não, avise que o `px-kickoff` precisa materializar primeiro. (Os tokens também chegam pelo registry `@cit`.)
-6. `docs/design-system/ds-components_v4.md` existe? O Passo 4 consulta esse catálogo. Se faltar, rode `npx github:DiogoRother-it/px-skills` — o instalador o entrega. Confira que o `docs/design-system/ORIGEM.md` diz `@cit`. **Nunca improvise a anatomia de memória**: catálogo ausente produz componente plausível e anatomia errada. ⚠️ **O catálogo é a fonte de comportamento, não de anatomia** — anatomia sai do `.tsx`, e 17 dos 53 componentes não têm entrada no catálogo (Passo 4). Ter o documento não dispensa abrir o arquivo.
+6. `docs/design-system/fichas/README.md`, `guias-de-escolha.md` e `ds-components_v4.md` existem? O Passo 1 e o Passo 4 consultam esses documentos. Se faltarem, rode `npx github:DiogoRother-it/px-skills`: o instalador os entrega. Confira que o `docs/design-system/ORIGEM.md` diz `@cit`. **Nunca improvise regra nem anatomia de memória**: documento ausente produz componente plausível e uso errado. ⚠️ **A ficha é a fonte da regra de uso, não da anatomia**: anatomia sai do `.tsx` (Passo 4). Ter a ficha não dispensa abrir o arquivo.
 7. Todos os componentes do inventário (Passo 1) estão em `src/components/ui/`? Se não, instale os que faltam **pelo registry** (`@cit/<nome>`), respeitando as regras do Passo 1.
 
 **Registrar o resultado.** Anote no `PX-PROGRESS` a linha de procedência apurada aqui: commit da base, data, distância do `main` e versão das skills. É o dado que o `px-handoff` estampa no pacote — e sem ele nenhuma entrega é rastreável depois.
@@ -224,16 +223,13 @@ próxima sessão, e é ela que o `px-story` e o `px-handoff` vão citar.
 
 ## Passo 4 — Mapear a variação: hierarquia de fontes
 
-**Cada pergunta tem uma fonte, e não é sempre a mesma.** Consultar só o
-`ds-components_v4.md` deixa você cego para metade do catálogo: **17 dos 53 componentes não
-têm entrada própria lá** (23, contando só entrada com o próprio nome), e entre eles estão
-`accordion`, `collapsible`, `multi-select`, `badge`, `dropdown-menu` e `toggle-group` — que
-é exatamente onde a cadeia errou.
+**Cada pergunta tem uma fonte, e não é sempre a mesma.** A regra de uso de cada componente está na ficha dele (`docs/design-system/fichas/`), e quem escolhe entre parecidos é o guia do grupo (`guias-de-escolha.md`). O `ds-components_v4.md` vale só onde não há ficha (o `fichas/README.md` lista quais) e para o mapeamento shadcn/ui. Quando ficha e `ds-components_v4.md` discordam, vale a ficha.
 
 | A pergunta é sobre | A fonte é | Regra |
 |---|---|---|
 | **Anatomia** — partes, props, o que já vem pronto | o `.tsx` em `src/components/ui/` | É a fonte mais completa e a mais atual. Sem entrada na doc, **o componente É a spec** |
-| **Comportamento e regra** — quando usar, qual variação, o proibido | `docs/design-system/ds-components_v4.md` | É onde vivem as árvores "Qual usar?" e o "não usar" |
+| **Comportamento e regra** — quando usar, qual variação, o proibido | `docs/design-system/fichas/<nome>.md` e o guia do grupo em `guias-de-escolha.md`; sem ficha, a seção do `ds-components_v4.md` | A ficha é a regra validada pela UX e vence o `ds-components_v4.md` |
+| **Decisão citada** ("decisão 4") | `docs/design-system/decisoes-ux.md` | Decisão substituída diz qual a substituiu |
 | **Valor de cor** | `src/index.css` | O CSS real prevalece sobre a doc para valor visual |
 | **Exemplo de composição** | `src/showcase/` | **Auditável, nunca verdade** — ver abaixo |
 
@@ -264,7 +260,7 @@ paginação, que existe no `ds-components_v4.md` desde sempre e nunca tinha sido
 1. O `.tsx` expõe prop de forma (`variant`, `size`, `density`, `type`, `mode`, `collapsible`)
    — o default dela **é uma decisão**, e decisão por omissão é decisão não declarada.
 2. A varredura do Passo 1a devolveu mais de um candidato para o mesmo trabalho.
-3. A entrada na doc tem seção "Variações" ou árvore "Qual usar?".
+3. A ficha tem seção "Variantes" ou "Qual usar (Guia N)", ou a entrada na doc tem "Variações" ou árvore "Qual usar?".
 4. O componente aceita composição com outro (rodapé de tabela, campo com máscara, overlay
    que dispara overlay).
 
@@ -296,6 +292,7 @@ pela cadeia porque não havia onde declará-las.
 
 Conta como divergência do DS, e por isso precisa de linha:
 
+- **Regra da ficha descumprida** — usar o componente num caso do "Não use quando" dela, ou contra o guia do grupo (Select com 12 opções, Switch em formulário com Salvar).
 - **Default trocado** — usar 20 por página quando a spec diz 10, `variant="divided"` quando o
   default é `spaced`, densidade compacta onde a spec não pede.
 - **Anatomia alterada** — remover borda, trocar padding, mudar altura de um componente do
@@ -585,10 +582,10 @@ Quando aprovado:
 ## Regras consolidadas
 
 - **Nunca gerar sem px-request aprovado.**
-- **Inventário de componentes antes da primeira linha** (Passo 1) — público, mostrado ao PX, e **lendo o `.tsx`**: props, decisões comentadas e o que a doc acrescenta. Coluna vazia reprova o inventário.
+- **Inventário de componentes antes da primeira linha** (Passo 1) — público, mostrado ao PX, e **lendo o `.tsx` e a ficha**: props, decisões comentadas e o que a ficha acrescenta. Coluna vazia reprova o inventário. Ponto "A decidir pela UX" de que a tela depende vira pergunta ao PX.
 - **Varredura de candidatos antes de escolher** (Passo 1a) — por nome **e** por comportamento. Dois ou mais candidatos → Passo 2 obrigatório. Ambiguidade é decidida pela contagem, nunca auto-declarada.
 - **Ambiguidade de variação → pergunta, nunca escolha silenciosa** (Passo 2), com a escolha e o motivo registrados no inventário.
-- **Hierarquia de fontes** (Passo 4): anatomia no `.tsx` · comportamento no `ds-components_v4.md` · cor no `index.css` · exemplo no `showcase/`, que é **auditável, nunca verdade**. Sem entrada na doc, **o componente é a spec**.
+- **Hierarquia de fontes** (Passo 4): anatomia no `.tsx` · regra de uso na ficha e no guia do grupo (o `ds-components_v4.md` só onde não há ficha) · cor no `index.css` · exemplo no `showcase/`, que é **auditável, nunca verdade**.
 - **Divergência do design system declarada com motivo, ou é defeito** (Passo 4b) — inclusive "nenhuma", escrita por extenso.
 - **Componente shadcn disponível → uso obrigatório**, nunca reimplementação manual.
 - **Ícone em contexto** → sempre perguntar se é decorativo (muted) ou funcional (primary/destructive).
