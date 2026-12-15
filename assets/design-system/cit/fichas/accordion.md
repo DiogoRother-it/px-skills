@@ -37,7 +37,7 @@
 
 ## Variantes
 
-Uma só. Cada bloco é um card: borda, cantos arredondados, fundo `card` e 8px entre os blocos, com a mesma cara da linha da Table `spaced`.
+Uma só. Cada bloco é um card: borda, cantos arredondados, fundo `card` e 8px entre os blocos, com a mesma cara da linha da Table `spaced`. **Os cantos são de 8px de propósito**, como a linha da Table, e não os 12px do Card.
 
 ## Tamanhos
 
@@ -83,7 +83,7 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 - **Teclado:** Tab passa pelos cabeçalhos, um a um. **Enter ou Espaço** abrem e fecham. As setas não andam entre os cabeçalhos: o componente segue a orientação atual do APG, que tirou essa navegação.
 - **Clique em qualquer lugar do cabeçalho** abre e fecha, não só na seta.
 - **O conteúdo do bloco fechado sai da página** (padrão do código). Em perguntas frequentes, ligar a busca do navegador dentro dos blocos fechados (`hiddenUntilFound`), para o Ctrl+F achar a resposta e abrir o bloco.
-- **Animação:** o bloco abre e fecha deslizando; com movimento reduzido, abre de uma vez.
+- **Animação:** o bloco abre e fecha deslizando (a altura do painel, em 200ms, `--duration-base`); com movimento reduzido, abre de uma vez, e a seta também gira sem animação.
 
 ## Responsivo
 
@@ -94,7 +94,7 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 ## Acessibilidade
 
 - O componente liga cada cabeçalho ao seu conteúdo e informa se está aberto ou fechado.
-- **O cabeçalho é um título** (h3 por padrão). O nível tem que seguir a hierarquia da página: abaixo de um h2 da seção, h3; dentro de um Sheet com título h2, h3.
+- **O cabeçalho é um título** (h3 por padrão). O nível tem que seguir a hierarquia da página: abaixo de um h2 da seção, h3; dentro de um Sheet com título h2, h3. Troque com `level` no `AccordionTrigger` (2 a 6).
 - A seta é decorativa e fica escondida do leitor de tela; o estado vem do próprio cabeçalho.
 - Foco sempre visível. Nunca tire o anel de foco.
 
@@ -113,15 +113,9 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: 8px entre os blocos; bloco com borda, fundo `card` e cantos `rounded-md` (8px). Cabeçalho com 16px de padding nos dois eixos, texto de 14px peso 500, 16px entre o texto e a seta; seta de 16px na cor `muted-foreground`, gira 180 graus em 200ms. Conteúdo em texto de 14px, com 16px nas laterais, 8px acima e 16px abaixo. O Collapsible não tem medida própria.
+Do código, hoje: 8px entre os blocos; bloco com borda, fundo `card` e cantos `rounded-md` (8px). Cabeçalho com 16px de padding nos dois eixos, texto de 14px peso 500, 16px entre o texto e a seta; seta de 16px na cor `muted-foreground`, gira 180 graus em 200ms. Conteúdo em texto de 14px, com 16px nas laterais, 8px acima e 16px abaixo; esse espaço mora no `div` interno do `AccordionContent`, que é quem recebe o `className` (o painel só anima a altura). O Collapsible não tem medida própria.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Sem entrada na documentação:** Accordion e Collapsible estão na lista dos que "o `.tsx` é a spec". A documentação só avisa da armadilha entre os dois.
-- **Animação, a conferir:** o conteúdo usa `animate-accordion-down` e `animate-accordion-up` do `tw-animate-css`, cujas keyframes leem a altura das variáveis do Radix, não a `--accordion-panel-height` do Base UI. E a altura animada e os atributos `data-starting-style` e `data-ending-style` estão no `div` interno, enquanto o Base UI marca o painel. Conferir se o bloco desliza ou abre de uma vez. Falta também o `motion-reduce` na animação e na seta.
-- **`className` do `AccordionContent`** vai para o `div` interno, não para o painel. Documentar ou trocar.
-- **Um ou vários abertos:** o padrão do código é um por vez. Mudar conforme a decisão da UX.
-- **Nível do título:** o cabeçalho é sempre h3. Abrir a troca de nível por prop.
-- **Collapsible** sem visual: se a UX aprovar o gatilho padrão (Button `link` ou `ghost` com seta), oferecer um `CollapsibleTrigger` já montado.
-- **Raio:** o bloco usa `rounded-md` (8px), como a linha da Table; o card usa 12px. Fica assim de propósito, pelo comentário do código; registrar na documentação.
+- **Collapsible** sem visual: se a UX aprovar o gatilho padrão (Button `link` ou `ghost` com seta), oferecer um `CollapsibleTrigger` já montado. *Espera decisão: a UX aprovar o gatilho padrão do Collapsible.*

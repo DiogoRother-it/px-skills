@@ -39,10 +39,10 @@ O Badge tem três usos. Cada um tem a sua forma, e eles não se misturam.
 | Primário | `default` | Contagem que precisa de destaque. Fundo cheio na cor primária |
 | Secundário | `secondary` | Status neutro (rascunho, inativo), contagem discreta e etiqueta removível |
 | Contorno | `outline` | **Etiqueta de categoria** (Hardware, Rede, Financeiro): classifica, não indica estado (decisão da UX, 2026-11-26) |
-| Fantasma | `ghost` | **Sai do DS** (decisão da UX, 2026-11-26) |
-| Link | `link` | **Sai do DS**: navegar é papel do Link (Guia 5) (decisão da UX, 2026-11-26) |
+| Fantasma | `ghost` | **Sai do DS** (decisão 13). No código, `@deprecated`: ainda aceito até sair, não use |
+| Link | `link` | **Sai do DS**: navegar é papel do Link (Guia 5) (decisão 13). No código, `@deprecated`: ainda aceito até sair, não use |
 
-As quatro de status usam texto na cor `-ink` (decisão 6). A cor pura não serve para o texto: sobre a tinta de 15% ela não passa no contraste. O `destructive` também é tinta, e não fundo cheio.
+As quatro de status usam texto na cor `-ink` (decisão 6). A cor pura não serve para o texto: sobre a tinta de 15% ela não passa no contraste. O `destructive` também é tinta, e não fundo cheio. Não há variante neutra própria: o status neutro é o `secondary`.
 
 **O que não é variante:** `dot` (ponto antes do rótulo) e `onRemove` (X à direita) valem em qualquer variante.
 
@@ -57,7 +57,7 @@ Um só. O Badge não tem tamanho no código.
 - **Mesmo status, mesma cor, no produto inteiro.** Defina a tabela de status por produto e não troque de cor por tela.
 - **Contagem:** só o número. Acima de 99, mostre "99+".
 - **Texto não quebra:** o Badge fica numa linha só. Se o texto não cabe, o rótulo está longo demais.
-- **Ícone** de 12px, antes do rótulo. Use ponto (`dot`) ou ícone, não os dois.
+- **Ícone** de 12px, antes do rótulo. Use ponto (`dot`) ou ícone, não os dois. O Badge não é controle, então fica fora da regra de 16px em controles (decisão 7): o ícone acompanha o texto de 12px.
 
 ## Estados
 
@@ -106,12 +106,5 @@ Do código, hoje: texto de 12px peso 500, padding de 8px nas laterais e 4px em c
 
 ## O que muda no código
 
-- A documentação antiga não tem entrada de Badge. Esta ficha passa a ser a regra.
-- O comentário no código aponta para "ds-components_v4.md → Badge", que não existe.
-- `outline`, `ghost` e `link` não têm uso definido. `link` conflita com o Guia 5. Pendente: a UX decide se ficam.
-- Não há variante neutra de status. Hoje o neutro sai do `secondary`. Pendente: confirmar ou criar uma.
-- Ícone de 12px no Badge fica fora da decisão 7 (16px em controles). O Badge não é controle, mas a regra precisa dizer isso.
-- O `removeLabel` padrão é "Remover", sem o nome do item. Sugestão: montar o nome com o rótulo, como o Tag input já faz.
-
-Das decisões da UX de 2026-11-26:
-- Tirar as variantes `ghost` e `link`; `secondary` é o status neutro e `outline` a etiqueta de categoria.
+- O `removeLabel` padrão é "Remover", sem o nome do item. Sugestão: montar o nome com o rótulo, como o Tag input já faz. *Espera decisão: é sugestão da ficha, a UX não decidiu.*
+- `ghost` e `link` saem de vez quando os produtos deixarem de usar (hoje `@deprecated`).

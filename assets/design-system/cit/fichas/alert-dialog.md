@@ -83,10 +83,11 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 - O Cancelar continua ativo. Se a pessoa cancelar durante o envio, o Alert Dialog fecha e o envio segue, ou é cancelado se o servidor permitir.
 - **No sucesso:** check no botão, o Alert Dialog fecha e aparece o toast ("Chamado excluído").
 - **No erro:** o botão volta ao rótulo e o Alert Dialog continua aberto, com a mensagem de erro.
+- **No código:** `closeOnClick={false}` e `loading` no `AlertDialogAction`, com o `open` controlado. O clique só chama o `onClick`; quem monta liga o `loading` durante o envio e fecha no sucesso.
 
 ## Comportamento
 
-- **Foco inicial no Cancelar**, que é o caminho mais seguro.
+- **Foco inicial no Cancelar**, que é o caminho mais seguro. O `AlertDialogContent` já faz isso, seja qual for a ordem dos botões.
 - **Teclado:** Tab circula só dentro do Alert Dialog. Enter e Espaço acionam o botão com foco.
 - **Esc fecha**, como Cancelar.
 - **Não fecha clicando fora.** A pessoa precisa escolher um dos botões ou apertar Esc.
@@ -125,19 +126,10 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 
 Geradas do código, nunca escritas à mão: largura por tamanho, padding, raio, sombra, fonte e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: padding de 24px, 16px entre cabeçalho, corpo e rodapé, 16px entre os botões, 8px entre título e descrição, raio `rounded-lg` (12px no tema centralit, igual à decisão 8), título de 18px peso 600, descrição de 14px em `muted-foreground`, ícone em círculo de 48px com ícone de 24px, fundo da tela em preto a 50%, largura máxima de 512px (padrão) e de 320 a 384px (`sm`).
+Do código, hoje: padding de 24px, 16px entre cabeçalho, corpo e rodapé, 16px entre os botões, 8px entre título e descrição, raio `rounded-lg` (12px no tema centralit, igual à decisão 8), título de 18px peso 600, descrição de 14px em `muted-foreground`, ícone em círculo de 48px com ícone de 24px, fundo da tela em `--overlay-scrim` (preto a 50%), sombra `shadow-modal` (`--sh-modal`), camada `--z-overlay`, animação de `--duration-base` (200ms) com `ease-enter` na entrada e `ease-exit` na saída, largura máxima de 512px (padrão) e de 320 a 384px (`sm`).
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código atual e a documentação antiga:
-- **Confirmação dentro de modal:** a documentação antiga manda resolver inline no próprio Modal. A decisão da UX muda: é sempre um Alert Dialog que substitui o Dialog (troca). Atualizar a documentação.
-- **Carregamento:** o `AlertDialogAction` é um botão de fechar (`Close`) e fecha na hora do clique, antes da resposta do servidor. Isso impede o Guia 8 (no erro, a superfície continua aberta). Precisa de um modo em que a confirmação espera a resposta, com `loading`, e só fecha no sucesso.
-- **Foco inicial:** a documentação antiga põe o foco no Cancelar, mas o código não define o foco inicial e depende da ordem dos botões. Fixar o foco no Cancelar.
+Diferenças entre esta ficha e o código atual:
 - **Ordem dos botões:** no código depende de quem monta pôr o Cancelar antes. Avaliar um rodapé pronto que já ponha Cancelar antes e a confirmação por último.
-- **Sombra:** o painel usa `shadow-lg` do Tailwind; trocar pela sombra do modal do DS (`--sh-modal`, item 3.5).
-- **Tamanho:** a documentação antiga fala em "pequeno, fixo"; o código tem `sm` e padrão, e o `sm` não é fixo (de 320 a 384). Definir qual é o padrão.
-- **Dialog para confirmar:** a documentação antiga põe a confirmação no Dialog e o Alert Dialog só para o destrutivo. O Guia 3 diz Alert Dialog para destrutivo ou irreversível. Confirmação não destrutiva e reversível não precisa de confirmação.
-- **Título:** o Alert Dialog usa `foreground` no título e o Dialog não define cor; alinhar os dois.
-
-Das decisões da UX de 2026-11-26:
-- `sm` como tamanho de confirmação simples; ícone só em ação irreversível; digitar o nome só em exclusão em massa ou em cascata.
+- **Tamanho padrão no código:** o `size` padrão do código é o `default`; o padrão do DS para a confirmação simples é o `sm`. Trocar o padrão do código muda a largura de toda confirmação já montada. *Espera decisão: se o padrão do código passa a ser `sm`.*

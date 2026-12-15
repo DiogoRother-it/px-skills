@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.32.1 — 2026-12-15
+
+**Fichas do DS em dia com o `@cit`** (commit 3e98be8). Os lotes 4 a 6 aplicaram as fichas de formulários, sobreposições e exibição; cada item aplicado saiu da seção "O que muda no código" da ficha, e os que esperam decisão estão marcados. A `px-proto` passa a ler o comportamento atual (por exemplo, o Multi-select com busca no servidor e "Selecionar os N encontrados", e o Switch com estado salvando).
+
 ## 1.32.0 — 2026-12-15
 
 **Regras de uso de todo componente.** O `@cit` passou a ter uma ficha de uso por componente (45 fichas), os guias de escolha e as decisões da UX, em `docs/design-system/`. As skills passam a usar essas regras.

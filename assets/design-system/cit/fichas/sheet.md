@@ -66,6 +66,7 @@ O Sheet tem três partes, nesta ordem:
 - **Rodapé: o primário fica sempre por último, à direita.** Cancelar (Secundário), depois Salvar (Primário), o grupo alinhado à direita.
 - **Excluir** no rodapé usa o **Perigo secundário** (`destructive-secondary`), à esquerda do rodapé, separado do grupo Cancelar e Salvar. Ele abre o Alert Dialog, que tem o Perigo cheio.
 - Informação de apoio no rodapé (um resumo, "3 filtros ativos") vai à esquerda do grupo.
+- No código, o `SheetFooter` já monta a fila à direita (a partir de 768px) e a pilha com o primário em cima (abaixo de 768px): basta pôr os botões na ordem Cancelar, Salvar. Excluir ou a informação de apoio vêm antes, com `className="md:me-auto"`.
 - Um único Primário no Sheet.
 
 ## Estados
@@ -102,6 +103,7 @@ O Salvar do rodapé segue o Guia 8, "Carregamento no botão":
   - botões "Continuar editando" (Secundário) e "Descartar" (Perigo), nesta ordem.
   - Esc ou "Continuar editando" fecham só o aviso; o Sheet continua com o que foi digitado. "Descartar" fecha os dois.
   - Salvar não dispara o aviso.
+  - **O gatilho é um Button comum** com `guard.setOpen(true)`. O `SheetTrigger` abre por fora do controle do aviso; não use os dois juntos.
 - **Por cima do Sheet**, só Dialog ou Alert Dialog. Com eles abertos, Esc e clique fora agem só sobre eles.
 
 ## Responsivo
@@ -134,20 +136,13 @@ O Salvar do rodapé segue o Guia 8, "Carregamento no botão":
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: larguras máximas de 320, 384, 512 e 672px e 60% da tela (`sm` a `2xl`), 75% da tela abaixo de 640px, piso opcional de 35% da tela. Espaço interno de 16px no cabeçalho, no corpo e no rodapé; 16px entre as partes; 8px entre título e descrição e entre os botões do rodapé. X de 32px (`icon-sm`, variante `secondary`), a 16px do topo e da direita. Título em peso 600; descrição de 14px na cor `muted-foreground`. Sombra `shadow-header-bottom` sob o cabeçalho. Fundo escurecido em preto a 50%. Abre em 500ms e fecha em 300ms, deslocando 40px.
+Do código, hoje: larguras máximas de 320, 384, 512 e 672px e 60% da tela (`sm` a `2xl`), 75% da tela abaixo de 640px, piso de 35% da tela, ligado por padrão (`floor`). Espaço interno de 16px no cabeçalho, no corpo e no rodapé; 16px entre as partes; 8px entre título e descrição e entre os botões do rodapé, em fila à direita a partir de 768px e empilhados abaixo disso, com o primário em cima. X de 32px (`icon-sm`, variante `secondary`), a 16px do topo e da direita. Título em peso 600; descrição de 14px na cor `muted-foreground`. Sombra `shadow-header-bottom` sob o cabeçalho. Fundo escurecido em `--overlay-scrim` (preto a 50%). Camada `--z-overlay`. Abre em `--duration-slower` (500ms) com `ease-enter` e fecha em `--duration-slow` (300ms) com `ease-exit`, deslocando 40px.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código ou a documentação atual:
-- **Rodapé:** o `SheetFooter` empilha os botões por padrão (coluna). A regra é fila com secundário antes e primário à direita a partir de 768px, empilhado com o primário em cima abaixo disso. Hoje depende de quem monta.
 - **Largura no celular:** o código usa 640px (`sm`) como corte e 75% de largura abaixo dele. O DS diz que celular é abaixo de 768. Proposta: largura toda abaixo de 768.
 - **Lados:** o código tem `top`, `right`, `bottom` e `left`. O DS usa só a direita. Os outros ficam até a UX decidir.
-- **Tamanhos:** a documentação antiga fala em P, M, G e Full, e em "lateral esquerdo" como variação. O código tem `sm` a `2xl` e não tem Full. Vale o código, sem Full.
-- **Nome:** a documentação antiga chama de Drawer. O componente é o Sheet, e o `drawer` do shadcn sai do catálogo (decisão 10).
-- **Aviso de descarte:** o `useUnsavedGuard` exige o Sheet controlado; o `SheetTrigger` abre sem passar pelo aviso. Vale deixar isso explícito na documentação, ou fazer o gatilho respeitar o aviso.
-- **Overlay:** a documentação antiga diz que confirmação dentro de Modal é resolvida no próprio Modal. A decisão nova (Guia 3) é Alert Dialog que substitui o Modal. Para o Sheet nada muda: o Alert Dialog abre por cima.
-- **Tokens:** fundo escurecido (preto a 50%) e duração da animação são números soltos (item 3.5).
 
 Das decisões da UX de 2026-11-26:
 - Tirar `top` e `bottom`; `left` só para a navegação no celular.
-- `floor` ligado por padrão.

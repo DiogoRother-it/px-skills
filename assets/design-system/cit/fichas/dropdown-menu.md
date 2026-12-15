@@ -117,21 +117,15 @@ O gatilho segue a ficha do Button:
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: menu com largura mínima de 128px, a 4px do gatilho, 4px de espaço interno, borda, fundo `popover`, sombra média e cantos `rounded-md`. Item com 8px de espaço nos dois eixos, texto de 14px, ícone de 16px na cor `muted-foreground` a 8px do rótulo. Item recuado começa a 32px. Separador de 1px na cor `border`, com 4px acima e abaixo. Atalho em 12px, cinza, alinhado à direita. Rótulo de grupo em 14px peso 500. Desabilitado com opacidade de 50%. O Context Menu usa as mesmas classes.
+Do código, hoje: menu com largura mínima de 128px, a 4px do gatilho, 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` (`--sh-priority`) e cantos `rounded-md`. Camada `--z-overlay`; abre e fecha em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída. Item com 8px de espaço nos dois eixos, texto de 14px, ícone de 16px na cor `muted-foreground` a 8px do rótulo. Item recuado começa a 32px. Separador de 1px na cor `border`, com 4px acima e abaixo. Atalho em 12px, cinza, alinhado à direita. Rótulo de grupo em 14px peso 500. Desabilitado com opacidade de 50%. O Context Menu usa as mesmas classes.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Sem ficha antiga:** a documentação antiga não tem entrada para o Dropdown Menu; ele só aparece no Split Button e como "menu contextual" nas ações por linha da tabela. Esta ficha passa a ser a regra.
-- **"Menu contextual":** a documentação antiga usa o termo para as ações por linha. Pela decisão, o "…" é Dropdown Menu e o Context Menu é só atalho do botão direito, repetindo as ações. Trocar o termo.
 - **Item bloqueado:** o item desabilitado não tem como mostrar o motivo (tooltip), como o Button bloqueado tem. Avaliar o mesmo recurso no item.
 - **Gatilho "…":** não há componente nem ícone padrão; cada tela monta o seu. Vale um gatilho pronto, com tooltip obrigatório.
 - **Item de perigo no fim:** a regra de vir por último, depois de separador, depende de quem monta.
-- **Itens com marca e escolha única** (`CheckboxItem`, `RadioItem`) existem sem uso definido; a UX decide.
 - **Context Menu** está `beta`, com o mesmo desenho do Dropdown Menu; o `ContextMenuLabel` e o `DropdownMenuLabel` quebram a tela se ficarem fora de um grupo.
-
-Das decisões da UX de 2026-11-26:
-- Itens de marcar e de escolher um só em menu de exibição.
 
 Das regras validadas em 2026-11-26:
 - Botão só com ícone aceita um nome acessível mais longo que o tooltip, que começa pelo texto dele ("Mais ações do chamado 123").

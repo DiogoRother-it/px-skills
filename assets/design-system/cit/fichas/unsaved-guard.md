@@ -48,7 +48,7 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 
 - **Botões: "Continuar editando" (Secundário) antes, "Descartar" (Perigo) por último, à direita.**
 - **No Sheet:** o aviso abre **por cima** do Sheet, que continua aberto embaixo. É a única exceção à regra de um overlay por vez.
-- **No Dialog:** o aviso **substitui** o Dialog (troca), como toda confirmação destrutiva dentro de Dialog. "Continuar editando" traz o Dialog de volta como estava, com o que foi digitado.
+- **No Dialog:** o aviso **substitui** o Dialog (troca), como toda confirmação destrutiva dentro de Dialog. "Continuar editando" traz o Dialog de volta como estava, com o que foi digitado. No código, `useUnsavedGuard(dirty, { surface: "dialog" })`, com o estado do formulário fora do `DialogContent`, que desmonta enquanto o aviso está na tela.
 - **No Responsive Dialog:** segue o Dialog no computador. No celular, o painel de baixo é um Sheet; o aviso abre por cima dele.
 
 ## Estados
@@ -68,8 +68,8 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 - **Clique fora do aviso** não faz nada: o aviso é um Alert Dialog e não fecha clicando fora.
 - **"Descartar"** fecha o aviso e a superfície juntos. O foco volta para o elemento que abriu a superfície.
 - **Repetir o pedido de fechar** com o aviso já aberto não abre outro aviso.
-- **O gatilho da superfície precisa ser um botão comum**, que abre pelo controle do aviso. O `SheetTrigger` e o `DialogTrigger` abrem por fora dele (ver "O que muda no código").
-- **O Cancelar do rodapé** pede para fechar pelo mesmo caminho do X; se ele fechar a superfície direto, o aviso não aparece.
+- **O gatilho da superfície precisa ser um botão comum**, que abre pelo controle do aviso (`guard.setOpen(true)`). O `SheetTrigger` e o `DialogTrigger` abrem por fora dele.
+- **O Cancelar do rodapé** pede para fechar pelo mesmo caminho do X (`SheetClose`/`DialogClose`, ou `guard.onOpenChange(false)`); se ele fechar a superfície direto (`guard.setOpen(false)`), o aviso não aparece.
 
 ## Responsivo
 
@@ -97,19 +97,16 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 
 O aviso usa as medidas do Alert Dialog `sm` (ver a ficha do Alert Dialog). **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: Alert Dialog `size="sm"`, ícone `TriangleAlert` num círculo de fundo `warning` a 10% e ícone na cor `warning`.
+Do código, hoje: Alert Dialog `size="sm"`, ícone `TriangleAlert` num círculo de fundo `destructive` a 10% e ícone na cor `destructive`.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Dialog:** o `useUnsavedGuard` mantém o Dialog aberto e abre o aviso por cima. A regra do Guia 3 é troca no Dialog. Precisa de um modo em que o Dialog sai e volta com os dados (o estado do formulário mora fora do `DialogContent`).
-- **Cor do ícone:** o aviso usa o ícone na cor `warning`. A decisão do Alert Dialog é ícone só em ação irreversível, na cor de perigo. Descartar é irreversível, então o ícone fica, mas na cor `destructive`.
-- **Quando é alteração:** o hook recebe só um `dirty` pronto. Quem monta decide o que é alteração, e é fácil marcar como alterado só por tocar no campo. Avaliar um utilitário que compara com o valor inicial.
-- **Gatilho:** `SheetTrigger` e `DialogTrigger` abrem sem passar pelo controle do aviso; o comentário do código manda usar um Button com `guard.setOpen(true)`. Fazer o gatilho respeitar o aviso, ou deixar isso explícito na documentação.
-- **Cancelar do rodapé:** precisa ser um `SheetClose`/`DialogClose` ou chamar `guard.onOpenChange(false)`. Um botão que chama `setOpen(false)` pula o aviso.
-- **Sair da página:** o hook não cobre troca de rota nem fechar a aba do navegador. Avaliar o aviso nesses casos.
+- **Quando é alteração:** o hook recebe só um `dirty` pronto. Quem monta decide o que é alteração, e é fácil marcar como alterado só por tocar no campo. Avaliar um utilitário que compara com o valor inicial. *Espera decisão: criar o utilitário que compara com o valor inicial.*
+- **Foco ao voltar no Dialog:** com `surface: "dialog"`, o `DialogContent` desmonta enquanto o aviso está na tela; ao voltar, o foco vai para o começo do Dialog, e não ao ponto de onde a pessoa pediu para fechar.
+- **Sair da página:** o hook não cobre troca de rota nem fechar a aba do navegador. Avaliar o aviso nesses casos. *Espera decisão: avisar ao sair da página.*
 - **Várias abas:** o status `beta` diz "behavior em multi-tab não testado". Testar antes de tornar `stable`.
-- **`contentProps`:** está obsoleto e vazio; tirar dos protótipos que ainda espalham `{...guard.contentProps}`.
+- **`contentProps`:** está obsoleto e vazio. A vitrine do @cit já não espalha `{...guard.contentProps}`; o hook mantém a prop, marcada `@deprecated`, para não quebrar protótipos de fora que ainda fazem o spread.
 
 Diferenças entre a documentação antiga e o código:
 - A documentação antiga não tem regra para o `unsaved-guard` (está na lista de componentes sem entrada). Só o Drawer diz "fechamento não deve perder dados sem aviso". Esta ficha passa a ser a regra, para Sheet e Dialog.

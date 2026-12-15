@@ -26,7 +26,7 @@ Todo campo de formulário vai dentro de um **Field**. Ele gera os ids e liga ró
 | Ajuda | `FieldDescription` | Não | Uma frase embaixo do campo |
 | Erro | prop `error` do `Field` (vira `FieldError`) | Só com erro | Embaixo do campo, no lugar da ajuda |
 | Sequência de campos | `FieldGroup` | Não | Empilha vários `Field` com espaço padrão |
-| Grupo com título | `FieldSet` com `FieldLegend` | Não | Seção de formulário ou grupo de opções |
+| Grupo com título | `FieldSet` com `FieldLegend` | Não | Seção de formulário ou grupo de opções. Recebe `required` (asterisco na legenda) e `error` (mensagem embaixo das opções) |
 | Título e texto ao lado do controle | `FieldContent` com `FieldTitle` e `FieldDescription` | Não | Checkbox ou Switch com rótulo e explicação em duas linhas |
 | Divisória | `FieldSeparator` | Não | Linha entre blocos do mesmo formulário, com texto opcional no meio ("ou") |
 
@@ -55,7 +55,7 @@ O Field não tem tamanho. A altura vem do campo de dentro (40px no Input e no Se
 - **Ajuda** só quando o formato não é óbvio ou a pessoa precisa saber para que serve o dado. Uma frase. Limite de caracteres também vai na ajuda ("Até 500 caracteres") quando a pessoa precisa saber antes de digitar.
 - **Erro específico**, que diz o que corrigir: "CPF inválido. Confira os 11 números.", e não "Campo inválido". Campo obrigatório vazio: "Informe o e-mail", "Escolha a prioridade", com o verbo da ação.
 - **Obrigatório:** asterisco vermelho depois do rótulo (`required` no `Field`), em todo campo obrigatório, em qualquer formulário (decisão da UX, 2026-11-26). Os opcionais não ganham marca, nem "(opcional)".
-- **Grupo obrigatório** (Radio, Checkbox): o asterisco vai na legenda da pergunta. O código ainda não faz isso (ver "O que muda no código").
+- **Grupo obrigatório** (Radio, Checkbox): o asterisco vai na legenda da pergunta (`required` no `FieldSet`), e não em cada opção. O erro do grupo vai embaixo das opções (`error` no `FieldSet`).
 - **Legenda de seção:** substantivo curto, sem número de etapa e sem dois-pontos.
 
 ## Agrupamento e largura
@@ -75,7 +75,7 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 - **Em tempo real, só a máscara** (CPF, telefone, valor em reais).
 - **Ao enviar, valida tudo:** cada campo com erro mostra a mensagem, e um Alert no topo do formulário traz o resumo.
 - Formato conhecido (e-mail, CPF): valida ao sair do campo. Regra de negócio: valida ao salvar.
-- **Erro sempre perto do campo**, embaixo dele, no lugar da ajuda. Nunca só no topo.
+- **Erro sempre perto do campo**, embaixo dele, no lugar da ajuda. Nunca só no topo. No `Field` em linha (Checkbox, Switch), o erro também vai embaixo, na linha de baixo, e não ao lado do rótulo. No grupo, embaixo das opções.
 
 **Resumo de erros ao enviar:** o Alert diz quantos campos precisam de correção e lista cada um pelo rótulo; o foco vai para o Alert, e cada item leva ao campo.
 
@@ -85,7 +85,7 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 |---|---|---|
 | Padrão | Rótulo em `--foreground`, 14px peso 500; ajuda em `--muted-foreground` | Sempre |
 | Obrigatório | Asterisco vermelho depois do rótulo | Campo que precisa de valor para enviar |
-| Erro | O campo com borda e anel `destructive`; a mensagem embaixo, no lugar da ajuda | Valor que não passou na validação |
+| Erro | O campo com borda e anel `destructive`; a mensagem em `destructive-ink` embaixo, no lugar da ajuda (a ajuda sai da tela enquanto há erro) | Valor que não passou na validação |
 | Desabilitado | O campo com as cores próprias de desabilitado (decisão 4). Rótulo e ajuda também em `--disabled-text` (decisão da UX, 2026-11-26) | O campo não se aplica agora |
 | Somente leitura | Rótulo normal; o campo segue a regra do componente (fundo `--muted`, texto legível e copiável) | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
@@ -112,7 +112,8 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 - **Campo sem rótulo visível** (busca numa barra de ferramentas): nome acessível obrigatório (`aria-label`).
 - **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`.
 - **O erro é anunciado assim que aparece.** Erro nunca só por cor: sempre há o texto.
-- **Grupo de opções em `FieldSet` com `FieldLegend`**, para o leitor de tela ler a pergunta antes de cada opção.
+- **Grupo de opções em `FieldSet` com `FieldLegend`**, para o leitor de tela ler a pergunta antes de cada opção. O erro do grupo fica ligado ao `fieldset` por `aria-describedby`.
+- **Grupo obrigatório:** o asterisco da legenda é escondido do leitor de tela. No Radio, passe também `required` ao `RadioGroup`, que é quem leva o `aria-required` (o `fieldset` é um `group`, e o ARIA não prevê obrigatório nele).
 - Uma pergunta, uma legenda: não repita a pergunta no rótulo de cada opção.
 
 ## Faça / Não faça
@@ -131,25 +132,15 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: rótulo de 14px peso 500, entrelinha 1; asterisco a 8px do texto do rótulo. Ajuda e erro de 14px (erro em peso 500). Espaço de 8px entre rótulo, campo e ajuda; 16px entre campos do `FieldGroup` e dentro do `FieldSet`. Legenda de 16px peso 500 (14px na variante `label`), com 4px abaixo. `FieldContent` com 4px entre título e texto; `FieldTitle` de 14px peso 500. `FieldSeparator` de 1px em `--border`, texto de 12px em `--muted-foreground`.
+Do código, hoje: rótulo de 14px peso 500, entrelinha 1; asterisco a 8px do texto do rótulo e da legenda. Ajuda e erro de 14px (erro em peso 500). Espaço de 8px entre rótulo, campo e ajuda; 16px entre campos do `FieldGroup` e dentro do `FieldSet`. Legenda de 16px peso 500 (14px na variante `label`), com 4px abaixo. `FieldContent` com 4px entre título e texto; `FieldTitle` de 14px peso 500. `FieldSeparator` de 1px em `--border`, texto de 12px em `--muted-foreground`.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Texto de erro em `-ink` (decisão 6):** o `FieldError` usa `text-destructive`. Passa a `text-destructive-ink`.
-- **Erro no lugar da ajuda:** hoje o `Field` mostra a ajuda e o erro juntos. Com erro, a ajuda sai da tela (o `aria-describedby` pode continuar apontando para as duas).
-- **Em linha com erro:** com `orientation="horizontal"`, o `FieldError` entra na mesma linha do controle. Deve ir embaixo.
-- **Desabilitado:** o `Field` não tem `disabled`. O `Label` tem a regra de 50% de opacidade, mas ela depende de um `group` com `data-disabled` ou de um `peer` antes do rótulo, e o `Field` não oferece nenhum dos dois. Hoje o rótulo de campo desabilitado fica com a cor normal. Esperar a decisão da UX e dar ao `Field` um `disabled` que pinte rótulo e ajuda conforme ela.
-- **Grupo obrigatório e com erro:** o `FieldLegend` não mostra asterisco, e o `FieldSet` não recebe `required` nem `error`. Faltam o asterisco na legenda, o erro do grupo embaixo das opções e a ligação dele ao grupo.
+- **Desabilitado:** o `Field` não tem `disabled`. O `Label` tem a regra de 50% de opacidade, mas ela depende de um `group` com `data-disabled` ou de um `peer` antes do rótulo, e o `Field` não oferece nenhum dos dois. Hoje o rótulo de campo desabilitado fica com a cor normal. Esperar a decisão da UX e dar ao `Field` um `disabled` que pinte rótulo e ajuda conforme ela. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Asterisco a 8px do rótulo** (o `gap-2` do `Label`). Propor 4px.
 - **Rótulo em duas linhas:** o `Label` usa entrelinha 1, e as linhas ficam coladas. Se o rótulo puder quebrar, usar entrelinha normal.
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit`.
 
-Diferenças entre a documentação e o código:
-- `field` e `label` não têm entrada na documentação. Esta ficha passa a ser a regra.
-- A anatomia dos campos na documentação traz "Label (opcional)". A regra é rótulo sempre visível; sem rótulo visível, só fora de formulário e com `aria-label`.
-- O `ds-patterns.md` ainda diz "validação em tempo real para formatos conhecidos", "indicar campos opcionais quando a maioria é obrigatória" e "asterisco ou label explícito". A decisão 14 troca as três: erro ao sair do campo, nenhuma marca nos opcionais e sempre asterisco.
-- O `ds-patterns.md` cita formulário em Drawer. O Drawer saiu: edição contextual usa o Sheet pela direita.
-
 Das decisões da UX de 2026-11-26:
-- Rótulo e ajuda do campo desabilitado em `--disabled-text`: o `Field` precisa propagar o desabilitado para o `FieldLabel` e o `FieldDescription`.
+- Rótulo e ajuda do campo desabilitado em `--disabled-text`: o `Field` precisa propagar o desabilitado para o `FieldLabel` e o `FieldDescription`. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*

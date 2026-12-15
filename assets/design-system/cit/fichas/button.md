@@ -25,7 +25,7 @@
 | Fantasma | `ghost` | Ações discretas e repetidas: barra de ferramentas, botões só com ícone em linha |
 | Link | `link` | Ação de baixo destaque dentro de um texto ou ao lado de um campo ("Limpar filtros", "Ver mais"). Não navega: para isso, use o Link |
 
-`outline`, `tertiary` e `primary` não fazem parte do DS. `outline` é igual ao Secundário; `tertiary` virou Link; `primary` nunca existiu (use o padrão).
+`outline`, `tertiary` e `primary` não fazem parte do DS. `outline` é igual ao Secundário; `tertiary` virou Link; `primary` nunca existiu (use o padrão). No código, `outline` e `tertiary` ainda são aceitos como sinônimos `@deprecated` de `secondary` e `link`, com o mesmo visual, até sair.
 
 ## Tamanhos
 
@@ -36,7 +36,7 @@
 | Médio | 40 | padrão | Formulários, rodapés de superfície, cabeçalho de página |
 | Grande | 48 | `lg` | Ação principal isolada em tela vazia ou de entrada |
 
-**Só com ícone** é um formato, não uma variante: qualquer variante nos tamanhos `icon-xs` (24), `icon-sm` (32), `icon` (40) e `icon-lg` (48), quadrado.
+**Só com ícone** é um formato, não uma variante: qualquer variante nos tamanhos `icon-xs` (24), `icon-sm` (32), `icon` (40) e `icon-lg` (48), quadrado. Nesses tamanhos o `tooltip` é obrigatório pelo tipo.
 
 ## Conteúdo
 
@@ -44,7 +44,7 @@
 - **Curto:** o verbo e, se precisar, o objeto. Se o rótulo passa de quatro palavras, a explicação vai em outro lugar.
 - **Primeira letra maiúscula, o resto minúsculo.** Sem caixa alta e sem travessão.
 - **Ícone** à esquerda (`startIcon`) para reforçar a ação, ou à direita (`endIcon`) para indicar direção. Ícone de 16px, 12px no denso.
-- **Abre em outra aba:** ícone `arrow-up-right` à direita, sempre.
+- **Abre em outra aba:** ícone `arrow-up-right` à direita, sempre. É a opção `external`, como no Link: põe a seta no lugar do `endIcon` e o aviso ao leitor de tela; com `render={<a href="…" />}`, também abre em nova aba com `rel` seguro.
 
 ## Posição
 
@@ -87,9 +87,9 @@ Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, 
 
 ## Acessibilidade
 
-- **Só com ícone: tooltip obrigatório**, e é dele que sai o nome acessível.
+- **Só com ícone: tooltip obrigatório**, e é dele que sai o nome acessível. O tipo não aceita `icon-xs`, `icon-sm`, `icon` ou `icon-lg` sem `tooltip`. Um `aria-label` explícito vence o tooltip quando o nome precisa ser mais longo ("Mais ações do chamado 123").
 - **Bloqueado: tooltip obrigatório** (é o motivo) e nome acessível obrigatório, mesmo com rótulo.
-- Abre em outra aba: avisar o leitor de tela ("abre em nova aba"), além do ícone.
+- Abre em outra aba: avisar o leitor de tela ("abre em nova aba"), além do ícone. O `external` faz isso com um texto só para leitor de tela (`externalLabel`, padrão "abre em nova aba"); no só com ícone, o aviso entra no fim do nome acessível.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
 ## Faça / Não faça
@@ -112,7 +112,4 @@ Do código, hoje: rótulo de 14px peso 500, espaço de 8px entre ícone e rótul
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- `outline` vira sinônimo de `secondary` até sair; `tertiary` e `link` viram uma variante só.
-- Tooltip obrigatório no botão só com ícone, garantido pelo tipo.
-- Opção `external` (ícone `arrow-up-right`, nova aba, aviso ao leitor de tela), como no Link.
-- Texto da fase e largura mínima no carregamento com reenvio, e a região de anúncio.
+- Texto da fase e largura mínima no carregamento com reenvio, e a região de anúncio. *Espera decisão: o documento de referência da UX do carregamento no botão (Guia 8, nível 2).*

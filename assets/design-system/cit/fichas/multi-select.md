@@ -32,15 +32,15 @@
 
 | Parte | Nome no código | Como funciona |
 |---|---|---|
-| Busca | campo no topo da lista | Filtra as opções. Pela regra da busca, só a partir de 8 opções. Hoje aparece sempre; ver "O que muda no código" |
+| Busca | campo no topo da lista (`searchable`) | Filtra as opções. Pela regra da busca, só a partir de 8 opções ou com `onSearch`, e o código já segue isso sem a prop. `searchable` força a busca numa lista vinda do servidor de uma vez só |
 | Opção | item com Checkbox à esquerda | Clicar marca ou desmarca. A lista continua aberta |
-| Selecionar todos | rodapé, à esquerda (`selectAllLabel`) | Marca **todas as opções da lista**, mesmo as que a busca escondeu. Fica desabilitado quando todas já estão marcadas |
+| Selecionar todos | rodapé, à esquerda (`selectAllLabel`; com busca, `selectFoundLabel`) | Sem busca, marca **todas as opções da lista**. Com a busca ativa, só as encontradas. Fica desabilitado quando todas (ou todas as encontradas) já estão marcadas. Sai com `showSelectAll={false}` |
 | Limpar | rodapé, à direita (`clearLabel`) | Desmarca tudo. Fica desabilitado quando nada está marcado |
 | Etiqueta | `Badge` `secondary` com X | Só no `badges`. O X tira a opção da escolha |
 
-**Selecionar todos com a busca ativa** (decisão da UX, 2026-11-26): marca só o que a busca mostra, e o rótulo diz isso: "Selecionar os 12 encontrados". Sem busca, marca a lista toda. Hoje o código marca a lista inteira mesmo com a busca ativa.
+**Selecionar todos com a busca ativa** (decisão da UX, 2026-11-26): marca só o que a busca mostra, e o rótulo diz isso: "Selecionar os 12 encontrados". Sem busca, marca a lista toda. O que já estava marcado continua marcado.
 
-**Quando mostrar Selecionar todos:** quando marcar tudo é um caso real (todos os status, todas as filas). Em listas em que marcar tudo não faz sentido, ele pode sair. Hoje o rodapé aparece sempre (ver "O que muda no código").
+**Quando mostrar Selecionar todos:** quando marcar tudo é um caso real (todos os status, todas as filas). Em listas em que marcar tudo não faz sentido, ele sai com `showSelectAll={false}`; o Limpar continua.
 
 **Posição da lista:** embaixo do campo, com a mesma largura dele. Sem espaço embaixo, abre para cima (decisão da UX, 2026-11-26). O código já faz assim.
 
@@ -56,8 +56,8 @@
 
 - **Rótulo sempre visível**, acima do campo, dentro do `Field`, como no Input. Substantivo no plural: "Grupos solucionadores", "Status".
 - **Placeholder** diz o que escolher: "Selecione os grupos". O padrão do código, "Selecionar...", é genérico: troque sempre.
-- **Contagem com o nome do que se conta**, no plural certo: "1 grupo selecionado", "3 grupos selecionados" (`countLabel`). Nunca "3 selecionado(s)", que é o padrão do código hoje.
-- **Placeholder da busca** diz o que se procura: "Buscar grupo" (`searchPlaceholder`).
+- **Contagem com o nome do que se conta**, no plural certo: "1 grupo selecionado", "3 grupos selecionados" (`countLabel`). Nunca "3 selecionado(s)". O padrão do código já faz o plural ("1 selecionado", "3 selecionados"), mas sem o nome: passe o `countLabel`.
+- **Placeholder da busca** diz o que se procura: "Buscar grupo" (`searchPlaceholder`), com o mesmo verbo no nome da busca (`searchLabel`).
 - **Sem resultados:** diga o que não foi achado, "Nenhum grupo encontrado." (`emptyText`).
 - **Opções curtas**, uma linha, primeira letra maiúscula. A etiqueta repete o rótulo da opção, então rótulo longo vira etiqueta longa.
 - **Ordem das etiquetas:** a mesma da lista, e não a ordem em que a pessoa marcou. É o que o código faz.
@@ -89,9 +89,10 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Abre** com clique, Enter ou Espaço. O cursor vai para a busca. **Não fecha ao marcar:** a pessoa marca várias e fecha com Esc ou clicando fora.
 - **Teclado na lista:** digitar filtra, as setas andam pelas opções, Enter marca ou desmarca. Tab leva ao rodapé (Selecionar todos, Limpar).
 - **A escolha vale na hora**, a cada marca. Não há botão "Aplicar" dentro da lista. Num filtro avançado, quem aplica é o "Aplicar" do Sheet (decisão 14).
-- **Etiqueta:** o X tira a opção sem abrir a lista. Depois de tirar, o foco vai para a próxima etiqueta, ou para o campo se era a última (regra da ficha do Badge; ver "O que muda no código").
+- **Etiqueta:** o X tira a opção sem abrir a lista. Depois de tirar, o foco vai para a próxima etiqueta, ou para o campo se era a última (regra da ficha do Badge).
 - **A lista tem altura máxima** e rola por dentro. Busca e rodapé ficam fixos.
-- **Lista vinda do servidor:** ainda não existe no Multi-select (sem carregamento, erro nem busca no servidor). Ver "O que muda no código".
+- **Lista vinda do servidor:** as mesmas props do Combobox: `loading` (carregando no lugar das opções), `error` com `onRetry` ("Tentar novamente"), `onSearch` (busca no servidor, 300ms depois da última tecla) e `listFooter` (aviso no pé da lista). Carregando, sem resultados e erro são anunciados (`role="status"`).
+- **A busca recomeça vazia** a cada abertura, como no Combobox.
 
 ## Responsivo
 
@@ -104,8 +105,8 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Rótulo ligado ao campo**, pelo `Field` (`FieldControl` em volta do `MultiSelect`).
 - **Multi-select sem rótulo visível** (filtro numa barra): `aria-label` obrigatório. O campo é um `combobox`, e a contagem dentro dele não vira nome: sem `aria-label`, o leitor de tela anuncia só "caixa de combinação" e não diz que há filtro aplicado.
 - **O X de cada etiqueta diz o quê:** "Remover Suporte N1" (`removeLabel`; o código já monta assim).
-- **O "+N" precisa dizer o que é** para o leitor de tela: "mais 4 selecionados". Ver "O que muda no código".
-- A busca precisa de nome. Ver "O que muda no código".
+- **O "+N" diz o que é** para o leitor de tela: "mais 4 selecionados" (`moreLabel`).
+- A busca tem nome (`searchLabel`), com o mesmo verbo do placeholder: "Buscar grupo".
 - Somente leitura é anunciado como tal (`aria-readonly`).
 - Foco sempre visível, no campo, na busca, na opção, no rodapé e no X de cada etiqueta.
 
@@ -129,26 +130,15 @@ Do código, hoje: campo de 40px de altura, padding lateral de 16px, texto de 14p
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Busca sempre visível:** a regra pede busca só a partir de 8 opções. Falta desligar a busca com até 7. Já registrado na ficha do Select.
-- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo, como o Select e o Input. O mesmo vale para o Combobox.
-- **Foco, hover e borda** iguais aos do Combobox e diferentes do Select. Os três deviam ter a mesma aparência de campo.
-- **Busca sem nome:** o Combobox ganhou `searchLabel`, porque o `cmdk` deixa a busca sem nome acessível. O Multi-select não tem a prop. Trazer a mesma, com o mesmo padrão.
-- **Lista vinda do servidor:** faltam `loading`, `error` com `onRetry`, `onSearch` e `listFooter`, que o Combobox já tem. Sem eles, um Multi-select de pessoas ou itens de configuração não tem como ser montado dentro da regra.
-- **Também falta, do Combobox:** `description` na opção, `icon` no campo, `open` e `onOpenChange` controlados.
-- **Contagem padrão** "{n} selecionado(s)": trocar por plural certo. O `countLabel` já permite; falta o padrão e a orientação.
-- **"+N" sem nome e sem ação:** é um Badge mudo. Sugestão: texto para leitor de tela ("mais N selecionados") e, ao clicar, abrir a lista ou mostrar todas as etiquetas.
-- **Foco depois de remover uma etiqueta:** hoje o foco cai no documento. Levar para a próxima etiqueta, ou para o campo, como o Tag input faz, e anunciar a remoção.
-- **Toque no celular:** X da etiqueta com 14px, opções com 36px e botões do rodapé com 32px. Trazer a área de toque do Tag input.
-- **Rodapé sempre visível:** falta uma forma de esconder o "Selecionar todos" quando marcar tudo não faz sentido.
-- **Selecionar todos com busca:** marca a lista inteira, inclusive o que a busca escondeu. Depende da decisão da UX nesta ficha.
-- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select.
+- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo, como o Select e o Input. O mesmo vale para o Combobox. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
+- **Foco, hover e borda** iguais aos do Combobox e diferentes do Select. Os três deviam ter a mesma aparência de campo. *Espera decisão: espessura e afastamento do anel de foco, e a aparência comum de campo.*
+- **"+N" sem ação:** já tem o texto para leitor de tela (`moreLabel`), mas não faz nada ao clicar. Sugestão: ao clicar, abrir a lista ou mostrar todas as etiquetas. *Espera decisão: o que o "+N" faz ao clicar.*
+- **Anúncio da remoção:** o foco já vai para a próxima etiqueta, ou para o campo, como o Tag input faz. Falta anunciar a remoção. *Espera decisão: o texto do anúncio.*
+- **Toque no celular:** X da etiqueta com 14px, opções com 36px e botões do rodapé com 32px. Trazer a área de toque do Tag input. *Espera decisão: área de toque de 44px no celular.*
+- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
 - **Etiquetas fora e dentro da caixa:** no Multi-select as etiquetas ficam embaixo do campo; no Tag input, dentro da caixa. A diferença é do código e ajuda a distinguir os dois; fica assim, a menos que a UX mude.
 
 Diferenças entre a documentação antiga e o código:
 - **Sem regra na documentação:** o `multi-select` está na lista de componentes sem regra. Esta ficha passa a ser a regra.
-- **Etiquetas:** a documentação diz que o Multi Select "exibe itens selecionados como chips". No código, o padrão é só a contagem (`count`); as etiquetas são a variante `badges`.
-- **Desabilitado:** a documentação pede o cinza de campo nas 4 variações da família Select, Multi incluído. O código usa opacidade.
+- **Desabilitado:** a documentação pede o cinza de campo nas 4 variações da família Select, Multi incluído. O código usa opacidade. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Status:** o `component-status.md` diz que sem resultados e lista longa não estão na vitrine do @cit. Falta mostrar os dois, mais o `badges` com `maxVisible`.
-
-Das decisões da UX de 2026-11-26:
-- Com busca ativa, "Selecionar todos" marca só as opções encontradas, com o rótulo "Selecionar os N encontrados".

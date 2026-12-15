@@ -43,7 +43,7 @@ Cor semântica do card. O acento **reforça**; quem diz o status é o texto ou u
 | Informação | `info` | Item novo ou em análise |
 | Sucesso | `success` | Item concluído, dentro do prazo |
 | Atenção | `warning` | Item perto do prazo, pendente de alguém |
-| Erro | `destructive` (hoje `danger` no código) | Item atrasado, recusado ou com falha (decisão 5) |
+| Erro | `destructive` | Item atrasado, recusado ou com falha (decisão 5). `danger` ainda é aceito como sinônimo `@deprecated` |
 
 **Onde a cor aparece** (`accentPlacement`):
 
@@ -86,9 +86,9 @@ Um card tem **um só jeito** de ser usado: ou ele inteiro é o alvo, ou ele tem 
 | **Clicável inteiro** (`interactive`) | O card tem um destino só: abrir o detalhe, o Sheet ou outra página | Cursor de mão, sombra maior no hover, anel de foco. **Sem botões, links ou campos dentro** |
 | **Com ações** | O card tem mais de uma coisa a fazer, ou a ação não é "abrir" | Card sem `interactive`. Ações no `CardAction` (botão "…" `ghost` `icon-sm` com Dropdown Menu) ou no `CardFooter` (botões) |
 
-- **Clicável que leva a outra página é link** (Guia 5): muda o endereço, então abre com Ctrl+clique em nova aba e é anunciado como link.
-- **Clicável que abre Sheet ou Dialog é botão** (Guia 5).
-- **Clicável com uma ação extra:** só o botão "…" no canto do cabeçalho, que não dispara o clique do card, como na linha da Table. Mais que isso, vira card com ações.
+- **Clicável que leva a outra página é link** (Guia 5): muda o endereço, então abre com Ctrl+clique em nova aba e é anunciado como link. No código: `<Card interactive render={<a href="…" />}>`.
+- **Clicável que abre Sheet ou Dialog é botão** (Guia 5). No código: `<Card interactive render={<button type="button" />}>`.
+- **Clicável com uma ação extra:** só o botão "…" no canto do cabeçalho, que não dispara o clique do card, como na linha da Table. Mais que isso, vira card com ações. No código, o alvo é o título (`<CardTitle render={<a href="…" />}>`), que estende o clique ao card todo; o `CardAction` fica por cima e não dispara o card.
 - **Seleção** (marcar vários cards) não existe no código. Até existir, use Table para seleção em lote.
 
 ## Posição
@@ -125,8 +125,8 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 
 ## Acessibilidade
 
-- **O título é um título da página** (h2 ou h3, conforme a hierarquia), para quem navega por títulos.
-- **Card clicável inteiro:** papel de link ou de botão, com o nome vindo do título do card.
+- **O título é um título da página** (h2 ou h3, conforme a hierarquia), para quem navega por títulos: `CardTitle` com `level={2}` ou `level={3}`.
+- **Card clicável inteiro:** papel de link ou de botão (pelo `render`), com o nome vindo do título do card.
 - **Acento e cor de variação** nunca são o único sinal: o texto ou a seta dizem o mesmo.
 - Imagem com texto alternativo quando informa algo; decorativa fica escondida do leitor de tela.
 - Foco sempre visível.
@@ -146,16 +146,10 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: cantos de 12px (`rounded-lg`). Espaço interno e espaço entre as partes de 24px (`comfortable`) ou 16px (`compact`). Cabeçalho com 8px entre título e descrição. Título em peso 600; descrição de 14px na cor `muted-foreground`. Barra de acento de 4px; tinta com a cor a 8% no fundo e 25% na borda. `elevated` com sombra `shadow-sm` e `shadow-md` no hover do clicável; `ghost` com fundo `muted` a 40%, sem borda. Variação da métrica em 14px peso 500, seta de 16px a 4px do valor.
+Do código, hoje: cantos de 12px (`rounded-lg`). Espaço interno e espaço entre as partes de 24px (`comfortable`) ou 16px (`compact`). Cabeçalho com 8px entre título e descrição. Título em peso 600; descrição de 14px na cor `muted-foreground`. Barra de acento de 4px; tinta com a cor a 8% no fundo e 25% na borda. `elevated` com sombra `shadow-card` e `shadow-priority` no hover do clicável; `ghost` com fundo `muted` a 40%, sem borda. Variação da métrica em 14px peso 500, seta de 16px a 4px do valor.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Cor de erro:** o acento `danger` vira `destructive` (decisão 5).
-- **Texto da variação** (`CardMetricDelta`) usa `text-success` e `text-destructive`; passa a `-ink` (decisão 6).
-- **Sombras:** `shadow-sm` e `shadow-md` são do Tailwind; trocar pelas do DS (`shadow-card`, `shadow-priority`), item 3.5.
-- **Card clicável:** `interactive` só muda o visual. Papel, foco, Enter e Espaço ficam com quem monta, e um `div` com `onClick` não funciona no teclado. Proposta: o card clicável vira link ou botão de verdade (por `render` ou com o título como alvo estendido), e o "…" do canto não dispara o clique do card.
-- **Título:** `CardTitle` é um `div`, não um título. Abrir o nível de título por prop.
-- **Documentação:** diz que as variações "são composição" e não conhece `variant`, `accent`, `density` nem `interactive`. Os fundamentos dão 8px de raio para "cards simples" e 12px para "destacados"; o código usa 12px sempre, e a decisão 8 trata o card como 12px. Corrigir os fundamentos.
 - **Seleção de cards** não existe. Criar só se um produto pedir.
-- **Contraste do `ghost`:** fundo `muted` a 40% sobre o fundo da página pode não separar o bloco; conferir.
+- **Contraste do `ghost`:** fundo `muted` a 40% sobre o fundo da página pode não separar o bloco; conferir. *Espera decisão: a verificar.*

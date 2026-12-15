@@ -63,8 +63,8 @@
 | Ligado | Trilho `--primary`, bolinha à direita | A configuração está ativa |
 | Hover | Trilho um tom acima (hoje não muda) | Ponteiro em cima |
 | Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Desabilitado | **Opacidade de 50%**, ligado ou desligado (decisão 4: controles usam opacidade). Hoje o código não mostra nada. Ver "O que muda no código" | A configuração não pode mudar agora (sem permissão, depende de outra) |
-| Salvando | A bolinha já está na nova posição, com um anel pequeno girando dentro dela; o Switch fica bloqueado (decisão da UX, 2026-11-26) | Entre o clique e a resposta do servidor |
+| Desabilitado | **Opacidade de 50%**, ligado ou desligado (decisão 4: controles usam opacidade). Hoje o código mostra as cores de campo (trilho `--disabled-fill` ou `--disabled-bg`, bolinha `--disabled-text`) e o rótulo a 50%. Ver "O que muda no código" | A configuração não pode mudar agora (sem permissão, depende de outra) |
+| Salvando | A bolinha já está na nova posição, com um anel pequeno girando dentro dela; o Switch fica bloqueado e marcado como ocupado (`aria-busy`). No código, `loading` (decisão da UX, 2026-11-26) | Entre o clique e a resposta do servidor |
 
 **Desabilitado sem explicação** só quando o motivo é óbvio. Se a pessoa vai se perguntar ("por que não consigo ligar?"), a ajuda da linha diz o motivo.
 
@@ -75,7 +75,7 @@
 - **O efeito é imediato.** Não há Salvar nem Cancelar. O que mudou vale na hora, para a pessoa e para quem for afetado.
 - **Quando grava no servidor, segue o Guia 8, como o botão** (decisão da UX, 2026-11-26): o Switch muda na hora, mostra o carregamento e fica bloqueado até a resposta, sem aceitar outro clique. O leitor de tela ouve o início e o fim, e o Switch fica marcado como ocupado.
 - **Sucesso:** o Switch fica na nova posição e o toast de sucesso aparece, como no botão (Guia 8) (decisão da UX, 2026-11-26).
-- **Erro:** o Switch volta à posição anterior e um toast diz o que falhou (Guia 8).
+- **Erro:** o Switch volta à posição anterior e um toast diz o que falhou (Guia 8). Quem monta controla o `checked`: muda na hora, liga `loading` durante a gravação e, no erro, volta o valor anterior.
 - **Nunca abre confirmação.** Se a mudança precisa de "Tem certeza?", não é Switch: é Button com Alert Dialog.
 
 ## Responsivo
@@ -110,14 +110,9 @@ Do código, hoje: trilho de 18,4 × 32px com bolinha de 16px (padrão) e trilho 
 
 ## O que muda no código
 
-- **O desabilitado não aparece.** As classes usam `disabled:` e `group-disabled/switch:`, que casam a pseudo-classe `:disabled`. O `Switch.Root` do Base UI é um `<span>` (confirmado no `SwitchRoot.d.ts`, Base UI 1.8.0), que nunca é `:disabled`. Mesmo defeito já corrigido no `checkbox.tsx`. Trocar por `data-disabled:` e `group-data-disabled/switch:` e, pela decisão 4, aplicar opacidade de 50% em vez das cores de campo (`--disabled-fill`, `--disabled-bg`).
-- **Rótulo do desabilitado:** o `Label` usa `peer-disabled:opacity-50`, que também não vale. Trocar por `peer-data-disabled:`.
-- **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala.
-- **Hover:** não há estilo.
-- **Salvando:** não há estado de carregamento nem retorno automático ao valor anterior no erro. Depende da decisão da UX acima.
-- **Área de toque de 44px no celular:** nada no código garante.
-- **Documentação de padrões:** o `ds-patterns.md` lista o Switch entre os componentes do formulário com Salvar. Contradiz o Guia 2 e a própria entrada do Switch na documentação de componentes. Tirar o Switch dessa lista.
-- **Documentação de componentes:** diz que o Switch não tem tamanhos; o código tem `sm` e padrão. Lista "Hover" como estado, que o código não tem.
-
-Das decisões da UX de 2026-11-26:
-- Estado de carregamento no Switch (`loading`): anel na bolinha, bloqueado, `aria-busy`, e a mesma região de anúncio do Button.
+- **Desabilitado com as cores de campo:** os seletores já são `data-disabled:` e `group-data-disabled/switch:` (o `disabled:` nunca casava no `<span>` do Base UI), e o Switch desabilitado aparece com `--disabled-fill`, `--disabled-bg` e a bolinha em `--disabled-text`. Pela decisão 4, controles usam opacidade de 50%. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
+- **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala. *Espera decisão: a altura do trilho na escala.*
+- **Hover:** não há estilo. *Espera decisão: o tom do trilho no hover.*
+- **Anúncio do salvando:** o `loading` já mostra o anel, bloqueia e marca `aria-busy`. Falta a região `aria-live` do Guia 8, que anuncia o início e o fim. *Espera decisão: a região de anúncio do Button (Guia 8, "No código"), que o Switch reaproveita e que ainda não existe.*
+- **Área de toque de 44px no celular:** nada no código garante. *Espera decisão: área de toque de 44px no celular.*
+- **Documentação de componentes:** lista "Hover" como estado, que o código não tem.

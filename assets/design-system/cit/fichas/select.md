@@ -46,7 +46,7 @@ O Select não tem variante visual. As partes da lista:
 | Separador | `SelectSeparator` | Separar blocos sem título |
 | Opção desabilitada | `SelectItem` com `disabled` | A opção existe mas não vale agora. Se a pessoa vai estranhar, explique na ajuda do campo |
 
-**Posição da lista:** **embaixo do campo é o padrão**, igual ao Combobox e ao Multi-select; sem espaço embaixo, abre para cima (decisão da UX, 2026-11-26). No código, isso é `position="popper"`; o `item-aligned` atual (lista por cima do campo) deixa de ser o padrão.
+**Posição da lista:** **embaixo do campo é o padrão**, igual ao Combobox e ao Multi-select; sem espaço embaixo, abre para cima (decisão da UX, 2026-11-26). No código, é o `position="popper"`, padrão do `SelectContent`. O `item-aligned` (lista por cima do campo) continua existindo, mas não é o padrão.
 
 ## Tamanhos
 
@@ -72,7 +72,7 @@ O Combobox só tem 40px. Num filtro `sm` com lista de 8 ou mais, ainda não há 
 |---|---|---|
 | Padrão | Borda `--input`, placeholder em `--muted-foreground` | Sempre |
 | Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Aberto | Lista em `--popover`, com sombra, embaixo ou sobre o campo | Depois do clique, Enter, Espaço ou seta |
+| Aberto | Lista em `--popover`, com sombra, embaixo do campo (para cima sem espaço) | Depois do clique, Enter, Espaço ou seta |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
 | Erro | Borda e anel na cor `destructive`, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
@@ -120,14 +120,6 @@ Do código, hoje: altura de 40px (32px no `sm`), padding lateral de 16px, texto 
 
 ## O que muda no código
 
-- **Limite da busca:** a documentação antiga diz Select até cerca de 10 opções e busca a partir de 10 a 15. A regra da UX é outra: busca a partir de 8, ou sempre que vem do servidor.
-- **"Combobox" mudou de sentido:** na documentação antiga, Combobox aceita valor digitado fora da lista, e o "Select com busca" é outro componente. No código, o `Combobox` é o Select com busca (o valor sempre sai da lista) e cobre também o "Async Select" (`loading`, `error`, `onSearch`). Não há componente de valor livre com sugestões, e ele só será criado quando um produto pedir (decisão da UX, 2026-11-26).
-- **Multi-select sempre tem busca**, mesmo com 3 opções. A regra pede busca só a partir de 8 ou vindo do servidor.
-- **Tamanho `sm`:** existe no Select e não existe no Combobox nem no Multi-select. Um filtro de 32px com lista longa fica sem opção.
-- **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento.
-- **Posição da lista:** o Select abre sobre o campo (`item-aligned`), o Combobox abre embaixo. Pendente: a UX escolhe um.
-- **Mensagem de erro do Combobox ao carregar** usa `text-destructive`; passa a `-ink` (decisão 6).
+- **Tamanho `sm`:** existe no Select e não existe no Combobox nem no Multi-select. Um filtro de 32px com lista longa fica sem opção. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
+- **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento. *Espera decisão: qual largura padrão os dois adotam.*
 - O Select não tem `onClear`, que o Combobox, o Multi-select e os seletores de data já têm.
-
-Das decisões da UX de 2026-11-26:
-- `popper` (lista embaixo do campo, virando para cima sem espaço) como padrão do Select, no lugar do `item-aligned`.

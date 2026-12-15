@@ -207,7 +207,7 @@ Criar novos registros / editar informações existentes / coleta estruturada de 
 ```
 
 **Componentes utilizados**
-Input Text, Textarea, Select, Checkbox, Radio, Switch, Date Picker, Upload, Button, Alert (erros de validação global), Toast (feedback de sucesso).
+Input Text, Textarea, Select, Checkbox, Radio, Date Picker, Upload, Button, Alert (erros de validação global), Toast (feedback de sucesso). O Switch fica fora: ele vale na hora, e num formulário com Salvar a escolha é Checkbox (Guia 2).
 
 **Regras de organização**
 - Agrupar campos relacionados em seções com título claro
@@ -225,7 +225,7 @@ Input Text, Textarea, Select, Checkbox, Radio, Switch, Date Picker, Upload, Butt
 
 **Variações**
 - Formulário em página dedicada (fluxo complexo)
-- Formulário em Modal (criação rápida)
+- Formulário em Dialog (criação rápida)
 - Formulário em Sheet pela direita (edição contextual)
 - Formulário multi-step (→ Wizard/Stepper)
 
@@ -418,19 +418,20 @@ Solicita validação do usuário antes de executar uma ação com consequências
 **Estrutura**
 
 ```
-Dialog de confirmação:
+Alert Dialog de confirmação:
   Título: O que está prestes a acontecer
   Mensagem: Consequência clara da ação
   Ações:
-    [Confirmar] → Danger (se destrutivo) / Primary
-    [Cancelar] → Secundário
+    [Cancelar] → Secundário, antes
+    [Confirmar] → Perigo (se destrutivo) / Primário, por último à direita
 ```
 
 **Regras**
 - Linguagem objetiva no título: "Excluir projeto" (não "Atenção!")
 - Descrever a consequência exata: "Esta ação não poderá ser desfeita"
-- Ação de cancelar deve ser o caminho mais fácil (mais à esquerda ou em foco inicial)
-- Para ações destrutivas com alto impacto: considerar confirmação por digitação (ex: digitar o nome do item)
+- Ação de cancelar é o caminho mais fácil: vem antes da confirmação e recebe o foco inicial
+- Confirmação por digitação (digitar o nome do item) só quando a exclusão é irreversível e em massa, ou leva itens dependentes (em cascata)
+- É sempre um **Alert Dialog**, não um Dialog. Dentro de um Dialog, o Alert Dialog o substitui (troca); dentro de um Sheet, abre por cima (Guia 3). A regra está na [ficha do Alert Dialog](fichas/alert-dialog.md)
 
 ---
 
@@ -459,12 +460,14 @@ Representa o estado de carregamento de conteúdo, comunicando ao usuário que o 
 
 **Estratégia por contexto**
 
-| Duração estimada | Componente recomendado |
+Até 300ms, nada aparece (carregamento invisível ao usuário). Passou disso, a escolha é pela **forma** do que carrega (Guia 8), não pelo tempo:
+
+| Situação | Componente recomendado |
 |---|---|
-| < 300ms | Nenhum (carregamento invisível ao usuário) |
-| 300ms – 1s | Spinner inline ou Loading compacto |
-| > 1s (conteúdo com estrutura conhecida) | Skeleton |
-| > 1s (processo com progresso mensurável) | Progress bar |
+| Conteúdo com forma conhecida (lista, card, tabela) | Skeleton (`SkeletonRegion` já aplica os 300ms) |
+| Requisição disparada por um botão (salvar, enviar, aprovar) | Button com `loading` |
+| Espera curta numa área pequena, sem forma para imitar | Loading |
+| Operação com andamento conhecido (envio de arquivo, importação) | Progress |
 
 **Regras**
 - Loading por bloco/seção, não da tela inteira — preservar partes já carregadas
@@ -495,7 +498,7 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 [ Tabela ]
   Cabeçalho com ordenação por coluna
   Linhas com dados filtrados
-  Ações por linha (menu contextual ou inline)
+  Ações por linha (inline ou no "…" da linha, um Dropdown Menu)
 
 [ Paginação ]
 ```
@@ -523,19 +526,19 @@ Ciclo completo de **Criar, Ler, Editar e Excluir** registros. Define como as qua
 |---|---|
 | **Listar (Read)** | Página de Listagem |
 | **Detalhar (Read)** | Página de Detalhe |
-| **Criar (Create)** | Modal (rápido) ou Página dedicada (complexo) |
+| **Criar (Create)** | Dialog (rápido) ou Página dedicada (complexo) |
 | **Editar (Update)** | Sheet pela direita (contextual) ou Página dedicada (complexo) |
-| **Excluir (Delete)** | Dialog de confirmação |
+| **Excluir (Delete)** | Alert Dialog de confirmação |
 
 **Fluxo padrão**
 
 ```
 Listagem
-  → Criar novo → Modal / Página de formulário
+  → Criar novo → Dialog / Página de formulário
   → Ver detalhe → Página de Detalhe
       → Editar → Sheet / Página de formulário
-      → Excluir → Dialog de confirmação
-  → Ações em massa → Dialog de confirmação
+      → Excluir → Alert Dialog de confirmação
+  → Ações em massa → Alert Dialog de confirmação
 ```
 
 **Regras**

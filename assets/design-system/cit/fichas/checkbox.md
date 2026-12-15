@@ -38,7 +38,7 @@ A pergunta que decide: **a mudança vale na hora ou só depois do Salvar?** Depo
 | Ajuda | `FieldDescription`, embaixo do rótulo | Não |
 | Linha | `Field orientation="horizontal"` com `FieldContent` | Sim. Junta caixa, rótulo e ajuda |
 | Grupo | `FieldSet` com `FieldLegend variant="label"` | Só no grupo de checkboxes |
-| Erro | prop `error` do `Field` | Só com erro |
+| Erro | prop `error` do `Field` (uma caixa) ou do `FieldSet` (grupo) | Só com erro. Embaixo da linha ou do grupo |
 
 ## Variantes
 
@@ -63,7 +63,7 @@ O Checkbox não tem variante visual nem tamanho no código. O que muda é como e
 - **Até 5 opções**, todas à vista, uma embaixo da outra. Mais que isso, ou opções vindas do servidor: **Multi-select** (Guia 1).
 - **Título do grupo** no `FieldLegend`, como o rótulo de um campo: substantivo curto, sem dois-pontos ("Canais de aviso").
 - **Vertical, sempre.** Opções lado a lado se confundem com os rótulos vizinhos e quebram mal no celular.
-- **Obrigatório** ("marque ao menos um"): asterisco depois do título do grupo, e o erro embaixo do grupo, não em cada opção.
+- **Obrigatório** ("marque ao menos um"): asterisco depois do título do grupo, e o erro embaixo do grupo, não em cada opção. No código, `required` e `error` no `FieldSet`.
 - Ordem com sentido: a natural ou a alfabética, como no Select.
 
 ## Conteúdo
@@ -132,12 +132,9 @@ Do código, hoje: caixa de 16px, raio de 4px, borda de 1px (`--input`), check e 
 
 ## O que muda no código
 
-- **Desabilitado (decisão 4):** o Checkbox usa as cores de campo (`--disabled-bg`, `--disabled-border`, `--disabled-fill`). A decisão diz opacidade de 50% para controles. Trocar para `data-disabled:opacity-50`, mantendo as cores da caixa.
-- **Rótulo do desabilitado:** o `Label` usa `peer-disabled:opacity-50`, que não vale: o `Checkbox` do Base UI é um `<span>`, que não tem `:disabled` (o mesmo defeito já corrigido na caixa). O rótulo fica com a cor normal ao lado da caixa desabilitada. Trocar por `peer-data-disabled:`.
-- **Hover:** não há estilo de hover. A documentação antiga lista o estado.
-- **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo.
-- **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`).
-- **Obrigatório no grupo:** o `FieldLegend` não mostra o asterisco nem liga `aria-required`; só o `FieldLabel` faz isso.
-- **Erro na linha horizontal:** o `Field` põe o `FieldError` dentro da mesma linha (`flex-row`), à direita do rótulo, e não embaixo. O texto de erro usa `text-destructive`; passa a `text-destructive-ink` (decisão 6).
-- **Área de toque de 44px no celular:** nada no código garante; depende de quem monta.
+- **Desabilitado (decisão 4):** o Checkbox usa as cores de campo (`--disabled-bg`, `--disabled-border`, `--disabled-fill`). A decisão diz opacidade de 50% para controles. Trocar para `data-disabled:opacity-50`, mantendo as cores da caixa. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
+- **Hover:** não há estilo de hover. A documentação antiga lista o estado. *Espera decisão: o tom da borda no hover.*
+- **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo. *Espera decisão: o desenho do somente leitura.*
+- **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`). *Espera decisão: embrulhar o `CheckboxGroup` no @cit.*
+- **Área de toque de 44px no celular:** nada no código garante; depende de quem monta. *Espera decisão: área de toque de 44px no celular.*
 - **Documentação antiga:** diz "Hover" como estado existente e não cita grupo, somente leitura nem a regra do indeterminado. Esta ficha passa a ser a regra.

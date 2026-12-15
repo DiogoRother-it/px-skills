@@ -39,6 +39,7 @@ Não use Tabs para filtrar uma lista (use Toggle Group), nem Switch dentro de fo
 |---|---|
 | Tarefa secundária sem sair da tela: editar, filtrar, ver detalhe | Sheet (lateral direita) |
 | Tarefa curta que pede foco total | Dialog (tamanho sm, padrão ou lg) |
+| Visualizar um documento, imagem ou anexo grande, sem formulário | Dialog `fullscreen` |
 | Dialog que precisa funcionar no celular | Responsive Dialog (vira painel de baixo) |
 | Confirmar ação destrutiva ou irreversível | Alert Dialog (não fecha clicando fora) |
 | Conteúdo ou ação rápida ancorada num elemento | Popover |
@@ -69,7 +70,7 @@ Não use Split Button com ações que não são variações da principal (use Dr
 
 Se muda o endereço, é Link; se faz algo na tela, é Button. A aparência não decide. Não use Button para navegar entre páginas, nem Link para executar ação.
 
-**Abre em outra aba → ícone `arrow-up-right` à direita, sempre**, em link ou botão. O componente Link já faz isso com `external` (ícone de 16px, nova aba e `rel` seguro). O Button não tem equivalente: hoje depende de quem monta lembrar do `endIcon`. **No código:** dar ao Button o mesmo `external` do Link, e nos dois acrescentar um texto só para leitor de tela ("abre em nova aba"), porque o ícone é `aria-hidden` e a pessoa que não vê não sabe que vai trocar de aba.
+**Abre em outra aba → ícone `arrow-up-right` à direita, sempre**, em link ou botão. O Link e o Button fazem isso com `external` (ícone de 16px, nova aba e `rel` seguro), e nos dois ele acrescenta um texto só para leitor de tela (`externalLabel`, padrão "abre em nova aba"), porque o ícone é `aria-hidden` e a pessoa que não vê não sabe que vai trocar de aba.
 
 ## Guia 6, texto longo
 

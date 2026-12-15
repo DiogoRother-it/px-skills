@@ -45,9 +45,14 @@ Use mínimo só quando a regra de negócio pede. Mínimo para "forçar a escreve
 
 ## Tamanhos
 
-Um só no código: altura inicial de 200px, que comporta várias linhas sem rolar. O campo cresce com o texto a partir daí.
+**Duas alturas** (decisão da UX, 2026-11-26), pela prop `size`:
 
-**Duas alturas** (decisão da UX, 2026-11-26): a **padrão**, de 200px, para descrição e texto longo; a **compacta**, de cerca de 3 linhas, para comentário e observação rápida, em Sheet, Dialog ou linha de histórico. As duas crescem com o texto. Ninguém troca a altura na tela: escolhe uma das duas.
+| Altura | Nome no código | Quando usar |
+|---|---|---|
+| Padrão, 200px | `size="default"` (padrão) | Descrição e texto longo |
+| Compacta, cerca de 3 linhas (80px) | `size="compact"` | Comentário e observação rápida, em Sheet, Dialog ou linha de histórico |
+
+As duas crescem com o texto. Ninguém troca a altura na tela: escolhe uma das duas.
 
 ## Conteúdo
 
@@ -69,8 +74,8 @@ Um só no código: altura inicial de 200px, que comporta várias linhas sem rola
 | Erro | Borda e anel na cor `destructive`, mensagem embaixo | Valor que não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
 | Somente leitura | Fundo `--muted`, sem anel de foco, cursor comum. Texto legível e copiável | O texto existe e é mostrado no formulário, mas a pessoa não pode mudar (justificativa de quem aprovou) |
-| Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao `minLength` |
-| Limite do contador | Contador na cor de erro | O texto chegou ao `maxLength` |
+| Abaixo do mínimo | Contador neutro mostra quantos faltam | O texto ainda não chegou ao `minLength` |
+| Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxLength` |
 
 **Desabilitado ou somente leitura?** Mesma regra do Input: somente leitura mostra um texto que vale e que a pessoa pode ler e copiar; desabilitado é um campo que não se aplica agora. Texto longo já gravado quase sempre é somente leitura, ou nem é campo: texto comum.
 
@@ -78,7 +83,7 @@ Um só no código: altura inicial de 200px, que comporta várias linhas sem rola
 
 Mesma regra de todo campo (decisão 14, detalhada na ficha do Field):
 - O erro aparece quando a pessoa sai do campo e some assim que o valor fica válido.
-- **O mínimo é validado ao sair do campo**, como qualquer erro. Enquanto a pessoa escreve, o contador só informa quantos faltam, sem cor de erro. O código hoje pinta de vermelho desde o início (ver "O que muda no código").
+- **O mínimo é validado ao sair do campo**, como qualquer erro. Enquanto a pessoa escreve, o contador só informa quantos faltam, sem cor de erro.
 - O máximo não vira erro: o campo não deixa passar do limite.
 - Ao enviar, valida tudo e mostra o resumo de erros.
 
@@ -102,7 +107,7 @@ Mesma regra de todo campo (decisão 14, detalhada na ficha do Field):
 - **Rótulo ligado ao campo**, sempre, pelo `Field`. Campo sem rótulo visível (caixa de comentário numa linha do tempo): nome acessível obrigatório (`aria-label`).
 - **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`.
 - O erro é anunciado assim que aparece.
-- **O contador é anunciado sem interromper a pessoa.** Ele não deve falar a cada letra: anuncia ao se aproximar do limite e ao chegar nele.
+- **O contador é anunciado sem interromper a pessoa.** Ele não deve falar a cada letra: anuncia ao se aproximar do limite e ao chegar nele. Hoje o código anuncia ao chegar ao limite, e o contador fica ligado ao campo por `aria-describedby` (lido ao entrar no campo).
 - O limite também está na ajuda, para quem usa leitor de tela saber antes de começar a escrever.
 
 ## Faça / Não faça
@@ -120,28 +125,19 @@ Mesma regra de todo campo (decisão 14, detalhada na ficha do Field):
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: altura mínima de 200px, crescendo com o conteúdo; padding de 16px nas laterais e 8px em cima e embaixo; raio de 8px (`--radius-md`); borda de 1px (`--input`); sombra `shadow-xs` do Tailwind; texto de 16px no celular e 14px a partir de 768px, peso 400. Contador de 12px, à direita, 4px abaixo do campo, em `--muted-foreground` (na cor de erro abaixo do mínimo ou no limite). No tema escuro, fundo `--input` a 30%.
+Do código, hoje: altura mínima de 200px (80px no `compact`), crescendo com o conteúdo; padding de 16px nas laterais e 8px em cima e embaixo; raio de 8px (`--radius-md`); borda de 1px (`--input`); sombra `shadow-flat` do DS; texto de 16px no celular e 14px a partir de 768px, peso 400. Contador de 12px, à direita, 4px abaixo do campo, em `--muted-foreground` (em `--destructive-ink` no limite). No tema escuro, fundo `--input` a 30%.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Contador abaixo do mínimo:** hoje fica vermelho desde o campo vazio, antes de a pessoa escrever. Conflita com a decisão 14 (erro só ao sair do campo). Proposta: contador neutro enquanto falta; a falta do mínimo vira erro do `Field` ao sair do campo.
-- **Cor do contador (decisão 6):** usa `text-destructive`. Passa a `text-destructive-ink`.
-- **Contador anunciado a cada tecla:** o `aria-live="polite"` fala a contagem toda vez que muda. Anunciar só perto do limite e no limite.
-- **Contador fora do `aria-describedby`:** ele não é ligado ao campo. Ligar, como a ajuda e o erro.
+- **Contador perto do limite:** o contador já não fala a cada tecla e anuncia ao chegar ao limite. Falta anunciar ao se aproximar dele. *Espera decisão: a partir de quantos caracteres é "perto do limite".*
 - **Contador e ajuda:** o contador fica num bloco próprio, entre o campo e a ajuda. Proposta: ajuda ou erro à esquerda e contador à direita, na mesma linha.
 - **Sem teto de altura:** o `field-sizing-content` cresce sem limite. Definir uma altura máxima e rolar por dentro. Em navegador sem suporte a `field-sizing`, o campo fica em 200px e rola.
-- **Altura compacta:** depende da decisão da UX acima. Se ficar, entra como opção do componente, e não como classe solta na tela.
 - **Texto colado acima do limite:** o `maxLength` corta sem aviso.
-- **Sombra:** `shadow-xs` do Tailwind, que deve virar a sombra do DS (seção 2.3 da análise).
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit`.
 
 Diferenças entre a documentação e o código:
 - A documentação diz que o contador aparece com `showCount` e `maxLength`. O código também aceita `minLength`, sozinho ou junto, e o texto do contador por `counterLabel`. Esta ficha passa a ser a regra.
-- A anatomia da documentação traz "Label (opcional)". A regra é rótulo sempre visível (ficha do Field).
 - A documentação não cita somente leitura nem o crescimento com o texto, que o código já tem.
 - A documentação diz "Disabled nunca com opacidade". Para campos, a decisão 4 manteve isso, e o Textarea já segue.
 - Não há regra entre Textarea e Rich Text Editor na documentação. O Guia 6 passa a ser a regra.
-
-Das decisões da UX de 2026-11-26:
-- Criar a altura compacta (cerca de 3 linhas) como opção do Textarea, ao lado da padrão de 200px.

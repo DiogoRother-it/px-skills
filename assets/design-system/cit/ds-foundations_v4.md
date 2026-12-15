@@ -176,8 +176,8 @@ Decisão 7 da UX (2026-11-26).
 |---|---|
 | **0px** | Sem arredondamento — elementos rígidos, tabelas |
 | **4px** | Leve — pequenos elementos |
-| **8px** | Padrão — botões, cards simples, inputs |
-| **12px** | Intermediário: cards, containers e **modais** (Dialog, Alert Dialog), igual ao card (decisão 8 da UX, 2026-11-26) |
+| **8px** | Padrão — botões, inputs |
+| **12px** | Intermediário: todo card (simples ou destacado), containers e **modais** (Dialog, Alert Dialog), igual ao card (decisão 8 da UX, 2026-11-26) |
 | **16px** | Alto: elementos de destaque. Modal não usa 16px |
 | **999px / full** | Total — chips, avatars, badges |
 
