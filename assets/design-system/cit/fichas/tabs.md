@@ -24,7 +24,7 @@
 | Variante | Nome no código | Quando usar |
 |---|---|---|
 | Sublinhado | `line` (padrão, no `TabsList`) | Toda aba de página e de detalhe. É o estilo do DS |
-| Segmentado | `default` (no `TabsList`) | **Sai do DS** (decisão da UX, 2026-11-26). Tabs é sempre sublinhada; a aparência segmentada é só do Toggle Group, para quem vê saber pela forma se troca de conteúdo ou filtra |
+| Segmentado | `default` (no `TabsList`) | **Sai do DS** (decisão 15). No código, `@deprecated`: ainda aceita até sair, não use. Tabs é sempre sublinhada; a aparência segmentada é só do Toggle Group, para quem vê saber pela forma se troca de conteúdo ou filtra |
 
 **Orientação** (`orientation`, no `Tabs`):
 
@@ -49,16 +49,16 @@ Um só. As abas não têm tamanho no código.
 
 ### Contagem na aba
 
-- A contagem vai num **Badge** depois do rótulo, dentro do `TabsTrigger`: "Anexos 3". Variante `secondary`; `default` só quando o número pede atenção ("Pendências 2"). Regra do Badge de contagem: só o número, acima de 99 vira "99+".
+- A contagem vai num **Badge** depois do rótulo, pela prop `count` do `TabsTrigger`: "Anexos 3". Variante `secondary`; `default` só quando o número pede atenção ("Pendências 2"), com `countVariant="default"`. Regra do Badge de contagem: só o número, acima de 99 vira "99+".
 - **Conta o que está dentro da aba**, e nada mais. Status com cor (`success`, `warning`) não vai na aba.
-- **Com zero, sem Badge**. O número só aparece quando há o que contar.
+- **Com zero, sem Badge**. O número só aparece quando há o que contar (o `count` faz isso, e o "99+").
 - Contagem que muda com a pessoa na página (um anexo novo) atualiza na hora, sem recarregar.
 
 ### Muitas abas e rolagem
 
 - **Até 7 abas visíveis** (documentação do @cit). Acima disso, reagrupe as seções ou leve para navegação lateral.
 - **Quando as abas não cabem na largura** (celular, Sheet, coluna estreita), a fila **rola na horizontal**, numa linha só, e a aba ativa fica sempre à vista. Nunca quebra em duas linhas, nunca encolhe o rótulo.
-- Um sinal na borda (sombra ou esmaecido) mostra que há mais abas para o lado.
+- Um sinal na borda (sombra ou esmaecido) mostra que há mais abas para o lado. No código, a fila rola sem barra à vista, a borda do lado que ainda rola esmaece e a aba ativa é levada à vista quando muda.
 - Sem menu "Mais" escondendo abas: a pessoa perde de vista que a seção existe.
 
 ## Posição
@@ -92,13 +92,13 @@ Um só. As abas não têm tamanho no código.
 
 - No celular (abaixo de 768), a fila rola na horizontal (ver "Muitas abas e rolagem").
 - Abas na vertical viram horizontais abaixo de 1024.
-- Área de toque de no mínimo 44px de altura no celular: a aba hoje tem 28px e fica dentro de uma área maior.
+- Área de toque de no mínimo 44px de altura no celular: a aba tem 28px e fica dentro de uma área de 44px, por dentro da fila (que cresce sem mudar o layout).
 
 ## Acessibilidade
 
 - Os papéis de lista de abas, aba e painel vêm do componente, junto com a ligação entre cada aba e o seu painel.
 - **Mais de uma fila de abas na mesma página:** cada uma com nome acessível ("Seções do chamado").
-- **A contagem faz parte do nome da aba** e o leitor de tela lê "Anexos, 3".
+- **A contagem faz parte do nome da aba** e o leitor de tela lê "Anexos, 3" (o `count` põe a vírgula só para o leitor de tela).
 - Ícone decorativo, escondido do leitor de tela; o nome vem do rótulo.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
@@ -117,18 +117,10 @@ Um só. As abas não têm tamanho no código.
 
 Geradas do código, nunca escritas à mão: altura da fila, padding de cada aba, espessura e cor do sublinhado e token de cada parte, em cada estado. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: fila de 36px de altura com 4px de espaço interno e 4px entre as abas (`line`); aba com 8px de padding lateral e 4px vertical, texto de 14px peso 500, 8px entre ícone, rótulo e Badge; ícone de 16px. Sublinhado de 2px na cor de primeiro plano, 5px abaixo da aba. Segmentado com fundo `muted`, cantos de 12px na fila e 8px na aba. 8px entre a fila e o conteúdo.
+Do código, hoje: fila de 36px de altura com 4px de espaço interno e 4px entre as abas (`line`); aba com 8px de padding lateral e 4px vertical, texto de 14px peso 500, 8px entre ícone, rótulo e Badge; ícone de 16px. Sublinhado de 2px na cor de primeiro plano, 5px abaixo da aba. No celular, a fila sublinhada tem 44px por dentro (8px de espaço interno, devolvidos com margem negativa) e a aba 28px. Esmaecido de 24px na borda que rola. Segmentado (`@deprecated`) com fundo `muted`, cantos de 12px na fila e 8px na aba. 8px entre a fila e o conteúdo.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Desabilitado:** a documentação diz que trocou a opacidade por "cinza real" (`text-gray-400`). No código, a aba desabilitada usa opacidade de 50%, e a classe de cinza (`disabled:text-disabled-text`) não chega a valer, porque o componente desabilita por `aria-disabled`. A decisão 4 confirma a opacidade: corrigir a documentação e tirar a classe morta.
-- **Base:** a documentação diz Radix; o código usa Base UI.
-- **Rolagem:** a fila é `w-fit` e as abas não quebram linha, então em largura estreita elas vazam para fora da caixa. Falta rolagem horizontal na fila, com a aba ativa levada à vista e o sinal de "tem mais" na borda.
-- **Área de toque:** a aba tem 28px de altura, sem área maior no celular.
-- **Contagem:** não há lugar próprio para o Badge na aba; hoje entra como filho do `TabsTrigger`. Garantir que o número entre no nome acessível.
 - **Aba na URL:** não há apoio no componente; depende de cada produto.
-- A documentação diz "Com badge (contador)" como variação. Não é variante, é conteúdo da aba.
-
-Das decisões da UX de 2026-11-26:
-- A variante segmentada (`default`) sai: a sublinhada passa a ser o padrão e a única.
+- A variante segmentada (`default`) sai de vez quando os produtos deixarem de usar (hoje `@deprecated`, decisão 15).

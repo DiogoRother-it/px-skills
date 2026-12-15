@@ -22,11 +22,11 @@
 | Informação | `info` (padrão) | Contexto útil que não pede ação: "Os dados são atualizados a cada hora" |
 | Sucesso | `success` | Um estado bom que continua valendo: "Integração ativa". Para o resultado de uma ação, use Toast |
 | Atenção | `warning` | Algo pode dar errado se a pessoa não agir: prazo perto do fim, configuração incompleta |
-| Erro | `error` hoje, passa a `destructive` | Algo deu errado e continua errado: falha ao carregar, sem permissão, integração fora do ar |
+| Erro | `destructive` | Algo deu errado e continua errado: falha ao carregar, sem permissão, integração fora do ar |
 
-**Cor de erro:** o nome é `destructive` (decisão 5). O Alert ainda usa `error`, e muda.
+**Cor de erro:** o nome é `destructive` (decisão 5). `error` ainda é aceito como sinônimo `@deprecated`, até sair.
 
-Cada variante tem o próprio ícone, que dá o sinal junto com a cor: `info` (círculo com i), `success` (círculo com check), `warning` (triângulo), `destructive` (círculo com x). **O ícone é obrigatório**, de 20px: a cor nunca é o único sinal (decisão da UX, 2026-11-26). O ícone pode ser trocado por outro do mesmo sentido (`icon`), nunca tirado.
+Cada variante tem o próprio ícone, que dá o sinal junto com a cor: `info` (círculo com i), `success` (círculo com check), `warning` (triângulo), `destructive` (círculo com x). **O ícone é obrigatório**, de 20px: a cor nunca é o único sinal (decisão da UX, 2026-11-26). O ícone pode ser trocado por outro do mesmo sentido (`icon`), nunca tirado: o tipo não aceita `icon={null}`, e um vazio cai no ícone da variante.
 
 ## Tamanhos
 
@@ -34,7 +34,7 @@ Um tamanho só. O Alert ocupa a largura do contêiner onde está (`w-full`).
 
 ## Conteúdo
 
-O Alert tem cinco partes, todas opcionais, nesta ordem: ícone, título (`AlertTitle`), descrição (`AlertDescription`), ação (`action`) e fechar (`onDismiss`).
+O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título (`AlertTitle`), descrição (`AlertDescription`), ação (`action`) e fechar (`onDismiss`), estes quatro opcionais.
 
 - **Título** diz o que acontece, em uma linha: "Integração com o e-mail fora do ar". Não "Atenção!" nem "Erro".
 - **Descrição** diz o que fazer ou o que isso afeta: "Os chamados por e-mail não estão sendo abertos. Verifique a conta em Configurações."
@@ -77,7 +77,7 @@ O Alert tem cinco partes, todas opcionais, nesta ordem: ícone, título (`AlertT
 
 - **O leitor de tela anuncia conforme a gravidade.** `warning` e erro usam `role="alert"`, que interrompe a fala. `info` e `success` usam `role="status"`, que espera a fala terminar. Dá para trocar com a prop `role`.
 - Um Alert que já está na página quando ela carrega não precisa interromper: nesse caso, até o erro pode usar `role="status"`.
-- **Cor nunca é o único sinal:** o ícone vem junto. Sem ícone, o título diz o tipo.
+- **Cor nunca é o único sinal:** o ícone vem sempre junto.
 - O botão de fechar tem nome acessível ("Fechar"), que vem do tooltip.
 - Contraste: título e descrição em cores neutras garantem AA sobre o fundo tingido.
 
@@ -102,12 +102,5 @@ Do código, hoje: padding de 16px, raio `rounded-md` (8px no tema centralit), bo
 ## O que muda no código
 
 Diferenças entre esta ficha, o código atual e a documentação antiga:
-- A variante `error` passa a `destructive` (decisão 5). A documentação antiga também chama de Error.
-- Ícone de 20px confirmado (o Alert conta como ícone solto) e obrigatório: tirar a opção `icon={null}` (decisão da UX, 2026-11-26).
-- "Inline ou largura total": o Alert é sempre largura total do contêiner. A variação sai da documentação (decisão da UX, 2026-11-26).
-- A documentação antiga diz "feedback dentro de formulário" no "quando usar", sem separar erro de campo. Pela decisão do Guia 8, erro de campo fica no campo.
-- A documentação antiga não diz quem pode ser fechado. Se a regra "só `info` e `success` fecham" for validada, o tipo pode impedir `onDismiss` em `warning` e `destructive`.
-- A ação fica à direita do texto em qualquer largura. Levar para baixo do texto no celular, se validado.
-
-Das decisões da UX de 2026-11-26:
-- Ícone obrigatório: tirar a opção `icon={null}`.
+- A documentação antiga não diz quem pode ser fechado. Se a regra "só `info` e `success` fecham" for validada, o tipo pode impedir `onDismiss` em `warning` e `destructive`. *Espera decisão: validar a regra de quem fecha.*
+- A ação fica à direita do texto em qualquer largura. Levar para baixo do texto no celular, se validado. *Espera decisão: validar a ação embaixo do texto no celular.*

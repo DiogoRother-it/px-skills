@@ -41,6 +41,7 @@ As partes:
 | Parte | Nome no código | O que leva |
 |---|---|---|
 | Gatilho | `PopoverTrigger` | O botão ou elemento que abre |
+| Fechar | `PopoverClose` | Opcional: o botão de dentro que fecha o painel ("Cancelar", ou a ação que conclui) |
 | Âncora | `PopoverAnchor` | Opcional: outro elemento onde o painel se prende, quando não é o gatilho |
 | Painel | `PopoverContent` | O conteúdo |
 | Cabeçalho | `PopoverHeader`, com `PopoverTitle` e `PopoverDescription` | Título e descrição, quando o painel tem mais que uma frase |
@@ -76,8 +77,8 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 
 ## Comportamento
 
-- **Abre no clique** ou no toque, nunca no mouse em cima. Abrir no mouse em cima é do Tooltip.
-- **Fecha** com: clique fora, Esc, clique de novo no gatilho, e ao concluir a ação de dentro. Sair do painel com Tab também fecha.
+- **Abre no clique** ou no toque, nunca no mouse em cima. Abrir no mouse em cima é do Tooltip: não use o `openOnHover` do gatilho.
+- **Fecha** com: clique fora, Esc, clique de novo no gatilho, e ao concluir a ação de dentro (`PopoverClose`, ou o estado controlado quando a ação espera o servidor). Sair do painel com Tab também fecha.
 - **Foco:** ao abrir, vai para o primeiro elemento clicável dentro do painel. Ao fechar, volta para o gatilho.
 - **Teclado:** Enter ou Espaço no gatilho abrem; Tab percorre o que há dentro; Esc fecha e devolve o foco ao gatilho.
 - **Não modal:** o Popover não escurece a tela, não trava a rolagem e não prende o foco. É isso que o separa do Dialog.
@@ -112,19 +113,11 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 
 Geradas do código, nunca escritas à mão: largura, padding, raio, sombra, fonte e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: largura de 288px (`w-72`), padding de 16px, raio `rounded-md` (8px no tema centralit), borda, sombra `shadow-md` do Tailwind, fundo `popover` e texto `popover-foreground`, afastado 4px do gatilho (`sideOffset`), embaixo e centralizado por padrão, sem seta. Cabeçalho com 4px entre título e descrição, texto de 14px; título peso 500; descrição em `muted-foreground`. Abre com fade, zoom de 95% e deslize de 8px a partir do gatilho.
+Do código, hoje: largura de 288px (`w-72`), padding de 16px, raio `rounded-md` (8px no tema centralit), borda, sombra `shadow-priority` (`--sh-priority`), fundo `popover` e texto `popover-foreground`, afastado 4px do gatilho (`sideOffset`), embaixo e centralizado por padrão, sem seta. Cabeçalho com 4px entre título e descrição, texto de 14px; título peso 500; descrição em `muted-foreground`. Camada `--z-overlay`. Abre com fade, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Fechar por dentro:** o `popover.tsx` não exporta um `PopoverClose`. Botões "Cancelar" ou ações que fecham o painel dependem de estado controlado. Exportar o `Popover.Close` do Base UI.
-- **Abrir no mouse em cima:** o Base UI permite (`openOnHover` no gatilho). O DS não usa. Avaliar bloquear ou deixar claro na documentação.
-- **Sombra:** `shadow-md` do Tailwind; trocar por uma sombra do DS (item 3.5). Qual: `--sh-priority` ou outra a criar.
-- **Raio:** o Popover usa 8px e os modais 12px (decisão 8). Confirmar se o Popover fica em 8px, igual a menus e listas.
+- **Raio:** o Popover usa 8px e os modais 12px (decisão 8). Confirmar se o Popover fica em 8px, igual a menus e listas. *Espera decisão: raio do Popover.*
 - **Largura:** o 288px é fixo (`w-72`), não um máximo. Avaliar largura que acompanha o conteúdo até 288px, como o Tooltip.
-- **Título:** usa peso 500, enquanto Dialog, Sheet e Alert Dialog usam 600. Alinhar ou registrar o motivo.
-
-Diferenças entre a documentação antiga e o código ou as decisões:
-- A documentação antiga diz que o Popover não abre "Modal nem Drawer" por cima. Pelo Guia 3, não abre nenhum overlay (Dialog, Sheet, Alert Dialog). O Drawer saiu do DS.
-- A documentação antiga cita Select com busca, Combobox e Date Picker como "Popover + Command". No código são componentes prontos. Quem desenha usa os componentes, não monta Popover.
-- A documentação antiga diz "Popover sobre Modal proibido". O que vale: o Popover pode abrir dentro de Dialog ou Sheet (as listas dos campos dependem disso), mas nunca dispara um overlay.
+- **Título:** usa peso 500, enquanto Dialog, Sheet e Alert Dialog usam 600. Alinhar ou registrar o motivo. *Espera decisão: peso do título do Popover.*

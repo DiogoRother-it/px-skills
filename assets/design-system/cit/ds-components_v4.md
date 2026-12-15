@@ -73,10 +73,10 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 | Input Text | Direto | `Input` |
 | Textarea | Direto | `Textarea` |
 | Select Base | Direto | `Select` |
-| Select com Busca (Autocomplete) | Composição | `Popover` + `Command` |
-| Multi Select | Composição | `Popover` + `Command` + `Badge` (receita da comunidade, não vem pronta) |
-| Async Select | Composição | Mesma base do Select com Busca + estado de loading próprio |
-| Combobox | Composição | `Popover` + `Command` |
+| Select com Busca (Autocomplete) | Composição | `Combobox` do @cit (`Popover` + `Command`): o valor sempre sai da lista |
+| Multi Select | Composição | `MultiSelect` do @cit (`Popover` + `Command` + `Badge`) |
+| Async Select | Composição | `Combobox` do @cit com `loading`, `error` e `onSearch` |
+| Combobox de valor livre | Não existe | Só entra no DS quando um produto pedir (decisão da UX). Valor único livre é Input; vários valores livres, Tag input |
 | Checkbox | Direto | `Checkbox` |
 | Radio | Direto | `RadioGroup` |
 | Switch | Direto | `Switch` |
@@ -102,8 +102,8 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 | Table com Interações / Expansão | Direto | `Table` com `useTableSort`, `useTablePagination` e `TablePagination`, sem TanStack. Linha que expande ainda será criada |
 | Data Grid avançada | Sem equivalente | Exceção documentada — usar `TanStack Table` (ou similar) como motor, casca visual em Tailwind/shadcn |
 | Drawer | Direto | `Sheet` (nome do componente no shadcn/ui) |
-| Modal | Direto | `Dialog` |
-| Dialog (confirmação) | Direto | `Dialog` (mesma base do Modal, conteúdo mais enxuto) — ou `AlertDialog` para confirmação destrutiva |
+| Modal | Direto | `Dialog`. Modal e Dialog são um componente só, com os tamanhos `sm`, padrão, `lg` e `fullscreen` |
+| Dialog (confirmação) | Direto | `AlertDialog`: confirmação de ação destrutiva ou irreversível (Guia 3). O `Dialog` fica para a tarefa curta |
 | Popover | Direto | `Popover` |
 | Tooltip | Direto | `Tooltip` |
 
@@ -116,7 +116,7 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 - **Feedback** → Alert, Toast (componente `sonner`), Loading, Skeleton, Progress
 - **Navegação** → Navbar, Sidebar, Tabs, Breadcrumb, Pagination, Stepper, Link
 - **Data Display** → Card (família), Table (família)
-- **Overlay / Surface** → Sheet (antigo Drawer), Modal, Dialog, Popover, Tooltip
+- **Overlay / Surface** → Sheet (antigo Drawer), Dialog (antigo Modal), Popover, Tooltip
 
 ---
 
@@ -299,8 +299,8 @@ Texto longo (observações, descrição)?
 Escolher de uma lista pré-definida?
   → Select (ver família: Base / Busca / Multi / Async)
 
-Digitar valor livre OU escolher da lista?
-  → Combobox
+Escolher de uma lista longa ou vinda do servidor, buscando?
+  → Combobox (o Select com busca; o valor sempre sai da lista)
 
 Uma data ou período?
   → Date Picker (ver família)
@@ -328,7 +328,7 @@ Enviar arquivo?
 **Descrição**
 Entrada de dados textuais. Base para campos de busca e selects com digitação.
 
-**Anatomia:** Label (opcional) + Campo + Placeholder + Helper text (opcional) + Mensagem de erro + Contador de caracteres (opcional) + Ícone (opcional, esquerda ou direita)
+**Anatomia:** Label (sempre visível, ver a ficha do Field) + Campo + Placeholder + Helper text (opcional) + Mensagem de erro + Contador de caracteres (opcional) + Ícone (opcional, esquerda ou direita)
 
 **Quando usar:** inserir dados textuais curtos ou médios, preencher formulários, realizar buscas, informações abertas sem opções pré-definidas.
 **Não usar:** conjunto fechado de opções (→ Select), formato rígido (→ componente especializado), conteúdo longo (→ Textarea).
@@ -348,7 +348,7 @@ Entrada de dados textuais. Base para campos de busca e selects com digitação.
 **Descrição**
 Entrada de textos longos e não estruturados — descrições, observações, justificativas.
 
-**Anatomia:** Label (opcional) + Campo multilinha + Placeholder + Helper text (opcional) + Mensagem de erro + Contador de caracteres (opcional)
+**Anatomia:** Label (sempre visível, ver a ficha do Field) + Campo multilinha + Placeholder + Helper text (opcional) + Mensagem de erro + Contador de caracteres (opcional)
 
 **Quando usar:** descrições longas, observações, comentários, conteúdo aberto não estruturado.
 **Não usar:** conteúdo curto (→ Input Text), formato específico (→ componente especializado), seleção de opções (→ Select/Checkbox).
@@ -365,45 +365,46 @@ Entrada de textos longos e não estruturados — descrições, observações, ju
 
 Permite selecionar uma ou mais opções de listas pré-definidas. Quatro variações por complexidade.
 
-**Estrutura compartilhada:** Label (opcional, associado via `htmlFor`/`id` — clicar no label ativa o campo) + Campo de seleção + Placeholder + Helper text (opcional) + Mensagem de erro. Altura padrão: **40px**. Disabled: mesmo cinza real do Input/Button (`gray-100`/`gray-400`), vale nas 4 variações (Base, Busca, Multi, Async).
+**Estrutura compartilhada:** Label (sempre visível, associado via `htmlFor`/`id`: clicar no label ativa o campo; ver a ficha do Field) + Campo de seleção + Placeholder + Helper text (opcional) + Mensagem de erro. Altura padrão: **40px**. Disabled: mesmo cinza real do Input/Button (`gray-100`/`gray-400`), vale nas 4 variações (Base, Busca, Multi, Async).
 
 **Qual usar?**
 
+Guia 1 (`guias-de-escolha.md`), detalhado nas fichas do Select, do Combobox e do Multi-select:
+
 ```
-Até ~10 opções?
+Uma opção de uma lista de até 7 fixas?
   → Select Base
 
-Mais de 10–15 opções, usuário precisa buscar?
-  → Select com Busca (Autocomplete)
-
-Usuário pode inserir valor que não está na lista?
-  → Input ou Combobox
+Uma opção de uma lista de 8 ou mais, ou vinda do servidor (em qualquer quantidade)?
+  → Combobox (o Select com busca)
 
 Pode selecionar mais de uma opção?
   → Multi Select
 
-Dados vêm de API ou lista muito grande?
-  → Async Select
+Vários valores que a pessoa digita, fora de uma lista?
+  → Tag input
 ```
 
-**Select Base** — seleção simples de listas curtas. Abre dropdown ao clicar, fecha após seleção.
+**A regra da busca:** toda lista que abre ganha busca a partir de 8 opções, e sempre que as opções vêm do servidor. Até 7 opções fixas, abre sem busca. Vale também para o Multi Select.
 
-**Select com Busca (Autocomplete)** — filtragem por digitação. Usar para listas com 10+ opções. Suporta busca parcial.
+**Select Base** (`Select`): seleção simples de listas curtas. Abre embaixo do campo ao clicar, fecha após seleção. Nunca tem busca.
 
-**Multi Select** — múltiplas seleções. Exibe itens selecionados como chips. Permite remoção individual.
+**Select com Busca** (`Combobox`): filtragem por digitação, para listas de 8 ou mais ou vindas do servidor. O valor sempre sai da lista.
 
-**Async Select** — dados carregados dinamicamente via API. Sempre incluir loading state e tratamento de erro.
+**Multi Select** (`MultiSelect`): múltiplas seleções. Por padrão, o campo mostra a contagem ("3 grupos selecionados"); na variante `badges`, os escolhidos aparecem também como etiquetas removíveis embaixo do campo.
+
+**Async Select** (`Combobox` com `loading`, `error` e `onSearch`): dados carregados via API. Sempre com estado de carregamento e tratamento de erro.
 
 ---
 
 ### Combobox
 
 **Descrição**
-Combina campo de texto livre com lista de sugestões. O usuário pode digitar um valor novo ou selecionar uma opção existente.
+No código do @cit, o `Combobox` é o Select com busca: o valor sempre sai da lista. Cobre também o Async Select (`loading`, `error`, `onSearch`). A regra está na ficha do Combobox.
 
-**Diferença do Select com Busca:** no Select com Busca, o valor final deve ser da lista. No Combobox, o usuário pode inserir valor fora da lista.
+**Valor fora da lista:** o campo de texto livre com sugestões não existe no DS e só será criado quando um produto pedir (decisão da UX). Até lá, valor único livre é Input, e vários valores livres são Tag input.
 
-**Quando usar:** autocomplete com possibilidade de valor livre, sugestões não exaustivas.
+**Quando usar:** uma opção de uma lista de 8 ou mais, ou vinda do servidor (Guia 1).
 
 ---
 
@@ -432,7 +433,7 @@ Seleção única exclusiva entre opções de um grupo.
 **Regras:**
 - Sempre organizar em grupo lógico com label de grupo
 - Deve haver sempre estado inicial claro (pré-selecionado ou nenhum, quando permitido)
-- Limitar a 5–7 opções; mais do que isso → Select
+- Até 5 opções, à vista (Guia 1); de 6 a 7 → Select; 8 ou mais, ou vindas do servidor → Combobox
 
 ---
 
@@ -444,7 +445,9 @@ Estado binário (ligado/desligado) com efeito **imediato**, sem necessidade de c
 **Quando usar:** ativar/desativar funcionalidade, efeito instantâneo, ação reversível.
 **Não usar:** decisão que precisa de confirmação (→ Checkbox), dentro de formulário com submissão posterior.
 
-**Estados:** Off / On / Hover / Focus / Disabled
+**Estados:** Off / On / Hover / Focus / Disabled / Salvando (`loading`)
+
+**Tamanhos:** `sm` (trilho de 14 × 24, para linha de tabela e lista densa) e padrão (18 × 32).
 
 **Regra:** mudança reflete imediatamente no sistema — se precisar de salvar, usar Checkbox.
 
@@ -454,7 +457,7 @@ Estado binário (ligado/desligado) com efeito **imediato**, sem necessidade de c
 
 Seleção de datas. Três variações por necessidade.
 
-**Estrutura compartilhada:** Label (opcional) + Input + Placeholder com formato + Overlay de calendário + Navegação de mês/ano. Altura padrão: **40px**.
+**Estrutura compartilhada:** Label (sempre visível, ver a ficha do Field) + Input + Placeholder com formato + Overlay de calendário + Navegação de mês/ano. Altura padrão: **40px**.
 
 **Qual usar?**
 
@@ -484,7 +487,7 @@ Existem restrições de negócio (limites, datas bloqueadas)?
 
 Seleção de valores em intervalo contínuo ou discreto.
 
-**Estrutura compartilhada:** Label (opcional) + Track + Thumb + Valor mínimo e máximo.
+**Estrutura compartilhada:** Label (sempre visível, ver a ficha do Field) + Track + Thumb + Valor mínimo e máximo.
 
 **Qual usar?**
 
@@ -555,8 +558,8 @@ Componentes que comunicam ao usuário o **estado do sistema, resultado de açõe
 Confirmar resultado de uma ação, sem interromper (salvo, enviado)?
   → Toast
 
-Comunicar estado persistente na tela (aviso, erro de formulário)?
-  → Alert inline (4 variantes semânticas)
+Comunicar estado persistente na tela (aviso, erro que vale para o formulário todo)?
+  → Alert (4 variantes semânticas); erro de um campo fica no campo
 
 Conteúdo ainda carregando, quero preservar o layout?
   → Skeleton
@@ -578,16 +581,18 @@ Decisão que precisa interromper e bloquear o fluxo?
 **Descrição**
 Mensagens importantes e persistentes dentro da interface, sem bloquear o fluxo.
 
-**Anatomia:** Ícone (opcional) + Título (opcional) + Texto + Ação (opcional) + Fechar (opcional)
+A regra de uso está na [ficha do Alert](fichas/alert.md).
 
-**Quando usar:** mensagens que precisam persistir (problemas de configuração, avisos de contexto), feedback dentro de formulário.
-**Não usar:** mensagens temporárias (→ Toast), situação que exige bloqueio (→ Modal/Dialog).
+**Anatomia:** Ícone (obrigatório) + Título (opcional) + Texto + Ação (opcional) + Fechar (opcional)
 
-**Variações:** Success / Error / Warning / Info. Com ou sem ação. Inline ou full-width.
+**Quando usar:** mensagens que precisam persistir (problemas de configuração, avisos de contexto), erro que vale para o formulário todo (o envio falhou). Erro de um campo fica no campo (Guia 8).
+**Não usar:** mensagens temporárias (→ Toast), erro de um campo (→ mensagem do campo), situação que exige bloqueio (→ Modal/Dialog).
+
+**Variações:** Success / Destructive (erro; `error` é nome antigo, decisão 5) / Warning / Info. Com ou sem ação. Sempre na largura do contêiner.
 
 **Estados:** Default / Dismissed
 
-**Implementação:** `shadcn add alert` ("Direto"), mas reescrito de grid pra **flex** (regra de layout do projeto) e estendido pras 4 variantes semânticas (o shadcn só traz `default`/`destructive`). Ícone é automático por variante (Info/CheckCircle2/AlertTriangle/XCircle do Lucide), sobrescrevível via `icon` (ou `icon={null}` pra esconder) — cor + ícone juntos, nunca cor como único sinal. Fundo tingido `/10` + borda `/30`–`/40`; **título em `foreground` e descrição em `muted-foreground`** de propósito, pra garantir contraste AA sem depender da cor semântica no texto (amber/red em texto pequeno falham AA). Ação via prop `action`; fechar via `onDismiss` (botão ícone-only com tooltip).
+**Implementação:** `shadcn add alert` ("Direto"), mas reescrito de grid pra **flex** (regra de layout do projeto) e estendido pras 4 variantes semânticas (o shadcn só traz `default`/`destructive`). Ícone é automático por variante (Info/CheckCircle2/AlertTriangle/XCircle do Lucide), trocável via `icon`, nunca escondido (o ícone é obrigatório) — cor + ícone juntos, nunca cor como único sinal. Fundo tingido `/10` + borda `/30`–`/40`; **título em `foreground` e descrição em `muted-foreground`** de propósito, pra garantir contraste AA sem depender da cor semântica no texto (amber/red em texto pequeno falham AA). Ação via prop `action`; fechar via `onDismiss` (botão ícone-only com tooltip).
 
 ---
 
@@ -641,14 +646,16 @@ Representa o layout enquanto o conteúdo carrega. Reduz percepção de espera.
 
 **Anatomia:** Blocos estruturais que espelham o layout real do conteúdo
 
-**Quando usar:** carregamento de conteúdo com estrutura conhecida (cards, listas, tabelas).
-**Não usar:** ações rápidas (< 300ms) — usar Loading.
+A regra de uso está na [ficha do Skeleton](fichas/skeleton.md).
+
+**Quando usar:** carregamento de conteúdo com estrutura conhecida (cards, listas, tabelas). A escolha é pela forma do conteúdo (Guia 8), não pelo tempo.
+**Não usar:** espera de até 300ms, em que nada aparece (padrão Loading State); área sem forma conhecida (→ Loading); requisição disparada por botão (→ Button com `loading`).
 
 **Variações:** Texto / Card / Lista / Tabela
 
 **Regra:** Skeleton deve refletir o layout real — não usar blocos genéricos que não correspondem ao conteúdo final.
 
-**Implementação:** `shadcn add skeleton` ("Direto"). É um único bloco pulsante (`bg-muted`, radius via `--radius`), sem variantes — as variações Texto/Card/Lista/Tabela são **composições**: monta-se o layout com vários `<Skeleton>` de tamanhos diferentes espelhando o conteúdo real. Pulsação respeita `prefers-reduced-motion` (`motion-reduce:animate-none`).
+**Implementação:** `shadcn add skeleton` ("Direto"). É um único bloco pulsante (`bg-muted`, radius via `--radius`), sem variantes — as variações Texto/Card/Lista/Tabela são **composições**: monta-se o layout com vários `<Skeleton>` de tamanhos diferentes espelhando o conteúdo real. Pulsação respeita `prefers-reduced-motion` (`motion-reduce:animate-none`). O bloco fica escondido do leitor de tela (`aria-hidden`); o `SkeletonRegion` marca a área que carrega com `aria-busy`, anuncia "Carregando" e só mostra o esqueleto depois de 300ms (`useSkeletonDelay` para quem monta à mão).
 
 ---
 
@@ -768,13 +775,15 @@ Navegação paralela entre seções de mesmo nível dentro de um contexto.
 **Quando usar:** conteúdo dividido em seções claras e relacionadas, usuário precisa alternar entre visões do mesmo contexto.
 **Não usar:** navegação entre páginas diferentes (→ Navbar/Sidebar), mais de 7 tabs visíveis, conteúdo pouco relacionado entre si.
 
-**Variações:** Horizontal / Vertical / Com ícone / Com badge (contador)
+A regra de uso está na [ficha das Tabs](fichas/tabs.md).
+
+**Variações:** Horizontal / Vertical / Com ícone. A contagem (Badge) não é variação, é conteúdo da aba (`count` no `TabsTrigger`).
 
 **Estados:** Default / Hover / Active (tab atual) / Focus / Disabled
 
 **Regras:** cada tab deve ter conteúdo substancialmente diferente; usar tabs para separar, não para fragmentar artificialmente.
 
-**Implementação:** `shadcn add tabs` ("Direto", Radix). Dois estilos via prop `variant` no `TabsList`: **`line`** (sublinhado, indicador embaixo do item ativo — estilo preferido do projeto) e **`default`** (segmentado, fundo `muted`). Disabled trocado de opacidade pra cinza real (`text-gray-400`); `gap-1.5` do trigger ajustado pra `gap-2` (grid). Orientação horizontal/vertical via `orientation`; ícone/badge entram como filhos do `TabsTrigger`.
+**Implementação:** `shadcn add tabs` ("Direto", Base UI). Um estilo só: **`line`** (sublinhado, indicador embaixo do item ativo); o segmentado (`default`, fundo `muted`) saiu do DS (decisão 15) e segue só como `@deprecated`. Desabilitado com opacidade de 50% (decisão 4, em revisão pela decisão 17); `gap-1.5` do trigger ajustado pra `gap-2` (grid). Orientação horizontal/vertical via `orientation`. Na horizontal, a fila rola de lado quando não cabe, com a borda esmaecida e a aba ativa levada à vista. Ícone entra como filho do `TabsTrigger`; a contagem, pela prop `count`.
 
 ---
 
@@ -883,7 +892,7 @@ Componentes para **exibir dados, conteúdo e informações estruturadas**.
 
 ### Card (família)
 
-Container visual para agrupar informações relacionadas. Três variações por tipo de conteúdo.
+Container visual para agrupar informações relacionadas. A regra de uso está na [ficha do Card](fichas/card.md). Os três usos abaixo são composição do mesmo componente, que tem props próprias: `variant` (`elevated`, `flat`, `ghost`), `accent` com `accentPlacement` (barra à esquerda, no topo ou tinta), `density` (24px ou 16px) e `interactive` (card clicável, que é link ou botão de verdade). Raio de 12px sempre.
 
 **Estrutura compartilhada:** Container + Header (opcional) + Corpo + Footer (opcional)
 
@@ -907,22 +916,22 @@ Para indicadores e métricas. Anatomia: Container + Título + Valor principal (d
 Leitura de conteúdo, sem ação. Priorizar escaneabilidade e hierarquia clara. Usar quando dados são descritivos, não estruturados em tabela.
 
 **Card Interativo**
-Clicável total ou com ações internas. Deve indicar claramente a interatividade (hover state, cursor). Evitar múltiplos pontos clicáveis conflitantes.
+Clicável total ou com ações internas. Deve indicar claramente a interatividade (hover state, cursor). Evitar múltiplos pontos clicáveis conflitantes. Clicável total é `interactive` com `render` de link ou botão; com o "…" no canto, o `CardTitle` é o alvo e o "…" fica por cima.
 
 ---
 
 ### Table (família)
 
-Organiza dados estruturados em linhas e colunas. Quatro variações por complexidade e nível de interação.
+Organiza dados estruturados em linhas e colunas. A regra de uso está na [ficha da Table](fichas/table.md).
 
 **Estrutura compartilhada:** Cabeçalho (colunas) + Linhas (dados) + Células + Estados (loading, empty, erro)
 
 > **Regra — sem rolagem horizontal (inegociável).** Uma tabela **não deve** ter scroll horizontal. Se as colunas não cabem na largura disponível, a saída **nunca** é ativar `overflow-x`; é **reduzir colunas**, nesta ordem de preferência:
 > 1. **Priorizar** — mantenha só as colunas essenciais pra tarefa; corte o secundário.
-> 2. **Realocar** — mova o secundário pra **Table com Expansão** (detalhe na linha), tooltip, ou um **Sheet de detalhe** ao clicar na linha.
+> 2. **Realocar** — mova o secundário pra tooltip ou pra um **Sheet de detalhe** ao clicar na linha (a linha que expande ainda será criada).
 > 3. **Repensar a densidade** — se ainda não cabe, a tela provavelmente pede outra abordagem (cards, agrupamento), não uma tabela mais larga.
 >
-> No mobile isso é ainda mais crítico: colunas secundárias colapsam/somem (ver responsividade), nunca viram scroll lateral. Exceção real: **Data Grid** com colunas configuráveis pelo usuário pode ter scroll como último recurso — mas o default segue sendo reduzir colunas.
+> No mobile isso é ainda mais crítico: colunas secundárias colapsam/somem (ver responsividade), nunca viram scroll lateral. O `overflow-x-auto` do contêiner da tabela é só rede de segurança: nenhum desenho depende dele.
 
 **Qual usar?**
 
@@ -934,23 +943,19 @@ Usuário precisa selecionar, editar, excluir ou ordenar?
   → Table com Interações
 
 Precisa mostrar detalhes adicionais sem poluir a tabela?
-  → Table com Expansão
-
-Manipulação avançada: edição inline, filtros complexos, alta densidade?
-  → Data Grid (avançada)
+  → Sheet de detalhe ao clicar na linha (a linha que expande ainda será criada)
 ```
 
+Data Grid (edição na célula, colunas configuráveis) fica fora do DS até um produto pedir.
+
 **Data Table (básica)**
-Leitura passiva, sem interação complexa. Priorizar legibilidade e alinhamento correto de dados. Variações: com/sem zebra striping, com/sem footer.
+Leitura passiva, sem interação complexa. Priorizar legibilidade e alinhamento correto de dados: tudo centralizado, e colunas de valores com `TableCell numeric` (números à direita entre si, num bloco centralizado). Variações: com/sem zebra (`striped`), com/sem footer.
 
 **Table com Interações**
-CRUDs e gestão de dados. Suporta ações por linha (inline ou menu contextual), seleção com checkbox, e ordenação por coluna. Não sobrecarregar cada linha com excesso de ações.
+CRUDs e gestão de dados. Suporta ações por linha (inline ou no "…" da linha, que é um Dropdown Menu; o Context Menu do botão direito só repete essas ações), seleção com checkbox (`useRowSelection`, com "Selecionar todos os N resultados" no `TableSelectAllBanner`), e ordenação por coluna (`useTableSort`). Não sobrecarregar cada linha com excesso de ações.
 
-**Table com Expansão**
-Para dados hierárquicos. Clique na linha expande/recolhe conteúdo adicional abaixo. Não esconder informação crítica na expansão.
-
-**Data Grid (avançada)**
-Alto nível de interação. Suporta edição inline, drag and drop, filtros avançados, colunas configuráveis (redimensionar, reordenar, ocultar). Requer performance e consistência robustas.
+**Table com Expansão** (a criar, decisão 13)
+Para dados hierárquicos. Clique na linha expande/recolhe conteúdo adicional abaixo. Não esconder informação crítica na expansão. A regra entra na ficha quando for desenhada.
 
 ---
 
@@ -960,7 +965,7 @@ Componentes que aparecem **sobre o conteúdo principal**, mantendo ou interrompe
 
 > **Regra — um overlay por vez, nunca empilhar (inegociável).** Overlay não sobe em cima de overlay. Quando um novo precisa aparecer, faça **switch** (fecha o atual e abre o próximo no lugar), nunca cascata:
 > - **Modal sobre Modal → proibido.** Sempre switch.
-> - **Popover sobre Modal / Popover sobre Sheet → proibido.** O Popover é leve e contextual; não dispara overlay pesado por cima: faz switch.
+> - **Popover que abre overlay → proibido.** O Popover pode abrir dentro de um Dialog ou de um Sheet (as listas dos campos dependem disso), mas nunca dispara Dialog, Sheet ou Alert Dialog por cima de si: fecha e o overlay abre no lugar (switch).
 > - **Sheet → Dialog ou Alert Dialog → permitido.** Esta é a **única** sobreposição aceita (Guia 3). O inverso (Dialog abrindo Sheet) não.
 >
 > Motivo: pilha de overlays confunde o foco, o Escape e o "onde eu estou". Switch mantém um único contexto ativo. Confirmação destrutiva dentro de um Dialog → um **Alert Dialog substitui o Dialog** (troca), e não uma confirmação no próprio Dialog (Guia 3, muda a regra antiga).
@@ -971,11 +976,14 @@ Componentes que aparecem **sobre o conteúdo principal**, mantendo ou interrompe
 Tarefa secundária num painel lateral, sem sair da tela?
   → Sheet
 
-Conteúdo/fluxo focado que interrompe o contexto?
-  → Modal
+Tarefa curta que pede foco total?
+  → Dialog (sm, padrão ou lg)
 
-Confirmar/decidir algo curto (inclui ação destrutiva)?
-  → Dialog (AlertDialog para destrutivo)
+Confirmar uma ação destrutiva ou irreversível?
+  → Alert Dialog
+
+Fluxo longo, várias etapas?
+  → Página própria
 
 Conteúdo contextual por clique, ancorado a um elemento?
   → Popover
@@ -995,44 +1003,16 @@ O `drawer` saiu do DS (decisão 10). Painel lateral é o **Sheet**, pela direita
 
 ---
 
-### Modal
+### Dialog (antigo Modal)
 
-**Descrição**
-Bloqueia a interface para focar o usuário em uma tarefa específica.
+A documentação antiga separava **Modal** (fluxo focado, de Small a Fullscreen) e **Dialog** (confirmação, pequeno e fixo). No código os dois são o mesmo `Dialog`, com os tamanhos `sm`, padrão, `lg` e `fullscreen` (este só para visualizar documento ou imagem, decisão 15). Vale um componente só, o Dialog, para a **tarefa curta que pede foco total**.
 
-**Anatomia:** Overlay + Container + Título + Conteúdo + Ações + Fechar
-
-**Quando usar:** fluxos importantes que exigem atenção total, formulários complexos, confirmações críticas.
-**Não usar:** ações simples de confirmação (→ Dialog), feedback leve (→ Toast), conteúdo que cabe num Sheet.
-
-**Variações:** Simples / Formulário / Fullscreen
-
-**Tamanhos:** Small / Medium / Large / Fullscreen
-
-**Regras:**
-- Deve ter ação clara e fechar explícito
-- **Nunca Modal sobre Modal**: sempre switch (ver "um overlay por vez" no topo de Overlay/Surface). Confirmação destrutiva → o Alert Dialog substitui o Modal (Guia 3).
+- **Confirmação** de ação destrutiva ou irreversível não é Dialog: é **Alert Dialog** (Guia 3). Confirmação de ação simples e reversível não precisa de confirmação.
+- **Confirmação destrutiva dentro de um Dialog:** o Alert Dialog **substitui** o Dialog (troca), nunca empilhado e nunca escrita dentro do próprio Dialog.
+- **No celular**, o Dialog vira o **Responsive Dialog** (painel de baixo). O Drawer saiu do DS (decisão 10).
 - Pode ser disparado por um Sheet; nunca abre um Sheet por cima de si.
-- Conteúdo longo demais → considerar Sheet ou página
-- A regra atual está na [ficha do Dialog](fichas/dialog.md).
 
----
-
-### Dialog
-
-**Descrição**
-Componente para **decisões rápidas e confirmações** — versão mínima de Modal.
-
-**Anatomia:** Título + Mensagem + Ações (geralmente Confirmar + Cancelar)
-
-**Quando usar:** confirmar ação, alertar sobre decisão, ação destrutiva que precisa de confirmação.
-**Não usar:** fluxos complexos (→ Modal), informação sem ação necessária (→ Alert).
-
-**Variações:** Confirmar/Cancelar / Destrutivo (Danger)
-
-**Tamanho:** Pequeno (fixo)
-
-**Regras:** linguagem objetiva, ação principal clara, ações destrutivas em Danger.
+A regra está na [ficha do Dialog](fichas/dialog.md) e na [do Alert Dialog](fichas/alert-dialog.md).
 
 ---
 
@@ -1044,28 +1024,36 @@ Conteúdo contextual com interação, exibido próximo ao elemento de origem.
 **Anatomia:** Container + Conteúdo + Ações (opcional)
 
 **Quando usar:** ações rápidas contextuais, informações interativas que precisam de espaço, mini formulários.
-**Não usar:** conteúdo complexo que precisa de mais espaço (→ Modal ou Sheet).
+**Não usar:** conteúdo complexo que precisa de mais espaço (→ Dialog ou Sheet).
 
-**Comportamento:** Abre próximo ao elemento, fecha ao clicar fora ou pressionar Escape.
+**Comportamento:** abre no clique, próximo ao elemento, e fecha ao clicar fora, com Escape ou pelo `PopoverClose` de dentro dele.
 
 **Regras:**
 - Não deve bloquear fluxo principal.
-- **Nunca abre Modal nem Sheet por cima** — se a ação precisa de um overlay pesado, faça switch (fecha o Popover e abre o overlay no lugar).
+- **Nunca abre overlay por cima** (Dialog, Sheet, Alert Dialog): se a ação precisa de um, faça switch (fecha o Popover e abre o overlay no lugar). O Drawer saiu do DS.
+- Pode abrir dentro de um Dialog ou de um Sheet.
+- Select com busca, Multi Select, Combobox e os Date Pickers já são componentes prontos do @cit (`combobox.tsx`, `multi-select.tsx`, `date-picker.tsx`, `date-range-picker.tsx`, `date-time-picker.tsx`). Quem desenha usa os componentes, não monta Popover com Command.
+- A regra está na [ficha do Popover](fichas/popover.md).
 
 ---
 
 ### Tooltip
 
 **Descrição**
-Exibe informação complementar ao interagir com um elemento (hover ou focus).
+Exibe um texto curto que explica um elemento, sem interação dentro dele.
 
-**Anatomia:** Container + Texto curto
+**Anatomia:** Container + Texto curto + Seta
 
-**Quando usar:** explicar ícones sem label, dar contexto rápido sobre elemento, complementar informação densa.
-**Não usar:** informação essencial para a tarefa (não pode depender de hover), conteúdo longo.
+**Quando usar:** explicar ícones sem label, dar o nome do botão só com ícone, dizer o motivo de um botão bloqueado, ponto de ajuda (?) curto.
+**Não usar:** conteúdo com link, botão ou campo (→ Popover), texto de mais de 2 linhas (→ Popover ou texto na tela).
 
-**Posições:** Top / Bottom / Left / Right
+**Posições:** Top (padrão) / Bottom / Left / Right
 
-**Comportamento:** aparece no hover/focus, some automaticamente. Texto máximo: 1–2 linhas.
+**Comportamento:** abre no hover do mouse (depois de 500 ms, `delay` do `TooltipProvider`), no foco pelo teclado e no **toque** (`openOnTouch`: por padrão, só quando o gatilho não é uma ação). Fecha ao sair, com Esc ou tocando fora.
 
-**Regra:** não depender apenas de hover — garantir acessibilidade via focus também.
+**Tamanho:** a largura acompanha o texto até 288px (`max-w-72`), em no máximo **2 linhas, sem exceção**. Acima disso é Popover (decisão da UX, 2026-11-26).
+
+**Regras:**
+- Não depender só do mouse: foco e toque abrem o tooltip, e o componente já faz isso.
+- Nunca é a única forma de uma informação essencial, com **duas exceções obrigatórias**: o nome do botão só com ícone (decisão 2) e o motivo do botão bloqueado moram no tooltip. Por isso o toque abre o tooltip.
+- A regra está na [ficha do Tooltip](fichas/tooltip.md).

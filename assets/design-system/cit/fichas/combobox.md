@@ -32,6 +32,7 @@ O Combobox não tem variante visual. O que muda é de onde vem a lista e o que o
 | Rótulo curto no campo | `triggerLabel` | A opção tem uma marca útil na lista ("Suporte N1 (grupo atual)") que vira ruído no campo |
 | Aviso no pé da lista | `listFooter` | Algo sobre a lista inteira, como o corte do servidor: "Mostrando os 20 primeiros. Digite mais para refinar." |
 | Com ícone | `icon` | Ícone que ajuda a reconhecer o campo, à esquerda do valor |
+| Busca na lista ou não | `searchable` | Sem a prop, segue a regra da busca: a busca aparece a partir de 8 opções e sempre com `onSearch`. Passe `true` quando a lista vem do servidor de uma vez só (com `loading`, sem `onSearch`) |
 | Regra de busca | `filter` | O produto define como a busca casa o termo com a opção. Sem ela, a busca é difusa e acha letras espalhadas pelo nome |
 
 **Busca na lista ou no servidor?** Se a lista inteira chega rápido e cabe na memória da tela, a busca é na lista. Se não chega inteira, ou cresce sem limite (pessoas, itens de configuração, chamados), a busca é no servidor.
@@ -76,7 +77,7 @@ Não há tamanho pequeno (32). Num filtro `sm` com lista de 8 ou mais, ainda nã
 | Padrão | Borda e placeholder em `--muted-foreground` | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
 | Foco | Contorno de 2px na cor `--ring`, mais o anel de 3px a 50% | Navegando pelo teclado |
-| Aberto | Lista em `--popover`, com sombra, embaixo do campo, com a busca no topo | Depois do clique, Enter ou Espaço |
+| Aberto | Lista em `--popover`, com sombra, embaixo do campo, com a busca no topo (a partir de 8 opções ou vinda do servidor) | Depois do clique, Enter ou Espaço |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
 | Escolhido | O campo mostra a opção (ou o `triggerLabel`); na lista, check na opção | Depois da escolha |
 | Com limpar | X à direita, antes da seta | Há escolha, o campo tem `onClear` e é editável |
@@ -101,7 +102,8 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Erro ao carregar:** "Tentar novamente" refaz a busca com o mesmo termo, sem fechar a lista.
 - **A lista tem altura máxima** e rola por dentro.
 - **Quando usar `onClear`:** em todo Combobox opcional e em todo filtro. Campo obrigatório não tem X: a pessoa troca a escolha, não esvazia.
-- **Combobox de até 7 opções** (a exceção do `onClear`): pela regra da busca, abre sem busca. Hoje o código mostra a busca sempre. Ver "O que muda no código".
+- **Combobox de até 7 opções** (a exceção do `onClear`): pela regra da busca, abre sem busca. O código já faz assim: sem a busca, o foco vai para a lista, e as setas andam pelas opções.
+- **A busca recomeça vazia** a cada abertura. Com busca no servidor, o componente pede de novo as primeiras opções (`onSearch("")`).
 
 ## Responsivo
 
@@ -117,7 +119,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **A busca tem nome** (`searchLabel`), com o mesmo verbo do placeholder: "Buscar grupo". Sem ele, o leitor de tela anuncia só "caixa de texto".
 - **O X tem nome** (`clearLabel`). Prefira dizer o quê: "Limpar grupo solucionador".
 - O aviso do pé da lista é anunciado (`role="status"`), para quem não vê saber que a lista foi cortada.
-- Carregando, sem resultados e erro ao carregar precisam ser anunciados. Ver "O que muda no código".
+- Carregando, sem resultados e erro ao carregar são anunciados (`role="status"`).
 - Somente leitura é anunciado como tal (`aria-readonly`).
 - Foco sempre visível, no campo, na busca, na opção e no X.
 
@@ -137,27 +139,20 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: campo de 40px de altura, padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), 8px entre ícone, valor, X e seta, seta e X de 16px (o X com área de toque de 44x44). Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px, borda embaixo. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px, check de 16px à esquerda. Descrição de 12px. Sem resultados, carregando e erro com 24px de padding vertical. Pé da lista com texto de 12px, padding de 16px na lateral e 8px na vertical, borda em cima.
+Do código, hoje: campo de 40px de altura, padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), 8px entre ícone, valor, X e seta, seta e X de 16px (o X com área de toque de 44x44). Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px, borda embaixo. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px, check de 16px à direita. Descrição de 12px. Sem resultados, carregando e erro com 24px de padding vertical. Pé da lista com texto de 12px, padding de 16px na lateral e 8px na vertical, borda em cima.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo (`--disabled-bg`, `--disabled-border`, `--disabled-text`), como o Select e o Input. A documentação antiga também pede o cinza nas 4 variações da família.
-- **Foco, hover e borda diferentes do Select:** o Combobox usa o foco do Button (contorno de 2px afastado mais anel), hover com fundo `--border` e borda `--border`; o Select usa borda `--ring` com anel, sem hover, e borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo.
-- **Lado do check:** no Combobox o check fica à esquerda da opção; no Select, à direita. Os dois são escolha única e deviam usar o mesmo lado; a ficha propõe à direita, como o Select.
-- **Busca até 7 opções:** a busca aparece sempre. No caso de exceção (Combobox opcional com até 7 opções, por causa do `onClear`), a regra pede lista sem busca. Falta uma forma de desligar a busca.
-- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select.
-- **Abrir com as setas:** o Select abre com seta para baixo; o Combobox, só com clique, Enter e Espaço. Sugestão: abrir também com seta para baixo, como no padrão de combobox da WAI-ARIA.
-- **Texto de erro ao carregar** usa `text-destructive`; passa a `-ink` (decisão 6).
-- **Anúncio dos estados da lista:** carregando, sem resultados e erro aparecem sem região de anúncio. Sugestão: `role="status"` neles, como o `listFooter` já tem.
-- **Busca não olha a descrição:** a opção entra na busca só pelo `label`. Quem procura a Tatiana pelo e-mail não acha. Sugestão: incluir `description` como palavra-chave da busca.
+- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo (`--disabled-bg`, `--disabled-border`, `--disabled-text`), como o Select e o Input. A documentação antiga também pede o cinza nas 4 variações da família. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
+- **Foco, hover e borda diferentes do Select:** o Combobox usa o foco do Button (contorno de 2px afastado mais anel), hover com fundo `--border` e borda `--border`; o Select usa borda `--ring` com anel, sem hover, e borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo. *Espera decisão: espessura e afastamento do anel de foco, e a aparência comum de campo.*
+- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
+- **Abrir com as setas:** o Select abre com seta para baixo; o Combobox, só com clique, Enter e Espaço. Sugestão: abrir também com seta para baixo, como no padrão de combobox da WAI-ARIA. *Espera decisão: abrir com a seta para baixo.*
+- **Busca não olha a descrição:** a opção entra na busca só pelo `label`. Quem procura a Tatiana pelo e-mail não acha. Sugestão: incluir `description` como palavra-chave da busca. *Espera decisão: a busca olhar a descrição.*
 - **Opções de mesmo rótulo:** o item usa o `label` como valor interno do `cmdk`. Duas opções com o mesmo nome (o caso que a `description` resolve) podem ser marcadas e destacadas juntas. A verificar.
-- **Busca no servidor guarda o termo:** com `onSearch`, o termo digitado continua lá ao reabrir a lista. Sem `onSearch`, a busca recomeça vazia. Os dois deviam se comportar igual; a ficha propõe recomeçar vazia.
-- **Opções com 36px de altura** no celular, abaixo dos 44px de toque.
+- **Opções com 36px de altura** no celular, abaixo dos 44px de toque. *Espera decisão: área de toque de 44px no celular.*
 - **Sem grupos nem opção desabilitada:** o Select tem `SelectGroup` e `SelectItem disabled`; o Combobox não tem. Quando um produto pedir, criar com a mesma forma.
 
 Diferenças entre a documentação antiga e o código:
-- **"Combobox" mudou de sentido:** na documentação, Combobox aceita valor fora da lista e o "Select com Busca" é outro componente. No código, o `Combobox` é o Select com busca e cobre também o "Async Select". A documentação passa a seguir esta ficha. Valor livre com sugestões: só quando um produto pedir (decisão da UX).
-- **Limite da busca:** a documentação diz busca a partir de 10 a 15 opções. A regra é a partir de 8, ou sempre que vem do servidor.
 - **Status:** o `component-status.md` diz que a busca no servidor não está na vitrine do @cit. Falta mostrar carregando, erro e sem resultados lá.
 - A documentação não cita `onClear`, `description`, `triggerLabel`, `listFooter` nem `filter`. Esta ficha passa a ser a regra.

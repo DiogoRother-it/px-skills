@@ -105,16 +105,10 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`,
 
 Geradas do código, nunca escritas à mão: padding, raio, fonte, largura máxima, seta e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: texto de 12px (`text-xs`), padding de 16px nas laterais e 8px em cima e embaixo, raio `rounded-md` (8px no tema centralit), largura máxima de 288px, seta de 10px, sem afastamento do gatilho (`sideOffset` 0), atraso de 500 ms.
+Do código, hoje: texto de 12px (`text-xs`), padding de 16px nas laterais e 8px em cima e embaixo, raio `rounded-md` (8px no tema centralit), largura máxima de 288px, seta de 10px, sem afastamento do gatilho (`sideOffset` 0), atraso de 500 ms (`delay` do `TooltipProvider`). Camada `--z-overlay`. Abre com fade e zoom em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código atual e a documentação antiga:
-- A documentação antiga diz que o tooltip aparece "no hover/focus". O código também abre pelo toque (`openOnTouch`), conserto medido no ITSM. Atualizar a documentação.
-- A documentação antiga limita a 1 ou 2 linhas; o comentário do código fala em "ajuda de três linhas". **Vale o limite de 2 linhas e 288px, sem exceção**; acima disso é Popover (decisão da UX, 2026-11-26). Corrigir o comentário do código.
-- A documentação antiga diz "não usar para informação essencial", e as decisões põem o motivo do bloqueio e o nome do botão só com ícone no tooltip. A ficha trata esses dois como as exceções obrigatórias, cobertas pelo toque. Registrar na documentação.
-- O atraso de 500 ms e a largura máxima de 288px estão só nos comentários do código. Levar para a documentação e, se validado, para um token de duração (item 3.5).
+- O atraso de 500 ms está no `delay` do `TooltipProvider`. Se validado, levar para um token de duração (item 3.5). *Espera decisão: validar o atraso de 500 ms como token.*
 - Gatilho que não é focável (ícone solto) não abre pelo teclado. Avaliar um gatilho de ajuda (?) pronto, já focável e com área de toque de 44px.
-
-Das decisões da UX de 2026-11-26:
-- Corrigir o comentário que fala em ajuda de três linhas: o limite é 2 linhas e 288px.

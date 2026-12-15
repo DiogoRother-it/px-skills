@@ -38,7 +38,7 @@ Não use Select para 2 ou 3 opções que cabem na tela: use Radio.
 | Rótulo da opção | `FieldLabel`, à direita da bolinha, numa linha `Field orientation="horizontal"` | Sim |
 | Ajuda da opção | `FieldDescription` dentro de `FieldContent` | Não. Quando a diferença entre as opções precisa de explicação |
 | Ajuda do grupo | `FieldDescription` embaixo do título | Não |
-| Erro | Embaixo do grupo | Só com erro |
+| Erro | `error` no `FieldSet`, embaixo do grupo | Só com erro |
 
 ## Variantes
 
@@ -72,7 +72,7 @@ Regras que valem para os dois:
 - **Opções que não se sobrepõem** e cobrem os casos. Se precisar de "Outro", ele vem por último e abre um Input logo abaixo.
 - **Ordem com sentido:** a natural (Baixa, Média, Alta) ou a alfabética, como no Select.
 - **Ajuda por opção** só quando a diferença não é óbvia pelo rótulo. Uma frase.
-- **Obrigatório:** asterisco vermelho depois do título do grupo, como em todo campo.
+- **Obrigatório:** asterisco vermelho depois do título do grupo, como em todo campo (`required` no `FieldSet`, e também no `RadioGroup`, que leva o `aria-required`).
 
 ## Estados
 
@@ -82,8 +82,8 @@ Regras que valem para os dois:
 | Marcado | Bolinha de 8px em `--primary` no centro do círculo | A opção escolhida |
 | Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
 | Foco | Borda `--ring` e anel de 3px a 50%, na opção com foco | Navegando pelo teclado |
-| Erro | Borda e anel na cor `destructive` em todas as opções, mensagem embaixo do grupo | Grupo obrigatório sem escolha |
-| Desabilitado (grupo ou opção) | **Opacidade de 50%**, na bolinha e no rótulo (decisão 4: controles usam opacidade). Hoje o código não mostra nada. Ver "O que muda no código" | O grupo ou a opção não se aplica agora |
+| Erro | Borda e anel na cor `destructive` em todas as opções, mensagem embaixo do grupo. Vale com `error` no `FieldSet` ou com o `RadioGroup` num `FieldControl` com erro | Grupo obrigatório sem escolha |
+| Desabilitado (grupo ou opção) | **Opacidade de 50%**, na bolinha e no rótulo (decisão 4: controles usam opacidade). Hoje o código mostra a bolinha com as cores de campo (`--disabled-bg`, `--disabled-border`) e o rótulo a 50%. Ver "O que muda no código" | O grupo ou a opção não se aplica agora |
 | Somente leitura | Mostra a escolha e não muda ao clicar. Não existe no código | Tela de detalhe que reaproveita o formulário |
 
 **Opção desabilitada:** se a pessoa vai estranhar, explique na ajuda da opção ou do grupo.
@@ -126,11 +126,8 @@ Do código, hoje: círculo de 16px, borda de 1px (`--input`), bolinha de 8px em 
 
 ## O que muda no código
 
-- **O desabilitado não aparece.** As classes do `RadioGroupItem` usam `disabled:`, que casa a pseudo-classe `:disabled`. O `Radio.Root` do Base UI é um `<span>` (confirmado no `RadioRoot.d.ts`, Base UI 1.8.0), que nunca é `:disabled`. Mesmo defeito já corrigido no `checkbox.tsx`. Trocar por `data-disabled:` e, pela decisão 4, aplicar opacidade de 50%.
-- **Rótulo do desabilitado:** o `Label` usa `peer-disabled:opacity-50`, que também não vale com o `<span>`. Trocar por `peer-data-disabled:`.
-- **Erro no grupo:** o `FieldControl` põe o `aria-invalid` no filho único. Num `RadioGroup` ele cai no grupo, e as opções não ficam vermelhas (o estilo de erro está em `aria-invalid:` de cada `RadioGroupItem`).
-- **Obrigatório no grupo:** o `FieldLegend` não mostra o asterisco nem liga `aria-required`.
-- **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular.
-- **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`.
-- **Área de toque de 44px no celular:** nada no código garante.
-- **Documentação antiga:** diz "Limitar a 5–7 opções; mais do que isso → Select". O Guia 1 fixa até 5 para Radio; de 6 a 7 é Select. Ela também não cita orientação nem a regra do valor inicial além de "pré-selecionado ou nenhum, quando permitido".
+- **Desabilitado com as cores de campo:** o seletor já é `data-disabled:` (o `disabled:` nunca casava no `<span>` do Base UI), e a bolinha aparece com `--disabled-bg` e `--disabled-border`. Pela decisão 4, controles usam opacidade de 50%. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
+- **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular. *Espera decisão: prop de orientação.*
+- **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`. *Espera decisão: o desenho do hover e do somente leitura.*
+- **Área de toque de 44px no celular:** nada no código garante. *Espera decisão: área de toque de 44px no celular.*
+- **Documentação antiga:** não cita orientação nem a regra do valor inicial além de "pré-selecionado ou nenhum, quando permitido". Esta ficha passa a ser a regra.

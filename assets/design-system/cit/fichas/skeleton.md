@@ -19,7 +19,7 @@
 
 A escolha é pela **forma** do conteúdo (Guia 8): se dá para desenhar o que vem, é Skeleton.
 
-- **Até 300ms, nada aparece** (padrão Loading State). O Skeleton só entra se a espera passar disso, para não piscar na tela.
+- **Até 300ms, nada aparece** (padrão Loading State). O Skeleton só entra se a espera passar disso, para não piscar na tela. O `SkeletonRegion` já faz isso (`delay`, padrão 300); quem monta à mão usa o `useSkeletonDelay`.
 - **Depois que aparece, fica até o dado chegar**, sem sumir e voltar.
 - **Se a carga falhar, o Skeleton dá lugar ao erro** (Alert, ou a linha de estado da Table), nunca fica pulsando para sempre.
 
@@ -72,8 +72,8 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
 ## Acessibilidade
 
-- **O Skeleton fica escondido do leitor de tela.** Os blocos não dizem nada a quem não vê.
-- **A área que carrega fica marcada como ocupada**, e uma região de anúncio diz "Carregando" no início e nada quando termina, a não ser que o resultado mude o que a pessoa deve fazer (alinhada ao anúncio do botão no Guia 8).
+- **O Skeleton fica escondido do leitor de tela** (`aria-hidden` no próprio bloco). Os blocos não dizem nada a quem não vê.
+- **A área que carrega fica marcada como ocupada**, e uma região de anúncio diz "Carregando" no início e nada quando termina, a não ser que o resultado mude o que a pessoa deve fazer (alinhada ao anúncio do botão no Guia 8). O `SkeletonRegion` faz as duas coisas (`loading`, `fallback`, `loadingLabel`).
 - **Movimento reduzido:** o pulso para (já vale no código).
 - O foco não vai para dentro do Skeleton. Se a pessoa estava com o foco num item que recarregou, o foco volta para um lugar que continua na tela.
 
@@ -92,15 +92,11 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: fundo `muted`, cantos `rounded-md` (8px), pulso do Tailwind (`animate-pulse`), parado com movimento reduzido. Na Table, cada célula recebe uma barra de 16px de altura na largura toda, 5 linhas por padrão, e o corpo fica escondido do leitor de tela.
+Do código, hoje: fundo `muted`, cantos `rounded-md` (8px), pulso do Tailwind (`animate-pulse`), parado com movimento reduzido, `aria-hidden`. `SkeletonRegion` com 300ms de atraso. Na Table, cada célula recebe uma barra de 16px de altura na largura toda, 5 linhas por padrão, e o corpo fica escondido do leitor de tela.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Leitor de tela:** o `Skeleton` não se esconde sozinho; só o `TableSkeleton` tem `aria-hidden`. Pôr `aria-hidden` no próprio Skeleton, e oferecer a região de anúncio com `aria-busy` na área que carrega.
-- **Atraso de 300ms:** não existe no código; hoje cada produto decide. Vale um utilitário que só mostra o Skeleton depois de 300ms.
-- **Documentação em conflito sobre os 300ms:** o componente Skeleton diz "ações rápidas (< 300ms), usar Loading"; o padrão Loading State diz que abaixo de 300ms nada aparece. Ficar com o padrão Loading State.
-- **Padrão Loading State escolhe por tempo** (300ms a 1s spinner, acima de 1s Skeleton); o Guia 8 escolhe pela forma. Reescrever a tabela do padrão pelo Guia 8, mantendo só o "até 300ms, nada".
-- **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe.
-- **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir.
+- **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe. *Espera decisão: é sugestão da ficha, a UX não decidiu o raio por forma.*
+- **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir. *Espera decisão: a verificar.*
 - **Composições prontas:** só a tabela tem (`TableSkeleton`). Texto, card e lista dependem de quem monta. Criar as mais usadas, se os produtos repetirem.

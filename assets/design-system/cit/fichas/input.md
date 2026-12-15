@@ -56,7 +56,7 @@ Um só: 40px, a mesma altura do Button padrão. O Input não tem tamanho no cód
 - **Ajuda** só quando o formato não é óbvio ou a pessoa precisa saber para que serve o dado. Uma frase.
 - **Erro específico**, que diz o que corrigir: "CPF inválido. Confira os 11 números.", e não "Campo inválido".
 - **Obrigatório:** asterisco vermelho depois do rótulo (`required` no `Field`), em todo campo obrigatório, em qualquer formulário (decisão da UX, 2026-11-26). Os opcionais não ganham marca.
-- **Ícone de 16px** nas pontas (decisão 7).
+- **Ícone de 16px** nas pontas (decisão 7). O `startIcon` e o `endIcon` já levam o ícone a 16px; um ícone com `size-*` próprio fica com o dele.
 - **Largura:** no formulário, o campo ocupa a coluna do grid. Valor curto e de formato fixo (CEP, data, código) fica numa coluna menor do grid, nunca com largura solta.
 
 ## Estados
@@ -68,7 +68,7 @@ Um só: 40px, a mesma altura do Button padrão. O Input não tem tamanho no cód
 | Erro | Borda e anel na cor `destructive`, mensagem embaixo | Valor que não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
 | Somente leitura | Fundo `--muted`, sem anel de foco, cursor comum. O texto continua legível e copiável | O valor existe e é mostrado no formulário, mas a pessoa não pode mudar |
-| Limite do contador | Contador na cor de erro | O texto chegou ao `maxLength` |
+| Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxLength` |
 
 **Desabilitado ou somente leitura?** Somente leitura mostra um dado que vale, e que a pessoa pode ler e copiar (número do chamado, quem abriu). Desabilitado é um campo que não se aplica agora, e o valor nem conta. Se a pessoa vai se perguntar por que não pode editar, a ajuda do campo diz o motivo.
 
@@ -123,9 +123,6 @@ Do código, hoje: altura de 40px, padding lateral de 16px, raio de 8px (`--radiu
 
 ## O que muda no código
 
-- **Texto de erro em `-ink` (decisão 6):** o `FieldError` e o contador no limite usam `text-destructive`. Passam a `text-destructive-ink`.
-- **Desabilitado:** a documentação antiga diz "nunca opacidade". A decisão 4 manteve isso para campos, e o Input já segue. Mas o rótulo do campo desabilitado (`Label`) ainda cai para 50% de opacidade. Pendente: a UX decide se o rótulo também usa `--disabled-text`.
-- **Erro e ajuda juntos:** hoje o `Field` mostra os dois. A ficha propõe o erro no lugar da ajuda.
-- O `startIcon` e o `endIcon` não forçam 16px no ícone; só o botão de senha usa 16px.
+- **Desabilitado:** a documentação antiga diz "nunca opacidade". A decisão 4 manteve isso para campos, e o Input já segue. Mas o rótulo do campo desabilitado (`Label`) ainda cai para 50% de opacidade. Pendente: a UX decide se o rótulo também usa `--disabled-text`. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit` (o Tag input já trata isso com reserva).
 - A documentação antiga não cita prefixo, sufixo, senha, somente leitura nem CurrencyInput. Esta ficha passa a ser a regra.
