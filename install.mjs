@@ -8,7 +8,7 @@
 import { fileURLToPath } from "node:url"
 import { dirname, join, relative } from "node:path"
 import {
-  copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync,
+  copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync, statSync,
 } from "node:fs"
 
 const PKG = dirname(fileURLToPath(import.meta.url))
@@ -127,6 +127,13 @@ if (dsEscolhido) {
     }
     copyFileSync(join(dsSrc, f), dest)
   }
+  // Subpastas (fichas/): espelhadas, porque são geradas. Ficha que saiu da fonte sai do projeto.
+  for (const sub of readdirSync(dsSrc, { withFileTypes: true }).filter((d) => d.isDirectory())) {
+    const sDest = join(dsDest, sub.name)
+    rmSync(sDest, { recursive: true, force: true })
+    mkdirSync(sDest, { recursive: true })
+    for (const f of readdirSync(join(dsSrc, sub.name)).filter((x) => x.endsWith(".md"))) copyFileSync(join(dsSrc, sub.name, f), join(sDest, f))
+  }
   const ref = origem.commit
     ? `${origem.repo.replace(/\.git$/, "")}, commit \`${origem.commit.slice(0, 7)}\` (${origem.data?.slice(0, 10)})`
     : `${origem.repo.replace(/\.git$/, "")}, versão ${origem.versao}`
@@ -223,6 +230,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.32.0": [
+    "Fichas de uso do DS chegam ao projeto (docs/design-system/fichas/, guias e",
+    "  decisoes). px-proto le a ficha de cada componente; px-handoff lista",
+    "  na spec a ficha que vale para cada componente da tela.",
+  ],
   "1.31.5": [
     "px-proto: telas de IA com os 8 blocos do @cit (prancha 05), e Drawer,",
     "  Toast, Spinner e Native Select viram Sheet, Sonner, Loading e Select.",

@@ -3,6 +3,16 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.32.0 — 2026-12-15
+
+**Regras de uso de todo componente.** O `@cit` passou a ter uma ficha de uso por componente (45 fichas), os guias de escolha e as decisões da UX, em `docs/design-system/`. As skills passam a usar essas regras.
+
+- **Instalador:** copia para o projeto a pasta `docs/design-system/fichas/`, o `guias-de-escolha.md` e o `decisoes-ux.md`, junto dos documentos que já vinham. A pasta `fichas/` é espelhada: ficha que sai da fonte sai do projeto.
+- **`px-proto`:** o inventário troca "o que a doc acrescenta" por "o que a ficha acrescenta". A regra de uso sai da ficha e do guia do grupo; o `ds-components_v4.md` vale só onde não há ficha. Ponto "A decidir pela UX" de que a tela depende vira pergunta ao PX. O que a ficha lista em "O que muda no código" é débito do `@cit`, não do projeto. Descumprir a ficha conta como divergência do DS (Passo 4b).
+- **`px-request`, Bloco 6:** a variação sai do guia do grupo e da ficha de cada candidato.
+- **`px-handoff`, Bloco 3:** cada spec ganha a seção "Componentes e fichas": a ficha que vale para cada componente da tela, as decisões do PX e as divergências declaradas. É como o dev, que não usa as skills, fica sabendo da regra.
+- Sai o aviso de que "17 dos 53 componentes não têm entrada": todo componente do catálogo tem regra.
+
 ## 1.31.5 — 2026-12-15
 
 **Telas de IA e nomes que mudaram no DS.** O `@cit` ganhou as peças de IA (base AI Elements do shadcn, ajustada ao DS) e trocou quatro nomes do shadcn pelos do DS.

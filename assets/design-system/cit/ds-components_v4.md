@@ -20,6 +20,14 @@
 
 ---
 
+## As fichas mandam
+
+Cada componente tem uma **ficha de uso** em [`fichas/`](fichas/README.md): para que serve, quando usar e quando não usar, estados, comportamento, acessibilidade e o que ainda diverge no código. **Quando a ficha e este documento discordam, vale a ficha.** Os grupos de componentes parecidos têm um guia de escolha em [`guias-de-escolha.md`](guias-de-escolha.md), e as decisões que as fichas citam ("decisão 4") estão em [`decisoes-ux.md`](decisoes-ux.md).
+
+Este documento continua valendo para o que as fichas não cobrem (mapeamento shadcn/ui, histórico de implementação).
+
+---
+
 ## Hierarquia de fontes por tipo de pergunta
 
 > **Esta seção é a regra, não uma convenção.** Ela existe porque uma cadeia inteira de
@@ -31,7 +39,7 @@
 | A pergunta é sobre | A fonte é | Por quê |
 |---|---|---|
 | **Anatomia** — quais partes o componente tem, quais props aceita, o que já vem pronto | o `.tsx` em `src/components/ui/` | É o mais completo e o mais atual. Os componentes desta biblioteca são comentados decisão por decisão, e essas decisões não estão em lugar nenhum além do arquivo |
-| **Comportamento e regra de uso** — quando usar, qual variação, o que é proibido | este documento | É onde o "quando usar / não usar" e as árvores de decisão vivem |
+| **Comportamento e regra de uso** — quando usar, qual variação, o que é proibido | a ficha do componente em [`fichas/`](fichas/README.md); depois, este documento | A ficha é a regra validada pela UX. Este documento fica para o que ela não cobre |
 | **Valor de cor** | `src/index.css` | O CSS real prevalece sobre a doc para valor visual |
 | **Exemplo de composição** | `src/showcase/` | **Auditável, nunca verdade.** Ver a regra abaixo |
 
@@ -41,28 +49,13 @@ débito registrado. Isto não é desconfiança gratuita: o `showcase/Dados.tsx` 
 duas paginações que divergiam desta spec e uma da outra, e é o arquivo que todo projeto novo
 copia.
 
-### Sem entrada neste documento, o componente É a spec
+### Todo componente tem regra
 
-**17 dos 53 componentes da biblioteca não têm entrada própria aqui** (23, se a conta for
-"entrada com o próprio nome", sem contar as famílias). Para todos eles vale a regra
-explícita, e não a suposição de que "não está documentado, então posso fazer como quiser":
+O índice está em [`fichas/README.md`](fichas/README.md). Os componentes que não têm entrada própria neste documento (`accordion`, `alert-dialog`, `badge`, `collapsible`, `command`, `dropdown-menu`, `field`, `internal-control`, `label`, `multi-select`, `navigation-menu`, `password-input`, `responsive-dialog`, `separator`, `toggle`, `toggle-group`, `unsaved-guard` e as peças de IA) têm a regra na ficha. O `label` segue a ficha do `field`; o `password-input`, a do `input`; o `date-range-picker` e o `date-time-picker`, a família Date Picker abaixo.
 
-> Componente sem entrada neste documento → **o `.tsx` dele é a spec**. Anatomia, props,
-> defaults e decisões saem do arquivo e dos comentários dele. Divergir do arquivo é a mesma
-> coisa que divergir de uma spec escrita, e precisa ser declarado como divergência.
+Um componente novo só entra no catálogo com ficha. Divergir do `.tsx` continua sendo divergência declarada.
 
-Os que hoje não têm entrada própria:
-
-`accordion` · `alert-dialog` · `badge` · `collapsible` · `command` · `dropdown-menu` ·
-`field` · `internal-control` · `label` · `multi-select` · `navigation-menu` ·
-`password-input` · `responsive-dialog` · `separator` · `toggle` · `toggle-group` ·
-`unsaved-guard`
-
-⚠️ **Dois pares desta lista são armadilha de escolha, e já produziram defeito:**
-`accordion` × `collapsible` (os dois abrem e fecham conteúdo; o `accordion` é o item de
-lista com anatomia de linha de tabela, o `collapsible` é o primitivo cru) e
-`multi-select` × `combobox` (os dois abrem lista com busca; um é múltipla escolha, o outro
-é escolha única). Antes de escolher entre eles, abra os dois arquivos.
+⚠️ **Dois pares são armadilha de escolha, e já produziram defeito:** `accordion` × `collapsible` (Guia 7) e `multi-select` × `combobox` (Guia 1). Antes de escolher entre eles, leia o guia.
 
 ---
 
@@ -106,7 +99,7 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 | Link | N/A | Elemento nativo estilizado, não é componente shadcn |
 | Card (todas as variações) | Direto | `Card` — variações (Resumo/Informativo/Interativo) são composição de conteúdo, não componentes diferentes |
 | Data Table básica | Direto | `Table` |
-| Table com Interações / Expansão | Composição | `Table` + `TanStack Table` por trás para ordenação/seleção |
+| Table com Interações / Expansão | Direto | `Table` com `useTableSort`, `useTablePagination` e `TablePagination`, sem TanStack. Linha que expande ainda será criada |
 | Data Grid avançada | Sem equivalente | Exceção documentada — usar `TanStack Table` (ou similar) como motor, casca visual em Tailwind/shadcn |
 | Drawer | Direto | `Sheet` (nome do componente no shadcn/ui) |
 | Modal | Direto | `Dialog` |
@@ -120,10 +113,10 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 
 - **Actions** → Button, Icon Button, Button Group, Floating Action Button, Split Button
 - **Inputs** → Input Text, Textarea, Select (família), Combobox, Checkbox, Radio, Switch, Date Picker (família), Slider (família), Upload (família)
-- **Feedback** → Alert, Toast, Loading, Skeleton, Progress
+- **Feedback** → Alert, Toast (componente `sonner`), Loading, Skeleton, Progress
 - **Navegação** → Navbar, Sidebar, Tabs, Breadcrumb, Pagination, Stepper, Link
 - **Data Display** → Card (família), Table (família)
-- **Overlay / Surface** → Drawer, Modal, Dialog, Popover, Tooltip
+- **Overlay / Surface** → Sheet (antigo Drawer), Modal, Dialog, Popover, Tooltip
 
 ---
 
@@ -183,12 +176,18 @@ Executa ações dentro da interface. Comunica intenção, prioridade e consequê
 
 | Variação | Uso | Destaque |
 |---|---|---|
-| Primário | Ação principal da tela | Máximo |
-| Secundário | Ações alternativas | Menor que primário |
-| Terciário | Ações de baixo impacto | Discreto (ghost/text) |
-| Danger | Ações destrutivas ou irreversíveis | Uso com cautela |
+| Primário (`default`) | Ação principal da tela | Máximo |
+| Secundário (`secondary`) | Ações alternativas. Fundo branco com borda aparente. `outline` é sinônimo até sair | Menor que primário |
+| Perigo (`destructive`) | Confirma a exclusão ou a ação irreversível | Alto, com cautela |
+| Perigo secundário (`destructive-secondary`) | Excluir e Remover que não são a ação principal (borda e texto vermelhos) | Médio |
+| Fantasma (`ghost`) | Ações de baixo impacto, barras de ferramenta | Discreto |
+| Link (`link`) | Ação com cara de link. Une o antigo `tertiary` e o `link` | Mínimo |
 
-**Tamanhos:** Small (32px) / Medium (40px) / Large (48px)
+Seis variantes (decisão 1 da UX, 2026-11-26).
+
+**Tamanhos:** 24px (`xs`, só denso: dentro de linha de tabela, chip ou campo) / 32px (`sm`) / 40px (padrão) / 48px (`lg`). Fora do uso denso, o menor é 32px (decisão 3 da UX).
+
+**Só ícone:** é um formato, não uma variante. Qualquer variante nos tamanhos `icon-xs` (24), `icon-sm` (32), `icon` (40) e `icon-lg` (48), sempre com tooltip, que dá o nome acessível (decisão 2 da UX).
 
 **Ícone:** `startIcon` (esquerda), `endIcon` (direita), os dois juntos, ou nenhum — os três casos são só composição, não variações separadas do componente.
 
@@ -592,7 +591,9 @@ Mensagens importantes e persistentes dentro da interface, sem bloquear o fluxo.
 
 ---
 
-### Toast
+### Toast (componente `sonner`)
+
+O `toast` do shadcn saiu do DS (decisão 10); quem pedir `@cit/toast` recebe o `sonner`.
 
 **Descrição**
 Feedback temporário e não intrusivo após uma ação.
@@ -689,7 +690,7 @@ Navegação principal entre páginas, no topo?
   → Navbar
 
 Muitas seções / hierarquia, acesso lateral constante?
-  → Sidebar (vira Drawer no mobile)
+  → Sidebar (vira Sheet no mobile)
 
 Alternar visões do MESMO contexto, sem trocar de página?
   → Tabs
@@ -750,7 +751,7 @@ Navegação lateral para sistemas com muitas seções ou hierarquia mais profund
 
 **Regras:**
 - Máximo 2–3 níveis de hierarquia
-- Em mobile: virar Drawer
+- Em mobile: virar Sheet
 - Em modo colapsado: tooltip ao hover para labels
 
 **Implementação:** `shadcn add sidebar` ("Direto", componente oficial). Composição em `sidebar.tsx` sobre `SidebarProvider` (estado open/collapsed com persistência via cookie `sidebar_state`, 7 dias) + atalho de teclado **Ctrl/Cmd+B** para colapsar/expandir. Larguras via CSS var: **expandida 16rem (256px)**, **colapsada em ícone 4rem (64px)**, **mobile 18rem (288px)**. No mobile (`useIsMobile`, hook `@/hooks/use-mobile`) a Sidebar vira **Sheet** (Drawer), conforme a regra do DS. Modo colapsado usa `collapsible="icon"` com **Tooltip automático** nos itens (a label vira tooltip ao hover). Submenus via `SidebarMenuSub`. Usada como app-shell na demo do `src/App.tsx`. Cores próprias do sidebar via tokens `--sidebar-*` no `index.css`.
@@ -918,7 +919,7 @@ Organiza dados estruturados em linhas e colunas. Quatro variações por complexi
 
 > **Regra — sem rolagem horizontal (inegociável).** Uma tabela **não deve** ter scroll horizontal. Se as colunas não cabem na largura disponível, a saída **nunca** é ativar `overflow-x`; é **reduzir colunas**, nesta ordem de preferência:
 > 1. **Priorizar** — mantenha só as colunas essenciais pra tarefa; corte o secundário.
-> 2. **Realocar** — mova o secundário pra **Table com Expansão** (detalhe na linha), tooltip, ou um **Drawer de detalhe** ao clicar na linha.
+> 2. **Realocar** — mova o secundário pra **Table com Expansão** (detalhe na linha), tooltip, ou um **Sheet de detalhe** ao clicar na linha.
 > 3. **Repensar a densidade** — se ainda não cabe, a tela provavelmente pede outra abordagem (cards, agrupamento), não uma tabela mais larga.
 >
 > No mobile isso é ainda mais crítico: colunas secundárias colapsam/somem (ver responsividade), nunca viram scroll lateral. Exceção real: **Data Grid** com colunas configuráveis pelo usuário pode ter scroll como último recurso — mas o default segue sendo reduzir colunas.
@@ -959,16 +960,16 @@ Componentes que aparecem **sobre o conteúdo principal**, mantendo ou interrompe
 
 > **Regra — um overlay por vez, nunca empilhar (inegociável).** Overlay não sobe em cima de overlay. Quando um novo precisa aparecer, faça **switch** (fecha o atual e abre o próximo no lugar), nunca cascata:
 > - **Modal sobre Modal → proibido.** Sempre switch.
-> - **Popover sobre Modal / Popover sobre Drawer → proibido.** O Popover é leve e contextual; não dispara overlay pesado por cima — faz switch.
-> - **Drawer → Modal/Dialog → permitido.** Esta é a **única** sobreposição aceita: um Drawer pode disparar um Modal (ex: formulário no Drawer → confirmação). O inverso (Modal abrindo Drawer) não.
+> - **Popover sobre Modal / Popover sobre Sheet → proibido.** O Popover é leve e contextual; não dispara overlay pesado por cima: faz switch.
+> - **Sheet → Dialog ou Alert Dialog → permitido.** Esta é a **única** sobreposição aceita (Guia 3). O inverso (Dialog abrindo Sheet) não.
 >
-> Motivo: pilha de overlays confunde o foco, o Escape e o "onde eu estou". Switch mantém um único contexto ativo. Confirmação destrutiva dentro de um Modal → resolver **inline** no próprio Modal, não abrir um Dialog por cima.
+> Motivo: pilha de overlays confunde o foco, o Escape e o "onde eu estou". Switch mantém um único contexto ativo. Confirmação destrutiva dentro de um Dialog → um **Alert Dialog substitui o Dialog** (troca), e não uma confirmação no próprio Dialog (Guia 3, muda a regra antiga).
 
 **Qual usar?**
 
 ```
 Tarefa secundária num painel lateral, sem sair da tela?
-  → Drawer (Sheet)
+  → Sheet
 
 Conteúdo/fluxo focado que interrompe o contexto?
   → Modal
@@ -982,39 +983,15 @@ Conteúdo contextual por clique, ancorado a um elemento?
 Dica curta ao passar mouse/foco, sem interação?
   → Tooltip
 
-No mobile, um Modal ficaria apertado?
-  → Modal vira Drawer (padrão do projeto)
+No mobile, um Dialog ficaria apertado?
+  → Responsive Dialog (vira painel de baixo)
 ```
 
 ---
 
-### Drawer
+### Sheet (antigo Drawer)
 
-**Descrição**
-Painel lateral que desliza sobre a interface para tarefas secundárias, sem navegação completa para outra tela.
-
-**Anatomia:** Overlay + Container lateral + Header (título + fechar) + Body (conteúdo) + Footer (ações, quando aplicável)
-
-**Quando usar:** tarefa secundária sem precisar sair da tela, formulários rápidos de edição, filtros avançados, visualização de detalhes complementares.
-**Não usar:** fluxo longo ou complexo (→ página dedicada), múltiplas etapas complexas, conteúdo que exige leitura extensa.
-
-**Variações:** Lateral direito (padrão) / Lateral esquerdo / Full height / Compacto / Com footer fixo / Sem footer
-
-**Tamanhos:** Pequeno / Médio / Grande / Full
-
-**Estados:** Aberto / Fechado / Carregando / Erro / Vazio
-
-**Comportamento:**
-- Abre sobre interface sem navegação de página
-- Pode ser fechado por: botão fechar, clique no overlay, tecla Escape
-- Foco do teclado preso dentro do Drawer enquanto aberto
-- Scroll da página principal bloqueado
-
-**Regras:**
-- Apenas um Drawer ativo por vez
-- **Pode disparar um Modal/Dialog** por cima (única sobreposição aceita — ex: formulário no Drawer → confirmação); nunca outro Drawer nem um Popover
-- Fechamento não deve perder dados sem aviso (quando há formulário)
-- Não substituir navegação principal
+O `drawer` saiu do DS (decisão 10). Painel lateral é o **Sheet**, pela direita, e quem pedir `@cit/drawer` recebe o Sheet. A regra está na [ficha do Sheet](fichas/sheet.md).
 
 ---
 
@@ -1026,7 +1003,7 @@ Bloqueia a interface para focar o usuário em uma tarefa específica.
 **Anatomia:** Overlay + Container + Título + Conteúdo + Ações + Fechar
 
 **Quando usar:** fluxos importantes que exigem atenção total, formulários complexos, confirmações críticas.
-**Não usar:** ações simples de confirmação (→ Dialog), feedback leve (→ Toast), conteúdo que cabe num Drawer.
+**Não usar:** ações simples de confirmação (→ Dialog), feedback leve (→ Toast), conteúdo que cabe num Sheet.
 
 **Variações:** Simples / Formulário / Fullscreen
 
@@ -1034,9 +1011,10 @@ Bloqueia a interface para focar o usuário em uma tarefa específica.
 
 **Regras:**
 - Deve ter ação clara e fechar explícito
-- **Nunca Modal sobre Modal** — sempre switch (ver "um overlay por vez" no topo de Overlay/Surface). Confirmação dentro do Modal → inline, não Dialog por cima.
-- Pode ser disparado por um Drawer; nunca abre um Drawer por cima de si.
-- Conteúdo longo demais → considerar Drawer ou página
+- **Nunca Modal sobre Modal**: sempre switch (ver "um overlay por vez" no topo de Overlay/Surface). Confirmação destrutiva → o Alert Dialog substitui o Modal (Guia 3).
+- Pode ser disparado por um Sheet; nunca abre um Sheet por cima de si.
+- Conteúdo longo demais → considerar Sheet ou página
+- A regra atual está na [ficha do Dialog](fichas/dialog.md).
 
 ---
 
@@ -1066,13 +1044,13 @@ Conteúdo contextual com interação, exibido próximo ao elemento de origem.
 **Anatomia:** Container + Conteúdo + Ações (opcional)
 
 **Quando usar:** ações rápidas contextuais, informações interativas que precisam de espaço, mini formulários.
-**Não usar:** conteúdo complexo que precisa de mais espaço (→ Modal ou Drawer).
+**Não usar:** conteúdo complexo que precisa de mais espaço (→ Modal ou Sheet).
 
 **Comportamento:** Abre próximo ao elemento, fecha ao clicar fora ou pressionar Escape.
 
 **Regras:**
 - Não deve bloquear fluxo principal.
-- **Nunca abre Modal nem Drawer por cima** — se a ação precisa de um overlay pesado, faça switch (fecha o Popover e abre o overlay no lugar).
+- **Nunca abre Modal nem Sheet por cima** — se a ação precisa de um overlay pesado, faça switch (fecha o Popover e abre o overlay no lugar).
 
 ---
 

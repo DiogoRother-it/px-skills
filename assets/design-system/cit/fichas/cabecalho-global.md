@@ -1,0 +1,155 @@
+# Cabeçalho global
+
+**Para que serve:** a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, ajuda, notificações e conta.
+**Status:** `novo` · **Código:** ainda não existe no @cit. Hoje há só o `Navbar` genérico (`registry/cit/ui/navbar.tsx`), que serve de base.
+
+**Referência oficial:** a página "Top bar padrão CITSmart X AI" (`topbar-padrao.html`, exemplo do Autonomous), decisão do Diogo em 15/12. Ela substitui o cabeçalho do styleguide do ecossistema como referência. **O que está no arquivo vale como está.** O arquivo é montado por JavaScript: para abrir, sirva por localhost.
+**Requisitos:** "Requisito de integração do ecossistema CITSmart X AI", RQ-01 a RQ-18 e RQ-28 a RQ-32. Onde o requisito e o arquivo divergem, vale o arquivo (ver "Divergências com o requisito").
+
+## Use quando / Não use quando
+
+| Use quando | Não use quando, e use |
+|---|---|
+| Qualquer tela de produto do CITSmart X AI ou da Início | Navegar entre partes de uma mesma tela → **Tabs** (terceiro nível, RQ-01) |
+| | Ações da tela (Novo, Exportar, Importar) → **no conteúdo**, nunca na barra (RQ-07) |
+| | Navegação lateral → **não existe mais** (decisão de 14/12). Toda navegação fica na barra |
+
+**Um componente só.** O produto não monta a própria barra. Ele usa esta e preenche só o que é dele (ver "O que o produto preenche").
+
+## Os dois estados oficiais
+
+O componente tem os dois estados, e o produto escolhe um:
+
+| Estado | Como fica | Quando |
+|---|---|---|
+| **Com drawer de aplicativos (padrão)** | Os nove pontos à esquerda da marca, abrindo o drawer do CITSmart com a Início e os produtos (RQ-03 e RQ-09 a RQ-12) | Padrão de todo produto |
+| **Sem drawer de aplicativos** | A mesma barra, sem os nove pontos. O resto não muda | Exceção: o produto registra o motivo na seção dele do requisito |
+
+O arquivo de referência mostra o estado sem drawer por causa de uma exceção. O drawer de aplicativos continua existindo e é o padrão (Diogo, 15/12). No código, o drawer é um **Sheet** à esquerda: o componente `drawer` do shadcn saiu do DS (decisão 10).
+
+## Partes
+
+Da esquerda para a direita, sempre nesta ordem:
+
+| # | Parte | O que leva |
+|---|---|---|
+| 1 | Menu de aplicativos | Nove pontos, que abrem o drawer do CITSmart. Só no estado com drawer |
+| 2 | Marca | Símbolo e nome do produto, na família "Lâmina e ponto" (RQ-28). O clique leva à home do produto |
+| 3 | Menu do produto | Os domínios do produto. Cada domínio tem ícone no título e abre os subitens (as telas), que não têm ícone |
+| 4 | Pílula de agentes | As tarefas dos agentes, em três fases. Sem tarefa, ela não aparece |
+| 5 | Pergunte à IA | Abre o painel da IA à direita |
+| 6 | Busca | Abre a busca com o chip do produto |
+| 7 | Ajuda | Tour guiado, central de ajuda, notas de atualização e atalhos de teclado |
+| 8 | Notificações | Sino com abas e contador |
+| 9 | Conta | Idioma, tema e Sair, mais os itens próprios do produto |
+
+- **Faixa de 2px no verde CITSmart** (`--primary`) embaixo da barra inteira.
+- **Um painel aberto por vez.** Abrir um fecha o outro.
+- Na Início, a barra não tem menu do produto, pílula nem breadcrumb (RQ-02).
+- Breadcrumb é opcional, fica no conteúdo e nunca aparece numa home (Derick, 02/12).
+
+## Menu do produto
+
+- **Domínios** no título, cada um com ícone. O clique abre os subitens do domínio.
+- **Subitens** (as telas) só com texto, sem ícone.
+- O domínio da tela atual fica marcado como ativo, com `aria-current="page"` na tela atual.
+
+## Pílula e painel de agentes
+
+| Fase | Quando |
+|---|---|
+| Rodando | Os agentes estão fazendo tarefas. Anel de progresso |
+| Aguardando você | Uma ou mais tarefas esperam a aprovação da pessoa. A pílula ganha destaque e a contagem |
+| Concluíram | As tarefas terminaram |
+| (Sem tarefa) | A pílula não aparece, nem desabilitada |
+
+- O clique abre o painel de agentes, com **três camadas no mesmo corpo**: lista de tarefas → tarefa → agente. A pessoa entra e volta entre elas sem trocar de painel.
+- Na aprovação: **Recusar** antes e a **aprovação nomeada pela ação** por último, à direita (por exemplo, "Isolar servidor", nunca "Aprovar").
+- Em produto sem IA funcional, a pílula não existe (Derick, 02/12).
+
+## Ações
+
+| Ação | Regra |
+|---|---|
+| Pergunte à IA | Painel à direita. A conversa é a mesma em todas as abas, e cada resposta traz a fonte (RQ-16) |
+| Busca | Abre com o chip do produto e "Buscar no {Produto}". O "/" abre a busca e troca o escopo. Outros produtos só entram quando a pessoa tira o chip (RQ-13 e RQ-14) |
+| Ajuda | Menu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado |
+| Notificações | Abas e contador. O clique leva à tela certa (RQ-15) |
+| Conta | Idioma (os 7 da casca; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada) e Sair, que encerra a sessão no Keycloak (RQ-06). O produto pode pôr itens próprios aqui |
+
+## Integrado ou individual
+
+| Modo | O que muda |
+|---|---|
+| Integrado ao ecossistema | Tudo como acima |
+| Individual (sem integração) | Os cartões dos agentes mostram só o símbolo do produto. A busca fica presa no produto: chip sem ×, sem troca, "Buscar no {Produto}". As notificações são só do produto |
+
+## Estado da operação e crise
+
+- **Crise** (alerta máximo): as bordas da janela pulsam e um aviso aparece embaixo, em qualquer tela, até a pessoa clicar em **"Estou ciente"** (RQ-20).
+- Os outros estados (tudo em dia, atenção, alerta, crítico) mudam a home e a fase da pílula. Não interrompem a pessoa.
+- Com "reduzir movimento", as bordas não pulsam (RQ-32).
+
+## Responsivo
+
+| Largura | Como fica |
+|---|---|
+| 1440px ou mais | Modo normal |
+| 1280 a 1439px | Modo compacto: a marca fica só com o símbolo |
+| 640 a 1279px | Os domínios vão para o botão de menu |
+| Abaixo de 640px | Menu em tela cheia, em acordeão, com a ajuda no pé |
+
+- As larguras são iguais em todo produto.
+- Esc fecha o menu e devolve o foco ao botão (RQ-08 e RQ-31).
+- Conferir em 375, 800, 1280 e 1440px, como o arquivo oferece, além de 390, 820 e 1440 do RQ-30.
+
+## O que o produto preenche
+
+Só isto. Ordem, larguras, fases e comportamento são iguais em todos:
+- o símbolo e o nome do produto;
+- os domínios e as telas do menu;
+- as tarefas, os agentes, os passos e os textos de cada um;
+- as sugestões da IA, as telas da busca e as notificações;
+- os itens próprios do menu da conta e a central de ajuda;
+- o texto do aviso de crise: há quanto tempo, o que aconteceu, o impacto e o que os agentes fazem.
+
+Ausente um desses dados, a parte correspondente não aparece.
+
+## Acessibilidade
+
+- A barra é um `<header>`, e o menu do produto fica num `<nav>` com nome ("Navegação do {Produto}").
+- Todo botão de ícone tem nome acessível e Tooltip com o mesmo texto. O botão de nove pontos se chama "Abrir os aplicativos".
+- Tela atual com `aria-current="page"`, não só a cor.
+- Todo fluxo pelo teclado; Esc fecha o painel aberto e devolve o foco a quem o abriu (RQ-31).
+- Contraste AA em claro e escuro (RQ-30).
+
+## Faça / Não faça
+
+| Faça | Não faça |
+|---|---|
+| Usar o componente e preencher só o que é do produto | Montar uma barra própria para o produto |
+| Ações da tela no conteúdo | Botão "Novo" ou "Exportar" na barra |
+| Esconder a pílula sem tarefa ou sem IA | Mostrar a pílula vazia ou desabilitada |
+| Aprovação nomeada pela ação, à direita de Recusar | Botão "Aprovar" genérico |
+| Um painel aberto por vez | IA e notificações abertas ao mesmo tempo |
+| Itens próprios do produto no menu da conta | Botão extra do produto na barra |
+
+## Medidas
+
+Geradas do código, nunca escritas à mão. **A gerar** quando o componente existir no @cit.
+
+Do arquivo de referência, hoje: botões de ícone de 40px; faixa de 2px em `--primary` embaixo da barra; cortes em 640, 1280 e 1440px.
+
+## Requisito de integração
+
+RQ-04, RQ-05 e RQ-08 foram atualizados em 15/12 para seguir o arquivo de referência: domínios com subitens e faixa de 2px embaixo da barra; "Pergunte à IA", o conteúdo da ajuda e os botões de 40px; e as larguras de 640, 1280 e 1440px.
+
+## O que muda no código
+
+- **Componente novo** no @cit, montado sobre `Navbar`, `Navigation Menu`, `Dropdown Menu`, `Sheet`, `Command`, `Tooltip` e `Skeleton`, com os dois estados (com drawer de aplicativos, o padrão, e sem drawer) e os dois modos (integrado e individual).
+- **`NavbarLink` ativo:** hoje pinta o fundo `accent`. Seguir o arquivo de referência.
+- **Cortes:** o `NavbarMobile` troca em 768px (`md`). A barra usa 640, 1280 e 1440px.
+- **Botões de ícone:** 40px.
+- **Pílula e painel de agentes:** componentes novos, com as três fases e as três camadas.
+- **Aviso de crise:** componente novo, com as bordas pulsando e o "Estou ciente".
+- **`sidebar`:** **continua no @cit** (Diogo, 15/12), mas não é a navegação de produto do CITSmart X AI, que fica na barra (decisão de 14/12). Tirar a Sidebar dos exemplos de navegação de produto do CITSmart X AI.

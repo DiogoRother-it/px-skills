@@ -120,20 +120,18 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 - **Candidatas a âncora de onboarding:** a ação principal e os pontos de entrada da tela (busca, filtro, menu de ações) recebem um id `data-onb` sugerido, `<id-da-historia>-<acao>` em kebab-case (ex: `vit-lista-filtrar`). O `px-proto` coloca o atributo no invólucro visível; o `px-tour` só ancora no que existe.
 
 ## BLOCO 6 — Variação do componente + gate "Outro"
-**Decidir:** qual item da biblioteca atende, usando a árvore **"Qual usar?"** do `ds-components_v4.md`.
+**Decidir:** qual item da biblioteca atende, usando o guia do grupo (`docs/design-system/guias-de-escolha.md`) e a ficha de cada candidato (`docs/design-system/fichas/<nome>.md`).
 **Por que importa:** é o Passo 1–3 do Protocolo. Reusar sempre antes de criar; nada fora do catálogo sem aval.
 
-> ⚠️ **A doc não é o catálogo inteiro.** **17 dos 53 componentes não têm entrada própria** no
-> `ds-components_v4.md` — entre eles `accordion`, `collapsible`, `multi-select`, `badge`,
-> `dropdown-menu` e `toggle-group`. Não achar entrada **não** significa que o componente não
-> existe nem que não há régua: significa que **o `.tsx` em `src/components/ui/` é a spec**.
-> Antes de concluir que a família não tem variação, liste os arquivos que casam o
-> comportamento. O `px-proto` Passo 1a faz essa varredura formalmente; aqui basta não
-> afirmar ausência sem ter olhado.
+> ⚠️ **Todo componente do catálogo tem regra.** A maioria tem ficha em `docs/design-system/fichas/`;
+> os outros estão no `fichas/README.md`, que diz onde fica a regra deles. Não achar a ficha
+> **não** significa que o componente não existe nem que não há régua. Antes de concluir que a
+> família não tem variação, liste os arquivos que casam o comportamento. O `px-proto` Passo 1a
+> faz essa varredura formalmente; aqui basta não afirmar ausência sem ter olhado.
 **Fazer:**
 0. **O comando já definiu a variação?** Se o líder já nomeou (ex: "quero um **Multi** Select", "um Card **interativo**", "uma tabela **com expansão**"), **não re-pergunte** — confirme em eco ("entendi: Multi Select, certo?") e siga direto pro Bloco 7. A recomendação/pergunta abaixo (passos 1–3) só roda quando o pedido é **ambíguo** ("quero um select", "um card", "uma tabela"). Regra dura: ambíguo ou não, o artefato só fecha com a variação **registrada**.
-1. Com o propósito + dados + ações na mão, abra a árvore "Qual usar?" da família (ex: Tabela → Data Table / Interações / Expansão / Data Grid).
-2. **Recomende** a variação, justificando pelo "Quando usar" do doc e pelo que foi levantado. Liste as alternativas com o trade-off de cada.
+1. Com o propósito + dados + ações na mão, abra o guia do grupo e a seção "Variantes" da ficha (ou a árvore "Qual usar?" do `ds-components_v4.md`, onde não há ficha) (ex: Tabela → Data Table / Interações / Expansão / Data Grid).
+2. **Recomende** a variação, justificando pelo "Use quando / Não use quando" da ficha, pelo guia do grupo e pelo que foi levantado. Ponto "A decidir pela UX" de que a tela depende entra na pergunta do passo 3. Liste as alternativas com o trade-off de cada.
 3. Pergunte qual seguir (`AskUserQuestion`, recomendada marcada).
 4. **Gate "Outro":** se nada serve, proponha "Outro", marque **⚠️ REQUER VALIDAÇÃO UX/PX** e **pare** — não avança sem aprovação explícita do líder. Nunca invente componente em silêncio.
 
