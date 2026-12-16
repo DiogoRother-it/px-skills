@@ -52,16 +52,31 @@ Sistema de estilos de texto que define hierarquia visual, legibilidade e consist
 
 ### Escala tipográfica
 
-| Estilo | Tamanho | Peso | Uso |
-|---|---|---|---|
-| Display | 32–40px | 700 | Títulos de página principais, hero |
-| H1 | 24–28px | 700 | Cabeçalhos primários de seção |
-| H2 | 20–22px | 600 | Cabeçalhos secundários |
-| H3 | 16–18px | 600 | Subtítulos de bloco |
-| Body Large | 16px | 400 | Leitura principal |
-| Body | 14px | 400 | Texto padrão do sistema |
-| Body Small | 12px | 400 | Metadados, labels secundários |
-| Caption | 11–12px | 400–500 | Legenda, eyebrow |
+Tokens do tema (decisão 21), tirados do que os componentes do @cit já usam: nenhuma tela mudou. Em rem, para crescer com o tamanho do texto do painel de acessibilidade. Fonte Inter (decisões 12 e 17).
+
+| Estilo | Classe | Tamanho / linha | Peso | Letras | Onde o código já usa |
+|---|---|---|---|---|---|
+| Display | `text-display` | 32 / 40px | 700 | 0 | Nenhum componente usa hoje (ver "A decidir pela UX") |
+| Título 1 | `text-title-1` | 24 / 32px | 600 | 0 | Título da página (Page Header), tela de exceção, telas de acesso; valor do Metric Card e do Stat Group (com linha de 24px) |
+| Título 2 | `text-title-2` | 20 / 28px | 600 | 0 | Título do Empty de página |
+| Título 3 | `text-title-3` | 18 / 28px | 600 | 0 | Título do Dialog e do Alert Dialog |
+| Título 4 | `text-title-4` | 16 / 24px | 600 | 0 | Título de card, de Empty de seção, do Filter Panel, do passo do Tour e do Internal Control |
+| Corpo grande | `text-body-lg` | 16 / 24px | 400 | 0 | Texto digitado nos campos abaixo de 768px (Input, Textarea, Tag Input, Rich Text Editor) |
+| Corpo | `text-body` | 14 / 20px | 400 | 0 | Texto padrão do sistema: descrição, célula de tabela, ajuda de campo, campo a partir de 768px |
+| Rótulo | `text-label` | 14 / 20px | 500 | 0 | Rótulo de campo, botão, item de menu, aba |
+| Corpo pequeno | `text-body-sm` | 12 / 16px | 400 | 0 | Metadados, descrição de item denso, contagem |
+| Legenda | `text-caption` | 12 / 16px | 500 | 0 | Badge, título de grupo da sidebar, etiqueta |
+| Código | `font-mono text-code` | 12 / 16px | 400 | 0 | Número de versão, identificador, chave (Internal Control) |
+
+Cada estilo é um grupo de variáveis no `:root` do tema (`brands.css`): `--type-<estilo>-size`, `--type-<estilo>-line`, `--type-<estilo>-weight` e `--type-<estilo>-tracking` (por exemplo `--type-title-1-size: 1.5rem`). O `@theme` liga cada grupo a uma classe do Tailwind (`text-title-1`), que aplica as quatro medidas de uma vez. `leading-*`, `font-*` e `tracking-*` na mesma classe ainda ganham do estilo (o título do Page Header usa `tracking-tight`; o do Dialog, `leading-none`). O `text-code` não troca a família: use junto de `font-mono`.
+
+```tsx
+<h1 className="text-title-1 text-foreground">Chamados</h1>
+<p className="text-body text-muted-foreground">Abertos nos últimos 7 dias.</p>
+<span className="font-mono text-code">v1.3.0</span>
+```
+
+Os componentes do @cit hoje escrevem as classes do Tailwind com os mesmos valores (`text-2xl font-semibold` é o Título 1; `text-sm` é o Corpo). Tela nova usa os estilos; trocar as classes dos componentes não muda nada na tela e fica para quando cada um for mexido.
 
 ### Regras de uso
 - Nunca usar `text-transform: uppercase` — usar `font-weight` e `letter-spacing` para hierarquia
@@ -73,6 +88,14 @@ Sistema de estilos de texto que define hierarquia visual, legibilidade e consist
 ### Hierarquia progressiva
 Precisa aumentar destaque? → Aumente peso antes de aumentar tamanho. Use cor com moderação.
 Precisa reduzir destaque? → Use tons neutros mais suaves. Prefira Caption para informações secundárias.
+
+### A decidir pela UX
+- **Display:** nenhum componente usa tamanho acima de 24px. O token ficou com o menor valor da faixa antiga (32px, peso 700) para existir sem mudar tela; falta decidir o tamanho e se o peso é 700 ou 600, como os títulos.
+- **Corpo pequeno e Legenda:** o código usa 12px com peso 400 e 500 e a mesma linha. Ficaram dois estilos, que só diferem no peso; falta decidir se continuam dois.
+- **Linha de 12px:** 16px dá 1,33, abaixo do mínimo de 1,4 desta seção para texto corrido. Falta decidir se o mínimo vale para 12px ou se a linha sobe para 18px (mudaria a tela).
+- **Pesos dos títulos:** a escala antiga dava 700 para Display e H1; todo título do código usa 600. Os tokens seguem o código.
+- **Letras dos títulos:** só o título do Page Header aperta as letras (`tracking-tight`); os outros títulos de 24px não. Os tokens ficaram sem ajuste (0).
+- **Lint de tipografia** (`scripts/check-tipografia.mjs`): aceita 12, 14, 16, 18, 20, 24, 32, 40 e 48px; a escala tem 12 a 32. Falta decidir se 40 e 48 saem.
 
 ---
 
@@ -215,20 +238,49 @@ No tema escuro, as sombras ficam mais densas (de 0,3 a 0,6 de opacidade) para co
 ### O que é
 Animações e transições que indicam mudanças de estado, orientam o usuário e criam continuidade na experiência.
 
-### Timings padrão
+### Regra (decisão 21)
 
-| Tipo | Duração |
-|---|---|
-| Micro interações (hover, focus) | 100–150ms |
-| Transições padrão (dropdown, tooltip) | 150–250ms |
-| Componentes maiores (modal, drawer) | 250–400ms |
-| Entradas/saídas de bloco grande | 300–500ms |
+A regra que as fichas já seguiam, agora nos fundamentos. Vale para todo componente e toda tela.
 
-### Tokens
+1. **Duração e curva só pelos tokens do tema** (tabela abaixo). Nada de `duration-200`, `ease-out` ou `cubic-bezier(...)` escrito no componente.
+2. **Nada em repetição, a não ser carregamento:** o anel (`animate-spin` do Loading, do Button e dos campos), o esqueleto (`animate-pulse` do Skeleton) e a barra (Progress indeterminado). Nenhum pulso, tremor ou brilho que volta sozinho fora disso.
+3. **Entrada de tela discreta:** a tela ou o bloco novo aparece de uma vez ou com um esmaecer curto; o dado que chega entra no lugar do esqueleto sem animação de troca (ficha do Skeleton).
+4. **Com "reduzir movimento"** (o `prefers-reduced-motion` do sistema ou o "Reduzir movimento" do painel de acessibilidade, `data-a11y-motion="reduce"`): só o essencial, e parado. O anel e o esqueleto param; a barra fica cheia e parada (ficha do Page Progress); abrir e fechar acontece na hora; rolagem sem suavizar. A informação continua: o estado de carregando segue visível e anunciado.
 
-Durações: `--duration-fast` (150ms), `--duration-base` (200ms), `--duration-slow` (300ms) e `--duration-slower` (500ms). Curvas: `ease-standard` (mudança de estado), `ease-enter` (entrada) e `ease-exit` (saída). Os `@keyframes` do Progress indeterminado e do Tour ficam no tema (`brands.css`) e invertem o sentido em telas da direita para a esquerda.
+### Tokens de movimento
 
-Outros números que viraram token no tema: foco (`--focus-ring-width`, 2px, e `--focus-ring-offset`, 2px, usados pelo utilitário `focus-ring`), área de toque (utilitário `touch-target`, 44 × 44px abaixo de 768px), altura de controle (`--control-h-xs` a `--control-h-lg`: 24, 32, 40 e 48), camadas (`--z-base` a `--z-tour`) e fundo de overlay (`--overlay-scrim`: preto a 50% no claro e 65% no escuro).
+| Token | Valor | Classe | Onde se usa hoje |
+|---|---|---|---|
+| `--duration-fast` | 150ms | `duration-(--duration-fast)` | Abrir e fechar Dropdown Menu, Popover e Tooltip |
+| `--duration-base` | 200ms | `duration-(--duration-base)` | Abrir e fechar Dialog e Alert Dialog; fundo do Sheet; abrir e fechar o Accordion e girar a seta dele |
+| `--duration-slow` | 300ms | `duration-(--duration-slow)` | Sheet fechando |
+| `--duration-slower` | 500ms | `duration-(--duration-slower)` | Sheet abrindo |
+| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `ease-standard` | Mudança de estado no lugar: Accordion |
+| `--ease-enter` | `cubic-bezier(0, 0, 0.2, 1)` | `ease-enter` | Entrada: Dialog, Alert Dialog, Sheet, Dropdown Menu, Popover, Tooltip |
+| `--ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | `ease-exit` | Saída: os mesmos |
+| `--animate-progress-indeterminate` | 1,2s, em repetição | `animate-progress-indeterminate` | Barra do Progress sem andamento conhecido (carregamento) |
+| `--animate-tour-fade-in` | 0,35s, uma vez | `animate-tour-fade-in` | Entrada do balão do Tour |
+| `--animate-tour-pulse` | 2,2s, em repetição | `animate-tour-pulse` | Ponto que pulsa no alvo do Tour |
+
+Os `@keyframes` do Progress e do Tour ficam no tema (`brands.css`) e invertem o sentido em telas da direita para a esquerda (`--cit-dir`). O "reduzir movimento" do painel fica em `accessibility.css`: animações e transições terminam na hora.
+
+### Fora da regra hoje
+
+O que o código ainda faz diferente da regra. Não muda nada agora: entra quando cada componente for mexido.
+- **Durações e curvas escritas à mão:** `duration-200` no Button, Bulk Actions Bar, Floating Action Button, Message Scroller, Navigation Menu, Sidebar, Table e Trace; `duration-100` no Item; `duration-300`, `duration-[0.35s]` e uma curva própria no Navigation Menu; `duration-400` no Message Scroller; `duration-500` e `ease-out` no Tour; `ease-linear` na Sidebar. O Page Progress anima pelo JavaScript, com tempos próprios (aparece depois de 150ms, cresce em 8s, termina em 200ms).
+- **Repetição fora de carregamento:** o pulso do Tour (`--animate-tour-pulse`, infinito).
+- **Brilho em repetição** (`shimmer`) no nome do arquivo do Attachment enquanto envia ou processa e no Trace: é carregamento, mas não é anel, esqueleto nem barra.
+- **Painel de acessibilidade:** pelo `accessibility.css`, toda animação e transição de CSS termina na hora, então o anel e o esqueleto ficam parados. O que roda pelo JavaScript segue só o sistema: o check de sucesso do Button (700ms, 400ms com o sistema reduzido) e a barra do Page Progress, que continua crescendo com o painel ligado (ficha do Accessibility Panel).
+
+### A decidir pela UX
+- O pulso do Tour fica (é a exceção da regra 2) ou sai?
+- O brilho do Attachment e do Trace conta como carregamento?
+- Os valores que hoje estão à mão viram qual token (por exemplo, 100ms e 400ms não têm token)?
+- O que é "discreta" na entrada de tela: só esmaecer, e com qual duração (`--duration-fast` ou `--duration-base`)?
+
+### Outros números do tema
+
+Foco (`--focus-ring-width`, 2px, e `--focus-ring-offset`, 2px, usados pelo utilitário `focus-ring`), área de toque (utilitário `touch-target`, 44 × 44px abaixo de 768px), altura de controle (`--control-h-xs` a `--control-h-lg`: 24, 32, 40 e 48), camadas (`--z-base` a `--z-tour`) e fundo de overlay (`--overlay-scrim`: preto a 50% no claro e 65% no escuro).
 
 ### Princípios
 - **Rapidez** — animações não devem atrasar interação
@@ -238,9 +290,9 @@ Outros números que viraram token no tema: foco (`--focus-ring-width`, 2px, e `-
 
 ### Regras de implementação
 - Apenas `transform` e `opacity` via `@keyframes`
-- Sempre incluir `prefers-reduced-motion` — a interface deve funcionar sem animações
+- Sempre incluir `motion-reduce:` (o `prefers-reduced-motion`) em toda animação e transição, e contar com o `accessibility.css` para o painel
 - Não empilhar múltiplas animações simultâneas na mesma tela
-- Componentes shadcn/ui com animação (Dialog, Accordion, etc.) já seguem isso via Radix + `tailwindcss-animate`
+- Componentes com animação (Dialog, Accordion etc.) usam o Base UI e as classes do `tw-animate-css` com os tokens acima
 
 ---
 
@@ -342,19 +394,41 @@ Cinco tokens de série para gráficos e mapas de categoria (papel de usuário, t
 
 ### Tokens
 
-| Token | Classe Tailwind | Valor padrão | Papel |
-|---|---|---|---|
-| `--chart-1` | `text-chart-1` / `bg-chart-1` | `#2e7d0d` (primary do projeto) | Série principal |
-| `--chart-2` | `text-chart-2` / `bg-chart-2` | `#16a34a` | Série 2 |
-| `--chart-3` | `text-chart-3` / `bg-chart-3` | `#f59e0b` | Série 3 |
-| `--chart-4` | `text-chart-4` / `bg-chart-4` | `#ef4444` | Série 4 |
-| `--chart-5` | `text-chart-5` / `bg-chart-5` | `#8b5cf6` | Série 5 |
+Valores do tema `centralit` (`brands.css`). No claro, as cores 2, 4 e 5 são as cores de status (`success`, `destructive` e `highlight`). No escuro (decisão 21), cada uma tem a versão própria, na mesma ordem e na mesma família do claro: 2, 4 e 5 são os tons de status do escuro (`success`, `destructive-ink` e `highlight`), e a 3 segue a matiz da 3 do claro (OKLCH 58°) com croma de 70%, como a decisão 17 faz no escuro, e fica a mais clara das cinco, como no claro.
+
+| Token | Classe Tailwind | Claro | Escuro | Papel |
+|---|---|---|---|---|
+| `--chart-1` | `text-chart-1` / `bg-chart-1` | `#2e7d0d` (primária) | `#6c9e4b` (primária do escuro) | Série principal |
+| `--chart-2` | `text-chart-2` / `bg-chart-2` | `#059669` | `#6fcba2` | Série 2 |
+| `--chart-3` | `text-chart-3` / `bg-chart-3` | `#d97706` | `#f3ac74` | Série 3 |
+| `--chart-4` | `text-chart-4` / `bg-chart-4` | `#dc2626` | `#ed7b79` | Série 4 |
+| `--chart-5` | `text-chart-5` / `bg-chart-5` | `#7c3aed` | `#a493e0` | Série 5 |
+
+### Contraste
+
+Mínimo de **3:1** para elemento gráfico (WCAG 1.4.11: barra, linha, fatia, ponto). A conta é a razão de contraste da WCAG: (L1 + 0,05) / (L2 + 0,05), com L a luminância relativa de cada cor (canais sRGB linearizados, 0,2126 R + 0,7152 G + 0,0722 B) e L1 a mais clara.
+
+| Token | L claro | Claro: fundo e card `#ffffff` (L 1) | L escuro | Escuro: fundo `#09090b` (L 0,0028) | Escuro: card `#141417` (L 0,0071) |
+|---|---|---|---|---|---|
+| `--chart-1` | 0,1528 | 5,18:1 | 0,2815 | 6,28:1 | 5,80:1 |
+| `--chart-2` | 0,2286 | 3,77:1 | 0,4870 | 10,18:1 | 9,40:1 |
+| `--chart-3` | 0,2796 | 3,19:1 | 0,4982 | 10,39:1 | 9,60:1 |
+| `--chart-4` | 0,1674 | 4,83:1 | 0,3355 | 7,30:1 | 6,75:1 |
+| `--chart-5` | 0,1343 | 5,70:1 | 0,3414 | 7,42:1 | 6,85:1 |
+
+Exemplos: `--chart-3` no card escuro, (0,4982 + 0,05) / (0,0071 + 0,05) = 9,60; `--chart-3` no branco, (1 + 0,05) / (0,2796 + 0,05) = 3,19. Todas passam de 3:1 nos dois temas; no escuro, também sobre o `popover` (`#1e1e22`, para o tooltip do gráfico): a menor é a 1, com 5,25:1. A 3 do claro (`#d97706`) é a mais justa, com 3,19:1 no branco e 3,05:1 sobre o `sunken` (`#fafafa`).
+
+Antes, no escuro, só a 1 mudava: as outras ficavam com a cor do claro, e a 5 (`#7c3aed`) dava 3,23:1 no card e 2,92:1 no `popover`. A prancha 01 da vitrine mede o contraste na hora, sobre o fundo e o card do tema aberto.
 
 ### Regras de uso
 - O `--chart-1` deve ser alinhado à cor primária do projeto ao aplicar o boilerplate
 - Consumir sempre via `var(--chart-N)` em CSS/JS — nunca como atributo SVG direto (variável CSS não resolve em atributo SVG; usar `getComputedStyle` em runtime se necessário)
 - Para mapas de categoria fora de gráficos (ex: badge de papel de usuário), preferir os tokens semânticos (`primary`, `success`, `warning`, `destructive`) antes de criar mapeamento ad-hoc
 - Se o projeto precisar de mais de 5 séries, definir a extensão no `uikit-[projeto].html`, não aqui
+
+### A decidir pela UX
+- **Os tons do escuro:** o critério (reaproveitar os tons de status do escuro e derivar a 3) é a proposta mínima; os valores esperam a validação visual da UX.
+- **Distância entre séries:** a 1 e a 2 são dois verdes nos dois temas, e a 3 e a 4 ficam próximas no escuro (laranja e vermelho claros). A WCAG não mede isso; falta decidir se há regra de distância entre séries vizinhas ou se a legenda (`ChartLegend`) basta.
 
 ---
 

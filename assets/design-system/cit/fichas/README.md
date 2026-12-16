@@ -124,6 +124,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Message Scroller](message-scroller.md) | a rolagem da conversa: acompanha a resposta enquanto chega e para quando a pessoa sobe para reler. | `beta` |
 | [Attachment](attachment.md) | um arquivo anexado a uma mensagem ou a um campo, com o estado do envio. | `beta` |
 | [Trace](trace.md) | o que a IA fez para responder, em linhas que abrem e fecham: o raciocínio, as fontes e as tarefas do agente. | `beta` |
+| [Telas de IA](telas-de-ia.md) | montar as telas de conversa com a IA com as peças acima: Chat, Message, Prompt Input, Suggestion, Reasoning, Sources, Task e Confirmation, com os estados da resposta e as regras que valem para toda tela de IA. | `beta` |
 
 ## Acesso
 
