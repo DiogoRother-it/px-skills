@@ -13,7 +13,7 @@ Esta skill cria o protótipo da tela **dentro do sandbox `@cit`**, usando os com
 
 **A tela nasce em duas pastas, e a distinção importa mais que qualquer outra regra desta skill:** `src/<produto>/` guarda a **UI, que é destinada à produção** e é entregue ao dev com a instrução de copiar e editar só a integração; `src/proto/` guarda o **demo**, que é descartável. Tratar o protótipo inteiro como descartável é o que produz código que o dev não consegue reaproveitar, e é a causa raiz da divergência visual entre protótipo e implementação.
 
-**Por que no sandbox:** componentes reais, tokens reais, HMR. Aqui é o mesmo stack do produto, só com mock data e diretório separado.
+**Por que no sandbox:** componentes reais, tokens reais, HMR. O sandbox do @cit serve a qualquer stack: o dev recebe especificação, não este código. Por isso a tela pode ser explorada e validada **antes de a engenharia definir a stack** de um produto novo; a falta de stack nunca trava o protótipo.
 
 > ⛔ **HTML standalone (vanilla ou via CDN) não é aproximação aceitável: é a causa raiz medida da divergência.** Em 2026-09-18 o time de dev do SmartCity mostrou o que recebia: HTML de 3.407 linhas sem uma classe Tailwind e sem uma fronteira de componente, enquanto o repo deles tinha a nossa biblioteca inteira, byte a byte. A LLM do dev precisou reinterpretar cada região, e cada dev obteve um resultado diferente. Uma tela que existe só como `.html` **não é protótipo desta skill e não é aprovável** (Passo 9). Se o líder pedir "gera um HTML", a resposta é: o proto nasce em TSX aqui; o HTML pra PO sai depois pelo `px-preview`.
 

@@ -60,12 +60,12 @@ Sem o código, o dev **reconstrói** a tela em vez de copiar. Isso custa fidelid
 3. **Código como consulta, opcional.** Se o PX e a engenharia combinarem, o código do protótipo vai em `consulta/`, **fora** do pacote, rotulado como "não é entrega, não é exigência de stack". Serve a um time que já usa o @cit em React e quer ver como uma tela foi montada. Nunca é o contrato: o contrato é a spec.
 
 **Contrato de entrega:** o dev recebe um pacote **self-contained** (nada aponta para fora dele):
-- **Tokens** (`tokens/`): o commit do @cit usado e o delta do produto, em CSS e JSON (W3C Design Tokens).
+- **Tokens** (`tokens/`): o commit do @cit usado e o delta do produto, em CSS e JSON (W3C Design Tokens). O JSON do @cit vem pronto em `registry/cit/theme/tokens.json` (decisão 22): copie o da versão usada, não regere à mão.
 - **Textos** (`textos/<estado>.yml`): a árvore de acessibilidade de cada estado, gerada do preview, com todo texto visível e o papel e nome de cada controle (botão, aba, campo, tooltip, toast). É de onde o dev copia textos e nomes, sem redigitar da imagem.
 - **Specs de tela e de componente** (`telas/`, `componentes/`), a partir dos modelos `templates/tela.md` e `templates/componente.md`, com as **medidas geradas** em `medidas/`.
-- **`interacoes.md`:** medidas dos componentes do @cit usados (para quem não usa o @cit), tooltip, toast, foco e tema.
+- **`interacoes.md`:** os componentes do @cit usados, cada um com o link da ficha no espaço do Design System @cit no ARK (a seção **Especificação** da ficha traz anatomia, medidas e cores por estado, para quem não usa o @cit), mais tooltip, toast, foco e tema. Não copie as medidas da ficha para o pacote: aponte para ela, com a versão do @cit.
 - **Referências** (`referencia/*.png`): um PNG por estado, largura e tema, gerado do preview.
-- **Dados de exemplo** (`dados/*.json`): respostas da API no formato real, sem dado pessoal.
+- **Dados de exemplo** (`dados/*.json`): respostas da API no formato que a tela espera, sem dado pessoal. São uma **proposta de contrato**: o dev valida na análise dos requisitos e decide o formato técnico; o que a tela mostra (campos, quando faltam, estados) é decisão do PX. O `handoff.md` diz isso com essas palavras. *Por quê:* na reunião de 2026-12-16 a engenharia apontou que o mock decide estrutura de dados sem passar pelo dev.
 - **Histórias de negócio** por fluxo (`stories/`, BDD + CA + estados).
 - **Personas de usabilidade** (`personas/`, só quando houve rodada) — quem julgou a tela e com que régua, no estado em que foram usadas (com os ajustes de contexto do projeto aplicados). Os critérios de usabilidade dos CA nasceram delas; entregar o critério sem a persona é entregar a regra sem a razão, e a primeira "simplificação" de implementação desfaz o que ela protegia.
 - **Flows de validação** (`flows/`, só quando há jornada registrada) — a jornada multi-tela como o público real a percorre, em ações de interface. É o roteiro para conferir a travessia entre telas, que o BDD tela a tela não cobre. Como automatizar é decisão da engenharia.
@@ -106,6 +106,8 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 
 ## Pré-requisito (checar antes de montar)
 
+- **Produto novo: rodada de definição técnica feita.** O handoff para desenvolvimento de um produto novo só sai depois que a engenharia definiu a stack e a arquitetura (combinado em 2026-12-16). Isso trava só o handoff: descoberta, protótipo e histórias nunca esperam por ela. Sem a rodada, avise o PX e ofereça entregar como "pacote de descoberta", sem branch no repositório do dev.
+- **POC de handoff na stack do produto:** quando o PX e a engenharia combinaram que a interface vai construída na stack do produto, numa branch para o dev juntar, esta skill não se aplica. O roteiro desse POC está fora dela, até o resultado virar regra.
 - **Histórias ready, só onde o comportamento é novo ou mudou:** já passaram pelo `px-story` (BDD *ready*). Se alguma ainda está em `px-request`, avise que o handoff nasce incompleto e ofereça fechar a `px-story` faltante antes. Tela que já existe no produto e só recebe o DS ou um ajuste visual **não pede história** (pergunta 5).
 - **Preview da versão aprovada:** o sandbox builda (`npm run build` verde) e gera o single-file (`npm run build:standalone`). É dele que saem as referências e as medidas. Se o protótipo não tem um jeito de mostrar cada estado (carregando, erro, vazio, sem permissão), crie o simulador na **demo** (`src/proto/`, ex.: `?sim=lento|vazio|500`) antes de gerar: estado sem referência é estado que o dev vai inventar.
 - **`playwright` no sandbox** (para `scripts/referencias.mjs`). `pngjs` e `pixelmatch` só se for usar o `conferir`.
