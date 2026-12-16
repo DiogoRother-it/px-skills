@@ -78,7 +78,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 | Aberto | Menu com sombra no ponteiro. Se a linha da tabela fica destacada enquanto ele está aberto, como no "…": **A decidir pela UX** | Botão direito ou pressão longa |
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% (20% no escuro) | Ponteiro ou teclado |
-| Item desabilitado | Opacidade de 50%, sem clique (decisão 4, em revisão pela paleta da decisão 17) | A ação não vale para este item, e o motivo é óbvio |
+| Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
 | Item marcado | Check (liga e desliga) ou ponto (um entre vários) à esquerda | Opção ativa |
 | Submenu aberto | O item que abriu fica com fundo `accent` | Submenu à vista |
 
@@ -98,6 +98,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 
 - No toque, abre por pressão longa. É mais um motivo para nunca ser o único caminho.
 - No celular, submenu: evite.
+- Abaixo de 768px, cada item tem no mínimo 44px de altura, a área de toque da decisão 18 (as mesmas classes do Dropdown Menu).
 - Sem painel vindo de baixo: o Drawer saiu do DS (decisão 10).
 
 ## Acessibilidade
@@ -122,7 +123,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: as mesmas classes do Dropdown Menu. Menu com largura mínima de 128px, no ponteiro (sem distância), 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` e cantos `rounded-md`. Item com 8px nos dois eixos, texto de 14px, ícone de 16px em `muted-foreground`, 8px entre ícone e rótulo; recuado começa a 32px. Separador de 1px em `border`, com 4px acima e abaixo. Atalho em 12px, cinza, à direita. Rótulo de grupo em 14px peso 500. Desabilitado com opacidade de 50%. Submenu a 3px acima do item, à direita.
+Do código, hoje: as mesmas classes do Dropdown Menu. Menu com largura mínima de 128px, no ponteiro (sem distância), 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` e cantos `rounded-md`. Item com 8px nos dois eixos, texto de 14px, ícone de 16px em `muted-foreground`, 8px entre ícone e rótulo; recuado começa a 32px. Separador de 1px em `border`, com 4px acima e abaixo. Atalho em 12px, cinza, à direita. Rótulo de grupo em 14px peso 500. Desabilitado com o texto e o ícone em `--disabled-text`, sem opacidade. Submenu a 3px acima do item, à direita.
 
 ## O que muda no código
 

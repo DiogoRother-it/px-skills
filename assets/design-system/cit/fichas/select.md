@@ -55,7 +55,7 @@ O Select não tem variante visual. As partes da lista:
 | Pequeno | 32 | `sm` (no `SelectTrigger`) | Barras de ferramentas, filtros acima de tabela, cabeçalho de card, ao lado de um Button `sm` |
 | Médio | 40 | padrão | Formulários. A mesma altura do Input e do Button padrão |
 
-O Combobox só tem 40px. Num filtro `sm` com lista de 8 ou mais, ainda não há opção do mesmo tamanho. Ver "O que muda no código".
+O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): padding, texto, lista e opções ficam iguais. Toda a família de campos tem o mesmo `size="sm"` (decisão 18): Input, PasswordInput, Input Group, Combobox, Multi-select, Tag input e os seletores de data. Num filtro `sm` com lista de 8 ou mais, use o Combobox `sm`.
 
 ## Conteúdo
 
@@ -66,19 +66,31 @@ O Combobox só tem 40px. Num filtro `sm` com lista de 8 ou mais, ainda não há 
 - **Ícone de 16px** nas opções e na seta (decisão 7).
 - **Largura:** no formulário, o campo ocupa a coluna do grid, como o Input. O código nasce com a largura do conteúdo (`w-fit`).
 
+**Textos dos estados da lista** (todos por prop no `SelectContent`, com padrão em pt-BR; as mesmas props do Combobox):
+
+| Estado | Prop | Padrão do código | Escreva |
+|---|---|---|---|
+| Carregando | `loadingText` | "Carregando opções…" | O padrão serve. Se quiser, o que carrega: "Carregando prioridades…" |
+| Erro ao carregar | `error` (texto) ou `errorText` | "Não foi possível carregar as opções." | O que falhou, sem código técnico |
+| Tentar de novo | `retryLabel` | "Tentar novamente" | O padrão serve |
+
 ## Estados
 
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Borda `--input`, placeholder em `--muted-foreground` | Sempre |
-| Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo (para cima sem espaço) | Depois do clique, Enter, Espaço ou seta |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
-| Erro | Borda e anel na cor `destructive`, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, sem anel de foco. Mostra o valor e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Erro | Borda `destructive` sólida, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
+| Somente leitura | Fundo `--muted`; o foco continua visível. Mostra o valor e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Carregando | "Carregando opções…" no lugar das opções, sem animação | `loading` no `SelectContent`: as opções ainda não chegaram |
+| Erro ao carregar | Mensagem em `destructive-ink` e o botão "Tentar novamente" no lugar das opções | `error` no `SelectContent`: as opções não vieram. O botão só aparece com `onRetry` |
 
 Desabilitado ou somente leitura: a mesma regra do Input.
+
+**Carregando e erro ao carregar ficam dentro da lista**, e não no campo, como no Combobox. Erro ao carregar a lista não é erro do campo e não pinta a borda de vermelho.
 
 ## Comportamento
 
@@ -86,12 +98,13 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Teclado na lista:** setas andam pelas opções, digitar a primeira letra pula para a opção, Enter escolhe.
 - Opção desabilitada é pulada pelas setas.
 - **Lista longa demais para a tela:** rola, com setas de rolagem em cima e embaixo. Se chegou a rolar, provavelmente é caso de Combobox.
+- **Erro ao carregar:** a lista abre com o foco no "Tentar novamente", para quem usa teclado alcançar o botão (a lista do Select não é parada de Tab). O botão refaz a carga sem fechar a lista; quando as opções chegam, as setas andam por elas.
 - **Não há como limpar** a escolha no Select. Se o campo é opcional e a pessoa precisa voltar ao vazio, use o Combobox com `onClear`, mesmo com até 7 opções (exceção ao Guia 1).
 
 ## Responsivo
 
 - No celular, o campo ocupa a largura toda.
-- Área de toque de no mínimo 44px no celular: o `sm` (32) fica dentro de uma área maior.
+- Área de toque de no mínimo 44px no celular (decisão 18): abaixo de 768px, o gatilho tem uma área invisível de 44px de altura (o utilitário `touch-target` do tema), e o `sm` (32) fica dentro dela sem mudar o desenho. As opções vão a 44px de altura.
 - A lista não passa da altura disponível na tela e rola por dentro.
 
 ## Acessibilidade
@@ -99,7 +112,8 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Rótulo ligado ao campo**, pelo `Field` (`FieldControl` em volta do `SelectTrigger`).
 - **Select sem rótulo visível** (filtro numa barra): nome acessível obrigatório.
 - Somente leitura é anunciado como tal (`aria-readonly`).
-- Foco sempre visível, no campo e na opção.
+- Carregando e erro ao carregar são anunciados (`role="status"`).
+- Foco sempre visível, no campo, na opção e no "Tentar novamente".
 
 ## Faça / Não faça
 
@@ -116,10 +130,11 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: altura de 40px (32px no `sm`), padding lateral de 16px, texto de 14px, raio de 8px (`--radius-md`), borda de 1px (`--input`), espaço de 8px entre valor e seta, seta e ícones de 16px. Lista com largura mínima de 128px, padding de 4px, afastada 4px do campo. Opção com texto de 14px e padding de 8px (32px à direita, para o check). Título de grupo de 12px.
+Do código, hoje: altura de 40px (32px no `sm`), padding lateral de 16px, texto de 14px, raio de 8px (`--radius-md`), borda de 1px (`--input`), espaço de 8px entre valor e seta, seta e ícones de 16px. Lista com largura mínima de 128px, padding de 4px, afastada 4px do campo. Opção com texto de 14px e padding de 8px (32px à direita, para o check), no mínimo 44px de altura abaixo de 768px. Título de grupo de 12px. Carregando e erro com 24px de padding vertical e 16px na lateral, texto de 14px; o "Tentar novamente" é um Button `ghost` `sm`, 8px abaixo da mensagem.
 
 ## O que muda no código
 
-- **Tamanho `sm`:** existe no Select e não existe no Combobox nem no Multi-select. Um filtro de 32px com lista longa fica sem opção. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
 - **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento. *Espera decisão: qual largura padrão os dois adotam.*
 - O Select não tem `onClear`, que o Combobox, o Multi-select e os seletores de data já têm.
+- **Select que carrega do servidor:** o `SelectContent` aceita `loading` e `error`, mas a regra da busca manda lista vinda do servidor para o Combobox. O caso que sobra é a lista curta e fixa que o produto busca ao abrir a tela. *Espera decisão: quando o Select pode carregar as opções do servidor.*
+- **Carregando sem anel:** o Select mostra só o texto, porque o DS não tem animação em repetição além do Skeleton; o Combobox mostra o anel girando e "Carregando...". *Espera decisão: alinhar os dois (com ou sem anel, e o mesmo texto padrão).*

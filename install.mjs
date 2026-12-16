@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.33.1": [
+    "Fichas do DS em dia com o @cit 1.1.0: estados, foco e toque (decisao 18),",
+    "  telas de excecao, estado vazio, esqueletos e carregamentos (51 fichas).",
+  ],
   "1.33.0": [
     "Menos perguntas: as skills propoem o que ja esta escrito (epico, fichas,",
     "  decisoes travadas) e perguntam so as lacunas, numa rodada, com um eco no fim.",

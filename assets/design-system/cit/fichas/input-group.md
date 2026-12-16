@@ -25,13 +25,13 @@
 
 ## Medidas
 
-Altura de 40px (o mesmo do Input), raio de 8px, borda `input`, sombra `flat`. Botões de 24 ou 32px dentro do campo.
+Altura de 40px (o mesmo do Input), ou 32px com `size="sm"` no `InputGroup`, para uso denso no computador (decisão 18); o `InputGroupInput` acompanha o grupo. Raio de 8px, borda `input`, sombra `flat`. Botões de 24 ou 32px dentro do campo.
 
 ## Estados
 
 | Estado | Como fica |
 |---|---|
-| Foco | Borda e anel na cor de foco, no grupo inteiro |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18), no grupo inteiro |
 | Desabilitado | Só quando o **campo** está desabilitado: fundo, borda e texto de desabilitado. Botão desabilitado dentro do grupo não muda o grupo |
 | Erro | Borda `destructive` |
 

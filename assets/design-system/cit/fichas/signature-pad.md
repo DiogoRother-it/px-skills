@@ -53,7 +53,7 @@ Um só no código: altura de 160px (`height`), que serve a uma assinatura em lin
 | Erro | Hoje não existe no componente | Assinatura obrigatória e quadro vazio ao enviar |
 | Desabilitado | O código trata como somente leitura: mostra o traço, esconde a instrução e o Limpar, cursor comum. A borda não muda | Assinatura já gravada, ou campo que não se aplica |
 
-**Desabilitado ou somente leitura?** No código, `disabled` é as duas coisas. Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usaria as cores de desabilitado (decisão 4, em revisão por causa da paleta da decisão 17). Separar os dois: **A decidir pela UX**.
+**Desabilitado ou somente leitura?** No código, `disabled` é as duas coisas. Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18). Separar os dois: **A decidir pela UX**.
 
 ## Comportamento
 

@@ -335,7 +335,7 @@ Entrada de dados textuais. Base para campos de busca e selects com digitação.
 
 **Altura padrão:** 40px
 
-**Estados:** Default / Focus (borda ativa) / Erro (borda vermelha + mensagem abaixo) / Disabled (fundo `gray-100`, texto `gray-400` — nunca opacidade reduzida, ver `ds-foundations_v4.md` §1)
+**Estados:** Default / Focus (contorno de 2px na cor `--ring`, afastado 2px; a borda não muda) / Erro (borda `destructive` sólida + mensagem abaixo) / Disabled (fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text` — nunca opacidade reduzida, ver `ds-foundations_v4.md` §1)
 
 **Validação:** pode ocorrer em tempo real, ao blur, ou ao submeter o formulário.
 
@@ -355,7 +355,7 @@ Entrada de textos longos e não estruturados — descrições, observações, ju
 
 **Altura padrão:** 200px (comporta múltiplas linhas sem scroll imediato)
 
-**Estados:** Default / Focus / Erro / Disabled (fundo `gray-100`, texto `gray-400` — nunca opacidade reduzida, ver `ds-foundations_v4.md` §1)
+**Estados:** Default / Focus / Erro / Disabled (fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text` — nunca opacidade reduzida, ver `ds-foundations_v4.md` §1)
 
 **Contador de caracteres:** opcional, é uma variável — pode existir ou não. Implementado via props `showCount` + `maxLength` juntos; sem os dois, não aparece nada. Posição: abaixo do campo, alinhado à direita.
 
@@ -504,7 +504,7 @@ Valores discretos com incrementos definidos?
 
 **Regra geral:** usar slider apenas quando a interação visual agrega valor. Para precisão crítica, usar Input.
 
-**Implementação:** as três variações são o mesmo `Slider` do shadcn/Radix, muda só a prop — Single `value={[n]}` (um thumb), Range `value={[a, b]}` (dois thumbs, Radix já ordena e limita), Step `step={n}` (incrementos discretos). Disabled é cinza real (Gray-200 track / Gray-300 range e thumb / Gray-100 fundo do thumb), não opacidade reduzida — mesma regra do Button/Input; como o Radix propaga `data-disabled` pra Track/Range/Thumb, cada parte é pintada direto. Focus ring alinhado ao resto do boilerplate (`ring-[3px]`, não o `ring-4` que vem do shadcn). Exibir o valor atual ao lado do Label quando ele importa pro usuário.
+**Implementação:** as três variações são o mesmo `Slider` do shadcn/Radix, muda só a prop — Single `value={[n]}` (um thumb), Range `value={[a, b]}` (dois thumbs, Radix já ordena e limita), Step `step={n}` (incrementos discretos). Disabled é cinza real (Gray-200 track / Gray-300 range e thumb / Gray-100 fundo do thumb), não opacidade reduzida — mesma regra do Button/Input; como o Radix propaga `data-disabled` pra Track/Range/Thumb, cada parte é pintada direto. Foco igual ao resto do DS: contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`, decisão 18). Exibir o valor atual ao lado do Label quando ele importa pro usuário.
 
 ---
 
@@ -783,7 +783,7 @@ A regra de uso está na [ficha das Tabs](fichas/tabs.md).
 
 **Regras:** cada tab deve ter conteúdo substancialmente diferente; usar tabs para separar, não para fragmentar artificialmente.
 
-**Implementação:** `shadcn add tabs` ("Direto", Base UI). Um estilo só: **`line`** (sublinhado, indicador embaixo do item ativo); o segmentado (`default`, fundo `muted`) saiu do DS (decisão 15) e segue só como `@deprecated`. Desabilitado com opacidade de 50% (decisão 4, em revisão pela decisão 17); `gap-1.5` do trigger ajustado pra `gap-2` (grid). Orientação horizontal/vertical via `orientation`. Na horizontal, a fila rola de lado quando não cabe, com a borda esmaecida e a aba ativa levada à vista. Ícone entra como filho do `TabsTrigger`; a contagem, pela prop `count`.
+**Implementação:** `shadcn add tabs` ("Direto", Base UI). Um estilo só: **`line`** (sublinhado, indicador embaixo do item ativo); o segmentado (`default`, fundo `muted`) saiu do DS (decisão 15) e segue só como `@deprecated`. Desabilitado com o texto em `--disabled-text`, sem opacidade (decisão 18); `gap-1.5` do trigger ajustado pra `gap-2` (grid). Orientação horizontal/vertical via `orientation`. Na horizontal, a fila rola de lado quando não cabe, com a borda esmaecida e a aba ativa levada à vista. Ícone entra como filho do `TabsTrigger`; a contagem, pela prop `count`.
 
 ---
 
@@ -880,7 +880,7 @@ Navegação textual para outro contexto, página ou âncora.
 
 **Regras:** underline em hover/focus, cor distinta do texto comum, indicar links externos.
 
-**Implementação:** sem componente no shadcn — `<a>` nativo estilizado (`link.tsx`). Cor `primary`, underline só no hover/focus (`underline-offset-4`), focus ring `ring-[3px]` do boilerplate. Prop `external` adiciona o ícone `ArrowUpRight` (Lucide) + `target="_blank"` + `rel="noopener noreferrer"`. `inline-flex` serve tanto inline (dentro de texto) quanto standalone.
+**Implementação:** sem componente no shadcn — `<a>` nativo estilizado (`link.tsx`). Cor `primary`, underline só no hover/focus (`underline-offset-4`), foco com o contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`, decisão 18). Prop `external` adiciona o ícone `ArrowUpRight` (Lucide) + `target="_blank"` + `rel="noopener noreferrer"`. `inline-flex` serve tanto inline (dentro de texto) quanto standalone.
 
 ---
 

@@ -45,9 +45,10 @@ O Combobox não tem variante visual. O que muda é de onde vem a lista e o que o
 
 | Tamanho | Altura | Nome no código | Quando usar |
 |---|---|---|---|
+| Pequeno | 32 | `size="sm"` | Barras de ferramentas, filtros acima de tabela, cabeçalho de card, ao lado de um Button `sm`. Uso denso no computador (decisão 18) |
 | Médio | 40 | padrão | Formulários e filtros. A mesma altura do Input, do Select e do Button padrão |
 
-Não há tamanho pequeno (32). Num filtro `sm` com lista de 8 ou mais, ainda não há opção do mesmo tamanho. Ver "O que muda no código".
+Muda só a altura do gatilho, como no Select: o padding, o texto, a lista e as opções ficam iguais. Num filtro `sm` com lista de 8 ou mais, use o Combobox `sm`.
 
 ## Conteúdo
 
@@ -76,7 +77,7 @@ Não há tamanho pequeno (32). Num filtro `sm` com lista de 8 ou mais, ainda nã
 |---|---|---|
 | Padrão | Borda e placeholder em `--muted-foreground` | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
-| Foco | Contorno de 2px na cor `--ring`, mais o anel de 3px a 50% | Navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com a busca no topo (a partir de 8 opções ou vinda do servidor) | Depois do clique, Enter ou Espaço |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
 | Escolhido | O campo mostra a opção (ou o `triggerLabel`); na lista, check na opção | Depois da escolha |
@@ -84,9 +85,9 @@ Não há tamanho pequeno (32). Num filtro `sm` com lista de 8 ou mais, ainda nã
 | Carregando | Anel girando e "Carregando..." no lugar da lista. A busca continua ativa | `loading`: a lista ainda não chegou, ou o servidor está buscando |
 | Sem resultados | "Nada encontrado." no lugar da lista | A busca não achou nada |
 | Erro ao carregar | Mensagem e o botão "Tentar novamente" no lugar da lista | `error`: a lista não veio do servidor |
-| Erro do campo | Borda e anel na cor `destructive`, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4). **Hoje o código usa opacidade de 50%**; ver "O que muda no código" | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, sem anel de foco. Mostra o valor e não abre. Sem o X | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Erro do campo | Borda `destructive` sólida, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, o texto de exemplo também. Sem opacidade (decisão 18) | O campo não se aplica agora |
+| Somente leitura | Fundo `--muted`; o foco continua visível. Mostra o valor e não abre. Sem o X | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
 Desabilitado ou somente leitura: a mesma regra do Input.
 
@@ -109,7 +110,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 - No celular, o campo ocupa a largura toda.
 - A lista acompanha a largura do campo e não passa da altura disponível na tela.
-- Área de toque de no mínimo 44px no celular: o X já tem 44px de área. As opções têm 36px de altura e precisam crescer no celular. Ver "O que muda no código".
+- Área de toque de no mínimo 44px no celular (decisão 18): o X tem 44px de área, e abaixo de 768px as opções vão a 44px de altura.
 - No celular, ao abrir, o teclado sobe por causa da busca. A lista tem de continuar visível acima dele.
 
 ## Acessibilidade
@@ -139,20 +140,18 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: campo de 40px de altura, padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), 8px entre ícone, valor, X e seta, seta e X de 16px (o X com área de toque de 44x44). Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px, borda embaixo. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px, check de 16px à direita. Descrição de 12px. Sem resultados, carregando e erro com 24px de padding vertical. Pé da lista com texto de 12px, padding de 16px na lateral e 8px na vertical, borda em cima.
+Do código, hoje: campo de 40px de altura (32px no `sm`), padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), 8px entre ícone, valor, X e seta, seta e X de 16px (o X com área de toque de 44x44). Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px, borda embaixo. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px (no mínimo 44px de altura abaixo de 768px), check de 16px à direita. Descrição de 12px. Sem resultados, carregando e erro com 24px de padding vertical. Pé da lista com texto de 12px, padding de 16px na lateral e 8px na vertical, borda em cima.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo (`--disabled-bg`, `--disabled-border`, `--disabled-text`), como o Select e o Input. A documentação antiga também pede o cinza nas 4 variações da família. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
-- **Foco, hover e borda diferentes do Select:** o Combobox usa o foco do Button (contorno de 2px afastado mais anel), hover com fundo `--border` e borda `--border`; o Select usa borda `--ring` com anel, sem hover, e borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo. *Espera decisão: espessura e afastamento do anel de foco, e a aparência comum de campo.*
-- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
+- **Hover e borda diferentes do Select:** o foco já é o mesmo (decisão 18), mas o Combobox tem hover com fundo `--border` e borda `--border`; o Select não tem hover e usa borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo. *Espera decisão: a aparência comum de campo.*
 - **Abrir com as setas:** o Select abre com seta para baixo; o Combobox, só com clique, Enter e Espaço. Sugestão: abrir também com seta para baixo, como no padrão de combobox da WAI-ARIA. *Espera decisão: abrir com a seta para baixo.*
 - **Busca não olha a descrição:** a opção entra na busca só pelo `label`. Quem procura a Tatiana pelo e-mail não acha. Sugestão: incluir `description` como palavra-chave da busca. *Espera decisão: a busca olhar a descrição.*
 - **Opções de mesmo rótulo:** o item usa o `label` como valor interno do `cmdk`. Duas opções com o mesmo nome (o caso que a `description` resolve) podem ser marcadas e destacadas juntas. A verificar.
-- **Opções com 36px de altura** no celular, abaixo dos 44px de toque. *Espera decisão: área de toque de 44px no celular.*
+- **Carregando com anel girando:** o Select carrega só com o texto "Carregando opções…", sem animação, porque o DS não tem animação em repetição além do Skeleton. O Combobox gira o anel (parado com movimento reduzido) e diz "Carregando...". *Espera decisão: alinhar os dois (com ou sem anel, e o mesmo texto padrão).*
 - **Sem grupos nem opção desabilitada:** o Select tem `SelectGroup` e `SelectItem disabled`; o Combobox não tem. Quando um produto pedir, criar com a mesma forma.
 
 Diferenças entre a documentação antiga e o código:
-- **Status:** o `component-status.md` diz que a busca no servidor não está na vitrine do @cit. Falta mostrar carregando, erro e sem resultados lá.
+- **Status:** carregando, erro com "Tentar novamente" e sem resultados estão na prancha 07 da vitrine do @cit. A busca no servidor (`onSearch`) ainda não está lá.
 - A documentação não cita `onClear`, `description`, `triggerLabel`, `listFooter` nem `filter`. Esta ficha passa a ser a regra.

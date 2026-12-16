@@ -26,7 +26,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - **Feedback / Error** → erros e estados destrutivos
 - **Feedback / Warning** → alertas e atenção necessária
 - **Feedback / Info** → informações complementares
-- **Disabled** → misto (decisão 4 da UX, 2026-11-26). **Campos** (Input, Select, Textarea e os outros de digitar ou escolher) usam as cores próprias de desabilitado: fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, para dizer "não editável". **Botões e controles** (Button, Checkbox, Radio, Switch) ficam com opacidade de 50%. A paleta recomendada CITSmart (ADR-0015) pede estados sem opacidade; essa regra está em revisão pela UX
+- **Disabled** → cores próprias, sem opacidade (decisão 18 da UX, 2026-12-15, que substitui a decisão 4). Botões, controles e campos usam `--disabled-bg` (fundo), `--disabled-border` (borda), `--disabled-text` (texto e marcador) e `--disabled-fill` (caixa do Checkbox, bolinha do Radio e trilho do Switch), no claro e no escuro. Botão com fundo fica com fundo, borda e texto de desabilitado (o Primário e o Perigo também ficam cinza); Fantasma e Link, só o texto. Item de menu, aba e opção, só o texto. Rótulo e ajuda de campo desabilitado também em `--disabled-text`. Os tokens ficam no `:root` do tema e valem para qualquer marca
 
 ### Regras de uso
 - Usar cores por papel semântico, não por aparência ("quero essa cor porque é bonita" não é critério)
@@ -34,7 +34,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - Garantir contraste mínimo WCAG AA entre texto e fundo
 - Não usar cor como único indicador de estado — sempre combinar com texto ou ícone
 - Limitar número de cores competindo na mesma tela
-- **Disabled:** campo com as cores de desabilitado; botão e controle com 50% de opacidade (ver acima)
+- **Disabled:** sempre com as cores de desabilitado, nunca com opacidade (ver acima)
 
 ### Hierarquia visual por cor
 - Alta ênfase → cores mais fortes (primary)
@@ -228,7 +228,7 @@ Animações e transições que indicam mudanças de estado, orientam o usuário 
 
 Durações: `--duration-fast` (150ms), `--duration-base` (200ms), `--duration-slow` (300ms) e `--duration-slower` (500ms). Curvas: `ease-standard` (mudança de estado), `ease-enter` (entrada) e `ease-exit` (saída). Os `@keyframes` do Progress indeterminado e do Tour ficam no tema (`brands.css`) e invertem o sentido em telas da direita para a esquerda.
 
-Outros números que viraram token no tema: anel de foco (`--focus-ring-width`, 3px), altura de controle (`--control-h-xs` a `--control-h-lg`: 24, 32, 40 e 48), camadas (`--z-base` a `--z-tour`) e fundo de overlay (`--overlay-scrim`: preto a 50% no claro e 65% no escuro).
+Outros números que viraram token no tema: foco (`--focus-ring-width`, 2px, e `--focus-ring-offset`, 2px, usados pelo utilitário `focus-ring`), área de toque (utilitário `touch-target`, 44 × 44px abaixo de 768px), altura de controle (`--control-h-xs` a `--control-h-lg`: 24, 32, 40 e 48), camadas (`--z-base` a `--z-tour`) e fundo de overlay (`--overlay-scrim`: preto a 50% no claro e 65% no escuro).
 
 ### Princípios
 - **Rapidez** — animações não devem atrasar interação
@@ -256,8 +256,12 @@ Acessibilidade não é camada adicional — é aplicada em todos os componentes 
 
 ### Navegação por teclado
 - Toda interação deve ser possível via teclado
-- Elementos interativos devem ter estado de foco visível (`box-shadow: 0 0 0 3px rgba(...)` — ver Engineering Directives)
+- Elementos interativos devem ter estado de foco visível. Um padrão só (decisão 18): contorno sólido de 2px na cor `--ring`, afastado 2px do elemento (`outline`, não `box-shadow`, para não brigar com as sombras). No código, `focus-visible:focus-ring`. O foco não troca a borda do campo, e o erro é uma borda `destructive` sólida, sem halo
 - Ordem de navegação deve seguir hierarquia visual da interface
+
+### Área de toque e tamanho
+- Abaixo de 768px (celular), todo controle interativo tem área de toque de no mínimo 44 × 44px (decisão 18). A área cresce por dentro, sem mudar o desenho: checkbox, radio, switch, X de chip e item de paginação continuam do tamanho de sempre. No código, o utilitário `touch-target` do tema (um `::after` invisível, centrado, de 44px, só abaixo de 768px). Opção de lista e de menu, que ocupa a largura, ganha `min-h-11` na própria linha
+- No computador, a família de campos tem o tamanho `sm` (32px) para uso denso (filtros, barras de ferramentas, cabeçalho de card), além do padrão de 40px. Altura pelos tokens `--control-h-sm` e `--control-h-md`
 
 ### Semântica e estrutura
 - Usar elementos HTML semânticos corretos

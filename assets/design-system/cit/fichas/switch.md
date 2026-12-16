@@ -62,8 +62,8 @@
 | Desligado | Trilho `--input`, bolinha `--background` à esquerda | Sempre |
 | Ligado | Trilho `--primary`, bolinha à direita | A configuração está ativa |
 | Hover | Trilho um tom acima (hoje não muda) | Ponteiro em cima |
-| Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Desabilitado | **Opacidade de 50%**, ligado ou desligado (decisão 4: controles usam opacidade). Hoje o código mostra as cores de campo (trilho `--disabled-fill` ou `--disabled-bg`, bolinha `--disabled-text`) e o rótulo a 50%. Ver "O que muda no código" | A configuração não pode mudar agora (sem permissão, depende de outra) |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
+| Desabilitado | Trilho em `--disabled-fill`, ligado ou desligado, bolinha em `--disabled-text` e rótulo em `--disabled-text`. Sem opacidade (decisão 18); a posição da bolinha diz o estado | A configuração não pode mudar agora (sem permissão, depende de outra) |
 | Salvando | A bolinha já está na nova posição, com um anel pequeno girando dentro dela; o Switch fica bloqueado e marcado como ocupado (`aria-busy`). No código, `loading` (decisão da UX, 2026-11-26) | Entre o clique e a resposta do servidor |
 
 **Desabilitado sem explicação** só quando o motivo é óbvio. Se a pessoa vai se perguntar ("por que não consigo ligar?"), a ajuda da linha diz o motivo.
@@ -80,7 +80,7 @@
 
 ## Responsivo
 
-- No celular, a linha inteira (rótulo e Switch) é clicável e tem no mínimo 44px de altura.
+- No celular, área de toque de no mínimo 44 × 44px (decisão 18): abaixo de 768px, o trilho tem uma área invisível de 44px em volta, por o utilitário `touch-target` do tema, sem mudar o desenho. O rótulo ligado também é clicável.
 - O Switch continua alinhado à direita da linha; o rótulo quebra em mais linhas, nunca empurra o Switch para baixo.
 - No celular, use o tamanho médio, mesmo em lista densa.
 
@@ -110,9 +110,7 @@ Do código, hoje: trilho de 18,4 × 32px com bolinha de 16px (padrão) e trilho 
 
 ## O que muda no código
 
-- **Desabilitado com as cores de campo:** os seletores já são `data-disabled:` e `group-data-disabled/switch:` (o `disabled:` nunca casava no `<span>` do Base UI), e o Switch desabilitado aparece com `--disabled-fill`, `--disabled-bg` e a bolinha em `--disabled-text`. Pela decisão 4, controles usam opacidade de 50%. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala. *Espera decisão: a altura do trilho na escala.*
 - **Hover:** não há estilo. *Espera decisão: o tom do trilho no hover.*
 - **Anúncio do salvando:** o `loading` já mostra o anel, bloqueia e marca `aria-busy`. Falta a região `aria-live` do Guia 8, que anuncia o início e o fim. *Espera decisão: a região de anúncio do Button (Guia 8, "No código"), que o Switch reaproveita e que ainda não existe.*
-- **Área de toque de 44px no celular:** nada no código garante. *Espera decisão: área de toque de 44px no celular.*
 - **Documentação de componentes:** lista "Hover" como estado, que o código não tem.

@@ -83,7 +83,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 | Fechado | Nada na tela (em diálogo) | Padrão |
 | Aberto | Busca com o cursor, lista embaixo | Depois do atalho ou do clique que abre |
 | Item em destaque | Fundo `accent` | O primeiro item da lista, setas do teclado ou ponteiro em cima |
-| Item desabilitado | Opacidade de 50% (decisão 4, em revisão pela paleta da decisão 17). Hoje o código usa a cor `--disabled-text`. Ver "O que muda no código" | O comando existe, mas não vale agora |
+| Item desabilitado | Texto em `--disabled-text`, sem opacidade (decisão 18) | O comando existe, mas não vale agora |
 | Sem resultado | "Nada encontrado." no lugar da lista | A busca não achou nada |
 | Carregando | Skeleton com a forma dos itens (Guia 8). Hoje não há a parte no código | Resultados vindos do servidor |
 
@@ -102,6 +102,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 
 - No celular, a paleta em diálogo ocupa a largura da tela menos 16px de cada lado (o mesmo do Dialog).
 - No celular, o teclado da tela cobre parte da lista: a lista rola por dentro e a busca fica fixa no topo.
+- Abaixo de 768px, cada item tem no mínimo 44px de altura, a área de toque da decisão 18. Vale também para as listas do Combobox e do Multi-select, que usam o Command.
 - Atalho no item no celular, onde em geral não há teclado físico: se aparece ou some, **A decidir pela UX**. Hoje o código mostra sempre.
 
 ## Acessibilidade
@@ -134,7 +135,6 @@ Do código, hoje: embutido com fundo `popover` e cantos `rounded-md`. Busca de 4
 
 Diferenças entre esta ficha, o código e a documentação atual:
 - **Sem entrada na documentação:** o Command está na lista dos sem regra. A documentação antiga só o cita como peça de montar Select com busca, Combobox e Multi-select ("Popover + Command"). No código, esses já são componentes prontos. Esta ficha passa a ser a regra.
-- **Desabilitado:** o item e a busca usam a cor `--disabled-text`, enquanto o Dropdown Menu e o Context Menu usam opacidade de 50%. Alinhar os menus quando a decisão 4 for revista.
 - **Busca sem nome acessível:** dar ao `CommandInput` a mesma prop `searchLabel` do Combobox.
 - **Busca difusa:** o padrão do `cmdk`. Depende da decisão da UX acima; a regra deve ser a mesma no Command, no Combobox e no Multi-select.
 - **Duas densidades sem nome:** o `CommandDialog` aumenta a busca para 48px, os itens para 52px e os ícones para 20px por seletores internos. Depende da decisão da UX acima.

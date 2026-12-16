@@ -74,8 +74,8 @@ Um só. As abas não têm tamanho no código.
 | Padrão | Texto na cor de primeiro plano a 60% | Aba não ativa |
 | Hover | Texto na cor de primeiro plano cheia | Ponteiro em cima |
 | Ativa | Texto cheio e sublinhado de 2px embaixo (`line`); fundo da página e sombra leve (`default`) | A aba escolhida |
-| Foco | Borda na cor `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Desabilitado | Opacidade de 50%, não ativa (decisão 4) | A seção existe, mas não está disponível agora |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
+| Desabilitado | Texto em `--disabled-text`, sem opacidade (decisão 18), não ativa | A seção existe, mas não está disponível agora |
 
 **Desabilitar ou esconder?** Aba de uma seção que a pessoa não tem permissão de ver some. Aba de uma seção vazia continua ativa e mostra o estado vazio dentro. Desabilitada só quando a seção depende de algo que a pessoa vai fazer nesta tela, e o motivo aparece num tooltip.
 

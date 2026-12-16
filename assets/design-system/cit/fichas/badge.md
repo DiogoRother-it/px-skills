@@ -65,8 +65,8 @@ Um só. O Badge não tem tamanho no código.
 |---|---|---|
 | Padrão | Cor da variante | Sempre |
 | Hover | Fundo um tom acima | Só quando o Badge é um link (`render`). O Badge comum não reage ao ponteiro |
-| Foco | Borda na cor `--ring` e anel de 3px a 50% | Badge que é link, ou o X do removível (anel de 2px) |
-| Erro | Borda e anel na cor `destructive` | O Badge faz parte de um campo com erro (`aria-invalid`) |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Badge que é link, ou o X do removível |
+| Erro | Borda `destructive` sólida | O Badge faz parte de um campo com erro (`aria-invalid`) |
 
 O Badge não tem desabilitado nem carregando.
 

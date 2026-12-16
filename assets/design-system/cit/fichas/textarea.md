@@ -70,10 +70,10 @@ As duas crescem com o texto. Ninguém troca a altura na tela: escolhe uma das du
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Borda `--input`, fundo transparente | Sempre |
-| Foco | Borda `--ring` e anel de 3px a 50% | Campo com o cursor |
-| Erro | Borda e anel na cor `destructive`, mensagem embaixo | Valor que não passou na validação |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, sem anel de foco, cursor comum. Texto legível e copiável | O texto existe e é mostrado no formulário, mas a pessoa não pode mudar (justificativa de quem aprovou) |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18) | Campo com o cursor |
+| Erro | Borda `destructive` sólida, mensagem embaixo | Valor que não passou na validação |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
+| Somente leitura | Fundo `--muted`, cursor comum; o foco continua visível. Texto legível e copiável | O texto existe e é mostrado no formulário, mas a pessoa não pode mudar (justificativa de quem aprovou) |
 | Abaixo do mínimo | Contador neutro mostra quantos faltam | O texto ainda não chegou ao `minLength` |
 | Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxLength` |
 
@@ -139,5 +139,4 @@ Diferenças entre esta ficha e o código atual:
 Diferenças entre a documentação e o código:
 - A documentação diz que o contador aparece com `showCount` e `maxLength`. O código também aceita `minLength`, sozinho ou junto, e o texto do contador por `counterLabel`. Esta ficha passa a ser a regra.
 - A documentação não cita somente leitura nem o crescimento com o texto, que o código já tem.
-- A documentação diz "Disabled nunca com opacidade". Para campos, a decisão 4 manteve isso, e o Textarea já segue.
 - Não há regra entre Textarea e Rich Text Editor na documentação. O Guia 6 passa a ser a regra.

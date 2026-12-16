@@ -71,8 +71,8 @@ A escala segue a do Button (decisão 3), sem o denso de 24px.
 | Solto | Fundo transparente (`default`) ou com borda `--input` (`outline`) | Desligado |
 | Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
 | Pressionado | Fundo `--accent` e texto `--accent-foreground` | Ligado |
-| Foco | Anel de 3px em `--ring` a 50% | Navegando pelo teclado |
-| Desabilitado | **Opacidade de 50%**, sem clique (decisão 4, em revisão pela decisão 17) | O formato ou filtro não se aplica agora (editor desabilitado, nada selecionado) |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
+| Desabilitado | Texto em `--disabled-text`; pressionado e desabilitado, fundo `--disabled-bg`; no `outline`, borda `--disabled-border`. Sem opacidade (decisão 18), sem clique | O formato ou filtro não se aplica agora (editor desabilitado, nada selecionado) |
 
 **Desabilitado sem explicação** só quando o motivo é óbvio. Se a pessoa vai se perguntar por que não pode clicar, o tooltip diz o motivo, como no Button bloqueado.
 
@@ -85,7 +85,7 @@ A escala segue a do Button (decisão 3), sem o denso de 24px.
 
 ## Responsivo
 
-- No celular, a área de toque é de no mínimo 44px. A barra do Rich Text Editor já faz isso abaixo de 640px.
+- No celular, a área de toque é de no mínimo 44 × 44px (decisão 18): abaixo de 768px, o utilitário `touch-target` do tema estende a área por dentro, sem mudar o desenho. A barra do Rich Text Editor, além disso, aumenta os botões para 44px abaixo de 640px.
 - Barra com mais Toggles do que cabe na largura: A decidir pela UX (quebrar a linha, rolar de lado ou levar os menos usados para um menu).
 
 ## Acessibilidade
@@ -109,7 +109,7 @@ A escala segue a do Button (decisão 3), sem o denso de 24px.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: alturas de 32, 40 e 48px (`sm`, padrão, `lg`), com largura mínima igual à altura; padding lateral de 8px (`sm` e padrão) e 16px (`lg`); 8px entre ícone e rótulo; ícone de 16px; texto de 14px peso 500; raio `rounded-md` (8px no tema centralit). `outline` com borda de 1px em `--input` (#71717a no tema centralit) e sombra `shadow-flat`. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro) com texto `--accent-foreground`. Hover em `--muted` com texto `--muted-foreground` (`default`). Desabilitado com opacidade de 50%. Anel de foco de 3px (`--focus-ring-width`).
+Do código, hoje: alturas de 32, 40 e 48px (`sm`, padrão, `lg`), com largura mínima igual à altura; padding lateral de 8px (`sm` e padrão) e 16px (`lg`); 8px entre ícone e rótulo; ícone de 16px; texto de 14px peso 500; raio `rounded-md` (8px no tema centralit). `outline` com borda de 1px em `--input` (#71717a no tema centralit) e sombra `shadow-flat`. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro) com texto `--accent-foreground`. Hover em `--muted` com texto `--muted-foreground` (`default`). Desabilitado com o texto em `--disabled-text`, sem opacidade. Foco com o contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`).
 
 ## O que muda no código
 
@@ -117,9 +117,6 @@ Do código, hoje: alturas de 32, 40 e 48px (`sm`, padrão, `lg`), com largura m�
 - **Hover igual ao pressionado no `outline`:** o hover do `outline` usa o mesmo `--accent` do pressionado. Passar o ponteiro num Toggle desligado faz ele parecer ligado.
 - **Hover que clareia o texto no `default`:** o hover troca o texto para `--muted-foreground`, mais claro que o normal.
 - **Dois pressionados no DS:** o Button `active` tem fundo `--accent` **com anel interno**; o Toggle, só o fundo. A ficha do Button põe o `active` na barra de ferramentas; o Guia 2 põe o Toggle. A decidir pela UX: qual dos dois a barra usa, e alinhar o visual.
-- **Foco diferente do Button:** o Button tem contorno de 2px mais o anel; o Toggle só o anel. A classe `focus-visible:border-ring` não muda nada no `default`, que não tem borda.
 - **Tooltip no só com ícone:** o Toggle não tem a prop `tooltip` do Button; o tooltip depende de quem monta (o Rich Text Editor monta; a vitrine do @cit, no exemplo de negrito e itálico, não). Dar ao Toggle o mesmo `tooltip` do Button, se a UX confirmar a regra da decisão 2 para o Toggle.
-- **Desabilitado:** opacidade de 50%, como a decisão 4 pede. A decisão 17 pede estados sem opacidade e a 4 está em revisão; mudar junto com o Button.
-- **Área de toque de 44px no celular:** só a barra do Rich Text Editor garante, e com corte em 640px (`max-sm:`). O DS diz que celular é abaixo de 768.
 - **Documentação de componentes:** o Toggle não tem entrada; o `.tsx` é a spec. A análise do @cit registrou que a documentação diz "sem tamanhos" e o código tem três.
-- **Estilo `aria-invalid`:** o Toggle tem borda e anel de erro, mas não é campo de formulário e não tem erro de validação. Avaliar tirar.
+- **Estilo `aria-invalid`:** o Toggle tem borda de erro, mas não é campo de formulário e não tem erro de validação. Avaliar tirar.

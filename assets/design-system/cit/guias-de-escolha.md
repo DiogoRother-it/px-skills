@@ -106,6 +106,21 @@ A parte de carregamento em botão será detalhada com o documento de referência
 
 Não use Toast para erro que a pessoa precisa corrigir (use Alert ou a mensagem do campo), nem Loading em tela inteira quando dá para usar Skeleton.
 
+**Qual carregamento usar quando.** Até 300ms nada aparece (padrão Loading State), salvo a barra de troca de página, que tem limiar próprio. O que já está na tela nunca some enquanto o novo carrega.
+
+| Situação | Use | Regra |
+|---|---|---|
+| A pessoa clicou num botão que chama o servidor (salvar, enviar, aprovar) | **Button** com `loading`, carregamento em fases | Ficha do [Button](fichas/button.md) e "Carregamento no botão", abaixo |
+| Primeira carga de uma área com forma conhecida (lista, card, tabela, detalhe) | **Skeleton** (`SkeletonRegion`) | Ficha do [Skeleton](fichas/skeleton.md) |
+| A pessoa trocou de página (menu, link) | **Page Progress**: barra de 2px abaixo do cabeçalho global; a página antiga fica até a nova estar pronta, e a nova mostra o esqueleto dela depois de 300ms sem dados | Ficha do [Page Progress](fichas/page-progress.md) |
+| A pessoa pediu a próxima leva de uma lista longa | **Load More**: "Mostrando 20 de 134", Carregar mais, Tentar novamente e "Isso é tudo"; foco no primeiro item novo | Ficha do [Load More](fichas/load-more.md) |
+| A tela recarrega dados que já estão nela (sozinha ou a pedido) | **Refresh Status**: "Atualizando…" pequeno e "Atualizado às 16:42"; nada some e nada bloqueia | Ficha do [Refresh Status](fichas/refresh-status.md) |
+| Ação demorada sobre vários itens, que segue enquanto a pessoa trabalha | **Batch Toast**: "Fechando 48 chamados… 12 de 48", Cancelar se a ação permitir, e o resultado com sucesso, falha e "Ver falhas" | Ficha do [Batch Toast](fichas/batch-toast.md) |
+| Conteúdo de um Sheet ou Dialog que vem do servidor | Carregamento dentro da sobreposição | Fichas do [Sheet](fichas/sheet.md) e do [Dialog](fichas/dialog.md) (regra em preparação) |
+| Opções de um Select que vêm do servidor | Carregamento na lista do Select | Ficha do [Select](fichas/select.md) (regra em preparação) |
+| Espera curta numa área pequena, sem forma para imitar | **Loading** | `ds-components_v4.md`, seção Loading |
+| Envio ou importação de um arquivo, com andamento conhecido | **Progress** | `ds-components_v4.md`, seção Progress |
+
 **Carregamento no botão** (validado pela UX em 2026-11-26; referência: proposta "Botão com estado de envio, 3 concepts").
 
 Já vale hoje no Button do @cit: `loading` desabilita o botão sozinho, o anel substitui o ícone (só com ícone) ou nasce na posição do ícone final (com rótulo), e não aceita outro clique.

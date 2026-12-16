@@ -57,7 +57,7 @@ O Calendar não tem variante visual. O que muda é o modo de seleção e o cabe�
 
 ## Tamanhos
 
-Um só no código: célula de 32px (`--cell-size`). A tela pode trocar a variável por classe; a vitrine do @cit usa 40px a partir de 768px. Um tamanho maior para o Calendar aberto na tela, como opção do componente: **A decidir pela UX**.
+Um só no código: célula de 32px (`--cell-size`), 44px abaixo de 768px (área de toque, decisão 18). A tela pode trocar a variável por classe a partir de 768px (abaixo, os 44px vencem); a vitrine do @cit usa 40px a partir de 768px. Um tamanho maior para o Calendar aberto na tela, como opção do componente: **A decidir pela UX**.
 
 ## Conteúdo
 
@@ -79,10 +79,10 @@ Estados de cada dia:
 | Início e fim do período | Fundo `--primary`, cantos arredondados só do lado de fora | `range` |
 | Meio do período | Fundo `--accent`, sem raio | Dias entre o início e o fim |
 | Fora do mês | Texto `--muted-foreground` | Dias dos meses vizinhos |
-| Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Desabilitado | Texto `--disabled-text`. Hoje também ganha opacidade de 50% do Button (ver "O que muda no código") | Dia que não pode ser escolhido |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
+| Desabilitado | Texto `--disabled-text`, sem opacidade (decisão 18) | Dia que não pode ser escolhido |
 
-Navegação: o botão anterior ou próximo sem mês para ir fica com **opacidade de 50%** (decisão 4: controles usam opacidade; a decisão está em revisão por causa da paleta da decisão 17, que pede estados sem opacidade).
+Navegação: o botão anterior ou próximo sem mês para ir fica com o texto em `--disabled-text`, sem opacidade (decisão 18).
 
 **Hoje, hover e meio do período usam a mesma cor** (`--accent`). Ver "O que muda no código".
 
@@ -96,7 +96,7 @@ Navegação: o botão anterior ou próximo sem mês para ir fica com **opacidade
 ## Responsivo
 
 - Abaixo de 768px, dois meses ficam um embaixo do outro.
-- A célula de 32px fica abaixo dos 44px de área de toque no celular. Célula maior no celular: **A decidir pela UX**.
+- Abaixo de 768px, a célula do dia (e as setas de mês) vai de 32 a 44px, para a área de toque de 44px (decisão 18). Os dias se encostam na grade, então uma área invisível maior que o dia cairia no vizinho: no Calendar quem cresce é a própria célula. Sete dias de 44px e o padding de 16px dão 340px de largura.
 - Dentro de Popover, o Calendar precisa caber na largura da tela: com dois meses no celular, o seletor rola por dentro, nunca corta.
 
 ## Acessibilidade
@@ -121,17 +121,15 @@ Navegação: o botão anterior ou próximo sem mês para ir fica com **opacidade
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: célula de 32px (`--cell-size`, `--spacing(8)`); padding de 16px em volta; 16px entre o título e a grade e entre dois meses; 8px entre as semanas. Número do dia de 14px, peso 400; dias da semana de 12,8px (`0.8rem`) em `--muted-foreground`; título do mês de 14px, peso 500. Botões de navegação de 32px, variante `ghost`, seta de 16px. Raio de 8px (`--radius-md`) no dia e nas pontas do período. Fundo `--background` solto; transparente dentro de Card e Popover.
+Do código, hoje: célula de 32px (`--cell-size`, `--spacing(8)`), 44px abaixo de 768px; padding de 16px em volta; 16px entre o título e a grade e entre dois meses; 8px entre as semanas. Número do dia de 14px, peso 400; dias da semana de 12,8px (`0.8rem`) em `--muted-foreground`; título do mês de 14px, peso 500. Botões de navegação de 32px, variante `ghost`, seta de 16px. Raio de 8px (`--radius-md`) no dia e nas pontas do período. Fundo `--background` solto; transparente dentro de Card e Popover.
 
 ## O que muda no código
 
-- **Dia desabilitado apagado duas vezes:** a classe `disabled` usa `text-disabled-text` (o comentário diz "cinza real, não opacidade"), mas o botão do dia usa `buttonVariants`, que tem `disabled:opacity-50`, e o `react-day-picker` põe `disabled` no botão. O dia fica com as duas coisas. Escolher uma, depois da revisão da decisão 4.
 - **Hoje, hover e meio do período iguais:** os três usam `--accent`. Hoje precisa de uma marca própria (peso, ponto ou borda). Qual: **A decidir pela UX**.
 - **Leitor de tela em inglês:** os seletores passam o `ptBR` do `date-fns`, que não traz os rótulos do `react-day-picker`. "Today", "selected", "Go to the Next Month" e os nomes das listas saem em inglês. O pacote tem um `pt-BR` próprio, em `react-day-picker/locale`, com os rótulos; ou os rótulos entram por prop (ADR-0014).
 - **Calendar solto em inglês:** o Calendar não lê o `DateLocaleProvider`; só os seletores leem. Sem `locale` passado, a grade sai em inglês. A vitrine do @cit mostra isso (`preview-02/upcoming-payments.tsx`).
 - **Lista de meses fora do `locale`:** o `formatMonthDropdown` usa `toLocaleString("default")`, a língua do navegador, e não o `locale` passado.
 - **Tamanho dos dias da semana:** `text-[0.8rem]` (12,8px), número solto, fora da escala. O mesmo no número da semana.
-- **Área de toque de 44px no celular:** nada no código garante.
 - **Foco da lista de mês e ano:** usa `shadow-flat` e borda `--input`, como os campos, mas não há estado de erro nem de desabilitado para ela.
 - **Exemplo na vitrine:** o único uso é a demonstração `preview-02`, em inglês. O script de medidas precisa de um exemplo do Calendar em pt-BR.
 

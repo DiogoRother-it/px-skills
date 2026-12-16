@@ -78,8 +78,8 @@ O tamanho vem do grupo e vale para todos os itens.
 | Item solto | Fundo transparente; no `outline`, borda `--input` | Opção não escolhida |
 | Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
 | Pressionado | Fundo `--accent` e texto `--accent-foreground` | Opção escolhida |
-| Foco | Anel de 3px em `--ring` a 50%, por cima dos vizinhos | Navegando pelo teclado |
-| Desabilitado | **Opacidade de 50%** no item ou no grupo inteiro (`disabled`) (decisão 4, em revisão pela decisão 17) | A opção não se aplica agora |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), por cima dos vizinhos | Navegando pelo teclado |
+| Desabilitado | Texto em `--disabled-text` no item ou no grupo inteiro (`disabled`); pressionado e desabilitado, fundo `--disabled-bg`. Sem opacidade (decisão 18) | A opção não se aplica agora |
 
 ## Comportamento
 
@@ -91,7 +91,7 @@ O tamanho vem do grupo e vale para todos os itens.
 
 ## Responsivo
 
-- No celular, área de toque de no mínimo 44px em cada item.
+- No celular, área de toque de no mínimo 44 × 44px em cada item (decisão 18), pelo `touch-target` que vem do Toggle, sem mudar o desenho.
 - Grupo que não cabe na largura: hoje os itens quebram para a linha de baixo (`flex-wrap`), o que desmancha o segmentado. A decidir pela UX: rolar de lado, encurtar para só ícone ou virar Select no celular.
 
 ## Acessibilidade
@@ -117,16 +117,15 @@ O tamanho vem do grupo e vale para todos os itens.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: itens nas alturas do Toggle (32, 40 e 48px), com padding lateral de 16px e sem largura mínima (o item só com ícone fica mais largo que alto); texto de 14px peso 500; ícone de 16px; 8px entre ícone e rótulo. Com `spacing` 0, itens colados: só o primeiro e o último têm cantos de 8px (`rounded-md`), e no `outline` a borda de 1px em `--input` não dobra entre os itens. Com `spacing` maior que 0, o espaço é de 4px por unidade e cada item tem os quatro cantos. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro). Desabilitado com opacidade de 50%. Anel de foco de 3px.
+Do código, hoje: itens nas alturas do Toggle (32, 40 e 48px), com padding lateral de 16px e sem largura mínima (o item só com ícone fica mais largo que alto); texto de 14px peso 500; ícone de 16px; 8px entre ícone e rótulo. Com `spacing` 0, itens colados: só o primeiro e o último têm cantos de 8px (`rounded-md`), e no `outline` a borda de 1px em `--input` não dobra entre os itens. Com `spacing` maior que 0, o espaço é de 4px por unidade e cada item tem os quatro cantos. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro). Desabilitado com o texto em `--disabled-text`, sem opacidade. Foco com o contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`).
 
 ## O que muda no código
 
 - **Sempre um pressionado:** no modo de uma opção, clicar no item pressionado solta e o valor fica vazio. Hoje quem monta precisa ignorar o vazio (a vitrine do @cit faz isso nos seletores de prancha, marca e idioma). Levar para o componente, ou documentar como obrigatório.
 - **Sombra do grupo morta:** a classe `data-[spacing=default]:data-[variant=outline]:shadow-flat` nunca casa, porque `spacing` é número e o atributo sai "0". Os itens tiram a própria sombra quando colados. Resultado: o segmentado não tem sombra, e o Toggle solto `outline` tem.
 - **Item só com ícone fora do quadrado:** o item troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`. O Rich Text Editor desfaz isso à mão (`px-2`).
-- **Pressionado com pouco contraste, hover igual ao pressionado no `outline` e foco diferente do Button:** os mesmos pontos da ficha do Toggle, porque as classes vêm do `toggleVariants`.
+- **Pressionado com pouco contraste e hover igual ao pressionado no `outline`:** os mesmos pontos da ficha do Toggle, porque as classes vêm do `toggleVariants`.
 - **Pressionado que some com o Tooltip:** o código repete o realce em `aria-pressed` e `aria-checked` porque o Tooltip, montado sobre o item, pode sobrescrever o `data-pressed`. Funciona, mas é contorno; vale um teste na vitrine.
 - **Quebra de linha:** `flex-wrap` no grupo desmancha o segmentado em telas estreitas. Depende da decisão da UX acima.
-- **Área de toque de 44px no celular:** só a barra do Rich Text Editor garante, com corte em 640px; o DS diz que celular é abaixo de 768.
 - **Documentação antiga:** trata o segmentado como variação do Button Group ("Segmentado, seleção única", "ou segmentado via ToggleGroup"). Pelo Guia 4, Button Group é para ações; escolher a exibição ou o filtro é Toggle Group, pelo Guia 2. Tirar o segmentado do Button Group.
 - **Exemplos da vitrine do @cit:** horários de agendamento com `multiple` e `spacing` (escolha de valor, que é Radio pelo Guia 1) e filtros de catálogo com `multiple`. Revisar depois da decisão sobre filtros com várias escolhas.

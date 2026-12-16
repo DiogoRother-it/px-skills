@@ -48,9 +48,10 @@
 
 | Tamanho | Altura | Nome no código | Quando usar |
 |---|---|---|---|
+| Pequeno | 32 | `size="sm"` | Barras de ferramentas, filtros acima de tabela, cabeçalho de card, ao lado de um Button `sm`. Uso denso no computador (decisão 18) |
 | Médio | 40 | padrão | Formulários e filtros. A mesma altura do Input, do Select e do Button padrão |
 
-**O campo nunca cresce:** tem sempre 40px e mostra a contagem. No `badges`, quem cresce é a área de etiquetas embaixo dele. Não há tamanho pequeno (32); ver "O que muda no código".
+**O campo nunca cresce:** tem sempre 40px (32px no `sm`) e mostra a contagem. No `badges`, quem cresce é a área de etiquetas embaixo dele. O `sm` muda só a altura do gatilho, como no Select.
 
 ## Conteúdo
 
@@ -71,14 +72,14 @@
 |---|---|---|
 | Padrão | Borda e placeholder em `--muted-foreground` | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
-| Foco | Contorno de 2px na cor `--ring`, mais o anel de 3px a 50% | Navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com busca no topo e rodapé | Depois do clique, Enter ou Espaço |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
 | Com escolha | Contagem no campo; no `badges`, etiquetas embaixo | Uma ou mais opções marcadas |
 | Sem resultados | "Nada encontrado." no lugar das opções. O rodapé continua | A busca não achou nada |
-| Erro | Borda e anel na cor `destructive`, mensagem embaixo | Obrigatório sem nenhuma escolha, ou escolha que não vale |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4). Etiquetas sem X. **Hoje o código usa opacidade de 50% no campo**; ver "O que muda no código" | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, sem anel de foco. Mostra a contagem e as etiquetas, sem X, e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Erro | Borda `destructive` sólida, mensagem embaixo | Obrigatório sem nenhuma escolha, ou escolha que não vale |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 18). Etiquetas sem X | O campo não se aplica agora |
+| Somente leitura | Fundo `--muted`; o foco continua visível. Mostra a contagem e as etiquetas, sem X, e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
 Desabilitado ou somente leitura: a mesma regra do Input.
 
@@ -98,7 +99,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 - No celular, o campo ocupa a largura toda, e as etiquetas quebram linha.
 - A lista acompanha a largura do campo e não passa da altura disponível na tela.
-- Área de toque de no mínimo 44px no celular: as opções têm 36px, os botões do rodapé 32px e o X da etiqueta 14px, todos abaixo. O Tag input já resolve o X no celular com área de 46px e 16px entre etiquetas; o Multi-select precisa do mesmo. Ver "O que muda no código".
+- Área de toque de no mínimo 44px no celular (decisão 18): abaixo de 768px, as opções vão a 44px de altura e o X da etiqueta (14px) tem área de 44px, que vem do Badge, com 16px entre etiquetas, como no Tag input. Os botões `sm` do rodapé seguem a área de toque do Button.
 
 ## Acessibilidade
 
@@ -125,20 +126,16 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: campo de 40px de altura, padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), seta de 16px. Etiquetas 8px abaixo do campo, com 8px entre elas; etiqueta com texto de 12px peso 500, padding de 8px na lateral e 4px na vertical, cantos redondos, X de 14px. Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px, Checkbox à esquerda, 8px entre Checkbox e texto. Rodapé com padding de 8px e borda em cima, botões `ghost` `sm` (32px) em peso 400.
+Do código, hoje: campo de 40px de altura (32px no `sm`), padding lateral de 16px, texto de 14px peso 400, raio de 8px (`--radius-md`), borda de 1px (`--border`), seta de 16px. Etiquetas 8px abaixo do campo, com 8px entre elas (16px abaixo de 768px); etiqueta com texto de 12px peso 500, padding de 8px na lateral e 4px na vertical, cantos redondos, X de 14px. Lista com a largura do campo, afastada 4px, raio de 8px, borda e sombra. Busca de 40px de altura, padding lateral de 16px, lupa de 16px. Lista com altura máxima de 300px e padding de 4px. Opção com texto de 14px, padding de 8px (no mínimo 44px de altura abaixo de 768px), Checkbox à esquerda, 8px entre Checkbox e texto. Rodapé com padding de 8px e borda em cima, botões `ghost` `sm` (32px) em peso 400.
 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Desabilitado com opacidade:** o campo é um `Button` `secondary` e herda o `disabled:opacity-50`. A decisão 4 pede as cores de desabilitado de campo, como o Select e o Input. O mesmo vale para o Combobox. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
-- **Foco, hover e borda** iguais aos do Combobox e diferentes do Select. Os três deviam ter a mesma aparência de campo. *Espera decisão: espessura e afastamento do anel de foco, e a aparência comum de campo.*
+- **Hover e borda** iguais aos do Combobox e diferentes do Select (o foco já é o mesmo nos três, decisão 18). Os três deviam ter a mesma aparência de campo. *Espera decisão: a aparência comum de campo.*
 - **"+N" sem ação:** já tem o texto para leitor de tela (`moreLabel`), mas não faz nada ao clicar. Sugestão: ao clicar, abrir a lista ou mostrar todas as etiquetas. *Espera decisão: o que o "+N" faz ao clicar.*
 - **Anúncio da remoção:** o foco já vai para a próxima etiqueta, ou para o campo, como o Tag input faz. Falta anunciar a remoção. *Espera decisão: o texto do anúncio.*
-- **Toque no celular:** X da etiqueta com 14px, opções com 36px e botões do rodapé com 32px. Trazer a área de toque do Tag input. *Espera decisão: área de toque de 44px no celular.*
-- **Tamanho `sm` (32):** não existe. Já registrado na ficha do Select. *Espera decisão: tamanho `sm` no Combobox e no Multi-select.*
 - **Etiquetas fora e dentro da caixa:** no Multi-select as etiquetas ficam embaixo do campo; no Tag input, dentro da caixa. A diferença é do código e ajuda a distinguir os dois; fica assim, a menos que a UX mude.
 
 Diferenças entre a documentação antiga e o código:
 - **Sem regra na documentação:** o `multi-select` está na lista de componentes sem regra. Esta ficha passa a ser a regra.
-- **Desabilitado:** a documentação pede o cinza de campo nas 4 variações da família Select, Multi incluído. O código usa opacidade. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Status:** o `component-status.md` diz que sem resultados e lista longa não estão na vitrine do @cit. Falta mostrar os dois, mais o `badges` com `maxVisible`.

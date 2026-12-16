@@ -83,7 +83,7 @@ Um card tem **um só jeito** de ser usado: ou ele inteiro é o alvo, ou ele tem 
 
 | Forma | Quando | Como fica |
 |---|---|---|
-| **Clicável inteiro** (`interactive`) | O card tem um destino só: abrir o detalhe, o Sheet ou outra página | Cursor de mão, sombra maior no hover, anel de foco. **Sem botões, links ou campos dentro** |
+| **Clicável inteiro** (`interactive`) | O card tem um destino só: abrir o detalhe, o Sheet ou outra página | Cursor de mão, sombra maior no hover, contorno de foco. **Sem botões, links ou campos dentro** |
 | **Com ações** | O card tem mais de uma coisa a fazer, ou a ação não é "abrir" | Card sem `interactive`. Ações no `CardAction` (botão "…" `ghost` `icon-sm` com Dropdown Menu) ou no `CardFooter` (botões) |
 
 - **Clicável que leva a outra página é link** (Guia 5): muda o endereço, então abre com Ctrl+clique em nova aba e é anunciado como link. No código: `<Card interactive render={<a href="…" />}>`.
@@ -102,7 +102,7 @@ Um card tem **um só jeito** de ser usado: ou ele inteiro é o alvo, ou ele tem 
 |---|---|---|
 | Padrão | Fundo `card`, borda e sombra leve (`elevated`) | Sempre |
 | Hover | Sombra maior | Só no card clicável inteiro |
-| Foco | Anel de 3px a 50% | Card clicável inteiro, navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Card clicável inteiro, navegando pelo teclado |
 | Carregando | Skeleton com a forma do card: título, valor, linhas do texto (Guia 8) | Conteúdo vindo do servidor |
 | Vazio | O card fica, com uma frase do que falta e a ação para resolver ("Sem chamados nesta etapa") | Métrica ou bloco sem dado |
 | Erro | O card fica, com a mensagem e "Tentar novamente" no lugar do conteúdo | O dado do card não carregou |

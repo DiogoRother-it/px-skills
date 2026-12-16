@@ -61,10 +61,10 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 |---|---|---|
 | Fechado | Domínio com a seta para baixo | Padrão |
 | Hover | Fundo `accent` no domínio ou na tela | Ponteiro em cima |
-| Foco | Fundo `accent` e anel de foco a 50% | Navegando pelo teclado |
+| Foco | Fundo `accent` e contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Domínio com fundo `accent` a 50%, seta virada para cima, painel embaixo | Clique, teclado ou ponteiro (ver "Comportamento") |
 | Atual | O domínio da tela atual marcado como ativo; a tela atual com `aria-current="page"` (ficha do cabeçalho global). O visual segue o arquivo de referência `topbar-padrao.html` | Sempre que a pessoa está numa tela do domínio |
-| Desabilitado | Opacidade de 50% no domínio | **A decidir pela UX** se existe: a ficha do cabeçalho diz que, sem o dado, a parte não aparece |
+| Desabilitado | Texto em `--disabled-text` no domínio, sem opacidade (decisão 18) | **A decidir pela UX** se existe: a ficha do cabeçalho diz que, sem o dado, a parte não aparece |
 
 ## Comportamento
 

@@ -1,7 +1,7 @@
 # Skeleton
 
 **Para que serve:** ocupar o lugar de um conteúdo que ainda está carregando, com a forma dele, para a página não pular quando o dado chega.
-**Status:** `stable` · **Código:** `registry/cit/ui/skeleton.tsx` (esqueleto de tabela pronto em `registry/cit/ui/table.tsx`, `TableSkeleton`)
+**Status:** `stable` · **Código:** `registry/cit/ui/skeleton.tsx` (prontos: `SkeletonText`, `CardSkeleton`, `ListSkeleton`, `FormSkeleton` e `DetailSkeleton`; o de tabela em `registry/cit/ui/table.tsx`, `TableSkeleton`)
 
 ## Use quando / Não use quando
 
@@ -27,14 +27,24 @@ A escolha é pela **forma** do conteúdo (Guia 8): se dá para desenhar o que ve
 
 Uma só: um bloco cinza que pulsa. As formas são **composições** de vários blocos, montadas para espelhar o conteúdo real.
 
-| Composição | Como montar |
-|---|---|
-| Texto | Uma barra por linha, na altura da linha de texto. A última linha mais curta, perto de 60% |
-| Título | Uma barra mais alta e mais curta que a do texto |
-| Avatar ou ícone | Bloco redondo ou quadrado, no tamanho do avatar |
-| Card | O card de verdade (borda, espaço interno) com barras no lugar do título, do valor e do texto |
-| Lista | Um item de Skeleton por linha, com a mesma altura da linha real |
-| Tabela | `TableSkeleton`: cabeçalho real, 5 linhas por padrão, com a altura da linha de dados (`rowClassName`) |
+| Composição | Como montar | Pronto no código |
+|---|---|---|
+| Texto | Uma barra por linha, na altura da linha de texto. A última linha mais curta, perto de 60% | `SkeletonText` (`lines`, padrão 3) |
+| Título | Uma barra mais alta e mais curta que a do texto | Montar com `Skeleton` |
+| Avatar ou ícone | Bloco redondo ou quadrado, no tamanho do avatar | Montar com `Skeleton` |
+| Card | O card de verdade (borda, espaço interno) com barras no lugar do título, do valor e do texto | `CardSkeleton`: aceita a `variant` e a `density` do Card; `metric` põe a barra do valor, `media` o bloco da capa, `lines` as linhas do corpo (padrão 2) |
+| Lista | Um item de Skeleton por linha, com a mesma altura da linha real | `ListSkeleton`: `rows` (padrão 5), `avatar` e `rowClassName` para a altura da linha real |
+| Formulário | Rótulo e campo de 40px por campo, com o espaço do `FieldGroup` | `FormSkeleton`: `fields` (padrão 4), `columns` (1 ou 2) e `labels` (desligue quando os rótulos já estão na tela). É o padrão do corpo do Sheet e do Dialog que carregam |
+| Detalhe de registro | Título do registro e os pares de rótulo e valor | `DetailSkeleton`: `fields` (padrão 6), `columns` (padrão 2) e `header` |
+| Tabela | `TableSkeleton`: cabeçalho real, 5 linhas por padrão, com a altura da linha de dados (`rowClassName`) | `TableSkeleton` (ficha da Table) |
+
+**Os prontos são só a forma.** Ficam escondidos do leitor de tela e não têm atraso próprio: entram como `fallback` de um `SkeletonRegion`, que espera os 300ms e anuncia "Carregando" uma vez para a área inteira.
+
+```tsx
+<SkeletonRegion loading={carregando} fallback={<ListSkeleton rows={5} avatar />}>
+  <ListaDeContatos itens={itens} />
+</SkeletonRegion>
+```
 
 ## Tamanhos
 
@@ -74,6 +84,7 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
 - **O Skeleton fica escondido do leitor de tela** (`aria-hidden` no próprio bloco). Os blocos não dizem nada a quem não vê.
 - **A área que carrega fica marcada como ocupada**, e uma região de anúncio diz "Carregando" no início e nada quando termina, a não ser que o resultado mude o que a pessoa deve fazer (alinhada ao anúncio do botão no Guia 8). O `SkeletonRegion` faz as duas coisas (`loading`, `fallback`, `loadingLabel`).
+- **Um anúncio por área.** Os esqueletos prontos não anunciam nada. Quando várias regiões carregam juntas dentro de uma que já anuncia, desligue o anúncio das de dentro com `announce={false}`.
 - **Movimento reduzido:** o pulso para (já vale no código).
 - O foco não vai para dentro do Skeleton. Se a pessoa estava com o foco num item que recarregou, o foco volta para um lugar que continua na tela.
 
@@ -92,11 +103,10 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: fundo `muted`, cantos `rounded-md` (8px), pulso do Tailwind (`animate-pulse`), parado com movimento reduzido, `aria-hidden`. `SkeletonRegion` com 300ms de atraso. Na Table, cada célula recebe uma barra de 16px de altura na largura toda, 5 linhas por padrão, e o corpo fica escondido do leitor de tela.
+Do código, hoje: fundo `muted`, cantos `rounded-md` (8px), pulso do Tailwind (`animate-pulse`), parado com movimento reduzido, `aria-hidden`. `SkeletonRegion` com 300ms de atraso. Na Table, cada célula recebe uma barra de 16px de altura na largura toda, 5 linhas por padrão, e o corpo fica escondido do leitor de tela. Prontos: barras de texto de 16px com 8px entre linhas; no card, título de 20px e descrição de 16px, valor de 32px; na lista, linhas com 8px em cima e embaixo, avatar de 40px e 16px até o texto; no formulário, rótulo de 16px e campo de 40px, 8px entre eles e 16px entre campos; no detalhe, título de 24px, 24px até os pares e 16px entre eles.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
 - **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe. *Espera decisão: é sugestão da ficha, a UX não decidiu o raio por forma.*
 - **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir. *Espera decisão: a verificar.*
-- **Composições prontas:** só a tabela tem (`TableSkeleton`). Texto, card e lista dependem de quem monta. Criar as mais usadas, se os produtos repetirem.

@@ -47,7 +47,12 @@ O Input não tem variante visual. O que muda é o que vai nas pontas e o tipo do
 
 ## Tamanhos
 
-Um só: 40px, a mesma altura do Button padrão. O Input não tem tamanho no código.
+| Tamanho | Altura | Nome no código | Quando usar |
+|---|---|---|---|
+| Pequeno | 32 | `size="sm"` | Barras de ferramentas, filtros acima de tabela, cabeçalho de card, ao lado de um Button `sm`. Uso denso no computador (decisão 18) |
+| Médio | 40 | padrão | Formulários. A mesma altura do Select e do Button padrão |
+
+O `sm` vale para o campo puro e para o campo com ícones, prefixo e sufixo, e passa para o PasswordInput e o CurrencyInput. Muda só a altura, como no Select: o padding e o texto ficam iguais. Altura pelos tokens `--control-h-sm` e `--control-h-md`. Um número em `size` continua sendo o atributo do HTML (largura em caracteres).
 
 ## Conteúdo
 
@@ -64,10 +69,10 @@ Um só: 40px, a mesma altura do Button padrão. O Input não tem tamanho no cód
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Borda `--input`, fundo transparente | Sempre |
-| Foco | Borda `--ring` e anel de 3px a 50% | Campo com o cursor |
-| Erro | Borda e anel na cor `destructive`, mensagem embaixo | Valor que não passou na validação |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 4) | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, sem anel de foco, cursor comum. O texto continua legível e copiável | O valor existe e é mostrado no formulário, mas a pessoa não pode mudar |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18) | Campo com o cursor |
+| Erro | Borda `destructive` sólida, mensagem embaixo | Valor que não passou na validação |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
+| Somente leitura | Fundo `--muted`, cursor comum; o foco continua visível. O texto continua legível e copiável | O valor existe e é mostrado no formulário, mas a pessoa não pode mudar |
 | Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxLength` |
 
 **Desabilitado ou somente leitura?** Somente leitura mostra um dado que vale, e que a pessoa pode ler e copiar (número do chamado, quem abriu). Desabilitado é um campo que não se aplica agora, e o valor nem conta. Se a pessoa vai se perguntar por que não pode editar, a ajuda do campo diz o motivo.
@@ -93,6 +98,8 @@ Não mostre erro antes de a pessoa terminar de digitar e sair do campo. Depois q
 
 - No celular, o texto do campo sobe para 16px, para o navegador não dar zoom ao tocar. A partir de 768px, volta a 14px.
 - No celular, o campo ocupa a largura toda.
+- O botão de mostrar a senha (16px) tem área de toque de 44 × 44px abaixo de 768px (decisão 18), por o utilitário `touch-target` do tema.
+- O `sm` (32) é para uso denso no computador. Um `<input>` não aceita a área invisível; no celular, prefira o tamanho padrão.
 - Use o tipo certo (`email`, `tel`, `url`) para abrir o teclado certo. O CurrencyInput já abre o numérico.
 
 ## Acessibilidade
@@ -119,10 +126,9 @@ Não mostre erro antes de a pessoa terminar de digitar e sair do campo. Depois q
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: altura de 40px, padding lateral de 16px, raio de 8px (`--radius-md`), borda de 1px (`--input`), texto de 16px no celular e 14px a partir de 768px, espaço de 8px entre o campo e as partes das pontas. Rótulo de 14px peso 500. Ajuda e erro de 14px (erro em peso 500). Contador de 12px. Espaço de 8px entre rótulo, campo e ajuda; 16px entre campos do `FieldGroup`.
+Do código, hoje: altura de 40px (32px no `sm`), padding lateral de 16px, raio de 8px (`--radius-md`), borda de 1px (`--input`), texto de 16px no celular e 14px a partir de 768px, espaço de 8px entre o campo e as partes das pontas. Rótulo de 14px peso 500. Ajuda e erro de 14px (erro em peso 500). Contador de 12px. Espaço de 8px entre rótulo, campo e ajuda; 16px entre campos do `FieldGroup`.
 
 ## O que muda no código
 
-- **Desabilitado:** a documentação antiga diz "nunca opacidade". A decisão 4 manteve isso para campos, e o Input já segue. Mas o rótulo do campo desabilitado (`Label`) ainda cai para 50% de opacidade. Pendente: a UX decide se o rótulo também usa `--disabled-text`. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit` (o Tag input já trata isso com reserva).
 - A documentação antiga não cita prefixo, sufixo, senha, somente leitura nem CurrencyInput. Esta ficha passa a ser a regra.
