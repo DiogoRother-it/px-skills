@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.35.0": [
+    "Fundamentos do DS em dia com o @cit 1.4.0: tipografia em tokens, cores de",
+    "  grafico no escuro, regra de movimento e a ficha Telas de IA (decisao 21).",
+  ],
   "1.34.0": [
     "Fichas do DS em dia com o @cit 1.3.0, o DS oficial da empresa (decisao 20):",
     "  mascaras BR, dados, telas de acesso, navegacao e acessibilidade (82 fichas).",
