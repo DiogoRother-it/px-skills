@@ -1,7 +1,7 @@
 # Alert
 
 **Para que serve:** mostrar na página ou na seção uma condição que continua valendo, como um aviso, um erro ao carregar ou a falta de permissão, sem bloquear o fluxo.
-**Status:** `stable` · **Código:** `registry/cit/ui/alert.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -17,24 +17,64 @@
 
 ## Variantes
 
-| Variante | Nome no código | Quando usar |
+| Variante | Identificador | Quando usar |
 |---|---|---|
 | Informação | `info` (padrão) | Contexto útil que não pede ação: "Os dados são atualizados a cada hora" |
 | Sucesso | `success` | Um estado bom que continua valendo: "Integração ativa". Para o resultado de uma ação, use Toast |
 | Atenção | `warning` | Algo pode dar errado se a pessoa não agir: prazo perto do fim, configuração incompleta |
 | Erro | `destructive` | Algo deu errado e continua errado: falha ao carregar, sem permissão, integração fora do ar |
 
-**Cor de erro:** o nome é `destructive` (decisão 5). `error` ainda é aceito como sinônimo `@deprecated`, até sair.
+**Cor de erro:** o nome é `destructive` (decisão 5). `error` ainda é aceito como sinônimo obsoleto, até sair.
 
-Cada variante tem o próprio ícone, que dá o sinal junto com a cor: `info` (círculo com i), `success` (círculo com check), `warning` (triângulo), `destructive` (círculo com x). **O ícone é obrigatório**, de 20px: a cor nunca é o único sinal (decisão da UX, 2026-11-26). O ícone pode ser trocado por outro do mesmo sentido (`icon`), nunca tirado: o tipo não aceita `icon={null}`, e um vazio cai no ícone da variante.
+Cada variante tem o próprio ícone, que dá o sinal junto com a cor: `info` (círculo com i), `success` (círculo com check), `warning` (triângulo), `destructive` (círculo com x). **O ícone é obrigatório**, de 20px: a cor nunca é o único sinal (decisão da UX, 2026-11-26). O ícone pode ser trocado por outro do mesmo sentido, nunca tirado: um ícone vazio cai no ícone da variante.
 
 ## Tamanhos
 
-Um tamanho só. O Alert ocupa a largura do contêiner onde está (`w-full`).
+Um tamanho só. O Alert ocupa a largura do contêiner onde está.
+
+## Especificação
+
+**Anatomia**
+
+1. Contêiner: caixa com borda e fundo tingido, na largura do contêiner pai.
+2. Ícone da variante (obrigatório).
+3. Conteúdo: título e descrição, empilhados.
+4. Ação (opcional): um botão ou link.
+5. Fechar (opcional): botão só com ícone X.
+
+**Medidas**
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Altura | Pelo conteúdo, sem altura fixa | |
+| Padding | 16px | `p-4` |
+| Espaço entre ícone, conteúdo, ação e fechar | 8px | `gap-2` |
+| Espaço entre título e descrição | 4px | `gap-1` |
+| Raio | 8px | `rounded-md` (`--radius-md` = `--radius`) |
+| Borda | 1px | `border` |
+| Ícone da variante | 20px | `size-5` |
+| Fechar | botão Fantasma `icon-sm` (32px), ícone X de 16px | Button |
+| Alinhamento | ícone, conteúdo e ações alinhados ao topo | `items-start` |
+
+**Cores por variante**
+
+| Variante | Fundo | Borda | Ícone |
+|---|---|---|---|
+| `info` | `--info` a 10% | `--info` a 30% | `--info` |
+| `success` | `--success` a 10% | `--success` a 30% | `--success` |
+| `warning` | `--warning` a 10% | `--warning` a 40% | `--warning` |
+| `destructive` | `--destructive` a 10% | `--destructive` a 30% | `--destructive` |
+
+Em todas as variantes, o título fica em `--foreground` e a descrição em `--muted-foreground`. Texto que precisar da cor de status usa o token `-ink` (`--destructive-ink`, `--success-ink`, `--warning-ink`, `--info-ink`).
+
+**Tipografia**
+
+- Título: 14px, peso 500 (`text-sm font-medium`, o mesmo que `text-label`).
+- Descrição: `text-body` (14px), com parágrafos em linha relaxada (`leading-relaxed`).
 
 ## Conteúdo
 
-O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título (`AlertTitle`), descrição (`AlertDescription`), ação (`action`) e fechar (`onDismiss`), estes quatro opcionais.
+O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descrição, ação e fechar, estes quatro opcionais.
 
 - **Título** diz o que acontece, em uma linha: "Integração com o e-mail fora do ar". Não "Atenção!" nem "Erro".
 - **Descrição** diz o que fazer ou o que isso afeta: "Os chamados por e-mail não estão sendo abertos. Verifique a conta em Configurações."
@@ -59,13 +99,13 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título (`AlertTit
 | Visível | Fundo da variante a 10%, borda da variante a 30% (40% no `warning`), ícone na cor da variante | A condição vale |
 | Fechado | Sai da tela | A pessoa clicou em fechar, ou a condição mudou |
 
-**Quem fecha.** O Alert fica até a condição mudar (Guia 8). O botão de fechar aparece quando se passa `onDismiss`. Só ponha fechar em `info` e `success`: `warning` e erro ficam até a condição mudar. Quando a pessoa fecha, o Alert não volta na mesma sessão, a menos que a condição mude.
+**Quem fecha.** O Alert fica até a condição mudar (Guia 8). O botão de fechar só aparece quando a tela oferece o fechamento. Só ponha fechar em `info` e `success`: `warning` e erro ficam até a condição mudar. Quando a pessoa fecha, o Alert não volta na mesma sessão, a menos que a condição mude.
 
 ## Comportamento
 
 - Aparece no lugar, sem animação e sem empurrar o foco para ele.
 - **Não some sozinho.** Some quando a condição deixa de valer (os dados carregaram, a permissão foi dada) ou quando a pessoa fecha.
-- **Fechar:** botão só com ícone (`X`), Fantasma, tamanho `icon-sm`, com tooltip "Fechar" (o texto muda com `dismissLabel`).
+- **Fechar:** botão só com ícone (X), Fantasma, tamanho `icon-sm`, com tooltip "Fechar" (o texto pode ser trocado).
 - **Teclado:** Tab chega na ação e no fechar, nesta ordem. O Alert em si não recebe foco.
 
 ## Responsivo
@@ -75,7 +115,7 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título (`AlertTit
 
 ## Acessibilidade
 
-- **O leitor de tela anuncia conforme a gravidade.** `warning` e erro usam `role="alert"`, que interrompe a fala. `info` e `success` usam `role="status"`, que espera a fala terminar. Dá para trocar com a prop `role`.
+- **O leitor de tela anuncia conforme a gravidade.** `warning` e erro usam `role="alert"`, que interrompe a fala. `info` e `success` usam `role="status"`, que espera a fala terminar. O papel pode ser trocado por quem usa o Alert.
 - Um Alert que já está na página quando ela carrega não precisa interromper: nesse caso, até o erro pode usar `role="status"`.
 - **Cor nunca é o único sinal:** o ícone vem sempre junto.
 - O botão de fechar tem nome acessível ("Fechar"), que vem do tooltip.
@@ -93,11 +133,32 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título (`AlertTit
 | Erro que fica até a condição mudar | Botão de fechar num erro que continua valendo |
 | Texto em `foreground` e `muted-foreground` | Texto vermelho ou amarelo sobre o fundo tingido |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: padding, raio, ícone, espaços e token de cada parte, em cada variante. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/alert.tsx`. Exporta `Alert`, `AlertTitle` e `AlertDescription`.
 
-Do código, hoje: padding de 16px, raio `rounded-md` (8px no tema centralit), borda de 1px, ícone de 20px, 8px entre ícone, conteúdo, ação e fechar, 4px entre título e descrição, texto de 14px, título com peso 500.
+| Prop | Parte da regra |
+|---|---|
+| `variant` | `info` (padrão), `success`, `warning`, `destructive`; `error` é sinônimo `@deprecated` de `destructive` |
+| `icon` | troca o ícone da variante. O tipo não aceita `icon={null}` nem `false`, e um valor vazio (`null`, `false`, `""`) cai no ícone da variante |
+| `action` | a ação, renderizada à direita do conteúdo |
+| `onDismiss` | quando passada, mostra o botão de fechar |
+| `dismissLabel` | o tooltip e o nome acessível do fechar (padrão "Fechar") |
+| `role` | troca o `role` que vem da variante |
+
+- O título é `AlertTitle` (`font-medium text-foreground`) e a descrição é `AlertDescription` (`text-sm text-muted-foreground`).
+- O contêiner usa flex (`relative flex w-full items-start gap-2 rounded-md border p-4 text-sm`), não o grid do shadcn. O fechar é um `<Button variant="ghost" size="icon-sm">` com `className="-my-1"` para não aumentar a altura.
+
+```tsx
+<Alert variant="destructive" action={<Button variant="outline" size="sm">Tentar novamente</Button>}>
+  <AlertTitle>Não foi possível carregar os chamados</AlertTitle>
+  <AlertDescription>Verifique a conexão e tente de novo.</AlertDescription>
+</Alert>
+
+<Alert variant="info" onDismiss={() => setVisivel(false)}>
+  <AlertDescription>Os dados são atualizados a cada hora.</AlertDescription>
+</Alert>
+```
 
 ## O que muda no código
 

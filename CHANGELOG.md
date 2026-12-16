@@ -3,6 +3,19 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.0 — 2026-12-16
+
+**O DS vira contrato sem stack e as skills seguem o combinado com a engenharia em 16/12.** Fichas em dia com o @cit 1.5.0 (tag `v1.5.0`, commit `5d2243d`).
+
+- **Fichas como contrato (decisão 22):** as 83 fichas descrevem como o componente é e se comporta, com a seção **Especificação** (anatomia, medidas, cores por estado, tipografia) e o código React só no fim, em "Implementação React (@cit)". Os tokens do @cit também saem em JSON (DTCG).
+- **`px-proto`:** tela com caminhos em aberto é explorada primeiro num **canvas de design**, com 2 a 4 direções lado a lado, antes de construir no sandbox (Passo 4c). HTML solto nunca é a primeira opção, e o canvas nunca vai ao dev. O sandbox também deixa claro que a falta de stack não trava o protótipo.
+- **`px-intake`:** pergunta se a stack já foi definida, mas **stack indefinida nunca trava a descoberta**. Produto do zero segue descoberta, rodada técnica com a engenharia e só então histórias para entrega.
+- **`px-handoff`:**
+  - produto novo só vai para desenvolvimento depois da rodada técnica (o resto não espera);
+  - os dados de exemplo viram **proposta de contrato**, que o dev valida;
+  - o `interacoes.md` aponta para a ficha no ARK em vez de copiar medidas, e os tokens vêm do `tokens.json` do @cit;
+  - o POC de handoff na stack do produto fica fora desta skill, com roteiro próprio.
+
 ## 1.35.0 — 2026-12-16
 
 **Fichas e fundamentos do DS em dia com o @cit 1.4.0** (tag `v1.4.0`, commit `1b25242`).

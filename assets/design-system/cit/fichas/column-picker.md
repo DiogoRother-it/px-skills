@@ -1,7 +1,7 @@
 # Column Picker
 
 **Para que serve:** deixar a pessoa escolher quais colunas aparecem numa tabela e em que ordem.
-**Status:** `beta` · **Código:** `registry/cit/ui/column-picker.tsx` (`ColumnPicker` e o hook `useColumnPicker`; monta `Popover`, `Checkbox` e `Button`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -9,22 +9,58 @@
 |---|---|
 | Listagem com muitas colunas possíveis e públicos que usam colunas diferentes | A tabela tem poucas colunas, todas essenciais → não ponha |
 | A pessoa precisa de uma coluna que o padrão esconde (regra "priorizar" da Table) | É filtrar linhas → filtros acima da tabela |
-| | É trocar a densidade → `density` da Table |
-
-## Anatomia
-
-Botão Secundário `sm` "Colunas", com ícone, acima da tabela à direita. Abre um Popover com o título, uma linha de apoio e a lista: em cada coluna, o Checkbox com o nome e os botões de subir e descer (ícone com tooltip). "Restaurar padrão" no rodapé, quando há padrão.
+| | É trocar a densidade → densidade da Table |
 
 ## Variantes e tamanhos
 
-Uma só. O gatilho pode ser trocado (`trigger`).
+Uma só. O gatilho pode ser trocado por outro.
+
+## Especificação
+
+**Anatomia**
+
+1. Gatilho: botão Secundário `sm` "Colunas", com ícone de colunas, acima da tabela à direita.
+2. Popover, alinhado ao fim do gatilho.
+3. Cabeçalho do Popover: título e uma linha de apoio, com divisória embaixo.
+4. A lista: em cada coluna, o Checkbox com o nome.
+5. Os botões de subir e descer da coluna (ícone com tooltip).
+6. Rodapé com "Restaurar padrão", quando há padrão, com divisória em cima.
+
+**Medidas**
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Largura do Popover | 320px, sem preenchimento próprio | `w-80`, `p-0` |
+| Cabeçalho | 16px de preenchimento, divisória de 1px embaixo | `p-4`, `border-b` |
+| Lista | até 320px de altura, com rolagem; 8px de preenchimento | `max-h-80`, `p-2` |
+| Linha da coluna | 8px nas laterais, 4px em cima e embaixo, cantos de 8px; 8px entre as partes | `px-2`, `py-1`, `rounded-md`, `gap-2` |
+| Checkbox e nome | 8px entre eles, 4px a mais em cima e embaixo | `gap-2`, `py-1` |
+| Botões de subir e descer | 24px, `ghost` | Button `icon-xs` |
+| Área de toque dos botões, abaixo de 768px | 44px | decisão 18 |
+| Rodapé | 8px de preenchimento, divisória de 1px em cima, botão alinhado ao fim | `p-2`, `border-t` |
+| "Restaurar padrão" | Button `ghost` `sm` | código |
+
+**Cores**
+
+| Parte | Estado | Token |
+|---|---|---|
+| Linha da coluna | hover | fundo `muted` a 50% |
+| Nome da coluna | padrão | a cor do texto do Popover |
+| Nome da coluna | travada | `muted-foreground` |
+| Divisórias | | `border` |
+| Popover, Checkbox e botões | todos | os das fichas de cada um |
+
+**Tipografia**
+
+- Nome da coluna: `text-body` (14px), cortado com reticências quando não cabe.
+- Título e linha de apoio: os do Popover.
 
 ## Conteúdo
 
 - Nomes iguais aos cabeçalhos da tabela.
-- **Coluna travada** (`locked`): a que identifica o registro. Fica visível e no lugar, com o Checkbox desabilitado.
+- **Coluna travada** (`locked`): a que identifica o registro. Fica visível e no lugar, com o Checkbox desabilitado. As outras não passam por cima dela.
 - **A última coluna visível** não se esconde: a tabela nunca fica vazia.
-- **Textos por prop** (ADR-0014): `labels.trigger`, `title`, `description`, `moveUp`, `moveDown`, `moveUpShort`, `moveDownShort`, `moved`, `reset`.
+- **Textos configuráveis** (ADR-0014): o gatilho ("Colunas"), o título ("Colunas da tabela"), a linha de apoio, o nome completo e o curto (tooltip) de subir e de descer, o anúncio da nova posição e "Restaurar padrão".
 
 ## Estados
 
@@ -50,8 +86,9 @@ Uma só. O gatilho pode ser trocado (`trigger`).
 
 ## Acessibilidade
 
-- Botões de mover com nome completo ("Mover Prioridade para cima") e tooltip curto.
-- Anúncio da nova posição numa região `status`.
+- Botões de mover com nome completo no `aria-label` ("Mover Prioridade para cima") e tooltip curto.
+- Anúncio da nova posição numa região `role="status"`, só para o leitor de tela.
+- O nome da coluna é o `label` do Checkbox: clicar no nome marca.
 
 ## Faça / Não faça
 
@@ -61,11 +98,18 @@ Uma só. O gatilho pode ser trocado (`trigger`).
 | "Restaurar padrão" | Obrigar a desmarcar tudo à mão para voltar |
 | Subir e descer com teclado | Só arrastar |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+- **Arquivo:** `registry/cit/ui/column-picker.tsx`, com `ColumnPicker` e o hook `useColumnPicker`. Monta `Popover`, `Checkbox` e `Button`.
+- **Props do `ColumnPicker`:** `columns` (cada uma com `id`, `label`, `visible` e `locked`), `onColumnsChange`, `defaultColumns` (com ela, aparece o "Restaurar padrão"), `trigger` (troca o gatilho), `labels` (`trigger`, `title`, `description`, `moveUp`, `moveDown`, `moveUpShort`, `moveDownShort`, `moved`, `reset`) e `className` (no conteúdo do Popover).
+- **`useColumnPicker(defaultColumns)`** devolve `columns`, `setColumns`, `visible` (as visíveis, na ordem), `reset` e `pickerProps`. O estado fica no app, e a Table recebe só as colunas visíveis.
+- Exemplo:
 
-Do código, hoje: Popover de 320px, lista com no máximo 320px de altura e rolagem; linhas com 8px de espaço; botões `icon-xs` (24px) `ghost`.
+```tsx
+const picker = useColumnPicker(COLUNAS)
+<ColumnPicker {...picker.pickerProps} />
+{picker.visible.map((c) => <TableHead key={c.id}>{c.label}</TableHead>)}
+```
 
 ## O que muda no código
 

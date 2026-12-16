@@ -1,7 +1,7 @@
 # Alert Dialog
 
 **Para que serve:** pedir a confirmação da pessoa antes de uma ação destrutiva ou irreversível, como excluir, cancelar ou encerrar, interrompendo a tela até ela decidir.
-**Status:** `stable` · **Código:** `registry/cit/ui/alert-dialog.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -21,30 +21,75 @@
 | Para | Confirmar uma ação destrutiva ou irreversível | Uma tarefa curta com foco total |
 | Conteúdo | Pergunta, consequência e dois botões | Formulário, detalhe, conteúdo |
 | Fecha clicando fora | Não | Sim |
-| X no canto | Não tem | Tem (`showCloseButton`) |
+| X no canto | Não tem | Tem |
 | Tamanhos | `sm` e padrão | `sm`, padrão, `lg` e `fullscreen` |
 
 ## Variantes
 
-O Alert Dialog não tem variante própria. O tipo vem da variante do botão de confirmação (`AlertDialogAction`, prop `variant`):
+O Alert Dialog não tem variante própria. O tipo vem da variante do botão de confirmação:
 
-| Variante | Nome no código | Quando usar |
+| Variante | Identificador (do botão de confirmação) | Quando usar |
 |---|---|---|
-| Perigo | `variant="destructive"` no `AlertDialogAction` | Excluir, remover, apagar: a ação destrói algo |
-| Padrão | `variant="default"` no `AlertDialogAction` (padrão do código) | Ação irreversível que não destrói: encerrar chamado, publicar, enviar para aprovação sem volta |
+| Perigo | `destructive` | Excluir, remover, apagar: a ação destrói algo |
+| Padrão | `default` (padrão) | Ação irreversível que não destrói: encerrar chamado, publicar, enviar para aprovação sem volta |
 
-O Cancelar (`AlertDialogCancel`) é sempre o Secundário (`secondary`, padrão do código).
+O Cancelar é sempre o Secundário (`secondary`, o padrão).
 
-**Com ícone** (`AlertDialogMedia`) é um formato, não uma variante: um círculo com o ícone acima do título, e tudo centralizado. **Só em ação irreversível**, com ícone de alerta na cor de perigo. Sem ícone em qualquer outra confirmação (decisão da UX, 2026-11-26).
+**Com ícone** (mídia) é um formato, não uma variante: um círculo com o ícone acima do título, e tudo centralizado. **Só em ação irreversível**, com ícone de alerta na cor de perigo. Sem ícone em qualquer outra confirmação (decisão da UX, 2026-11-26).
 
 ## Tamanhos
 
-| Tamanho | Largura | Nome no código | Quando usar |
+| Tamanho | Largura | Identificador | Quando usar |
 |---|---|---|---|
-| Pequeno | De 320 a 384, conforme o texto | `size="sm"` | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
-| Médio | Até 512 | padrão | Descrição com mais de uma frase, ou com a lista do que será afetado |
+| Pequeno | De 320 a 384, conforme o texto | `sm` | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
+| Médio | Até 512 | `default` (padrão) | Descrição com mais de uma frase, ou com a lista do que será afetado |
 
 **Padrão do DS:** `sm` para confirmação simples (título, descrição curta e dois botões); o tamanho padrão quando a janela lista os itens afetados ou tem texto mais longo (decisão da UX, 2026-11-26).
+
+## Especificação
+
+**Anatomia**
+
+1. Fundo da tela escurecido.
+2. Painel: centralizado, com borda, raio e sombra.
+3. Mídia (opcional, só em ação irreversível): círculo com o ícone, acima do título.
+4. Título.
+5. Descrição.
+6. Rodapé: Cancelar e o botão de confirmação.
+
+**Medidas por tamanho**
+
+| Identificador | Largura | Origem no código |
+|---|---|---|
+| `sm` | a do conteúdo, de no mínimo 320px e no máximo 384px (ou a tela menos 32px, se for menor) | `w-fit min-w-80 max-w-[min(24rem,calc(100%-2rem))]` |
+| `default` | até 512px a partir de 640px de tela; abaixo, a tela menos 32px | `sm:max-w-lg`, `max-w-[calc(100%-2rem)]` |
+
+Altura máxima: não definida no código.
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Painel | padding de 24px; 16px entre cabeçalho, corpo e rodapé; borda de 1px; raio 12px (decisão 8) | `p-6`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
+| Cabeçalho | 8px entre título e descrição; centralizado; no `default` sem mídia, alinhado ao início a partir de 640px | `gap-2`, `text-center`, `sm:text-start` |
+| Mídia | círculo de 48px, ícone de 24px, 8px abaixo dele | `size-12 rounded-full`, `size-6`, `mb-2` |
+| Rodapé, `default` | 16px entre os botões; empilhados abaixo de 640px, com a confirmação em cima; em fila à direita a partir de 640px | `gap-4`, `flex-col-reverse sm:flex-row sm:justify-end` |
+| Rodapé, `sm` | duas colunas iguais em qualquer largura, 16px entre elas | `grid-cols-[repeat(2,minmax(min-content,1fr))]`, `gap-4` |
+| Botões | os do Button no tamanho `default` (40px) | `size="default"` |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda |
+|---|---|---|---|
+| Fundo da tela | `--overlay-scrim` (preto a 50% no claro, a 65% no escuro) | não se aplica | não se aplica |
+| Painel | `--background`; sombra `--shadow-modal` | herdado | `--border` |
+| Título | não se aplica | `--foreground` | não se aplica |
+| Descrição | não se aplica | `--muted-foreground` | não se aplica |
+| Mídia | `--muted` | `--foreground` (o ícone de alerta vem na cor de perigo, `--destructive`) | não se aplica |
+| Confirmação | as do Button `destructive` ou `default` | idem | idem |
+| Cancelar | as do Button `secondary` | idem | idem |
+
+**Tipografia:** título em `text-title-3` (18/28px, peso 600); descrição em `text-body` (14/20px, peso 400).
+
+**Movimento e camada:** camada `--z-overlay`; aparece e sai em `--duration-base` (200ms), com `--ease-enter` na entrada e `--ease-exit` na saída; o painel esmaece com leve zoom (95%).
 
 ## Conteúdo
 
@@ -83,11 +128,11 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 - O Cancelar continua ativo. Se a pessoa cancelar durante o envio, o Alert Dialog fecha e o envio segue, ou é cancelado se o servidor permitir.
 - **No sucesso:** check no botão, o Alert Dialog fecha e aparece o toast ("Chamado excluído").
 - **No erro:** o botão volta ao rótulo e o Alert Dialog continua aberto, com a mensagem de erro.
-- **No código:** `closeOnClick={false}` e `loading` no `AlertDialogAction`, com o `open` controlado. O clique só chama o `onClick`; quem monta liga o `loading` durante o envio e fecha no sucesso.
+- Quando a confirmação chama o servidor, o botão não fecha a janela sozinho: o clique só avisa a tela, que liga o carregamento durante o envio e fecha no sucesso.
 
 ## Comportamento
 
-- **Foco inicial no Cancelar**, que é o caminho mais seguro. O `AlertDialogContent` já faz isso, seja qual for a ordem dos botões.
+- **Foco inicial no Cancelar**, que é o caminho mais seguro. O painel já faz isso, seja qual for a ordem dos botões.
 - **Teclado:** Tab circula só dentro do Alert Dialog. Enter e Espaço acionam o botão com foco.
 - **Esc fecha**, como Cancelar.
 - **Não fecha clicando fora.** A pessoa precisa escolher um dos botões ou apertar Esc.
@@ -106,7 +151,7 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 
 - O título é o nome do Alert Dialog, e a descrição é a sua descrição, para o leitor de tela. Os dois são obrigatórios.
 - O foco fica preso dentro dele enquanto está aberto e volta ao gatilho ao fechar.
-- O ícone (`AlertDialogMedia`) é decorativo: o tipo fica dito no título e no botão, nunca só na cor do ícone.
+- O ícone (mídia) é decorativo: o tipo fica dito no título e no botão, nunca só na cor do ícone.
 - Foco sempre visível nos botões.
 
 ## Faça / Não faça
@@ -122,11 +167,20 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 | Erro do servidor com o Alert Dialog ainda aberto | Fechar e mostrar só um toast de erro |
 | Confirmar só o que é destrutivo ou irreversível | Confirmar salvar rascunho |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: largura por tamanho, padding, raio, sombra, fonte e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/alert-dialog.tsx`.
 
-Do código, hoje: padding de 24px, 16px entre cabeçalho, corpo e rodapé, 16px entre os botões, 8px entre título e descrição, raio `rounded-lg` (12px no tema centralit, igual à decisão 8), título de 18px peso 600, descrição de 14px em `muted-foreground`, ícone em círculo de 48px com ícone de 24px, fundo da tela em `--overlay-scrim` (preto a 50%), sombra `shadow-modal` (`--sh-modal`), camada `--z-overlay`, animação de `--duration-base` (200ms) com `ease-enter` na entrada e `ease-exit` na saída, largura máxima de 512px (padrão) e de 320 a 384px (`sm`).
+| Peça da ficha | Componente e props |
+|---|---|
+| Painel e tamanho | `AlertDialogContent` com `size` (`default` ou `sm`); já põe o foco inicial no Cancelar |
+| Mídia | `AlertDialogMedia` |
+| Cabeçalho | `AlertDialogHeader`, com `AlertDialogTitle` e `AlertDialogDescription` |
+| Rodapé | `AlertDialogFooter` |
+| Confirmação | `AlertDialogAction` com `variant` (padrão `default`) e `loading` |
+| Cancelar | `AlertDialogCancel` (padrão `secondary`) |
+
+Confirmação com carregamento: `closeOnClick={false}` e `loading` no `AlertDialogAction`, com o `open` controlado. O clique só chama o `onClick`; quem monta liga o `loading` durante o envio e fecha no sucesso.
 
 ## O que muda no código
 

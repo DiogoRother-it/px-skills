@@ -1,7 +1,7 @@
 # Formatos regionais
 
 **Para que serve:** mostrar datas, horas, números e dinheiro como cada idioma escreve, sem montar o formato à mão na tela.
-**Status:** `beta` (0.0.0) · **Código:** `registry/cit/lib/br/datas.ts` (`formatarData`, `formatarHora`) e `registry/cit/lib/br/numeros.ts` (`formatarNumero`, `formatarMoeda`, `formatarPercentual`, `separadores`)
+**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -12,47 +12,80 @@
 
 ## A regra
 
-- **O formato sai do idioma, nunca do texto da tela.** Trocar a tradução não troca separador, ordem da data nem símbolo: isso é comportamento, e vem do `locale` (como o `locale` do CurrencyInput e do Date Picker).
-- **Idioma padrão: pt-BR.** Toda função recebe `locale`; o produto passa o idioma da pessoa.
+- **O formato sai do idioma, nunca do texto da tela.** Trocar a tradução não troca separador, ordem da data nem símbolo: isso é comportamento, e vem do idioma (o `locale`, como o do Currency Input e do Date Picker).
+- **Idioma padrão: pt-BR.** Toda formatação recebe o idioma; o produto passa o idioma da pessoa.
 - **A moeda é do dado, não do idioma.** Um valor em reais continua em reais em inglês ("R$1,234.50"); só a pontuação muda.
 - **Percentual:** o número é o que a pessoa lê. 12,5 quer dizer 12,5%.
 - **No servidor, sempre o valor neutro:** data em ISO (2026-12-16), hora em hh:mm, número com ponto decimal (1234.5). O formato regional é só para ler.
 
-## Tabela
+## Especificação
 
-| Formato | Função | pt-BR | en-US |
+### Fonte dos formatos
+
+Os formatos vêm dos dados CLDR (Unicode) do idioma, os mesmos do padrão Intl do navegador e do servidor (ECMA-402). Qualquer stack que use CLDR chega ao mesmo texto. Nenhum formato é escrito à mão.
+
+### Formatos e opções
+
+| Formato | Opções de formatação (CLDR) | pt-BR | en-US |
 |---|---|---|---|
-| Data | `formatarData(data)` | 16/12/2026 | 12/16/2026 |
-| Data longa | `formatarData(data, { estilo: "longo" })` | 16 de dezembro de 2026 | December 16, 2026 |
-| Hora | `formatarHora("14:30")` | 14:30 | 2:30 PM |
-| Número | `formatarNumero(1234567.89)` | 1.234.567,89 | 1,234,567.89 |
-| Moeda (BRL) | `formatarMoeda(1234.5)` | R$ 1.234,50 | R$1,234.50 |
-| Moeda (USD) | `formatarMoeda(1234.5, { moeda: "USD" })` | US$ 1.234,50 | $1,234.50 |
-| Percentual | `formatarPercentual(12.5)` | 12,5% | 12.5% |
-| Separadores | `separadores()` | decimal ",", milhar "." | decimal ".", milhar "," |
+| Data (curta, padrão) | dia com 2 dígitos, mês com 2 dígitos, ano com 4 dígitos | 16/12/2026 | 12/16/2026 |
+| Data média | estilo de data `medium` | 16 de dez. de 2026 | Dec 16, 2026 |
+| Data longa | estilo de data `long` | 16 de dezembro de 2026 | December 16, 2026 |
+| Data completa | estilo de data `full`, com o dia da semana | quarta-feira, 16 de dezembro de 2026 | Wednesday, December 16, 2026 |
+| Hora | hora numérica, minuto com 2 dígitos, relógio do idioma | 14:30 | 2:30 PM |
+| Número | decimal, de 0 a 3 casas, com milhar | 1.234.567,89 | 1,234,567.89 |
+| Moeda (BRL, padrão) | moeda, 2 casas fixas, com milhar | R$ 1.234,50 | R$1,234.50 |
+| Moeda (USD) | moeda, 2 casas fixas, com milhar | US$ 1.234,50 | $1,234.50 |
+| Percentual | percentual, de 0 a 2 casas; o valor lido (12,5) é dividido por 100 antes de formatar | 12,5% | 12.5% |
+| Separadores | o decimal e o de milhar do idioma | decimal ",", milhar "." | decimal ".", milhar "," |
+| Símbolo da moeda | o símbolo da moeda no idioma | R$ (BRL) | $ (USD) |
 
-A prancha 09 da vitrine mostra a tabela ao vivo, pelo `Intl` do navegador.
+- As casas decimais podem ser trocadas pela tela (mínimo e máximo); o máximo nunca fica abaixo do mínimo. O separador de milhar pode ser desligado.
+- Valor que não é número, ou data que não existe, vira texto vazio.
+- A data entra como data ou como texto (dd/mm/aaaa ou ISO). A hora entra como texto e é lida pela regra de hora da ficha [Validações BR](validacoes-br.md) ("930" vira 09:30) antes de formatar.
+
+A prancha 09 da vitrine mostra a tabela ao vivo, pelo Intl do navegador.
 
 ## Comportamento
 
-- Tudo passa pelo `Intl` do navegador ou do Node: o mesmo resultado no front e no back.
-- O `Intl` separa o símbolo da moeda com espaço que não quebra a linha: "R$" e o número nunca ficam em linhas diferentes.
+- Tudo passa pelo Intl do navegador ou do servidor: o mesmo resultado no front e no back.
+- O símbolo da moeda é separado do número por um espaço que não quebra a linha: "R$" e o número nunca ficam em linhas diferentes.
 - Data digitada (Masked input `data`) é sempre dd/mm/aaaa; a máscara de outros idiomas: **A decidir pela UX**.
 
 ## Acessibilidade
 
-- O leitor de tela lê o número como está escrito no idioma da página: o `lang` do documento precisa ser o mesmo `locale` das funções.
+- O leitor de tela lê o número como está escrito no idioma da página: o `lang` do documento precisa ser o mesmo idioma das formatações.
 
 ## Faça / Não faça
 
 | Faça | Não faça |
 |---|---|
-| `formatarMoeda(valor, { locale })` | `"R$ " + valor.toFixed(2).replace(".", ",")` |
-| `formatarData(data, { locale })` | `${dia}/${mes}/${ano}` na tela |
+| Formatar a moeda pelo idioma da pessoa | "R$ " + o valor com duas casas e a vírgula trocada à mão |
+| Formatar a data pelo idioma da pessoa | Juntar dia, mês e ano com barras na tela |
 | ISO no servidor, formato regional na tela | Guardar "16/12/2026" no banco |
+
+## Implementação React (@cit)
+
+**Arquivos:** `registry/cit/lib/br/datas.ts` e `registry/cit/lib/br/numeros.ts`, funções puras sem React, que rodam no navegador e no Node. Usam `Intl.DateTimeFormat` e `Intl.NumberFormat`.
+
+| Formato | Função |
+|---|---|
+| Data | `formatarData(data)` |
+| Data média, longa e completa | `formatarData(data, { estilo: "medio" })`, `"longo"` e `"completo"` |
+| Hora | `formatarHora("14:30")` |
+| Número | `formatarNumero(1234567.89)` |
+| Moeda (BRL) | `formatarMoeda(1234.5)` |
+| Moeda (USD) | `formatarMoeda(1234.5, { moeda: "USD" })` |
+| Percentual | `formatarPercentual(12.5)` |
+| Separadores | `separadores()` |
+| Símbolo da moeda | `simboloMoeda("USD", "en-US")` |
+
+- Toda função recebe `locale` (padrão `"pt-BR"`). As de número recebem também `casasMinimas`, `casasMaximas` e `agrupar`.
+- Faça `formatarMoeda(valor, { locale })` e `formatarData(data, { locale })`; não faça `"R$ " + valor.toFixed(2).replace(".", ",")` nem `${dia}/${mes}/${ano}` na tela.
+- Para o idioma atual da página, o app usa `registry/cit/app/format.ts`, que lê o `lang` do documento.
 
 ## O que muda no código
 
 - **A decidir pela UX:** máscara de data digitada e telefone para outros idiomas (hoje só o brasileiro).
-- **A decidir pela UX:** hora de 12 horas (AM e PM) nos campos em inglês; hoje só a leitura (`formatarHora`) segue o idioma.
+- **A decidir pela UX:** hora de 12 horas (AM e PM) nos campos em inglês; hoje só a leitura da hora segue o idioma.
 - **A decidir pela UX:** quais idiomas o @cit garante além de pt-BR e en.

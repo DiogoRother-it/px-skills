@@ -1,7 +1,7 @@
 # Cabeçalho global
 
 **Para que serve:** a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, ajuda, notificações e conta.
-**Status:** `novo` · **Código:** ainda não existe no @cit. Hoje há só o `Navbar` genérico (`registry/cit/ui/navbar.tsx`), que serve de base.
+**Status:** `novo` · **Implementação de referência:** React (@cit), no fim da ficha (ainda não existe)
 
 **Referência oficial:** a página "Top bar padrão CITSmart X AI" (`topbar-padrao.html`, exemplo do Autonomous), decisão do Diogo em 15/12. Ela substitui o cabeçalho do styleguide do ecossistema como referência. **O que está no arquivo vale como está.** O arquivo é montado por JavaScript: para abrir, sirva por localhost.
 **Requisitos:** "Requisito de integração do ecossistema CITSmart X AI", RQ-01 a RQ-18 e RQ-28 a RQ-32. Onde o requisito e o arquivo divergem, vale o arquivo (ver "Divergências com o requisito").
@@ -25,9 +25,13 @@ O componente tem os dois estados, e o produto escolhe um:
 | **Com drawer de aplicativos (padrão)** | Os nove pontos à esquerda da marca, abrindo o drawer do CITSmart com a Início e os produtos (RQ-03 e RQ-09 a RQ-12) | Padrão de todo produto |
 | **Sem drawer de aplicativos** | A mesma barra, sem os nove pontos. O resto não muda | Exceção: o produto registra o motivo na seção dele do requisito |
 
-O arquivo de referência mostra o estado sem drawer por causa de uma exceção. O drawer de aplicativos continua existindo e é o padrão (Diogo, 15/12). No código, o drawer é um **Sheet** à esquerda: o componente `drawer` do shadcn saiu do DS (decisão 10).
+O arquivo de referência mostra o estado sem drawer por causa de uma exceção. O drawer de aplicativos continua existindo e é o padrão (Diogo, 15/12). O drawer é um **Sheet** à esquerda: o componente `drawer` do shadcn saiu do DS (decisão 10).
 
-## Partes
+## Especificação
+
+A especificação sai desta ficha e do arquivo de referência, porque o componente ainda não existe no @cit. O que nenhum dos dois define fica como "não definido".
+
+### Anatomia
 
 Da esquerda para a direita, sempre nesta ordem:
 
@@ -42,11 +46,40 @@ Da esquerda para a direita, sempre nesta ordem:
 | 7 | Ajuda | Tour guiado, central de ajuda, notas de atualização e atalhos de teclado |
 | 8 | Notificações | Sino com abas e contador |
 | 9 | Conta | Idioma, tema e Sair, mais os itens próprios do produto |
+| 10 | Faixa | 2px no verde CITSmart embaixo da barra inteira |
 
-- **Faixa de 2px no verde CITSmart** (`--primary`) embaixo da barra inteira.
+Nos dois estados oficiais:
+
+| Estado | Partes, da esquerda para a direita |
+|---|---|
+| Com drawer de aplicativos (padrão) | 1 Menu de aplicativos · 2 Marca · 3 Menu do produto · 4 Pílula · 5 Pergunte à IA · 6 Busca · 7 Ajuda · 8 Notificações · 9 Conta, e a 10 Faixa embaixo |
+| Sem drawer de aplicativos | 2 Marca · 3 Menu do produto · 4 Pílula · 5 Pergunte à IA · 6 Busca · 7 Ajuda · 8 Notificações · 9 Conta, e a 10 Faixa embaixo. Só some a parte 1 |
+
 - **Um painel aberto por vez.** Abrir um fecha o outro.
 - Na Início, a barra não tem menu do produto, pílula nem breadcrumb (RQ-02).
 - Breadcrumb é opcional, fica no conteúdo e nunca aparece numa home (Derick, 02/12).
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Botões de ícone (nove pontos, IA, busca, ajuda, notificações, conta) | 40px | arquivo de referência (RQ-05) |
+| Faixa embaixo da barra | 2px | arquivo de referência (RQ-04) |
+| Cortes de largura | 640, 1280 e 1440px | arquivo de referência (RQ-08) |
+| Altura da barra | não definido na ficha nem no código | |
+| Espaços entre as partes, tamanho da marca, da pílula e dos painéis | não definidos na ficha nem no código | |
+
+### Cores
+
+| Parte | Token |
+|---|---|
+| Faixa | `--primary` (o verde CITSmart) |
+| Fundo da barra, texto, hover e foco dos botões | não definidos na ficha nem no código; foco segue a decisão 18 (2px em `--ring`, afastado 2px) |
+| Domínio e tela atuais | o visual do arquivo de referência; não definido em token |
+
+### Tipografia
+
+Não definida na ficha nem no código. O menu do produto segue a ficha do Navigation Menu (`text-label` no domínio, `text-body` na tela).
 
 ## Menu do produto
 
@@ -134,15 +167,13 @@ Ausente um desses dados, a parte correspondente não aparece.
 | Um painel aberto por vez | IA e notificações abertas ao mesmo tempo |
 | Itens próprios do produto no menu da conta | Botão extra do produto na barra |
 
-## Medidas
-
-Geradas do código, nunca escritas à mão. **A gerar** quando o componente existir no @cit.
-
-Do arquivo de referência, hoje: botões de ícone de 40px; faixa de 2px em `--primary` embaixo da barra; cortes em 640, 1280 e 1440px.
-
 ## Requisito de integração
 
 RQ-04, RQ-05 e RQ-08 foram atualizados em 15/12 para seguir o arquivo de referência: domínios com subitens e faixa de 2px embaixo da barra; "Pergunte à IA", o conteúdo da ajuda e os botões de 40px; e as larguras de 640, 1280 e 1440px.
+
+## Implementação React (@cit)
+
+**Ainda não existe.** Hoje há só o `Navbar` genérico (`registry/cit/ui/navbar.tsx`), que serve de base, com `NavbarLink` e `NavbarMobile`. O componente novo será montado sobre `Navbar`, `NavigationMenu`, `DropdownMenu`, `Sheet`, `Command`, `Tooltip` e `Skeleton`.
 
 ## O que muda no código
 

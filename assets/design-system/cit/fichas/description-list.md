@@ -1,7 +1,7 @@
 # Description List
 
 **Para que serve:** mostrar os pares de rótulo e valor de um registro (dados do solicitante, resumo do chamado, detalhe do contrato), em uma ou duas colunas.
-**Status:** `beta` · **Código:** `registry/cit/ui/description-list.tsx` (`DescriptionList` e `DescriptionItem`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -11,34 +11,65 @@
 | Corpo do Sheet de detalhe, bloco do detalhe, campos de um **Record Card** | Os valores se editam ali → formulário com **Field** |
 | | Números de um painel → **Stat Group** ou **Metric Card** |
 
-## Anatomia
-
-Lista de descrição (`dl`). Cada par (`DescriptionItem`): rótulo (`dt`) em `muted-foreground` e valor (`dd`) em peso 500. Divisória opcional entre os pares.
-
 ## Variantes e tamanhos
 
-| Opção | Nome no código | Quando usar |
+| Opção | Identificador | Quando usar |
 |---|---|---|
-| Uma coluna | `columns={1}` (padrão) | Sheet, coluna estreita, Record Card |
-| Duas colunas | `columns={2}` | Bloco largo do detalhe; os pares mais curtos |
-| Rótulo em cima | `orientation="vertical"` (padrão) | Quase sempre |
-| Rótulo ao lado | `orientation="horizontal"` | Lista estreita e longa, como o Record Card |
+| Uma coluna | colunas `1` (padrão) | Sheet, coluna estreita, Record Card |
+| Duas colunas | colunas `2` | Bloco largo do detalhe; os pares mais curtos |
+| Rótulo em cima | `vertical` (padrão) | Quase sempre |
+| Rótulo ao lado | `horizontal` | Lista estreita e longa, como o Record Card |
 | Com divisória | `divided` | Lista longa em uma coluna |
-| Par na largura toda | `span="full"` no item | Texto longo (descrição, endereço) em duas colunas |
+| Par na largura toda | `full`, no par | Texto longo (descrição, endereço) em duas colunas |
 
 Um tamanho de texto: 14px.
+
+## Especificação
+
+**Anatomia**
+
+1. Lista de descrição.
+2. Cada par: rótulo.
+3. Valor.
+4. Divisória opcional entre os pares.
+
+**Medidas**
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Espaço entre rótulo e valor (`vertical`) | 4px | `gap-1` |
+| Espaço entre rótulo e valor (`horizontal`) | 16px | `gap-4` |
+| Largura no `horizontal` | rótulo 2 partes, valor 3 partes | grade `2fr` e `3fr` |
+| Espaço entre os pares | 16px | `gap-y-4` |
+| Espaço entre as colunas | 24px | `gap-x-6` |
+| Com divisória | 16px acima e abaixo de cada par, linha de 1px embaixo, sem espaço extra entre os pares | `py-4`, `border-b` |
+
+**Cores**
+
+| Parte | Token |
+|---|---|
+| Rótulo | `muted-foreground` |
+| Valor | `foreground` |
+| Valor vazio ("Não informado") | `muted-foreground` |
+| Divisória | `border` |
+
+**Tipografia**
+
+- Rótulo: `text-body` (14px, peso 400).
+- Valor: `text-label` (14px, peso 500).
+- Valor vazio: `text-body` (14px, peso 400).
 
 ## Conteúdo
 
 - **Rótulo** igual ao do formulário do mesmo campo, primeira letra maiúscula.
-- **Valor vazio:** "Não informado" (regra da Table para texto), por `emptyLabel`. Número vazio segue a regra da Table (traço com "Sem valor"), montado por quem usa.
-- **Datas e números** formatados por Intl antes de entrar.
+- **Valor vazio:** "Não informado" (regra da Table para texto; o texto é configurável). Número vazio segue a regra da Table (traço com "Sem valor"), montado por quem usa.
+- **Datas e números** formatados pelo idioma (Intl) antes de entrar.
 - **Status** no valor usa Badge.
 - Ordem: a mesma do formulário do registro.
 
 ## Estados
 
-Não é interativo. Carregando: `DetailSkeleton` (ficha do Skeleton), que tem a mesma forma.
+Não é interativo. Carregando: o Skeleton de detalhe (ficha do Skeleton), que tem a mesma forma.
 
 ## Comportamento e teclado
 
@@ -46,7 +77,7 @@ Sem teclado próprio; links e botões no valor seguem os deles.
 
 ## Responsivo
 
-- `columns={2}` vale a partir de 640px; abaixo, uma coluna.
+- Duas colunas valem a partir de 640px; abaixo, uma coluna.
 - `horizontal` vale a partir de 640px; abaixo, o rótulo volta para cima do valor.
 - Valor longo quebra linha, sem cortar.
 
@@ -60,14 +91,23 @@ Sem teclado próprio; links e botões no valor seguem os deles.
 | Faça | Não faça |
 |---|---|
 | "Não informado" no campo vazio | Valor em branco |
-| `span="full"` na descrição | Descrição longa espremida em meia coluna |
+| Par na largura toda (`full`) na descrição | Descrição longa espremida em meia coluna |
 | Description List no corpo do Sheet de detalhe | Uma Table de duas colunas para rótulo e valor |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+- **Arquivo:** `registry/cit/ui/description-list.tsx`, com `DescriptionList` e `DescriptionItem`.
+- **`DescriptionList`:** `columns` (1 ou 2, padrão 1), `orientation` (`vertical` ou `horizontal`) e `divided`.
+- **`DescriptionItem`:** `label`, o valor como filho (`null`, `undefined` ou "" vira o vazio), `emptyLabel` (padrão "Não informado") e `span="full"`.
+- Carregando: `DetailSkeleton`.
+- Exemplo:
 
-Do código, hoje: 14px; 4px entre rótulo e valor; 16px entre os pares e 24px entre as colunas; com divisória, 16px acima e abaixo de cada par; no `horizontal`, rótulo e valor em 2 por 3 da largura.
+```tsx
+<DescriptionList columns={2}>
+  <DescriptionItem label="Solicitante">Ana Paula Souza</DescriptionItem>
+  <DescriptionItem label="Descrição" span="full">{descricao}</DescriptionItem>
+</DescriptionList>
+```
 
 ## O que muda no código
 

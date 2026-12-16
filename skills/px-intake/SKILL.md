@@ -85,6 +85,9 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 **Perguntar:**
 - "Tem prazo, orçamento ou data que já é fato?" — *ex: precisa demonstrar até segunda.*
 - "Tem restrição técnica ou de marca já dada?" — *ex: precisa rodar sobre o design system `@cit`; cores da marca X.*
+- "A stack do produto já foi definida pela engenharia?" Registre a resposta, mas **stack indefinida nunca trava a descoberta**: a exploração e a idealização seguem no sandbox do @cit, que serve a qualquer stack. *default: produto novo sem stack registra "Stack: a definir na rodada técnica" como Premissa.*
+
+**Produto do zero (combinado com a engenharia em 2026-12-16):** o caminho é descoberta, depois uma **rodada de definição técnica** com a engenharia (stack, arquitetura, multitenância), depois as histórias para entrega. A rodada técnica só é pré-requisito do **handoff para desenvolvimento** (`px-handoff`); nada antes dele espera por ela.
 - "Existe documento, link, tela legada ou stakeholder que eu deveria conhecer?" — registra inputs/referências.
 
 ## BLOCO 5 — Escopo inicial (inclui / não inclui)

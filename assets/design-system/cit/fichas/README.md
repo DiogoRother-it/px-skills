@@ -2,7 +2,21 @@
 
 A regra de cada componente do DS. Quando uma ficha e outro documento discordam, vale a ficha.
 
-Toda ficha tem as mesmas seções: para que serve e status; use quando e não use quando (cada "não use" aponta a alternativa); qual usar, quando há guia; anatomia; variantes e tamanhos; conteúdo; estados; comportamento e teclado; responsivo; acessibilidade; faça e não faça; medidas; e **o que muda no código**, que lista o que o código ainda não segue.
+**A ficha é o contrato do componente e vale para qualquer stack** (decisão 22). Ela diz como o componente é e se comporta, não como se programa. A IA do produto lê a ficha (pelo MCP do ARK ou por este repositório) e monta o componente no framework daquele produto. O código React do @cit é uma implementação de referência, descrita só no fim da ficha.
+
+Toda ficha tem as mesmas seções, nesta ordem:
+
+1. **Para que serve** e **status**.
+2. **Use quando / Não use quando**: cada "não use" aponta a alternativa.
+3. **Qual usar**, quando há guia.
+4. **Variantes e tamanhos**: cada um com um identificador curto (`secondary`, `sm`), que é o nome do contrato em qualquer stack.
+5. **Especificação**: anatomia (as partes, numeradas), medidas por tamanho (altura, espaçamento, raio, ícone, em px e com o token), cores por variante e estado (o token de fundo, texto e borda) e tipografia (o estilo `text-*`). Só valores do tema e do código, nunca inventados.
+6. **Conteúdo**, **estados**, **comportamento e teclado**, **responsivo** e **acessibilidade** (em termos de HTML e WAI-ARIA, como `aria-live` e `role="dialog"`).
+7. **Faça e não faça**.
+8. **Implementação React (@cit)**: o arquivo, as props, os exemplos em código e o que o React já faz sozinho. É a única seção com código.
+9. **O que muda no código**: o que a implementação React ainda não segue.
+
+Acima da seção 8 não entra código React: nem tag de componente, nem prop, nem bloco `tsx`. O teste `scripts/fichas-contrato.test.mjs` confere.
 
 - Qual usar entre componentes parecidos: [`guias-de-escolha.md`](../guias-de-escolha.md) (as fichas citam "Guia 2").
 - Decisões numeradas: [`decisoes-ux.md`](../decisoes-ux.md) (as fichas citam "decisão 4").

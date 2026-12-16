@@ -1,25 +1,25 @@
 # Empty
 
 **Para que serve:** dizer por que uma área não tem o que mostrar e oferecer o próximo passo: lista sem nada ainda, busca ou filtro sem resultado, ou sem permissão para ver os itens.
-**Status:** `beta` · **Código:** `registry/cit/ui/empty.tsx` (pronto: `EmptyState`; partes: `Empty`, `EmptyMedia`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription`, `EmptyActions`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
 | Use quando | Não use quando, e use |
 |---|---|
 | A lista, a tabela, o card ou o painel carregou e não tem nenhum item (padrão Estados Vazios) | O dado ainda está carregando → **Skeleton** (Guia 8) |
-| A busca ou o filtro não achou nada | O dado não carregou por erro → **Alert** com "Tentar novamente", ou a linha de estado da **Table** com `variant="error"` (Guia 8) |
+| A busca ou o filtro não achou nada | O dado não carregou por erro → **Alert** com "Tentar novamente", ou a linha de estado da **Table** no tipo erro (Guia 8) |
 | A pessoa não tem permissão para ver os itens desta área, mas a página abre | A página inteira é proibida (o produto barra a rota) → tela de exceção "Sem permissão", não um vazio |
 | Uma etapa do quadro ou um bloco do painel ficou sem itens | Um campo sem valor → "Não informado" ou o traço da regra da Table, nunca um vazio |
-| | Corpo de uma tabela vazia → **Table** `TableStateRow`, que já é a linha de estado com a mesma regra |
+| | Corpo de uma tabela vazia → a **linha de estado da Table**, que já segue a mesma regra |
 
 **Parecidos:** Guia 8 (feedback). Padrão Estados Vazios da documentação antiga. Ficha da Table (tipos de vazio e linha de estado) e do Card (estado vazio do card).
 
 ## Variantes
 
-Três tipos, pela causa do vazio (`kind`):
+Três tipos, pela causa do vazio:
 
-| Tipo | Nome no código | Quando usar | Ícone padrão |
+| Tipo | Identificador | Quando usar | Ícone padrão |
 |---|---|---|---|
 | Primeiro acesso | `first-use` (padrão) | Ainda não há nenhum item. Ação de criar, quando a pessoa pode criar | Caixa de entrada, em `muted` |
 | Sem resultado | `no-results` | A busca ou o filtro não achou nada. Diz o que foi buscado e oferece "Limpar filtros" | Lupa com X, em `muted` |
@@ -29,36 +29,80 @@ Erro ao carregar **não é um tipo de vazio** (padrão Estados Vazios: distingui
 
 ## Tamanhos
 
-| Tamanho | Nome no código | Quando usar | Como fica |
+| Tamanho | Identificador | Quando usar | Como fica |
 |---|---|---|---|
 | Seção | `section` (padrão) | Dentro de card, tabela, Sheet, Dialog, aba ou bloco de painel | Círculo de 48px com ícone de 24, título de 16px |
 | Página | `page` | O conteúdo principal da página está vazio | Círculo de 64px com ícone de 32, título de 20px como h2, ocupa a altura livre |
 
 O ícone conversa com as telas de exceção (círculo de 96px com ícone de 48), em escala menor: o vazio é um estado do conteúdo, não da página.
 
+## Especificação
+
+**Anatomia**
+
+1. Contêiner: coluna centralizada, no lugar do conteúdo.
+2. Ícone: dentro de um círculo de fundo suave (ou uma ilustração própria, sem moldura).
+3. Título.
+4. Linha de explicação.
+5. Ações (opcional): a fila de botões.
+
+**Medidas**
+
+| Medida | `section` | `page` | Origem |
+|---|---|---|---|
+| Padding vertical | 32px | 64px | `py-8` / `py-16` |
+| Padding lateral | 16px | 24px | `px-4` / `px-6` |
+| Altura | pelo conteúdo | ocupa a altura livre | `flex-1` no `page` |
+| Espaço entre ícone, texto e ações | 16px | 16px | `gap-4` |
+| Espaço entre título e linha | 8px | 8px | `gap-2` |
+| Espaço entre os botões | 8px | 8px | `gap-2` |
+| Círculo do ícone | 48px | 64px | `size-12` / `size-16`, `rounded-full` |
+| Ícone | 24px | 32px | `size-6` / `size-8` |
+| Largura máxima do texto | 384px | 448px | `max-w-sm` / `max-w-md` |
+
+**Cores por tipo**
+
+| Tipo | Fundo do círculo | Ícone | Título | Linha |
+|---|---|---|---|---|
+| `first-use` e `no-results` | `--muted` | `--muted-foreground` | `--foreground` | `--muted-foreground` |
+| `no-permission` | `--warning-bg` | `--warning` | `--foreground` | `--muted-foreground` |
+
+Link dentro da linha: sublinhado, afastado 4px; no hover, cor `--primary`.
+
+**Tipografia**
+
+- Título: peso 600; 16px no `section` (`text-base font-semibold`, o mesmo que `text-title-4`) e 20px no `page` (`text-xl`, o mesmo que `text-title-2`).
+- Linha: `text-body` (14px).
+- Texto centralizado e com quebra equilibrada (`text-wrap: balance`).
+
+**Tempos e limites**
+
+- Aparece só depois que a carga termina. Não há tempo próprio: antes disso vale o Skeleton (ver a ficha do Skeleton).
+- Uma linha de explicação; até dois botões (secundário e principal).
+
 ## Conteúdo
 
-**Partes:** ícone (`EmptyMedia`), título (`EmptyTitle`), uma linha de explicação (`EmptyDescription`) e as ações (`EmptyActions`).
+**Partes:** ícone, título, uma linha de explicação e as ações.
 
-- **Título específico do contexto**, nunca genérico ("Sem dados"). Os textos padrão do `EmptyState` são neutros e existem para não deixar a área em branco: **troque pelo que falta**, como "Nenhum chamado ainda".
-- **Sem resultado:** passe o termo em `query`, que entra no título ("Nenhum resultado para \"rede\""), e `onClearFilters`, que liga o botão "Limpar filtros".
-- **Sem permissão:** diga a quem pedir quando o produto souber ("Peça acesso ao gestor do contrato"), pela `description`.
+- **Título específico do contexto**, nunca genérico ("Sem dados"). Os textos padrão do vazio pronto são neutros e existem para não deixar a área em branco: **troque pelo que falta**, como "Nenhum chamado ainda".
+- **Sem resultado:** o termo buscado entra no título ("Nenhum resultado para \"rede\""), e o botão "Limpar filtros" aparece quando a tela sabe limpar.
+- **Sem permissão:** diga a quem pedir quando o produto souber ("Peça acesso ao gestor do contrato"), na linha de explicação.
 - **Uma linha** de explicação, que orienta o próximo passo. Sem parágrafo.
 - **Ações:** só quando há algo que a pessoa pode fazer. Primeiro acesso, a ação de criar; sem resultado, "Limpar filtros"; sem permissão, o caminho para pedir acesso, se o produto tiver.
 - **Ordem dos botões:** o secundário antes, o principal por último, à direita. No celular, empilhados na largura toda, com o principal em cima.
 - **Primeiro acesso:** linguagem que encoraja ("Crie o primeiro contrato para começar").
-- **Textos por prop** (ADR-0014): `title`, `description` e `labels` (padrões em pt-BR, em `DEFAULT_EMPTY_STATE_LABELS`).
+- **Todos os textos podem ser trocados** (ADR-0014). Os padrões, em pt-BR:
 
-| Texto | Prop | Padrão |
-|---|---|---|
-| Título do primeiro acesso | `labels.firstUseTitle` | "Nenhum item ainda" |
-| Linha do primeiro acesso | `labels.firstUseDescription` | "Quando houver itens, eles aparecem aqui." |
-| Título sem resultado | `labels.noResultsTitle` | "Nenhum resultado encontrado" |
-| Título sem resultado, com termo | `labels.noResultsTitleWithQuery` | "Nenhum resultado para \"termo\"" |
-| Linha sem resultado | `labels.noResultsDescription` | "Confira o que foi digitado ou limpe os filtros para ver todos os itens." |
-| Botão de limpar | `labels.clearFilters` | "Limpar filtros" |
-| Título sem permissão | `labels.noPermissionTitle` | "Você não tem acesso a estes itens" |
-| Linha sem permissão | `labels.noPermissionDescription` | "Peça acesso a quem administra esta área." |
+| Texto | Padrão |
+|---|---|
+| Título do primeiro acesso | "Nenhum item ainda" |
+| Linha do primeiro acesso | "Quando houver itens, eles aparecem aqui." |
+| Título sem resultado | "Nenhum resultado encontrado" |
+| Título sem resultado, com termo | "Nenhum resultado para \"termo\"" |
+| Linha sem resultado | "Confira o que foi digitado ou limpe os filtros para ver todos os itens." |
+| Botão de limpar | "Limpar filtros" |
+| Título sem permissão | "Você não tem acesso a estes itens" |
+| Linha sem permissão | "Peça acesso a quem administra esta área." |
 
 ## Posição
 
@@ -86,8 +130,8 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 
 ## Acessibilidade
 
-- **O ícone fica escondido do leitor de tela.** Quem diz o que houve é o título.
-- **Título como título da página** no tamanho `page` (h2 por padrão, `titleLevel` para outro nível). No `section`, é texto comum, para não encher a lista de títulos; passe `titleLevel` quando o vazio for a seção inteira.
+- **O ícone fica escondido do leitor de tela** (`aria-hidden="true"`). Quem diz o que houve é o título.
+- **Título como título da página** no tamanho `page` (h2 por padrão, com outro nível quando a hierarquia pedir). No `section`, é texto comum, para não encher a lista de títulos; vira título quando o vazio for a seção inteira.
 - **Status nunca só por cor:** o tom de atenção do "sem permissão" acompanha o título que diz isso.
 - Foco visível nos botões.
 
@@ -101,11 +145,46 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 | Alert com "Tentar novamente" quando a lista não carregou | Vazio de primeiro acesso para um erro de servidor |
 | Vazio `section` dentro do card | Vazio `page` espremido num card |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/empty.tsx`. Pronto: `EmptyState`. Partes: `Empty`, `EmptyMedia`, `EmptyHeader`, `EmptyTitle`, `EmptyDescription`, `EmptyActions` (e `EmptyContent`, herdada do shadcn). Exporta também `DEFAULT_EMPTY_STATE_LABELS`.
 
-Do código, hoje: `section` com padding de 32px em cima e embaixo e 16px dos lados; `page` com 64px em cima e embaixo e 24px dos lados, ocupando a altura livre. 16px entre ícone, texto e ações; 8px entre título e linha e entre os botões. Círculo de 48px com ícone de 24 (`section`) e de 64px com ícone de 32 (`page`), fundo `muted` e ícone `muted-foreground`; sem permissão, fundo `warning-bg` e ícone `warning`. Título em peso 600, 16px (`section`) ou 20px (`page`), em `foreground`; linha de 14px em `muted-foreground`; texto com largura máxima de 384px (`section`) ou 448px (`page`).
+| Prop do `EmptyState` | Parte da regra |
+|---|---|
+| `kind` | o tipo: `first-use` (padrão), `no-results`, `no-permission` |
+| `size` | `section` (padrão) ou `page` |
+| `icon` | troca o ícone do tipo |
+| `title`, `description` | o título e a linha; sem eles, os padrões do tipo |
+| `titleLevel` | o nível do título (2 a 6). Padrão: 2 no `page`, sem nível no `section` |
+| `query` | o termo buscado, que entra no título do `no-results` |
+| `onClearFilters` | liga o botão "Limpar filtros" (secundário) no `no-results` |
+| `action`, `secondaryAction` | o botão principal e o secundário |
+| `labels` | os textos padrão, em pt-BR; passe só os que quer trocar |
+
+| Texto | Chave em `labels` |
+|---|---|
+| Título do primeiro acesso | `firstUseTitle` |
+| Linha do primeiro acesso | `firstUseDescription` |
+| Título sem resultado | `noResultsTitle` |
+| Título sem resultado, com termo | `noResultsTitleWithQuery` (função que recebe o termo) |
+| Linha sem resultado | `noResultsDescription` |
+| Botão de limpar | `clearFilters` |
+| Título sem permissão | `noPermissionTitle` |
+| Linha sem permissão | `noPermissionDescription` |
+
+- O `EmptyMedia` tem `variant` (`default`, sem moldura, ou `icon`, no círculo) e `tone` (`neutral` ou `warning`).
+- O `EmptyTitle` aceita `level`; sem ele, é um `div`.
+- O `EmptyActions` empilha com `flex-col-reverse` abaixo de 768px, para o principal ficar em cima.
+- Na Table, a linha de estado é a `TableStateRow` (`variant="error"` para o erro).
+
+```tsx
+<EmptyState
+  kind="no-results"
+  query="rede"
+  onClearFilters={limparFiltros}
+  action={<Button>Novo contrato</Button>}
+/>
+```
 
 ## O que muda no código
 

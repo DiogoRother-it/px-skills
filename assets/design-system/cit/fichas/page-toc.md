@@ -1,7 +1,7 @@
 # Page Toc (sumário da página)
 
 **Para que serve:** listar as seções de uma página longa e marcar a seção atual enquanto a pessoa rola, levando a cada seção no clique.
-**Status:** `beta` · **Código:** `registry/cit/ui/page-toc.tsx`
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -13,18 +13,52 @@
 
 **Parecidos:** Guia 2 (Tabs), Guia 5 (ir ou fazer).
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Sumário | `PageToc`, um `<nav>` | Sim |
-| Título | `title` ("Nesta página"), que também nomeia o `<nav>` | Sim |
-| Itens | `items`, cada um com o `id` da seção | Sim |
-| Marca da atual | traço de 2px no Primário à esquerda do item | Automática |
-
 ## Variantes
 
-Nenhuma. Itens de nível 2 (`level: 2`) ficam recuados.
+Nenhuma. Itens de nível 2 (subseção) ficam recuados.
+
+## Especificação
+
+### Anatomia
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | **Sumário**, um `<nav>` | Sim |
+| 2 | **Título** ("Nesta página"), que também nomeia o `<nav>` | Sim |
+| 3 | **Lista** ordenada, com uma linha vertical à esquerda | Sim |
+| 4 | **Item**, um link para o `id` da seção; nível 1 ou 2 | Sim |
+| 5 | **Marca da atual**: traço de 2px no Primário à esquerda do item, por cima da linha da lista | Automática |
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Espaço entre o título e a lista | 8px | `gap-2` |
+| Linha da lista | 1px | `border-s` |
+| Item, altura mínima | 32px; 44px abaixo de 768px | `min-h-8`, `max-md:min-h-11` |
+| Item, espaço vertical | 4px | `py-1` |
+| Item, espaço no começo | 16px (nível 1), 24px (nível 2) | `ps-4`, `ps-6` |
+| Item, espaço no fim | 8px | `pe-2` |
+| Traço da atual | 2px, deslocado 1px para cobrir a linha da lista | `border-s-2`, `-ms-px` |
+| Linha de leitura | 96px abaixo do topo da área que rola, por padrão | não é medida visual; ver "Comportamento" |
+
+### Cores por estado
+
+| Estado | Texto | Traço |
+|---|---|---|
+| Título | `--foreground` | |
+| Linha da lista | | `--border` |
+| Padrão | `--muted-foreground` | transparente |
+| Hover | `--foreground` | transparente |
+| Foco | | contorno de 2px em `--ring`, afastado 2px |
+| Atual | `--foreground`, peso 500 | `--primary` |
+
+### Tipografia
+
+| Parte | Estilo | No código |
+|---|---|---|
+| Título | `text-body` em peso 600 (14/20px); não há estilo do tema com esse par | `text-sm font-semibold` |
+| Item | `text-body` (14/20px, peso 400); a atual em peso 500 | `text-sm`, `font-medium` |
 
 ## Conteúdo
 
@@ -42,14 +76,14 @@ Nenhuma. Itens de nível 2 (`level: 2`) ficam recuados.
 
 ## Comportamento
 
-- A seção atual é a última cujo topo passou da linha de leitura: `offset` pixels abaixo do topo da área que rola (padrão 96, a altura do cabeçalho global com folga). No fim da rolagem, a última seção é a atual.
+- A seção atual é a última cujo topo passou da linha de leitura, uma distância ajustável abaixo do topo da área que rola (padrão 96px, a altura do cabeçalho global com folga). Antes da primeira seção, vale a primeira. No fim da rolagem, a última seção é a atual.
 - Funciona com a página rolando ou com um contêiner rolando.
 - Clique: rola até a seção e põe o foco nela, para o próximo Tab seguir dali. Rolagem suave; com movimento reduzido (do sistema ou do painel de acessibilidade), salto direto.
 - O endereço da página não muda no clique.
 
 ## Responsivo
 
-- O sumário é colocado por quem monta a página (coluna à direita, `sticky`). Abaixo de 768px, o lugar dele: **A decidir pela UX**.
+- O sumário é colocado por quem monta a página (coluna à direita, fixa ao rolar com `position: sticky`). Abaixo de 768px, o lugar dele: **A decidir pela UX**.
 - Itens com 44px de altura abaixo de 768px.
 
 ## Acessibilidade
@@ -65,18 +99,38 @@ Nenhuma. Itens de nível 2 (`level: 2`) ficam recuados.
 | Rótulos iguais aos títulos das seções | Rótulos diferentes dos títulos |
 | Sumário numa página de cinco seções longas | Sumário numa página de duas seções |
 
-## Medidas
-
-Geradas do código, nunca escritas à mão. **A gerar**.
-
-Do código, hoje: texto de 14px; itens de 32px (44px abaixo de 768px); recuo de 16px (nível 1) e 24px (nível 2); traço de 2px.
-
 ## A decidir pela UX
 
 - Onde fica no celular: some, vira um Collapsible "Nesta página" no topo, ou um botão que abre um menu.
 - Se o clique muda o endereço (para compartilhar o link da seção).
 - Se a página leva o sumário à esquerda ou à direita.
 
+## Implementação React (@cit)
+
+**Arquivo:** `registry/cit/ui/page-toc.tsx`.
+
+| Prop | O que é |
+|---|---|
+| `items` | Lista de `PageTocItem`: `id` (do elemento da seção), `label`, `level` (1, padrão, ou 2) |
+| `title` | Título visível, padrão "Nesta página"; nomeia o `<nav>` por `aria-labelledby` |
+| `offset` | Distância, em px, do topo da área que rola até a linha de leitura. Padrão 96 |
+| `aria-label` | Troca o título como nome do `<nav>` |
+
+```tsx
+<PageToc
+  items={[
+    { id: "dados", label: "Dados do contrato" },
+    { id: "clausulas", label: "Cláusulas" },
+    { id: "reajuste", label: "Reajuste", level: 2 },
+  ]}
+/>
+```
+
+O que o React já faz sozinho:
+- Ouve a rolagem de qualquer área da página (fase de captura), então funciona com a janela ou com um contêiner rolando.
+- No clique, rola até a seção (suave, ou direto com movimento reduzido do sistema ou do painel de acessibilidade), põe `tabindex="-1"` na seção quando ela não é focável e leva o foco até ela, sem mudar o endereço.
+
 ## O que muda no código
 
 - Componente novo (decisão 20).
+- As medidas foram lidas do código. A tabela gerada pelo script de medidas ainda está **a gerar**.

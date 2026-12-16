@@ -1,7 +1,7 @@
 # Dropdown Menu
 
 **Para que serve:** reunir, num menu que abre por um botão, a lista de ações sobre um item ou uma área.
-**Status:** `stable` · **Código:** `registry/cit/ui/dropdown-menu.tsx` (o menu do botão direito, com o mesmo desenho, em `registry/cit/ui/context-menu.tsx`)
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha (o menu do botão direito, com o mesmo desenho, é o Context Menu)
 
 ## Use quando / Não use quando
 
@@ -20,16 +20,16 @@
 
 O menu não tem variante. O que varia são os **itens**:
 
-| Item | Nome no código | Quando usar |
+| Item | Identificador | Quando usar |
 |---|---|---|
-| Ação | `DropdownMenuItem`, `variant="default"` | Toda ação comum: Editar, Duplicar, Exportar |
-| Ação de perigo | `DropdownMenuItem`, `variant="destructive"` | Excluir, Remover, Desvincular. Texto e ícone na cor de erro. **Sempre por último, separado por um separador** |
-| Liga e desliga | `DropdownMenuCheckboxItem` | **Só em menu de exibição** ("Exibir"): opções secundárias, como as colunas visíveis da tabela (decisão da UX, 2026-11-26) |
-| Um entre vários | `DropdownMenuRadioGroup` e `DropdownMenuRadioItem` | **Só em menu de exibição**: escolher a ordem ("Ordenar por"). O modo principal da tela (lista ou grade) continua no Toggle Group (Guia 2) (decisão da UX, 2026-11-26) |
-| Submenu | `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` | Um grupo de ações da mesma família ("Mover para" com os destinos). Um nível só |
-| Rótulo de grupo | `DropdownMenuLabel`, dentro de `DropdownMenuGroup` | Nomear um grupo quando o menu tem dois ou mais grupos de natureza diferente |
-| Separador | `DropdownMenuSeparator` | Entre grupos de ações e antes do item de perigo |
-| Atalho | `DropdownMenuShortcut` | O atalho de teclado da ação, à direita do rótulo |
+| Ação | item, `default` | Toda ação comum: Editar, Duplicar, Exportar |
+| Ação de perigo | item, `destructive` | Excluir, Remover, Desvincular. Texto e ícone na cor de erro. **Sempre por último, separado por um separador** |
+| Liga e desliga | item de marcar | **Só em menu de exibição** ("Exibir"): opções secundárias, como as colunas visíveis da tabela (decisão da UX, 2026-11-26) |
+| Um entre vários | grupo de escolha e item de escolha | **Só em menu de exibição**: escolher a ordem ("Ordenar por"). O modo principal da tela (lista ou grade) continua no Toggle Group (Guia 2) (decisão da UX, 2026-11-26) |
+| Submenu | item que abre submenu e o submenu | Um grupo de ações da mesma família ("Mover para" com os destinos). Um nível só |
+| Rótulo de grupo | rótulo, dentro de um grupo | Nomear um grupo quando o menu tem dois ou mais grupos de natureza diferente |
+| Separador | separador | Entre grupos de ações e antes do item de perigo |
+| Atalho | atalho | O atalho de teclado da ação, à direita do rótulo |
 
 **Recuo** (`inset`): alinha um item sem ícone com os que têm ícone ou marca. Use quando o menu mistura os dois.
 
@@ -43,6 +43,52 @@ O gatilho segue a ficha do Button:
 |---|---|---|
 | "…" | Botão só com ícone, `ghost`, ícone de três pontos na horizontal, **com tooltip** "Mais ações" | Linha de tabela (`icon-xs`, 24), card (`icon-sm`, 32) |
 | "Ações" | Botão `secondary` com rótulo e seta para baixo à direita | Cabeçalho da página ou de seção |
+
+## Especificação
+
+**Anatomia**
+
+1. Gatilho: um Button (ver acima).
+2. Contêiner do menu: a superfície flutuante, com borda, fundo e sombra.
+3. Item: ícone (opcional), rótulo e atalho (opcional).
+4. Marca do item de marcar (check) ou do item de escolha (ponto), no início.
+5. Rótulo de grupo (opcional).
+6. Separador.
+7. Seta do item que abre submenu, no fim.
+8. Submenu: um segundo contêiner, igual ao primeiro.
+
+**Medidas**
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Contêiner | largura mínima 128px; altura máxima o espaço livre da tela, com rolagem | `min-w-[8rem]`, `max-h-(--available-height)` |
+| Contêiner | 4px de espaço interno, borda de 1px, raio 8px | `p-1`, `border`, `rounded-md` (`--radius`) |
+| Distância do gatilho | 4px | posição a 4px, embaixo, alinhada ao início |
+| Item | padding de 8px nos dois eixos, raio 4px, 8px entre ícone e rótulo; altura não definida no código (8 + linha de 20 + 8 = 36px) | `px-2 py-2`, `rounded-sm` (`--radius` menos 4px), `gap-2` |
+| Item abaixo de 768px | altura mínima 44px | `min-h-11` |
+| Item recuado, de marcar e de escolha | começa a 32px; a marca fica a 8px da borda, numa caixa de 14px | `ps-8`, `start-2`, `size-3.5` |
+| Ícone do item | 16px | `size-4` |
+| Ponto do item de escolha | 8px | `size-2` |
+| Seta do submenu | 16px, no fim | `size-4` |
+| Rótulo de grupo | padding de 8px | `px-2 py-2` |
+| Separador | 1px de altura, 4px acima e abaixo, de borda a borda | `h-px`, `my-1`, `-mx-1` |
+
+**Cores por parte e estado** (fundo / texto)
+
+| Parte | Padrão | Em foco (ponteiro ou teclado) | Desabilitado |
+|---|---|---|---|
+| Contêiner | `--popover` / `--popover-foreground`; borda `--border`; sombra `--shadow-priority` | não se aplica | não se aplica |
+| Item `default` | transparente / herdado; ícone `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text`, ícone `--disabled-text` |
+| Item `destructive` | transparente / `--destructive`; ícone `--destructive` | `--destructive` a 10% (a 20% no escuro) / `--destructive` | transparente / `--disabled-text` |
+| Item que abre submenu | transparente / herdado | `--accent` / `--accent-foreground`; fica assim enquanto o submenu está aberto | não definido no código |
+| Separador | `--border` | não se aplica | não se aplica |
+| Atalho | texto `--muted-foreground` | não se aplica | não se aplica |
+
+Sem opacidade no desabilitado (decisão 18).
+
+**Tipografia:** item em `text-body` (14/20px, peso 400); rótulo de grupo em `text-label` (14/20px, peso 500); atalho em 12/16px peso 400 (`text-body-sm`), com letras espaçadas (`tracking-widest`).
+
+**Movimento e camada:** camada `--z-overlay`; abre e fecha em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída; aparece com esmaecimento e leve zoom (95%), deslizando a partir do lado do gatilho.
 
 ## Conteúdo
 
@@ -97,7 +143,7 @@ O gatilho segue a ficha do Button:
 ## Acessibilidade
 
 - **Gatilho só com ícone: tooltip obrigatório.** O nome acessível começa pelo texto do tooltip e diz de qual item são as ações ("Mais ações do chamado 123"), para que quem usa comando de voz encontre o botão pelo que vê.
-- O leitor de tela anuncia o gatilho como botão que abre menu, e cada item como item de menu, com o estado de marcado quando houver.
+- O leitor de tela anuncia o gatilho como botão que abre menu, e cada item como item de menu, com o estado de marcado quando houver (`role="menu"`, `menuitem`, `menuitemcheckbox`, `menuitemradio`).
 - O item de perigo não depende só da cor: o rótulo diz a ação ("Excluir chamado").
 - Foco sempre visível no item; volta ao gatilho ao fechar.
 
@@ -113,11 +159,22 @@ O gatilho segue a ficha do Button:
 | Select para escolher o status do chamado | Dropdown Menu fazendo papel de campo de formulário |
 | Grupos com separador quando passa de 7 ações | Menu com 15 itens soltos ou submenu dentro de submenu |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/dropdown-menu.tsx` (o Context Menu, com as mesmas classes, em `registry/cit/ui/context-menu.tsx`).
 
-Do código, hoje: menu com largura mínima de 128px, a 4px do gatilho, 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` (`--sh-priority`) e cantos `rounded-md`. Camada `--z-overlay`; abre e fecha em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída. Item com 8px de espaço nos dois eixos, texto de 14px, ícone de 16px na cor `muted-foreground` a 8px do rótulo. Item recuado começa a 32px. Separador de 1px na cor `border`, com 4px acima e abaixo. Atalho em 12px, cinza, alinhado à direita. Rótulo de grupo em 14px peso 500. Desabilitado com o texto e o ícone em `--disabled-text`, sem opacidade. O Context Menu usa as mesmas classes.
+| Peça da ficha | Componente |
+|---|---|
+| Item (`default` ou `destructive`) | `DropdownMenuItem` com `variant` |
+| Item de marcar | `DropdownMenuCheckboxItem` |
+| Grupo e item de escolha | `DropdownMenuRadioGroup` e `DropdownMenuRadioItem` |
+| Submenu | `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` |
+| Rótulo de grupo | `DropdownMenuLabel`, dentro de `DropdownMenuGroup` |
+| Separador | `DropdownMenuSeparator` |
+| Atalho | `DropdownMenuShortcut` |
+| Recuo | prop `inset` no item e no rótulo |
+
+O conteúdo (`DropdownMenuContent`) vem com `side="bottom"`, `align="start"` e `sideOffset={4}`; para alinhar pelo fim, `align="end"`.
 
 ## O que muda no código
 

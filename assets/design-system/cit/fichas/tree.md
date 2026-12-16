@@ -1,7 +1,7 @@
 # Tree
 
 **Para que serve:** navegar e escolher um item numa hierarquia (pastas, categorias, organograma), pelo mouse ou pelo teclado de árvore, com seleção simples ou múltipla.
-**Status:** `beta` · **Código:** `registry/cit/ui/tree.tsx`
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -14,26 +14,62 @@
 
 **Parecidos:** Guia 1 (escolher valores), Guia 7 (abrir e fechar conteúdo). A Sidebar continua no @cit para casos específicos, mas não é a navegação de produto; a árvore escolhe dados, não leva a telas.
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Árvore | `Tree` (`role="tree"`) | Sim |
-| Item | cada `TreeNode` de `items` (`role="treeitem"`) | Sim |
-| Seta de abrir e fechar | desenhada pelo componente quando o item tem filhos | Só em item com filhos |
-| Caixa de marcar | desenhada na seleção múltipla | Só na múltipla |
-| Ícone | `icon` do item, 16px | Não |
-
-Os itens vêm por dados (`items`, com `children`). Só os visíveis são desenhados, em lista plana, com o nível, a posição e o total de irmãos ditos ao leitor de tela.
-
 ## Variantes
 
-| Variante | Prop | Quando usar |
+| Variante | Identificador | Quando usar |
 |---|---|---|
-| Seleção simples (padrão) | `selectionMode="single"` | Escolher um item: a categoria, a pasta de destino |
-| Seleção múltipla | `selectionMode="multiple"` | Marcar vários: pessoas de um organograma, unidades |
+| Seleção simples (padrão) | `single` | Escolher um item: a categoria, a pasta de destino |
+| Seleção múltipla | `multiple` | Marcar vários: pessoas de um organograma, unidades |
+
+## Tamanhos
 
 Sem tamanhos. Linha de 32px no computador e 44px no celular.
+
+## Especificação
+
+### Anatomia
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | **Árvore** (`role="tree"`) | Sim |
+| 2 | **Item**, a linha (`role="treeitem"`) | Sim |
+| 3 | **Seta de abrir e fechar**, desenhada quando o item tem filhos | Só em item com filhos; sem filhos, o lugar dela fica vazio |
+| 4 | **Caixa de marcar**, desenhada na seleção múltipla | Só na múltipla |
+| 5 | **Ícone** do item, 16px | Não |
+| 6 | **Rótulo** | Sim |
+
+Os itens vêm por dados: cada item tem um identificador, um rótulo, um ícone opcional, os filhos e se está desabilitado. Só os visíveis são desenhados, em lista plana, com o nível, a posição e o total de irmãos ditos ao leitor de tela.
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Linha, altura mínima | 32px; 44px abaixo de 768px | `min-h-8`, `max-md:min-h-11` |
+| Espaço entre as linhas | 4px | `gap-1` |
+| Linha, espaço no começo | 8px no primeiro nível, mais 24px por nível | `--spacing` × (2 + 6 por nível) |
+| Linha, espaço no fim | 8px | `pe-2` |
+| Linha, raio | 8px | `rounded-md` (`--radius`) |
+| Espaço entre seta, caixa, ícone e rótulo | 8px | `gap-2` |
+| Seta | 16px | `size-4` |
+| Caixa de marcar | 16px, raio de 4px, borda de 1px, check de 14px | `size-4`, `rounded-[4px]`, `size-3.5` |
+| Ícone | 16px | `size-4` |
+| Rótulo, espaço vertical | 4px | `py-1` |
+| Seta, giro ao abrir | 90 graus; sem animação com movimento reduzido | `rotate-90` |
+
+### Cores por estado
+
+| Estado | Texto | Fundo | Caixa de marcar (múltipla) |
+|---|---|---|---|
+| Padrão | `--foreground`; seta e ícone em `--muted-foreground` | transparente | borda `--input`, sombra `--shadow-flat` (no escuro, fundo `--input` a 30%) |
+| Hover | `--foreground` | `--muted` | |
+| Foco | | | contorno de 2px em `--ring`, afastado 2px, só na linha |
+| Escolhido (simples) | `--accent-foreground`, peso 500 | `--accent` | |
+| Marcado (múltipla) | `--foreground` | transparente | fundo e borda `--primary`, check em `--primary-foreground` |
+| Desabilitado | `--disabled-text`, sem hover | transparente | fundo e borda `--disabled-fill`, check em `--disabled-text`, sem sombra |
+
+### Tipografia
+
+Rótulo em `text-body` (14/20px, peso 400; no código, `text-sm`). Escolhido na simples, peso 500.
 
 ## Conteúdo
 
@@ -52,7 +88,7 @@ Sem tamanhos. Linha de 32px no computador e 44px no celular.
 | Escolhido (simples) | Fundo `accent`, texto `accent-foreground` em peso 500 | Item escolhido |
 | Marcado (múltipla) | Caixa no Primário com o check | Item marcado |
 | Aberto | Seta virada para baixo e filhos à vista | Item com filhos aberto |
-| Desabilitado | Texto `--disabled-text`, caixa em `--disabled-fill` (decisão 18), sem hover | `disabled` no item |
+| Desabilitado | Texto `--disabled-text`, caixa em `--disabled-fill` (decisão 18), sem hover | Item marcado como desabilitado |
 
 ## Comportamento e teclado
 
@@ -92,12 +128,6 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
 | Nome da árvore ("Categorias") | Árvore sem nome para o leitor de tela |
 | Item indisponível desabilitado, com o motivo por perto | Item indisponível escondido sem explicação |
 
-## Medidas
-
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
-
-Do código, hoje: linha de 32px (44px abaixo de 768px), texto de 14px, 8px entre seta, caixa, ícone e texto, recuo de 24px por nível, seta e ícone de 16px, 4px entre linhas.
-
 ## A decidir pela UX
 
 - Na múltipla, marcar o pai marca os filhos (com o estado "alguns" no pai)? Hoje cada item é independente.
@@ -106,6 +136,34 @@ Do código, hoje: linha de 32px (44px abaixo de 768px), texto de 14px, 8px entre
 - Árvore com busca (filtrar e abrir até o item achado).
 - Se o estado aberto fica guardado entre visitas.
 
+## Implementação React (@cit)
+
+**Arquivo:** `registry/cit/ui/tree.tsx`, feito no @cit, sem biblioteca de árvore.
+
+| Prop | O que é |
+|---|---|
+| `items` | Os itens, cada um um `TreeNode`: `id`, `label`, `textValue` (texto para a busca por letra quando o `label` não é texto), `icon`, `children`, `disabled` |
+| `selectionMode` | `single` (padrão) ou `multiple` |
+| `selected`, `defaultSelected`, `onSelectedChange` | Os ids escolhidos |
+| `expanded`, `defaultExpanded`, `onExpandedChange` | Os ids abertos |
+| `aria-label` | Nome da árvore, quando não há título visível ligado por `aria-labelledby` |
+
+```tsx
+<Tree
+  aria-label="Categorias"
+  items={categorias}
+  defaultExpanded={["rede"]}
+  onSelectedChange={setCategoria}
+/>
+```
+
+O que o React já faz sozinho:
+- Achata a árvore e desenha só os visíveis, com `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` e `aria-selected` em cada linha.
+- Todo o teclado da tabela acima, com um só item na ordem do Tab (`tabIndex` móvel).
+- O clique na seta abre e fecha sem escolher; a seta não é um botão à parte, para não criar um segundo ponto de Tab por linha.
+- O recuo de cada nível vai por estilo em linha (`padding-inline-start`), calculado pelo nível.
+
 ## O que muda no código
 
 - Componente novo (decisão 20). Faltam os pontos "A decidir pela UX" acima.
+- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.

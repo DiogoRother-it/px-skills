@@ -13,7 +13,7 @@ Esta skill cria o protótipo da tela **dentro do sandbox `@cit`**, usando os com
 
 **A tela nasce em duas pastas, e a distinção importa mais que qualquer outra regra desta skill:** `src/<produto>/` guarda a **UI, que é destinada à produção** e é entregue ao dev com a instrução de copiar e editar só a integração; `src/proto/` guarda o **demo**, que é descartável. Tratar o protótipo inteiro como descartável é o que produz código que o dev não consegue reaproveitar, e é a causa raiz da divergência visual entre protótipo e implementação.
 
-**Por que no sandbox:** componentes reais, tokens reais, HMR. Aqui é o mesmo stack do produto, só com mock data e diretório separado.
+**Por que no sandbox:** componentes reais, tokens reais, HMR. O sandbox do @cit serve a qualquer stack: o dev recebe especificação, não este código. Por isso a tela pode ser explorada e validada **antes de a engenharia definir a stack** de um produto novo; a falta de stack nunca trava o protótipo.
 
 > ⛔ **HTML standalone (vanilla ou via CDN) não é aproximação aceitável: é a causa raiz medida da divergência.** Em 2026-09-18 o time de dev do SmartCity mostrou o que recebia: HTML de 3.407 linhas sem uma classe Tailwind e sem uma fronteira de componente, enquanto o repo deles tinha a nossa biblioteca inteira, byte a byte. A LLM do dev precisou reinterpretar cada região, e cada dev obteve um resultado diferente. Uma tela que existe só como `.html` **não é protótipo desta skill e não é aprovável** (Passo 9). Se o líder pedir "gera um HTML", a resposta é: o proto nasce em TSX aqui; o HTML pra PO sai depois pelo `px-preview`.
 
@@ -318,6 +318,21 @@ defeito da cadeia, não ajuste de gosto — e volta como correção, não como p
 
 ---
 
+## Passo 4c — Explorar no canvas antes de construir (primeira opção)
+
+**Quando a tela ainda tem caminhos em aberto** (layout, hierarquia, como mostrar um dado, onde fica uma ação), **explore primeiro num canvas de design**, não num HTML solto. No canvas cabem várias ideias lado a lado, rápidas de comparar e de comentar, e o PX escolhe antes de qualquer linha de código no sandbox.
+
+1. **Monte o canvas** (artefato de design do Claude, com a intenção "design") com **2 a 4 direções** da mesma tela, uma prancha por direção, com o mesmo conteúdo de exemplo para a comparação ser justa. Cada prancha diz numa linha o que ela testa ("ações no topo" contra "ações na linha").
+2. **Use o @cit de verdade no visual:** cores, raios, sombras e tipografia dos tokens (`tokens.json` ou as variáveis do tema) e componentes que existem no catálogo, com a ficha seguida. Ideia que precise de componente fora do @cit é marcada na prancha como divergência (Passo 4b).
+3. **Mostre ao PX e deixe ele escolher**, combinar ou pedir outra rodada. A escolha e o motivo vão para o registro da tela.
+4. **Só então construa no sandbox** (Passo 5) a direção escolhida. O canvas é exploração: **nunca é entregue ao dev** e nunca substitui o sandbox, que continua sendo a fonte da especificação.
+
+**Pule o canvas** quando a tela tem um caminho só (variação de tela que já existe, ajuste pequeno, padrão fechado por ficha) e o PX concordar. Sem a ferramenta de canvas na sessão, explore no próprio sandbox, com as direções no seletor de estado da demo.
+
+**HTML solto nunca é a primeira opção** para explorar: ele não deixa comparar direções lado a lado e tende a virar entrega (ver o aviso do topo sobre HTML standalone).
+
+---
+
 ## Passo 5 — Criar os DOIS arquivos do protótipo
 
 > ⛔ **Nunca escreva a tela num arquivo só.** Todo protótipo nasce em duas pastas.
@@ -589,6 +604,7 @@ Quando aprovado:
 - **Ambiguidade de variação → pergunta, nunca escolha silenciosa** (Passo 2), com a escolha e o motivo registrados no inventário.
 - **Hierarquia de fontes** (Passo 4): anatomia no `.tsx` · regra de uso na ficha e no guia do grupo (o `ds-components_v4.md` só onde não há ficha) · cor no `index.css` · exemplo no `showcase/`, que é **auditável, nunca verdade**.
 - **Divergência do design system declarada com motivo, ou é defeito** (Passo 4b) — inclusive "nenhuma", escrita por extenso.
+- **Tela com caminhos em aberto: explorar no canvas antes de construir** (Passo 4c), com 2 a 4 direções lado a lado. HTML solto nunca é a primeira opção, e o canvas nunca vai ao dev.
 - **Componente shadcn disponível → uso obrigatório**, nunca reimplementação manual.
 - **Ícone em contexto** → sempre perguntar se é decorativo (muted) ou funcional (primary/destructive).
 - **Elemento que parece clicável mas spec não define ação** → sinalizar, não inventar comportamento.

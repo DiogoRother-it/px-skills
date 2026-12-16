@@ -1,7 +1,7 @@
 # Accordion
 
 **Para que serve:** mostrar vários blocos do mesmo tipo, cada um com um cabeçalho, que a pessoa abre e fecha para ver o conteúdo sem sair da rolagem.
-**Status:** `stable` · **Código:** `registry/cit/ui/accordion.tsx` (o trecho único que abre e fecha está em `registry/cit/ui/collapsible.tsx`)
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha (o trecho único que abre e fecha tem ficha própria: [Collapsible](collapsible.md))
 
 ## Use quando / Não use quando
 
@@ -20,7 +20,7 @@
 
 ## Um ou vários abertos
 
-| Modo | Nome no código | Como funciona |
+| Modo | Identificador | Como funciona |
 |---|---|---|
 | Um por vez | padrão (sem `multiple`) | Abrir um bloco fecha o que estava aberto |
 | Vários | `multiple` | Cada bloco abre e fecha sozinho |
@@ -43,9 +43,47 @@ Uma só. Cada bloco é um card: borda, cantos arredondados, fundo `card` e 8px e
 
 Um só. O Accordion não tem tamanho no código e ocupa a largura toda de onde está.
 
-## Conteúdo
+## Especificação
 
-**Partes:** `Accordion` (o conjunto), `AccordionItem` (cada bloco), `AccordionTrigger` (o cabeçalho, que abre e fecha) e `AccordionContent` (o conteúdo).
+### Anatomia
+
+1. **Conjunto:** a pilha de blocos.
+2. **Bloco:** o card com borda.
+3. **Cabeçalho:** um título (h3 por padrão) com o botão que abre e fecha.
+4. **Rótulo do cabeçalho**, com o resumo opcional (Badge) antes da seta.
+5. **Seta** (chevron), à direita.
+6. **Conteúdo:** o painel que abre embaixo do cabeçalho.
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Conjunto, largura | toda a de onde está | `w-full` |
+| Espaço entre os blocos | 8px | `gap-2` |
+| Bloco, borda | 1px | `border` |
+| Bloco, raio | 8px | `rounded-md` (`--radius`) |
+| Cabeçalho, espaço interno | 16px nos dois eixos | `px-4 py-4` |
+| Cabeçalho, altura com uma linha | 52px (16 + 20 + 16) | `py-4` e a linha de 20px do texto |
+| Espaço entre o rótulo e a seta | 16px | `gap-4` |
+| Seta | 16px | `size-4` |
+| Conteúdo, espaço interno | 16px nas laterais, 8px em cima, 16px embaixo | `px-4 pt-2 pb-4` |
+| Animação do painel e da seta | 200ms, curva padrão; nenhuma com movimento reduzido | `--duration-base`, `--ease-standard` |
+
+### Cores por estado
+
+| Estado | Texto do cabeçalho | Fundo do cabeçalho | Seta | Outros |
+|---|---|---|---|---|
+| Fechado ou aberto | `--foreground` | transparente (fundo do bloco em `--card`) | `--muted-foreground` | borda do bloco em `--border` |
+| Hover | `--foreground` | `--muted` a 50% | `--muted-foreground` | |
+| Foco | | | | contorno de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`) |
+| Desabilitado | `--disabled-text`, sem opacidade | transparente | `--muted-foreground` | |
+
+### Tipografia
+
+- Cabeçalho em `text-label` (14/20px, peso 500); no código, `text-sm font-medium`, com os mesmos valores.
+- Conteúdo em `text-body` (14/20px, peso 400); no código, `text-sm`.
+
+## Conteúdo
 
 - **Cabeçalho: substantivo curto** ("Dados do contrato", "Anexos") ou, em perguntas frequentes, a pergunta inteira ("Como redefinir minha senha?"). Primeira letra maiúscula, o resto minúsculo.
 - **O cabeçalho diz o que tem dentro**, para a pessoa decidir se abre. Nunca "Mais informações" ou "Detalhes".
@@ -57,7 +95,7 @@ Um só. O Accordion não tem tamanho no código e ocupa a largura toda de onde e
 
 ## Collapsible
 
-O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhum. Quem monta define o gatilho.
+O Collapsible é o primitivo cru: abre e fecha um trecho, sem visual nenhum. Quem monta define o gatilho. As regras completas estão na [ficha do Collapsible](collapsible.md).
 
 - **Gatilho:** Button variante `link` ou `ghost`, com a seta de 16px à direita.
 - **O rótulo diz o que acontece e muda com o estado:** "Mostrar mais" e "Mostrar menos", "Ver detalhes técnicos" e "Esconder detalhes técnicos".
@@ -82,7 +120,7 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 
 - **Teclado:** Tab passa pelos cabeçalhos, um a um. **Enter ou Espaço** abrem e fecham. As setas não andam entre os cabeçalhos: o componente segue a orientação atual do APG, que tirou essa navegação.
 - **Clique em qualquer lugar do cabeçalho** abre e fecha, não só na seta.
-- **O conteúdo do bloco fechado sai da página** (padrão do código). Em perguntas frequentes, ligar a busca do navegador dentro dos blocos fechados (`hiddenUntilFound`), para o Ctrl+F achar a resposta e abrir o bloco.
+- **O conteúdo do bloco fechado sai da página** (padrão do código). Em perguntas frequentes, ligar a busca do navegador dentro dos blocos fechados (o atributo HTML `hidden="until-found"`), para o Ctrl+F achar a resposta e abrir o bloco.
 - **Animação:** o bloco abre e fecha deslizando (a altura do painel, em 200ms, `--duration-base`); com movimento reduzido, abre de uma vez, e a seta também gira sem animação.
 
 ## Responsivo
@@ -93,8 +131,8 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 
 ## Acessibilidade
 
-- O componente liga cada cabeçalho ao seu conteúdo e informa se está aberto ou fechado.
-- **O cabeçalho é um título** (h3 por padrão). O nível tem que seguir a hierarquia da página: abaixo de um h2 da seção, h3; dentro de um Sheet com título h2, h3. Troque com `level` no `AccordionTrigger` (2 a 6).
+- Cada cabeçalho é um botão com `aria-expanded` (aberto ou fechado) e `aria-controls`, que aponta para o seu conteúdo.
+- **O cabeçalho é um título** (h3 por padrão). O nível tem que seguir a hierarquia da página: abaixo de um h2 da seção, h3; dentro de um Sheet com título h2, h3. O nível vai de 2 a 6.
 - A seta é decorativa e fica escondida do leitor de tela; o estado vem do próprio cabeçalho.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
@@ -109,11 +147,30 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 | Ações do bloco dentro do conteúdo | Botão "Excluir" no cabeçalho, ao lado da seta |
 | Abrir o bloco com erro ao enviar | Erro dentro de um bloco que continua fechado |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/accordion.tsx`, sobre o Accordion do Base UI. O trecho único que abre e fecha está em `registry/cit/ui/collapsible.tsx`.
 
-Do código, hoje: 8px entre os blocos; bloco com borda, fundo `card` e cantos `rounded-md` (8px). Cabeçalho com 16px de padding nos dois eixos, texto de 14px peso 500, 16px entre o texto e a seta; seta de 16px na cor `muted-foreground`, gira 180 graus em 200ms. Conteúdo em texto de 14px, com 16px nas laterais, 8px acima e 16px abaixo; esse espaço mora no `div` interno do `AccordionContent`, que é quem recebe o `className` (o painel só anima a altura). O Collapsible não tem medida própria.
+| Parte | Componente | Props |
+|---|---|---|
+| Conjunto | `Accordion` | `multiple` (vários abertos), `value`, `defaultValue`, `onValueChange`, `hiddenUntilFound` (busca do navegador nos blocos fechados) |
+| Bloco | `AccordionItem` | `value`, `disabled` |
+| Cabeçalho | `AccordionTrigger` | `level` (2 a 6, padrão 3) |
+| Conteúdo | `AccordionContent` | |
+
+```tsx
+<Accordion multiple defaultValue={["contrato"]}>
+  <AccordionItem value="contrato">
+    <AccordionTrigger>Dados do contrato</AccordionTrigger>
+    <AccordionContent>…</AccordionContent>
+  </AccordionItem>
+</Accordion>
+```
+
+O que o React já faz sozinho:
+- `aria-expanded`, `aria-controls` e o título em volta do botão vêm do Base UI; a seta já sai com `aria-hidden`.
+- O `className` do `AccordionContent` vai para o `div` interno, que é onde mora o espaço interno do conteúdo; o painel só anima a altura (`--accordion-panel-height`).
+- Com movimento reduzido, o painel e a seta mudam sem animação.
 
 ## O que muda no código
 

@@ -1,7 +1,7 @@
 # Unsaved Guard
 
 **Para que serve:** avisar a pessoa antes de fechar um Sheet ou um Dialog em que ela mexeu e não salvou, para ela não perder o que digitou sem querer.
-**Status:** `beta` · **Código:** `registry/cit/ui/unsaved-guard.tsx` (`useUnsavedGuard` e `UnsavedChangesDialog`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -25,18 +25,65 @@
 
 ## Variantes
 
-Uma só. O aviso é o `UnsavedChangesDialog`: um Alert Dialog pequeno (`size="sm"`), com ícone de alerta, título, texto e dois botões.
+Uma só, um Alert Dialog pequeno (`sm`), com ícone de alerta, título, texto e dois botões. O que muda é a superfície que ele guarda:
+
+| Superfície | Identificador | Onde o aviso aparece |
+|---|---|---|
+| Sheet | `sheet` (padrão) | Por cima do Sheet, que continua aberto |
+| Dialog | `dialog` | No lugar do Dialog (troca) |
+
+## Especificação
+
+### Anatomia
+
+1. **Ícone de alerta** (triângulo), num círculo.
+2. **Título**.
+3. **Texto**.
+4. **Continuar editando**: botão Secundário.
+5. **Descartar**: botão Perigo, por último, à direita.
+
+### Medidas
+
+As do Alert Dialog `sm` (ver a ficha do Alert Dialog). As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Largura | do conteúdo, de 320px até 384px (no máximo a tela menos 16px de cada lado) | `min-w-80`, `max-w-[min(24rem,calc(100%-2rem))]` |
+| Espaçamento interno | 24px | `p-6` |
+| Entre as partes | 16px | `gap-4` |
+| Raio | 12px | `rounded-lg` (`--radius` mais 4px) |
+| Círculo do ícone | 48px, com 8px abaixo | `size-12`, `mb-2` |
+| Ícone | 24px | `size-6` |
+| Entre título e texto | 8px | `gap-2` |
+| Entre os botões | 16px, lado a lado em duas colunas iguais | `gap-4`, grade de 2 colunas |
+
+### Cores
+
+| Parte | Token |
+|---|---|
+| Fundo do aviso | `--background`, borda `--border`, sombra `--shadow-modal` |
+| Círculo do ícone | `--destructive` a 10% |
+| Ícone | `--destructive` |
+| Título | `--foreground` |
+| Texto | `--muted-foreground` |
+| Botões | os do Button Secundário e Perigo |
+
+### Tipografia
+
+- Título: `text-title-3` (18px, peso 600).
+- Texto: `text-body` (14px).
+- Botões: `text-label`.
 
 ## Conteúdo
 
-O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando o objeto ajuda a pessoa a decidir.
+O texto padrão já vem pronto, em pt-BR. **Use o padrão**; mude só quando o objeto ajuda a pessoa a decidir.
 
-| Parte | Texto padrão | Nome no código |
-|---|---|---|
-| Título | "Descartar alterações?" | `title` |
-| Texto | "Você tem alterações não salvas. Se sair agora, elas serão perdidas." | `description` |
-| Botão de voltar | "Continuar editando" | `cancelLabel` |
-| Botão de descartar | "Descartar" | `discardLabel` |
+| Parte | Texto padrão |
+|---|---|
+| Título | "Descartar alterações?" |
+| Texto | "Você tem alterações não salvas. Se sair agora, elas serão perdidas." |
+| Botão de voltar | "Continuar editando" |
+| Botão de descartar | "Descartar" |
 
 - **Pode dizer o objeto**, se a superfície edita um item com nome: "Descartar as alterações do chamado 4521?".
 - **"Continuar editando", não "Cancelar".** É a exceção à regra do Alert Dialog ("Cancelar se chama Cancelar"): aqui "Cancelar" seria ambíguo, porque a pessoa acabou de clicar num Cancelar para fechar.
@@ -48,7 +95,7 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 
 - **Botões: "Continuar editando" (Secundário) antes, "Descartar" (Perigo) por último, à direita.**
 - **No Sheet:** o aviso abre **por cima** do Sheet, que continua aberto embaixo. É a única exceção à regra de um overlay por vez.
-- **No Dialog:** o aviso **substitui** o Dialog (troca), como toda confirmação destrutiva dentro de Dialog. "Continuar editando" traz o Dialog de volta como estava, com o que foi digitado. No código, `useUnsavedGuard(dirty, { surface: "dialog" })`, com o estado do formulário fora do `DialogContent`, que desmonta enquanto o aviso está na tela.
+- **No Dialog:** o aviso **substitui** o Dialog (troca), como toda confirmação destrutiva dentro de Dialog. "Continuar editando" traz o Dialog de volta como estava, com o que foi digitado. Para isso, o que foi digitado precisa ser guardado fora do conteúdo do Dialog, que sai da tela enquanto o aviso está aberto.
 - **No Responsive Dialog:** segue o Dialog no computador. No celular, o painel de baixo é um Sheet; o aviso abre por cima dele.
 
 ## Estados
@@ -68,8 +115,8 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 - **Clique fora do aviso** não faz nada: o aviso é um Alert Dialog e não fecha clicando fora.
 - **"Descartar"** fecha o aviso e a superfície juntos. O foco volta para o elemento que abriu a superfície.
 - **Repetir o pedido de fechar** com o aviso já aberto não abre outro aviso.
-- **O gatilho da superfície precisa ser um botão comum**, que abre pelo controle do aviso (`guard.setOpen(true)`). O `SheetTrigger` e o `DialogTrigger` abrem por fora dele.
-- **O Cancelar do rodapé** pede para fechar pelo mesmo caminho do X (`SheetClose`/`DialogClose`, ou `guard.onOpenChange(false)`); se ele fechar a superfície direto (`guard.setOpen(false)`), o aviso não aparece.
+- **Todo pedido de abrir e fechar a superfície passa pelo aviso.** O botão que abre a superfície e o Cancelar do rodapé usam o mesmo caminho do X; um botão que fecha a superfície direto, por fora do aviso, pula o aviso.
+- **Salvar** limpa o "tem alteração" antes de fechar, para não disparar o aviso.
 
 ## Responsivo
 
@@ -78,7 +125,7 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 
 ## Acessibilidade
 
-- Título e texto são o nome e a descrição do aviso para o leitor de tela (regra do Alert Dialog).
+- Título e texto são o nome e a descrição do aviso para o leitor de tela (`role="alertdialog"`, regra do Alert Dialog).
 - O ícone é decorativo: o aviso fica dito no título e no botão "Descartar", nunca só na cor do ícone.
 - Foco preso no aviso enquanto aberto. Ao voltar à edição, o foco volta ao ponto da superfície de onde a pessoa pediu para fechar.
 
@@ -93,11 +140,34 @@ O texto padrão já vem no código, em pt-BR. **Use o padrão**; mude só quando
 | No Dialog, o aviso no lugar do Dialog | Aviso empilhado sobre o Dialog |
 | Filtro avançado que fecha sem aviso | Aviso de descarte num filtro que ainda não foi aplicado |
 
-## Medidas
+## Implementação React (@cit)
 
-O aviso usa as medidas do Alert Dialog `sm` (ver a ficha do Alert Dialog). **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/unsaved-guard.tsx`, com o hook `useUnsavedGuard` e o aviso `UnsavedChangesDialog` (um `AlertDialog` `size="sm"`, ícone `TriangleAlert` em `AlertDialogMedia` com `bg-destructive/10 text-destructive`, `AlertDialogCancel` e `AlertDialogAction variant="destructive"`).
 
-Do código, hoje: Alert Dialog `size="sm"`, ícone `TriangleAlert` num círculo de fundo `destructive` a 10% e ícone na cor `destructive`.
+**Hook:** `useUnsavedGuard(dirty, { surface })`, com `surface` `"sheet"` (padrão) ou `"dialog"`. Devolve `open`, `setOpen`, `onOpenChange`, `confirmOpen`, `setConfirmOpen` e `confirmDiscard`. O `onOpenChange` recusa o fechamento com `dirty` (chama `eventDetails.cancel()` do Base UI) e abre o aviso. Com `surface: "dialog"`, `open` fica `false` enquanto o aviso está aberto.
+
+**Aviso:** `UnsavedChangesDialog` com `open`, `onOpenChange`, `onDiscard` e os textos `title`, `description`, `cancelLabel` e `discardLabel`.
+
+```tsx
+const guard = useUnsavedGuard(dirty)
+<Button onClick={() => guard.setOpen(true)}>Editar</Button>
+<Sheet open={guard.open} onOpenChange={guard.onOpenChange}>
+  <SheetContent>…</SheetContent>
+</Sheet>
+<UnsavedChangesDialog
+  open={guard.confirmOpen}
+  onOpenChange={guard.setConfirmOpen}
+  onDiscard={guard.confirmDiscard}
+/>
+```
+
+Três regras de montagem, sem as quais o aviso é pulado em silêncio:
+
+- **Gatilho:** abra com `guard.setOpen(true)` num `Button` comum. O `SheetTrigger` e o `DialogTrigger` abrem por fora do controle do aviso.
+- **Cancelar do rodapé:** `SheetClose`/`DialogClose`, ou `onClick={() => guard.onOpenChange(false)}`. Um botão que chama `guard.setOpen(false)` fecha direto e pula o aviso.
+- **Salvar:** limpe o `dirty` antes de `setOpen(false)`.
+
+No Dialog, use `useUnsavedGuard(dirty, { surface: "dialog" })` e guarde o estado do formulário fora do `DialogContent`, que desmonta enquanto o aviso está na tela.
 
 ## O que muda no código
 

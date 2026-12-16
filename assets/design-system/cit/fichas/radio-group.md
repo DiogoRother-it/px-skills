@@ -1,7 +1,7 @@
 # Radio Group
 
 **Para que serve:** escolher uma única opção entre poucas, todas à vista ao mesmo tempo.
-**Status:** `stable` (0.2.0) · **Código:** `registry/cit/ui/radio-group.tsx` (`RadioGroup` e `RadioGroupItem`) e `registry/cit/ui/field.tsx` (rótulo, ajuda, erro e grupo)
+**Status:** `stable` (0.2.0) · **Implementação de referência:** React (@cit), no fim da ficha. Rótulo, ajuda, erro e grupo seguem a ficha do [Field](field.md)
 
 ## Use quando / Não use quando
 
@@ -13,7 +13,7 @@
 | É o valor de um campo de formulário, que vale ao salvar | É ligar ou desligar uma coisa só → **Checkbox** (vale ao salvar) ou **Switch** (efeito imediato) (Guia 2) |
 | Duas ou três opções que caberiam num Select ("Sim" e "Não") | É alternar como o conteúdo aparece (lista ou grade) → **Toggle Group** (Guia 2) |
 | | É trocar de conteúdo na mesma página → **Tabs** (Guia 2) |
-| | É escolher a ordem dentro de um menu de exibição → `DropdownMenuRadioGroup` (ficha do Dropdown Menu) |
+| | É escolher a ordem dentro de um menu de exibição → grupo de rádio do menu (ficha do Dropdown Menu) |
 
 **Parecidos:** Guias 1 (escolher valores) e 2 (ligar e escolher).
 
@@ -28,28 +28,16 @@
 
 Não use Select para 2 ou 3 opções que cabem na tela: use Radio.
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Grupo | `RadioGroup` | Sim. Guarda o valor escolhido |
-| Título do grupo | `FieldLegend variant="label"`, dentro de um `FieldSet` | Sim, sempre visível |
-| Opção | `RadioGroupItem` com `value` | Sim, de 2 a 5 |
-| Rótulo da opção | `FieldLabel`, à direita da bolinha, numa linha `Field orientation="horizontal"` | Sim |
-| Ajuda da opção | `FieldDescription` dentro de `FieldContent` | Não. Quando a diferença entre as opções precisa de explicação |
-| Ajuda do grupo | `FieldDescription` embaixo do título | Não |
-| Erro | `error` no `FieldSet`, embaixo do grupo | Só com erro |
-
 ## Variantes
 
-O Radio não tem variante visual nem tamanho no código. O que muda é a orientação e o valor inicial.
+O Radio não tem variante visual nem tamanho. O que muda é a orientação e o valor inicial.
 
 ### Orientação
 
 | Orientação | Como montar | Quando usar |
 |---|---|---|
-| Vertical | Padrão do `RadioGroup` (grade de uma coluna, 8px entre opções) | O caso comum. Sempre que alguma opção tem ajuda ou o rótulo passa de duas ou três palavras |
-| Horizontal | `className` no `RadioGroup` para pôr as opções em linha (não há prop de orientação) | Só 2 ou 3 opções de uma ou duas palavras cada ("Sim" e "Não"; "Pessoa física" e "Pessoa jurídica") |
+| Vertical | Padrão do grupo de rádio (uma coluna, 8px entre opções) | O caso comum. Sempre que alguma opção tem ajuda ou o rótulo passa de duas ou três palavras |
+| Horizontal | Opções em linha, por ajuste de layout; ainda não há opção de orientação (ver "O que muda no código") | Só 2 ou 3 opções de uma ou duas palavras cada ("Sim" e "Não"; "Pessoa física" e "Pessoa jurídica") |
 
 No celular, o horizontal vira vertical sempre que não couber numa linha.
 
@@ -65,6 +53,58 @@ Regras que valem para os dois:
 - Nunca pré-marque uma opção que custa dinheiro, aceita termos ou tem efeito que a pessoa não escolheu.
 - Na edição, a opção salva vem marcada.
 
+## Especificação
+
+### Anatomia
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | Grupo com título (`fieldset`) | Sim |
+| 2 | Título do grupo (a legenda de pergunta do Field, `label`) | Sim, sempre visível |
+| 3 | Ajuda do grupo, embaixo do título | Não |
+| 4 | Grupo de rádio (`role="radiogroup"`), que guarda o valor escolhido | Sim |
+| 5 | Opção: o círculo | Sim, de 2 a 5 |
+| 6 | Bolinha de marcado, no centro do círculo | Só na opção marcada |
+| 7 | Rótulo da opção, à direita do círculo, numa linha (Field em linha) | Sim |
+| 8 | Ajuda da opção | Não. Quando a diferença entre as opções precisa de explicação |
+| 9 | Erro, embaixo do grupo | Só com erro |
+
+### Medidas
+
+O Radio tem um tamanho só.
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Círculo | 16 × 16px | `size-4`, `rounded-full` |
+| Borda | 1px | `border` |
+| Bolinha de marcado | 8px | `size-2` |
+| Sombra | `--sh-flat` (nenhuma no desabilitado) | `shadow-flat` |
+| Área de toque abaixo de 768px | 44 × 44px, invisível, sem mudar o desenho | utilitário `touch-target` do tema |
+| Espaço entre as opções | 8px | `gap-2` |
+| Espaço entre círculo e rótulo | 8px | `gap-2` do Field em linha |
+| Espaço abaixo do título | 4px | `mb-1` da legenda |
+| Padding | não tem | |
+
+### Cores por estado
+
+| Estado | Fundo do círculo | Bolinha | Borda |
+|---|---|---|---|
+| Desmarcado | transparente (no escuro, `--input` a 30%) | | `--input` |
+| Marcado | igual ao desmarcado | `--primary` | `--input` |
+| Hover | não definido no código | não definido no código | não definido no código |
+| Foco | igual ao estado | igual ao estado | não muda; contorno de 2px em `--ring`, afastado 2px |
+| Erro (do grupo) | igual ao estado | igual ao estado | `--destructive`, em todas as opções |
+| Desabilitado (grupo ou opção) | `--disabled-fill`, sem sombra | `--disabled-text` | `--disabled-fill` |
+| Somente leitura | não definido no código | não definido no código | não definido no código |
+
+Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
+
+### Tipografia
+
+- Título do grupo: `text-label` (14px, peso 500).
+- Rótulo da opção: `text-label` (14px, peso 500).
+- Ajuda: `text-body` (14px).
+
 ## Conteúdo
 
 - **Título do grupo** como o rótulo de um campo: substantivo curto, sem dois-pontos ("Tipo de pessoa").
@@ -72,7 +112,7 @@ Regras que valem para os dois:
 - **Opções que não se sobrepõem** e cobrem os casos. Se precisar de "Outro", ele vem por último e abre um Input logo abaixo.
 - **Ordem com sentido:** a natural (Baixa, Média, Alta) ou a alfabética, como no Select.
 - **Ajuda por opção** só quando a diferença não é óbvia pelo rótulo. Uma frase.
-- **Obrigatório:** asterisco vermelho depois do título do grupo, como em todo campo (`required` no `FieldSet`, e também no `RadioGroup`, que leva o `aria-required`).
+- **Obrigatório:** asterisco vermelho depois do título do grupo, como em todo campo. O obrigatório vai no grupo com título e também no grupo de rádio, que leva o `aria-required`.
 
 ## Estados
 
@@ -82,9 +122,9 @@ Regras que valem para os dois:
 | Marcado | Bolinha de 8px em `--primary` no centro do círculo | A opção escolhida |
 | Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), na opção com foco | Navegando pelo teclado |
-| Erro | Borda `destructive` sólida em todas as opções, mensagem embaixo do grupo. Vale com `error` no `FieldSet` ou com o `RadioGroup` num `FieldControl` com erro | Grupo obrigatório sem escolha |
+| Erro | Borda `destructive` sólida em todas as opções, mensagem embaixo do grupo. Vale com o erro no grupo com título ou no Field em volta do grupo de rádio | Grupo obrigatório sem escolha |
 | Desabilitado (grupo ou opção) | Bolinha em `--disabled-fill`, o ponto em `--disabled-text` e o rótulo em `--disabled-text`. Sem opacidade (decisão 18) | O grupo ou a opção não se aplica agora |
-| Somente leitura | Mostra a escolha e não muda ao clicar. Não existe no código | Tela de detalhe que reaproveita o formulário |
+| Somente leitura | Mostra a escolha e não muda ao clicar. Não existe na implementação de referência | Tela de detalhe que reaproveita o formulário |
 
 **Opção desabilitada:** se a pessoa vai estranhar, explique na ajuda da opção ou do grupo.
 
@@ -97,13 +137,13 @@ Regras que valem para os dois:
 ## Responsivo
 
 - No celular, o grupo é vertical.
-- Área de toque de no mínimo 44 × 44px no celular (decisão 18): abaixo de 768px, a bolinha de 16px tem uma área invisível de 44px em volta, por o utilitário `touch-target` do tema, sem mudar o desenho. O rótulo ligado também é clicável.
+- Área de toque de no mínimo 44 × 44px no celular (decisão 18): abaixo de 768px, a bolinha de 16px tem uma área invisível de 44px em volta, sem mudar o desenho. O rótulo ligado também é clicável.
 - Rótulo longo quebra em mais linhas, alinhado à direita da bolinha.
 
 ## Acessibilidade
 
-- **Título do grupo** no `FieldSet` com `FieldLegend`. O leitor de tela lê o título e "1 de 3" antes de cada opção.
-- **Cada opção com rótulo ligado** (`FieldLabel` com o mesmo `id` do `RadioGroupItem`).
+- **Título do grupo** no `fieldset` com `legend`. O leitor de tela lê o título e "1 de 3" antes de cada opção.
+- **Cada opção com rótulo ligado** (o `for` do rótulo com o mesmo `id` da opção).
 - O asterisco é escondido do leitor de tela; o obrigatório vai no grupo com `aria-required`.
 - O erro é ligado ao grupo e anunciado assim que aparece.
 - Foco sempre visível.
@@ -113,16 +153,44 @@ Regras que valem para os dois:
 | Faça | Não faça |
 |---|---|
 | Radio "Sim" e "Não", em linha | Select com duas opções |
-| Até 5 opções, verticais, com título no `FieldLegend` | 9 opções de Radio empilhadas (use Combobox) |
+| Até 5 opções, verticais, com título na legenda | 9 opções de Radio empilhadas (use Combobox) |
 | "Não se aplica" como opção, num campo opcional | Campo opcional sem como desfazer a escolha |
 | Grupo obrigatório sem opção marcada, com asterisco | Pré-marcar a opção que a empresa prefere, num campo que pede escolha consciente |
 | Radio para o valor de um campo do formulário | Radio para alternar lista e grade (use Toggle Group) |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivos:** `registry/cit/ui/radio-group.tsx` (`RadioGroup` e `RadioGroupItem`, sobre o Base UI) e `registry/cit/ui/field.tsx` (rótulo, ajuda, erro e grupo).
 
-Do código, hoje: círculo de 16px, borda de 1px (`--input`), bolinha de 8px em `--primary`, 8px entre as opções do `RadioGroup`. Linha montada com `Field` horizontal: 8px entre a bolinha e o rótulo; rótulo de 14px peso 500; ajuda de 14px. Título com `FieldLegend variant="label"`: 14px peso 500, 4px abaixo.
+| Contrato | No React |
+|---|---|
+| Grupo de rádio | `RadioGroup`, com `value`, `onValueChange`, `required`, `disabled` |
+| Opção | `RadioGroupItem` com `value` e `disabled` |
+| Título do grupo | `FieldLegend variant="label"`, dentro de um `FieldSet` |
+| Rótulo da opção | `FieldLabel`, numa linha `Field orientation="horizontal"` |
+| Ajuda da opção, ajuda do grupo | `FieldDescription` (a da opção dentro de `FieldContent`) |
+| Erro e obrigatório | `error` e `required` no `FieldSet`; `required` também no `RadioGroup` |
+| Horizontal | não há prop: hoje é um `className` no `RadioGroup` |
+
+O que o React já faz sozinho:
+- As opções ficam vermelhas quando o `RadioGroup` recebe `aria-invalid` (pelo `FieldControl`) ou quando o `FieldSet` em volta tem `error` (`data-invalid`).
+- O `Root` do Base UI é um `<span>`: o desabilitado é `data-disabled`, e quem centraliza a bolinha é o `Root`.
+
+```tsx
+<FieldSet required error={erro}>
+  <FieldLegend variant="label">Tipo de pessoa</FieldLegend>
+  <RadioGroup required value={tipo} onValueChange={setTipo}>
+    <Field orientation="horizontal">
+      <RadioGroupItem id="pf" value="pf" />
+      <FieldLabel htmlFor="pf">Pessoa física</FieldLabel>
+    </Field>
+    <Field orientation="horizontal">
+      <RadioGroupItem id="pj" value="pj" />
+      <FieldLabel htmlFor="pj">Pessoa jurídica</FieldLabel>
+    </Field>
+  </RadioGroup>
+</FieldSet>
+```
 
 ## O que muda no código
 

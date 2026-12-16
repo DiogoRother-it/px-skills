@@ -1,7 +1,7 @@
 # Accessibility Panel
 
 **Para que serve:** um botão com o símbolo de acessibilidade, para o cabeçalho global, que abre um painel com preferências visuais (tamanho do texto, contraste, movimento, espaçamento, links, foco) guardadas no navegador e aplicadas pelos tokens do tema.
-**Status:** `beta` · **Código:** `registry/cit/ui/accessibility-panel.tsx` e `registry/cit/theme/accessibility.css`
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Tema:** `registry/cit/theme/accessibility.css`
 
 ## Use quando / Não use quando
 
@@ -10,15 +10,56 @@
 | No cabeçalho global, junto das ações comuns | Tema claro e escuro, idioma → **menu da conta** (ficha do Cabeçalho global) |
 | | Configuração do produto → página de configurações |
 
-## Anatomia
+## Variantes
 
-| Parte | Nome no código | Obrigatória |
+Nenhuma. O produto escolhe quais preferências aparecem; o padrão é tudo o que o tema cumpre sem token novo (sem a fonte para dislexia).
+
+## Especificação
+
+**Anatomia**
+
+| Parte | O que é | Obrigatória |
 |---|---|---|
-| Botão | Button Fantasma `icon` (40px) com o ícone `accessibility` de 20px e tooltip "Acessibilidade" | Sim |
-| Painel | Popover alinhado ao fim do botão, com título e descrição | Sim |
-| Tamanho do texto | Toggle Group: Padrão, Grande, Maior | Sim |
-| Preferências | um Switch por preferência, com rótulo e dica | Sim |
-| Restaurar padrão | Button Fantasma `sm` no pé | Sim |
+| 1. Botão | Button Fantasma, tamanho `icon` (40px), com o ícone `accessibility` de 20px e Tooltip "Acessibilidade" | Sim |
+| 2. Painel | Popover alinhado ao fim do botão, com título e descrição | Sim |
+| 3. Tamanho do texto | Toggle Group `outline`: Padrão, Grande, Maior | Sim |
+| 4. Preferências | um Switch por preferência, com rótulo e dica | Sim |
+| 5. Restaurar padrão | Button Fantasma `sm` no pé, à direita | Sim |
+
+**Medidas**
+
+| Item | Valor | Origem |
+|---|---|---|
+| Botão | 40px | tamanho `icon` do Button |
+| Ícone | 20px | `size-5` |
+| Largura do painel | 320px, no máximo a largura da tela menos 32px | `w-80`, `max-w-[calc(100vw-2rem)]` |
+| Altura do painel | no máximo o espaço disponível, com rolagem | `max-h-(--available-height)`, `overflow-y-auto` |
+| Espaço interno do painel | 16px | `p-4` do Popover |
+| Distância do painel ao botão | 4px | o padrão do Popover |
+| Espaço entre os blocos | 16px | `gap-4` |
+| Espaço entre o rótulo do tamanho e o Toggle Group | 8px | `gap-2` |
+| Espaço entre as preferências | 8px, e 4px em cima e embaixo de cada uma | `gap-2`, `py-1` |
+| Espaço entre o texto e o Switch | 16px | `gap-4` |
+| Pé | linha em cima e 8px de espaço | `border-t pt-2` |
+| Raio do painel | 8px | `rounded-md` do Popover |
+
+**Cores**
+
+| Peça | Token |
+|---|---|
+| Painel | fundo `popover`, texto `popover-foreground`, borda `border`, sombra `--shadow-priority` (do Popover) |
+| Descrição do painel e dica de cada preferência | `muted-foreground` |
+| Linha do pé | `border` |
+| Botão, Toggle Group e Switch | os da ficha de cada um |
+
+**Tipografia**
+
+| Peça | Estilo |
+|---|---|
+| Título do painel | 14px, peso 500: `text-label` (no código `text-sm font-medium`) |
+| Descrição do painel | `text-body` (14/20px), no código `text-sm` |
+| Rótulo do tamanho do texto e de cada preferência | `text-label` (no código `text-sm font-medium`) |
+| Dica de cada preferência | `text-body-sm` (12/16px), no código `text-xs` |
 
 ## O que o tema cumpre
 
@@ -32,13 +73,13 @@ Cada escolha vira um atributo no `<html>` e o `accessibility.css` aplica pelos t
 | Espaçamento de texto | `data-a11y-spacing="wide"` | Entrelinha 1,5, letras 0,12 e palavras 0,16 (WCAG 1.4.12) | Cumpre, sem o espaço entre parágrafos |
 | Sublinhar links | `data-a11y-links="underline"` | Todo `<a href>` sublinhado, menos o Button que é link | Cumpre |
 | Foco reforçado | `data-a11y-focus="strong"` | `--focus-ring-width` passa de 2px para 4px | Cumpre (token da decisão 18) |
-| Fonte para dislexia | `data-a11y-font="dyslexia"` | Usa `--font-dyslexia` | **Depende de token novo** e da fonte instalada; fora do padrão (`features`) |
+| Fonte para dislexia | `data-a11y-font="dyslexia"` | Usa `--font-dyslexia` | **Depende de token novo** e da fonte instalada; fora do padrão |
 | Cursor grande | | Precisa de imagens de cursor | **Depende de recurso novo**; não implementado (ficou o foco reforçado) |
 
 ## Conteúdo
 
 - Rótulo curto com dica de uma linha ("Reduzir movimento" e "Sem animações e transições").
-- Todos os textos por `labels`.
+- Todos os textos configuráveis, em pt-BR por padrão.
 
 ## Estados
 
@@ -46,8 +87,8 @@ O botão segue o Button Fantasma. O painel não tem estado próprio; cada Switch
 
 ## Comportamento
 
-- Cada escolha vale na hora, fica guardada no navegador (`localStorage`, chave `cit-a11y`) e passa para as outras abas abertas.
-- Para a página não abrir sem as preferências e mudar em seguida, a casca chama `applyStoredAccessibilityPreferences()` antes de montar.
+- Cada escolha vale na hora, fica guardada no navegador (armazenamento local, localStorage, chave `cit-a11y`) e passa para as outras abas abertas.
+- Para a página não abrir sem as preferências e mudar em seguida, a casca aplica as preferências guardadas antes de montar a tela.
 - "Restaurar padrão" volta tudo ao padrão.
 - Esc fecha o painel e devolve o foco ao botão.
 - Um painel aberto por vez no cabeçalho (ficha do Cabeçalho global).
@@ -58,12 +99,8 @@ O botão segue o Button Fantasma. O painel não tem estado próprio; cada Switch
 
 ## Acessibilidade
 
-- Botão só com ícone com tooltip e nome ("Acessibilidade", decisão 2).
+- Botão só com ícone com Tooltip e nome ("Acessibilidade", decisão 2).
 - Cada Switch tem o rótulo e a dica ligados (`aria-labelledby` e `aria-describedby`); o Toggle Group tem o rótulo "Tamanho do texto".
-
-## Medidas
-
-Do código, hoje: botão de 40px, ícone de 20px, painel de 320px, 16px entre os blocos.
 
 ## A decidir pela UX
 
@@ -73,6 +110,15 @@ Do código, hoje: botão de 40px, ícone de 20px, painel de 320px, 16px entre os
 - Cursor grande: entra ou fica só o foco reforçado.
 - As preferências seguem a conta (servidor) ou só o navegador (como está)?
 - Os degraus do tamanho do texto (112,5% e 125%).
+
+## Implementação React (@cit)
+
+Arquivo: `registry/cit/ui/accessibility-panel.tsx`, com `registry/cit/theme/accessibility.css`.
+
+- `AccessibilityPanel`: props `features` (o que aparece; padrão `DEFAULT_ACCESSIBILITY_FEATURES`, sem `dyslexiaFont`), `labels` (os textos, padrão `DEFAULT_ACCESSIBILITY_PANEL_LABELS`), `className` (do botão) e `align` (padrão `end`).
+- `useAccessibilityPreferences()`: devolve `preferences`, `setPreference` e `reset`; todas as instâncias e abas ficam iguais.
+- `applyStoredAccessibilityPreferences()`: a casca chama antes de montar o app (no `main.tsx`). `applyAccessibilityPreferences(prefs)` escreve os atributos no `<html>`.
+- A chave do armazenamento é `ACCESSIBILITY_STORAGE_KEY` (`cit-a11y`).
 
 ## O que muda no código
 

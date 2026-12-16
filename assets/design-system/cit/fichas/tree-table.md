@@ -1,7 +1,7 @@
 # Tree Table
 
 **Para que serve:** mostrar registros com hierarquia numa tabela, com grupos que abrem e fecham: grupos e subgrupos de atendimento, catálogo de serviços, centros de custo.
-**Status:** `beta` · **Código:** `registry/cit/ui/tree-table.tsx` (monta a `Table`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -11,19 +11,53 @@
 | A pessoa compara números entre grupos e desce no detalhe | A linha abre um detalhe diferente, não filhos → linha que expande da Table (decisão 13, a desenhar) ou **Sheet** |
 | | É navegação por pastas, sem colunas → árvore de navegação (não existe no DS) |
 
-## Anatomia
-
-A Table do @cit com a primeira coluna levando a hierarquia: recuo de 24px por nível, o botão de abrir e fechar (seta para a direita fechada, para baixo aberta) e o nome. Folhas têm o espaço do botão vazio, para o texto alinhar.
-
 ## Variantes e tamanhos
 
-As da Table: `variant` (padrão `divided` aqui), `density`, `striped`. Colunas de valor com `numeric` e `valueWidth`, como na Table.
+As da Table: variante (padrão `divided` aqui), densidade e zebra. Colunas de valor com o alinhamento de valores e a largura de valor, como na Table.
+
+## Especificação
+
+**Anatomia**
+
+1. A **Table**, com cabeçalho e linhas.
+2. A primeira coluna leva a hierarquia: o recuo por nível.
+3. O botão de abrir e fechar (seta para a direita fechada, para baixo aberta).
+4. O nome do grupo.
+5. As outras colunas, como na Table.
+
+Folhas têm o espaço do botão vazio, para o texto alinhar.
+
+**Medidas**
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Linhas, células e cabeçalho | os da Table | ficha da Table |
+| Recuo por nível | 24px (o primeiro nível sem recuo) | código |
+| Botão de abrir | 24px, cantos de 8px | `size-6`, `rounded-md` |
+| Área de toque do botão, abaixo de 768px | 44px, sem mudar o desenho | `touch-target` (decisão 18) |
+| Seta | 16px; gira 90° ao abrir | `size-4`, `rotate-90` |
+| Espaço vazio das folhas | 24px | `size-6` |
+| Espaço entre botão e nome | 8px | `gap-2` |
+| Foco na linha | contorno de 2px, 2px para dentro | `focus-ring`, `-outline-offset-2` |
+
+**Cores**
+
+| Parte | Estado | Token |
+|---|---|---|
+| Seta | padrão | `muted-foreground` |
+| Botão de abrir | hover | fundo `accent`, seta `accent-foreground` |
+| Linha | foco | contorno `ring` |
+| Linha | hover, zebra | os da Table |
+
+**Tipografia**
+
+- A da Table (célula em `text-body`, 14px). Cabeçalho e células da primeira coluna alinhados ao início.
 
 ## Conteúdo
 
 - **Primeira coluna:** o nome do grupo, alinhada à esquerda (o recuo só se lê assim). As outras seguem a regra da Table (centralizadas; valores alinhados à direita num bloco centralizado).
 - Totais do pai somam os filhos, quando faz sentido; o componente não soma.
-- **Textos por prop** (ADR-0014): `labels.expand` e `labels.collapse` ("Abrir Suporte N1", "Fechar Suporte N1"), com o nome de `getRowLabel`.
+- **Textos configuráveis** (ADR-0014): o nome do botão de abrir e o de fechar ("Abrir Suporte N1", "Fechar Suporte N1"), com o nome da linha.
 
 ## Estados
 
@@ -33,7 +67,7 @@ As da Table: `variant` (padrão `divided` aqui), `density`, `striped`. Colunas d
 | Aberto | Seta para baixo; filhos logo abaixo, recuados |
 | Foco na linha | Contorno de 2px na cor `--ring`, por dentro da linha |
 | Hover | O da Table |
-| Carregando, vazio, erro | Os da Table (`TableSkeleton`, `TableStateRow`) |
+| Carregando, vazio, erro | Os da Table (Skeleton de tabela e linha de estado) |
 
 ## Comportamento e teclado
 
@@ -47,7 +81,7 @@ Uma linha só recebe Tab (as outras pelas setas), como manda o padrão de árvor
 | Home e End | Primeira e última linha visível |
 | Enter | Abre ou fecha o grupo |
 
-Clique na seta abre e fecha. Abrir não carrega nada por padrão; filhos que vêm do servidor **ficam a decidir pela UX** (carregando dentro da linha).
+Teclas dentro de um botão ou campo da célula ficam com eles. Clique na seta abre e fecha e leva o foco à linha. Os grupos abertos no início podem ser escolhidos. Abrir não carrega nada por padrão; filhos que vêm do servidor **ficam a decidir pela UX** (carregando dentro da linha).
 
 ## Responsivo
 
@@ -56,8 +90,9 @@ Clique na seta abre e fecha. Abrir não carrega nada por padrão; filhos que vê
 
 ## Acessibilidade
 
-- `role="treegrid"`, com `aria-level`, `aria-posinset`, `aria-setsize` e `aria-expanded` em cada linha.
-- O botão de abrir tem nome com o grupo ("Abrir Infraestrutura"); no teclado, quem abre é a linha.
+- `role="treegrid"`, com `aria-level`, `aria-posinset`, `aria-setsize` e `aria-expanded` em cada linha; células com `role="gridcell"`.
+- Só a linha ativa tem `tabindex="0"`; as outras, `tabindex="-1"`.
+- O botão de abrir tem nome com o grupo ("Abrir Infraestrutura") e fica fora do Tab; no teclado, quem abre é a linha.
 - Nome da tabela por `aria-label`.
 
 ## Faça / Não faça
@@ -66,13 +101,27 @@ Clique na seta abre e fecha. Abrir não carrega nada por padrão; filhos que vê
 |---|---|
 | Hierarquia na primeira coluna, alinhada à esquerda | Recuo numa coluna centralizada |
 | Até 3 ou 4 níveis | Árvore de 8 níveis numa tabela |
-| Abrir o primeiro grupo de propósito (`defaultExpanded`) | Tudo aberto em árvore grande |
+| Abrir o primeiro grupo de propósito | Tudo aberto em árvore grande |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+- **Arquivo:** `registry/cit/ui/tree-table.tsx`. Monta as peças da `Table` (`Table`, `TableRow`, `TableCell`), sem duplicar.
+- **Props:** `data`, `getId`, `getChildren`, `getRowLabel` (nome da linha para os botões), `columns` (cada uma com `id`, `header`, `cell`, `numeric` e `valueWidth`), `aria-label`, `expanded` e `onExpandedChange` (controlado), `defaultExpanded` (não controlado) e `labels` (`expand`, `collapse`).
+- As da Table passam direto: `variant` (padrão `divided`), `density`, `striped`.
+- Carregando, vazio e erro: `TableSkeleton` e `TableStateRow`.
+- Exemplo:
 
-Do código, hoje: as da Table; recuo de 24px por nível; botão de 24px com seta de 16px; 8px entre botão e nome.
+```tsx
+<TreeTable
+  aria-label="Grupos de atendimento"
+  data={grupos}
+  getId={(g) => g.id}
+  getChildren={(g) => g.filhos}
+  getRowLabel={(g) => g.nome}
+  columns={colunas}
+  defaultExpanded={["n1"]}
+/>
+```
 
 ## O que muda no código
 

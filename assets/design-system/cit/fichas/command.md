@@ -1,7 +1,7 @@
 # Command
 
 **Para que serve:** buscar e executar comandos ou ir a uma tela pelo teclado, numa lista que filtra enquanto a pessoa digita. Fica fora de formulário.
-**Status:** `stable` (0.0.0), textos de interface por prop com padrão em pt-BR (ADR-0014) · **Código:** `registry/cit/ui/command.tsx`
+**Status:** `stable` (0.0.0), textos de interface por prop com padrão em pt-BR (ADR-0014) · **Implementação de referência:** React (@cit), no fim da ficha
 
 O Command também é a peça de dentro do **Combobox** e do **Multi-select**. Quem desenha um campo usa esses componentes prontos, nunca monta o Command.
 
@@ -31,25 +31,12 @@ O Command também é a peça de dentro do **Combobox** e do **Multi-select**. Qu
 | Um valor livre, sem lista | Input |
 | Atalho de comandos e navegação, fora de formulário | **Command** |
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Conjunto | `Command` (embutido) ou `CommandDialog` (em diálogo) | Sim |
-| Busca | `CommandInput`, com a lupa à esquerda | Sim |
-| Lista | `CommandList`, rola por dentro | Sim |
-| Sem resultado | `CommandEmpty` | Sim |
-| Grupo | `CommandGroup`, com título pelo `heading` | Não. Quando a lista mistura tipos (telas, chamados, ações) |
-| Item | `CommandItem` | Sim |
-| Atalho | `CommandShortcut`, à direita do item | Não |
-| Separador | `CommandSeparator` | Não. Entre grupos sem título |
-
 ## Variantes
 
-| Variante | Nome no código | Quando usar |
+| Variante | Identificador | Quando usar |
 |---|---|---|
-| Em diálogo | `CommandDialog` | Paleta de comandos que abre por cima da tela, com o fundo escurecido |
-| Embutido | `Command` | Dentro de outro componente: a busca do cabeçalho global, o Combobox, o Multi-select |
+| Em diálogo | não definido (na implementação, um componente próprio) | Paleta de comandos que abre por cima da tela, com o fundo escurecido |
+| Embutido | não definido (na implementação, o componente base) | Dentro de outro componente: a busca do cabeçalho global, o Combobox, o Multi-select |
 
 **Qual atalho de teclado abre a paleta**, e se a paleta existe separada da busca do cabeçalho (que abre com "/"): **A decidir pela UX**. O código não tem atalho.
 
@@ -59,10 +46,72 @@ Duas densidades, sem nome no código:
 
 | Densidade | Busca | Item | Ícone | Onde |
 |---|---|---|---|---|
-| Embutido | 40px | 36px | 16px | `Command` |
-| Em diálogo | 48px | 52px | 20px | `CommandDialog` |
+| Embutido | 40px | 36px | 16px | Embutido |
+| Em diálogo | 48px | 52px | 20px | Em diálogo |
 
 Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código").
+
+## Especificação
+
+### Anatomia
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | **Conjunto**, embutido ou em diálogo | Sim |
+| 2 | **Busca**, com a lupa à esquerda | Sim |
+| 3 | **Lista**, que rola por dentro | Sim |
+| 4 | **Sem resultado** | Sim |
+| 5 | **Grupo**, com título | Não. Quando a lista mistura tipos (telas, chamados, ações) |
+| 6 | **Item**, com ícone opcional à esquerda | Sim |
+| 7 | **Atalho**, à direita do item | Não |
+| 8 | **Separador** | Não. Entre grupos sem título |
+
+### Medidas
+
+| Parte | Embutido | Em diálogo | Origem |
+|---|---|---|---|
+| Conjunto, raio | 8px | o do Dialog | `rounded-md` (`--radius`) |
+| Conjunto, espaço interno | | 0 no Dialog | `p-0` |
+| Conjunto, largura máxima | a de onde está | 512px a partir de 640px | Dialog |
+| Busca, altura | 40px | 48px | `h-10`, `h-12` |
+| Busca, espaço lateral | 16px | 16px | `px-4` |
+| Busca, borda embaixo | 1px | 1px | `border-b` |
+| Lupa | 16px, a 50% de opacidade | 20px | `size-4 opacity-50`, `h-5 w-5` |
+| Espaço entre a lupa e o texto | 8px | 8px | `gap-2` |
+| Lista, altura máxima | 300px, rola por dentro | 300px | `max-h-[300px]` |
+| Grupo, espaço interno | 4px | 8px nas laterais | `p-1`, `px-2` |
+| Título do grupo, espaço interno | 8px nos dois eixos | 8px nas laterais | `px-2 py-2` |
+| Item, espaço interno | 8px nos dois eixos | 8px nas laterais, 16px em cima e embaixo | `px-2 py-2`, `py-4` |
+| Item, altura | 36px; mínimo de 44px abaixo de 768px | 52px | `max-md:min-h-11` |
+| Item, raio | 4px | 4px | `rounded-sm` (`--radius` - 4px) |
+| Ícone do item | 16px | 20px | `size-4`, `h-5 w-5` |
+| Espaço entre ícone e texto | 8px | 8px | `gap-2` |
+| Separador | 1px | 1px | `h-px` |
+| Sem resultado, espaço vertical | 24px em cima e embaixo | 24px | `py-6` |
+| Botão de fechar | | visível por padrão, no canto | Dialog |
+
+### Cores por estado
+
+| Parte e estado | Texto | Fundo |
+|---|---|---|
+| Conjunto | `--popover-foreground` | `--popover` |
+| Busca, placeholder | `--muted-foreground` | transparente |
+| Busca, desabilitada | `--disabled-text` | transparente |
+| Borda embaixo da busca e separador | | `--border` |
+| Título do grupo | `--muted-foreground` | |
+| Item | `--foreground`; ícone em `--muted-foreground` | transparente |
+| Item em destaque | `--accent-foreground` | `--accent` |
+| Item desabilitado | `--disabled-text`, sem opacidade | transparente |
+| Atalho | `--muted-foreground` | |
+
+### Tipografia
+
+| Parte | Estilo | No código |
+|---|---|---|
+| Busca e item | `text-body` (14/20px, peso 400) | `text-sm` |
+| Título do grupo | `text-caption` (12/16px, peso 500) | `text-xs font-medium` |
+| Atalho | `text-body-sm` (12/16px, peso 400), com letras espaçadas | `text-xs tracking-widest` |
+| Sem resultado | `text-body`, centralizado | `text-sm text-center` |
 
 ## Conteúdo
 
@@ -92,7 +141,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 ## Comportamento
 
 - **Digitar filtra** a lista na hora. Grupos sem item encontrado somem.
-- **A busca é difusa** por padrão no código: as letras do termo casam espalhadas pelo texto. No Combobox, a medição com 9 status de fluxo mostrou o problema: "teste" trouxe também "Aguardando Documentação Complementar do Solicitante". O Combobox e o Multi-select aceitam outra regra de busca (`filter`). **Se o Command busca por trecho contínuo ou difuso: A decidir pela UX.**
+- **A busca é difusa** por padrão no código: as letras do termo casam espalhadas pelo texto. No Combobox, a medição com 9 status de fluxo mostrou o problema: "teste" trouxe também "Aguardando Documentação Complementar do Solicitante". O Combobox e o Multi-select aceitam outra regra de busca. **Se o Command busca por trecho contínuo ou difuso: A decidir pela UX.**
 - **Teclado:** o foco começa na busca. Setas para cima e para baixo passam pelos itens, pulando os desabilitados; Enter executa o item em destaque. Esc fecha a paleta e o foco volta para onde estava.
 - **Ao executar, a paleta fecha.** O retorno vem fora dela: carregamento no lugar certo e toast no fim (Guia 8).
 - **Comando que pede confirmação** (excluir, encerrar) abre o **Alert Dialog**, que substitui a paleta. Um overlay por vez (Guia 3).
@@ -108,7 +157,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 ## Acessibilidade
 
 - **A paleta em diálogo tem nome:** título e descrição só para o leitor de tela (padrão "Paleta de comandos"). Troque pelo nome do que ela busca no produto.
-- **A busca precisa de nome acessível.** O placeholder não nomeia o campo. Hoje o `CommandInput` não tem prop para isso; o Combobox ganhou `searchLabel` pelo mesmo motivo.
+- **A busca precisa de nome acessível.** O placeholder não nomeia o campo. Hoje a implementação não tem como dar esse nome; o Combobox ganhou um nome para a busca pelo mesmo motivo.
 - O leitor de tela anuncia o item em destaque enquanto a pessoa anda com as setas.
 - Item desabilitado não depende só da cor; quando o motivo não é óbvio, o código hoje não tem como dizer.
 - "Nada encontrado." precisa ser anunciado, para quem não vê a lista ficar vazia.
@@ -125,11 +174,41 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 | Atalho no item só quando funciona | "Ctrl+E" escrito num comando sem atalho |
 | Placeholder "Buscar telas, chamados e comandos" | Placeholder "Buscar..." como único nome da busca |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/command.tsx`, sobre o `cmdk`.
 
-Do código, hoje: embutido com fundo `popover` e cantos `rounded-md`. Busca de 40px com 16px nas laterais, borda embaixo, lupa de 16px a 50% de opacidade, 8px entre a lupa e o texto, texto de 14px. Lista com altura máxima de 300px, rola por dentro. Grupo com 4px de espaço interno; título do grupo em 12px peso 500, `muted-foreground`, com 8px nos dois eixos. Item com 8px nos dois eixos, texto de 14px, ícone de 16px em `muted-foreground`, 8px entre ícone e texto, cantos `rounded-sm`; em destaque, fundo `accent`. Atalho em 12px, cinza, letras espaçadas, à direita. Separador de 1px em `border`. "Nada encontrado." em 14px, centralizado, com 24px acima e abaixo. Em diálogo: sem espaço interno no Dialog, largura máxima de 512px a partir de 640px, busca de 48px, item com 16px na vertical, ícones de 20px, botão de fechar visível por padrão.
+| Parte | Componente | Props |
+|---|---|---|
+| Conjunto embutido | `Command` | `filter` (regra de busca), `shouldFilter` |
+| Conjunto em diálogo | `CommandDialog` | `title` (padrão "Paleta de comandos"), `description`, `showCloseButton` (padrão `true`), `open`, `onOpenChange` |
+| Busca | `CommandInput` | `placeholder` |
+| Lista | `CommandList` | |
+| Sem resultado | `CommandEmpty` | |
+| Grupo | `CommandGroup` | `heading` (título) |
+| Item | `CommandItem` | `value`, `onSelect`, `disabled` |
+| Atalho | `CommandShortcut` | |
+| Separador | `CommandSeparator` | |
+
+```tsx
+<CommandDialog open={aberto} onOpenChange={setAberto}>
+  <CommandInput placeholder="Buscar telas, chamados e comandos" />
+  <CommandList>
+    <CommandEmpty>Nada encontrado.</CommandEmpty>
+    <CommandGroup heading="Ações">
+      <CommandItem onSelect={criarChamado}>
+        <PlusIcon /> Criar chamado
+        <CommandShortcut>Ctrl+N</CommandShortcut>
+      </CommandItem>
+    </CommandGroup>
+  </CommandList>
+</CommandDialog>
+```
+
+O que o React já faz sozinho:
+- O `cmdk` filtra enquanto a pessoa digita, esconde grupos vazios, anda com as setas pulando os desabilitados e marca o item em destaque (`data-selected`).
+- O `CommandDialog` põe título e descrição dentro do Dialog, escondidos da tela, que é de onde vem o nome acessível do diálogo.
+- A densidade em diálogo vem de seletores internos do `CommandDialog` sobre a busca, os itens e os ícones.
 
 ## O que muda no código
 
@@ -141,4 +220,5 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **Sem atalho de abertura** nem carregamento (a parte de carregamento do `cmdk` não é exportada).
 - **Atalho no celular:** o `CommandShortcut` aparece sempre. Depende da decisão da UX acima.
 - **Botão de fechar na paleta:** fica no canto, por cima da área da busca de 48px. Conferir se encosta na busca.
+- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Exemplo da vitrine:** itens "Abrir datas" e "Abrir tour", busca "Buscar...". Trocar por um exemplo do ITSM, com grupos e placeholder que diz o que se procura.

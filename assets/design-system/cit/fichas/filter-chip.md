@@ -1,7 +1,7 @@
 # Filter Chip
 
 **Para que serve:** mostrar um filtro que está valendo numa lista ("Status: Aberto") e removê-lo pelo X, sem abrir o painel de filtros.
-**Status:** `beta` · **Código:** `registry/cit/ui/filter-chip.tsx` (sobre o Badge removível de `badge.tsx`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. É o Badge removível na variante `outline`.
 
 ## Use quando / Não use quando
 
@@ -13,25 +13,56 @@
 
 **Parecidos:** Filter Panel (a faixa e o painel), Tag input, Badge.
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Ficha | `FilterChip`: Badge `outline` com `onRemove` | Sim |
-| Nome do filtro | `label` ("Status"), em `muted-foreground` | Não |
-| Valor | `value` ("Aberto") | Sim |
-| X | botão do Badge, nome "Remover filtro Status: Aberto" | Sim |
-| Fila | `FilterChips`, com "Limpar filtros" no fim | Recomendada |
-
 ## Variantes
 
 Nenhuma. É sempre a etiqueta `outline` do Badge.
+
+## Especificação
+
+### Anatomia
+
+1. **Ficha**: Badge `outline` removível. Obrigatória.
+2. **Nome do filtro** ("Status:"), em `--muted-foreground`. Opcional.
+3. **Valor** ("Aberto"). Obrigatório.
+4. **X**: o botão de remover do Badge, com nome "Remover filtro Status: Aberto". Obrigatório.
+5. **Fila**: as fichas juntas, com "Limpar filtros" no fim. Recomendada.
+
+### Medidas
+
+As do Badge. As geradas pelo script de medidas ainda estão **a gerar**.
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Espaçamento interno | 4px em cima e embaixo, 8px nas laterais | `py-1`, `px-2` |
+| Entre o texto e o X | 4px | `gap-1` |
+| Raio | redondo | `rounded-full` |
+| Borda | 1px | `border` |
+| X | 14px; área de toque de 44px abaixo de 768px | `size-3.5`, `touch-target` |
+| Largura máxima da ficha | 256px | `max-w-64` |
+| Entre as fichas | 8px | `gap-2` |
+| "Limpar filtros" | botão Link `sm`, 8px nas laterais | `px-2` |
+
+### Cores
+
+| Parte | Estado | Token |
+|---|---|---|
+| Ficha | padrão | borda `--border`, texto `--foreground`, fundo transparente |
+| Nome do filtro | padrão | `--muted-foreground` |
+| X | padrão | a cor do texto a 70% |
+| X | hover | fundo na cor do texto a 20%, ícone na cor do texto |
+| X | foco | contorno de 2px `--ring` afastado 2px (decisão 18) |
+| "Limpar filtros" | padrão | as do Button Link (`--primary`) |
+
+### Tipografia
+
+- Ficha: `text-caption` (12px, peso 500).
 
 ## Conteúdo
 
 - "Nome: valor" ("Status: Aberto", "Prioridade: Alta"). Sem o nome quando o valor já se explica ("Meus chamados").
 - Uma ficha por valor: dois status marcados são duas fichas.
 - "Limpar filtros" aparece com duas fichas ou mais.
+- Textos padrão, trocáveis: X "Remover filtro {filtro}"; anúncio "Filtro {filtro} removido"; botão "Limpar filtros"; nome da fila "Filtros ativos".
 
 ## Estados
 
@@ -42,10 +73,11 @@ Nenhuma. É sempre a etiqueta `outline` do Badge.
 
 ## Comportamento
 
-- O X chama `onRemove` (quem monta tira o filtro e a lista atualiza na hora).
-- Anuncia "Filtro Status: Aberto removido", sem mover o foco.
-- Dentro de `FilterChips`, o foco vai para o X da ficha seguinte, ou da anterior quando era a última.
-- `FilterChips` some quando não há ficha.
+- O X remove o filtro (quem monta tira o filtro e a lista atualiza na hora).
+- Anuncia "Filtro Status: Aberto removido", sem mover o foco. A tela pode desligar o anúncio.
+- Dentro da fila, o foco vai para o X da ficha seguinte, ou da anterior quando era a última.
+- A fila some quando não há ficha.
+- "Limpar filtros" só aparece quando a tela oferece limpar tudo.
 
 ## Responsivo
 
@@ -54,8 +86,9 @@ Nenhuma. É sempre a etiqueta `outline` do Badge.
 
 ## Acessibilidade
 
-- O X diz qual filtro sai: "Remover filtro Status: Aberto", não só "Remover".
-- A fila é um grupo com nome ("Filtros ativos").
+- O X diz qual filtro sai (`aria-label` "Remover filtro Status: Aberto"), não só "Remover".
+- A fila é um grupo com nome (`role="group"`, `aria-label` "Filtros ativos").
+- O anúncio da remoção vai numa região que o leitor de tela lê sem interromper (`aria-live="polite"`, ver Live Region).
 
 ## Faça / Não faça
 
@@ -64,16 +97,33 @@ Nenhuma. É sempre a etiqueta `outline` do Badge.
 | "Status: Aberto" | "Aberto" sozinho quando há mais de um filtro com valores parecidos |
 | Remover pelo X e atualizar a lista na hora | Pedir "Aplicar" depois de remover uma ficha |
 
-## Medidas
-
-Geradas do código, nunca escritas à mão. **A gerar**.
-
-Do código, hoje: as do Badge (texto de 12px, 4px por 8px de espaço interno, X de 14px); 8px entre as fichas; largura máxima de 256px.
-
 ## A decidir pela UX
 
 - Remover a ficha aplica na hora (como está, coerente com "remoção individual" do padrão) ou volta ao rascunho do painel?
 - Tamanho da ficha: o do Badge (12px) ou maior, por ser clicável?
+
+## Implementação React (@cit)
+
+**Arquivo:** `registry/cit/ui/filter-chip.tsx`, sobre o Badge removível de `registry/cit/ui/badge.tsx`. O anúncio usa o `useAnnouncer` de `live-region`.
+
+| Parte | No código |
+|---|---|
+| Ficha | `FilterChip` (`data-slot="filter-chip"`): `Badge` `variant="outline"` com `onRemove` |
+| Nome do filtro | `label` |
+| Valor | `value` |
+| X | o botão do `Badge`, com `removeLabel` |
+| Fila | `FilterChips` (`data-slot="filter-chips"`) |
+
+**Props da ficha:** `label`, `value`, `onRemove`, `removeLabel(filtro)` (padrão "Remover filtro {filtro}"), `removedAnnouncement(filtro)` (padrão "Filtro {filtro} removido"; `false` desliga).
+
+**Props da fila:** `onClearAll` (sem ele, o "Limpar filtros" não aparece), `clearAllLabel` (padrão "Limpar filtros"), `aria-label` (padrão "Filtros ativos"). O "Limpar filtros" é um `Button` `variant="link"` `size="sm"`.
+
+```tsx
+<FilterChips onClearAll={limparTudo}>
+  <FilterChip label="Status" value="Aberto" onRemove={() => tirar("status")} />
+  <FilterChip label="Prioridade" value="Alta" onRemove={() => tirar("prioridade")} />
+</FilterChips>
+```
 
 ## O que muda no código
 

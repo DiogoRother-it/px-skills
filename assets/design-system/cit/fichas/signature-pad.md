@@ -1,7 +1,7 @@
 # Signature pad
 
 **Para que serve:** capturar uma assinatura feita à mão, com o mouse, a caneta ou o dedo, e guardar como imagem.
-**Status:** `beta` (0.0.0) · **Código:** `registry/cit/ui/signature-pad.tsx`
+**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 O componente é só o campo. Quem assina, quando, e se a assinatura é obrigatória são regras do produto, e moram na tela que usa.
 
@@ -17,28 +17,58 @@ O componente é só o campo. Quem assina, quando, e se a assinatura é obrigató
 
 **Parecidos:** nenhum no DS. O Signature pad não tem guia de escolha.
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Rótulo | `FieldLabel`, fora do componente | Sim, sempre visível |
-| Quadro | `<canvas>` com borda | Sim |
-| Instrução | `labels.placeholder`, no meio do quadro vazio | Sim. Some no primeiro traço |
-| Limpar | `Button` `outline`, `sm`, embaixo à direita | Sim, enquanto o campo é editável |
-| Ajuda | `FieldDescription` | Não. Para dizer o que a assinatura confirma |
-| Erro | prop `error` do `Field` | Só com erro. Hoje o componente não recebe (ver "O que muda no código") |
-
 ## Tamanhos
 
-Um só no código: altura de 160px (`height`), que serve a uma assinatura em linha. A largura é a da coluna. A prop `height` aceita outro valor; alturas oficiais além da padrão: **A decidir pela UX**.
+Um só no código: altura de 160px, que serve a uma assinatura em linha. A largura é a da coluna. A altura aceita outro valor; alturas oficiais além da padrão: **A decidir pela UX**.
+
+## Especificação
+
+### Anatomia
+
+1. **Rótulo**: fora do componente, no Field. Obrigatório, sempre visível.
+2. **Quadro**: a área de desenho (`<canvas>`), com borda.
+3. **Instrução**: no meio do quadro vazio. Obrigatória; some no primeiro traço.
+4. **Limpar**: Button `outline`, tamanho `sm`, embaixo à direita. Obrigatório enquanto o campo é editável.
+5. **Ajuda**: opcional, no Field. Para dizer o que a assinatura confirma.
+6. **Erro**: só com erro. Hoje o componente não recebe (ver "O que muda no código").
+
+### Medidas
+
+Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Quadro | 160px de altura, largura toda | altura padrão do componente, `w-full` |
+| Borda do quadro | 1px | `border` |
+| Raio do quadro | 8px | `rounded-md` (`--radius`) |
+| Traço | 2px, pontas redondas | espessura fixa do desenho |
+| Resolução do desenho | a densidade da tela (pixels por ponto do aparelho) | |
+| Entre o quadro e o Limpar | 8px | `gap-2` |
+| Limpar | 32px de altura | Button `sm` |
+
+### Cores
+
+| Parte | Cor |
+|---|---|
+| Borda do quadro | `--border` |
+| Fundo do quadro | transparente |
+| Traço | preto (`#000000`), em qualquer tema |
+| Instrução | `--muted-foreground` |
+| Limpar | as do Button `outline` |
+
+### Tipografia
+
+- Instrução: `text-body` (14px).
+- Limpar: a do Button.
 
 ## Conteúdo
 
 - **Rótulo** diz quem assina, como substantivo: "Assinatura do solicitante". Sem dois-pontos.
-- **Instrução no quadro:** "Assine no quadro" (padrão). Troque só para o idioma, pelo `labels`.
+- **Instrução no quadro:** "Assine no quadro" (padrão). Troque só para o idioma.
 - **Ajuda** diz o que a assinatura confirma, quando não é óbvio: "Confirma o recebimento do notebook do chamado 4521." Uma frase.
 - **Botão:** "Limpar". Verbo no infinitivo, sem ícone.
-- **Obrigatório:** asterisco vermelho depois do rótulo (`required` no `Field`), como em todo campo. Se a assinatura é obrigatória é regra do produto.
+- **Nome acessível do quadro:** "Quadro de assinatura" (padrão), trocável para o idioma.
+- **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo. Se a assinatura é obrigatória é regra do produto.
 - **Erro específico:** "Assine no quadro para confirmar o recebimento.", e não "Campo obrigatório".
 - **O traço é sempre preto**, mesmo no tema escuro, porque a imagem sai do produto e é vista em fundo branco. Não há escolha de cor nem de espessura.
 
@@ -53,16 +83,16 @@ Um só no código: altura de 160px (`height`), que serve a uma assinatura em lin
 | Erro | Hoje não existe no componente | Assinatura obrigatória e quadro vazio ao enviar |
 | Desabilitado | O código trata como somente leitura: mostra o traço, esconde a instrução e o Limpar, cursor comum. A borda não muda | Assinatura já gravada, ou campo que não se aplica |
 
-**Desabilitado ou somente leitura?** No código, `disabled` é as duas coisas. Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18). Separar os dois: **A decidir pela UX**.
+**Desabilitado ou somente leitura?** No código, o desabilitado é as duas coisas. Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18). Separar os dois: **A decidir pela UX**.
 
 ## Comportamento
 
 - **Assinar:** pressionar e arrastar no quadro. O traço continua se a mão sair do quadro no meio.
-- **O valor é uma imagem PNG**, com fundo transparente. A tela recebe a imagem quando cada traço termina, e não a cada ponto.
+- **O valor é uma imagem PNG**, com fundo transparente (texto `data:image/png;base64,…`). A tela recebe a imagem quando cada traço termina, e não a cada ponto. Limpar entrega valor vazio.
 - **Limpar** apaga o quadro todo, na hora, sem confirmação e sem desfazer. Desfazer só o último traço não existe.
 - **Mudar o tamanho da janela** redesenha a assinatura no novo tamanho.
 - **Teclado:** o quadro não tem alternativa por teclado. Tab passa direto pelo quadro e chega ao Limpar. Alternativa para quem não usa ponteiro: **A decidir pela UX**.
-- **Tema escuro:** quem exibe a assinatura gravada no escuro inverte a cor na exibição (classe `invert`), e não na gravação.
+- **Tema escuro:** quem exibe a assinatura gravada no escuro inverte a cor na exibição (filtro de inversão), e não na gravação.
 
 ## Responsivo
 
@@ -72,8 +102,8 @@ Um só no código: altura de 160px (`height`), que serve a uma assinatura em lin
 
 ## Acessibilidade
 
-- **Rótulo ligado ao campo**, pelo `Field`. O quadro tem nome acessível próprio ("Quadro de assinatura", em `labels.canvasLabel`).
-- **O quadro é anunciado como imagem.** Quem usa leitor de tela não sabe se já há assinatura nem consegue assinar. Ver "O que muda no código".
+- **Rótulo ligado ao campo**, pelo Field. O quadro tem nome acessível próprio ("Quadro de assinatura", em `aria-label`).
+- **O quadro é anunciado como imagem** (`role="img"`). Quem usa leitor de tela não sabe se já há assinatura nem consegue assinar. Ver "O que muda no código".
 - **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`, que hoje o componente não recebe.
 - O Limpar tem nome em texto, sem depender de ícone.
 
@@ -87,11 +117,30 @@ Um só no código: altura de 160px (`height`), que serve a uma assinatura em lin
 | Assinatura gravada exibida como imagem, legível | Quadro editável para uma assinatura que já foi gravada |
 | Traço preto na imagem gravada, invertido só na exibição no escuro | Gravar a assinatura em branco para o tema escuro |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/signature-pad.tsx`.
 
-Do código, hoje: quadro de 160px de altura (`height`) e largura toda; borda de 1px na cor `--border`; raio de 8px (`--radius-md`); fundo transparente. Traço preto (`#000000`) de 2px, pontas redondas; o bitmap é criado na densidade da tela (`devicePixelRatio`). Instrução de 14px em `--muted-foreground`. 8px entre o quadro e o Limpar. Limpar em `Button` `outline`, tamanho `sm` (32px).
+| Parte | No código |
+|---|---|
+| Rótulo | `FieldLabel`, fora do componente |
+| Quadro | `<canvas>` com `role="img"` e `aria-label={labels.canvasLabel}` |
+| Instrução | `labels.placeholder` |
+| Limpar | `Button` `variant="outline"` `size="sm"`, texto `labels.clear` |
+| Ajuda | `FieldDescription` |
+
+**Props:** `value` e `onChange(base64)` (o PNG em `data:image/png;base64,…`; `onChange` dispara no fim do traço, e com `""` ao limpar), `disabled` (hoje também somente leitura), `height` (padrão 160), `labels` (`placeholder`, `clear`, `canvasLabel`; padrão em `DEFAULT_SIGNATURE_PAD_LABELS`), `className`, `id`.
+
+- O traço usa `lineWidth = 2`, `strokeStyle = "#000000"` e pontas redondas; o bitmap é criado na escala de `devicePixelRatio`.
+- No tema escuro, a tela exibe a assinatura gravada com a classe `invert`.
+
+```tsx
+<Field label="Assinatura do solicitante" description="Confirma o recebimento do notebook do chamado 4521." required>
+  <FieldControl>
+    <SignaturePad value={assinatura} onChange={setAssinatura} />
+  </FieldControl>
+</Field>
+```
 
 ## O que muda no código
 

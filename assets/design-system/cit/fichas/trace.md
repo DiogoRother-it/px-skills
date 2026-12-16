@@ -1,7 +1,7 @@
 # Trace
 
 **Para que serve:** o que a IA fez para responder, em linhas que abrem e fecham: o raciocínio, as fontes e as tarefas do agente.
-**Status:** `beta` · **Código:** `registry/cit/ui/trace.tsx` · **Base:** AI Elements do shadcn, ajustado ao DS
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS
 
 É a base de três blocos:
 
@@ -11,9 +11,63 @@
 | **Sources** | "Usou 3 fontes" | Os links das fontes, que abrem em outra aba |
 | **Task** | A tarefa no presente enquanto roda ("Isolando o servidor"), no passado ao terminar | As etapas, cada uma com o próprio status |
 
+## Especificação
+
+**Anatomia**
+
+1. Trace: a pilha de linhas.
+2. Linha: ícone, título e descrição lado a lado.
+3. Ícone: o status da linha (decorativo, `aria-hidden="true"`).
+4. Título: o texto da linha, cortado com reticências.
+5. Descrição (opcional): um dado curto depois do título, como o tempo ou a contagem, em números de largura fixa.
+6. Gatilho: o botão que abre e fecha, com a linha e a seta no fim.
+7. Conteúdo: o que aparece ao abrir, recuado e com uma linha vertical à esquerda (no início da leitura).
+
+**Medidas**
+
+| Item | Valor | Origem |
+|---|---|---|
+| Espaço entre linhas | 8px | `gap-2` |
+| Espaço entre ícone, título e descrição | 8px | `gap-2` |
+| Espaço entre a linha e a seta no gatilho | 4px | `gap-1` |
+| Ícone e seta | 16px | `size-4` |
+| Raio do gatilho (contorno de foco) | 8px | `rounded-md` |
+| Conteúdo: distância da linha de cima | 8px em cima, 4px embaixo | `mt-2 mb-1` |
+| Conteúdo: recuo da linha vertical | 7px, para a linha ficar no meio do ícone | `ms-[calc(--spacing(2)-1px)]` |
+| Conteúdo: linha vertical | 1px, cor `border` | `border-s` |
+| Conteúdo: espaço interno | 16px no início, 4px no fim | `ps-4 pe-1` |
+
+**Cores**
+
+| Peça | Estado | Token |
+|---|---|---|
+| Linha e gatilho | normal | texto `muted-foreground` |
+| Linha e gatilho clicáveis | mouse em cima | texto `foreground` |
+| Linha | `error` | texto `destructive-ink` (também no gatilho que tem uma linha com erro) |
+| Linha | `pending` | opacidade 60% |
+| Título | `running` | brilho passando |
+| Ícone de concluída | sem status | check em `success` (a cor vem do ícone que o produto põe; o código não pinta) |
+| Conteúdo | todos | texto `muted-foreground` |
+
+O gatilho recebe o contorno de foco do tema (`focus-ring`) no foco pelo teclado.
+
+**Tipografia**
+
+| Peça | Estilo |
+|---|---|
+| Linha | `text-body` (14/20px), no código `text-sm` |
+| Conteúdo | 14px com entrelinha 1,625, no código `text-sm leading-relaxed` |
+
+**Tempos**
+
+| Momento | Valor |
+|---|---|
+| Abrir e fechar o conteúdo | a altura anima em 200ms |
+| Seta ao abrir | gira 90°, em 150ms (a duração padrão do `transition-transform` do Tailwind) |
+
 ## Estados da linha
 
-| Estado | Nome no código | Como fica |
+| Estado | Identificador | Como fica |
 |---|---|---|
 | Rodando | `running` | Título com brilho passando; ícone girando no Reasoning |
 | Pendente | `pending` | Mais claro: a etapa ainda não começou |
@@ -31,6 +85,21 @@
 
 - A linha que abre é um botão com `aria-expanded`.
 - O status nunca é só cor: sempre há ícone e texto.
+
+## Implementação React (@cit)
+
+Arquivo: `registry/cit/ui/trace.tsx`, sobre o Collapsible do @cit.
+
+| Parte | Componente |
+|---|---|
+| Trace | `Trace` |
+| Linha | `TraceLine` (prop `status`: `running`, `pending` ou `error`) |
+| Ícone | `TraceIcon` |
+| Título | `TraceTitle` |
+| Descrição | `TraceDescription` |
+| Bloco que abre | `TraceCollapsible` (aberto controlado exige `open` e `onOpenChange` juntos) |
+| Gatilho | `TraceCollapsibleTrigger` (a seta já vem dentro) |
+| Conteúdo | `TraceCollapsibleContent` |
 
 ## O que muda no código
 
