@@ -152,7 +152,7 @@ Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** 
 - Distribuição equilibrada, cards em múltiplas colunas
 
 **Desktop (1024px ou mais; a partir de 1280px, largo)**
-- 12 colunas | Margin: 40px | Gutter: 24px
+- 12 colunas | Margin: 24px | Gutter: 24px
 - Quando houver sidebar: fixa em 256px, subtraída da área de conteúdo
 - Layouts complexos (dashboards, sistemas) costumam usar sidebar — não é obrigatória
 
@@ -160,6 +160,8 @@ Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** 
 - 12 colunas centralizadas | Margin: 280px | Gutter: 24px
 - Quando houver sidebar: fixa em 256px
 - Conteúdo centralizado para melhor legibilidade
+
+**Margem lateral do corpo (16/12/2026):** 16px abaixo de 768px e 24px de 768px em diante, a mesma do cabeçalho global em cada largura, para a marca e o conteúdo começarem na mesma linha. É o que os produtos usam (o ITSM usa 24px na lista e nas barras). Substitui os 40px que este documento previa no desktop.
 
 ### Regras de uso
 - Sempre alinhar componentes às colunas do grid
