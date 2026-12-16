@@ -85,11 +85,11 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 |---|---|---|
 | Padrão | Rótulo em `--foreground`, 14px peso 500; ajuda em `--muted-foreground` | Sempre |
 | Obrigatório | Asterisco vermelho depois do rótulo | Campo que precisa de valor para enviar |
-| Erro | O campo com borda e anel `destructive`; a mensagem em `destructive-ink` embaixo, no lugar da ajuda (a ajuda sai da tela enquanto há erro) | Valor que não passou na validação |
-| Desabilitado | O campo com as cores próprias de desabilitado (decisão 4). Rótulo e ajuda também em `--disabled-text` (decisão da UX, 2026-11-26) | O campo não se aplica agora |
+| Erro | O campo com borda `destructive` sólida; a mensagem em `destructive-ink` embaixo, no lugar da ajuda (a ajuda sai da tela enquanto há erro) | Valor que não passou na validação |
+| Desabilitado | O campo com as cores próprias de desabilitado; rótulo e ajuda também em `--disabled-text`, sem opacidade (decisão 18). No código, `disabled` no `Field` | O campo não se aplica agora |
 | Somente leitura | Rótulo normal; o campo segue a regra do componente (fundo `--muted`, texto legível e copiável) | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
-**Rótulo do campo desabilitado:** o rótulo e a ajuda passam a `--disabled-text`, como o campo, para o bloco todo mostrar que está fora de uso (decisão da UX, 2026-11-26). Hoje, dentro do Field, o rótulo fica com a cor normal (ver "O que muda no código").
+**Rótulo do campo desabilitado:** o rótulo e a ajuda passam a `--disabled-text`, como o campo, para o bloco todo mostrar que está fora de uso (decisão 18). No código, `<Field disabled>` passa o `disabled` ao controle do `FieldControl` e pinta o `FieldLabel` e o `FieldDescription`; num `<fieldset disabled>` (`FieldSet`), a legenda, os rótulos e as ajudas também mudam.
 
 **Desabilitado ou somente leitura?** Somente leitura mostra um dado que vale, e que a pessoa pode ler e copiar. Desabilitado é um campo que não se aplica agora. Se a pessoa vai se perguntar por que não pode editar, a ajuda do campo diz o motivo. Detalhe na ficha do Input.
 
@@ -137,10 +137,8 @@ Do código, hoje: rótulo de 14px peso 500, entrelinha 1; asterisco a 8px do tex
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Desabilitado:** o `Field` não tem `disabled`. O `Label` tem a regra de 50% de opacidade, mas ela depende de um `group` com `data-disabled` ou de um `peer` antes do rótulo, e o `Field` não oferece nenhum dos dois. Hoje o rótulo de campo desabilitado fica com a cor normal. Esperar a decisão da UX e dar ao `Field` um `disabled` que pinte rótulo e ajuda conforme ela. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Asterisco a 8px do rótulo** (o `gap-2` do `Label`). Propor 4px.
 - **Rótulo em duas linhas:** o `Label` usa entrelinha 1, e as linhas ficam coladas. Se o rótulo puder quebrar, usar entrelinha normal.
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit`.
 
 Das decisões da UX de 2026-11-26:
-- Rótulo e ajuda do campo desabilitado em `--disabled-text`: o `Field` precisa propagar o desabilitado para o `FieldLabel` e o `FieldDescription`. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*

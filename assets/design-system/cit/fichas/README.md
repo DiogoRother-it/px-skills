@@ -12,7 +12,7 @@ Toda ficha tem as mesmas seções: para que serve e status; use quando e não us
 Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-components_v4.md`](../ds-components_v4.md).
 - **Regra em `ds-components_v4.md`** (sem ficha ainda): `breadcrumb`, `button-group`, `date-picker`, `date-range-picker` e `date-time-picker` (família Date Picker), `floating-action-button`, `link`, `loading`, `navbar`, `pagination`, `progress`, `sidebar`, `slider`, `split-button`, `stepper`, `tour`, `upload` e `sonner` (seção Toast).
 - **Seguem a ficha de outro:** `label` segue a do `field`; `password-input`, a do `input`.
-- **Sem regra:** os componentes que o @cit puxa direto do shadcn oficial (decisão 10: os úteis ganham ficha quando entrarem no visual do @cit).
+- **Sem regra:** os componentes que o @cit puxa direto do shadcn oficial (decisão 10: os úteis ganham ficha quando entrarem no visual do @cit; o `empty` já entrou).
 
 ## Ações
 
@@ -62,10 +62,16 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Alert](alert.md) | mostrar na página ou na seção uma condição que continua valendo, como um aviso, um erro ao carregar ou a falta de permissão, sem bloquear o fluxo. | `stable` |
 | [Badge](badge.md) | marcar um item com uma informação curta que não se clica: o status, uma contagem ou uma etiqueta. | `stable` |
 | [Card](card.md) | agrupar numa superfície informações do mesmo assunto, ou representar um item numa lista ou grade, como uma métrica, um produto ou um chamado no quadro. | `stable` |
+| [Empty](empty.md) | dizer por que uma área não tem o que mostrar e oferecer o próximo passo: lista sem nada ainda, busca ou filtro sem resultado, ou sem permissão para ver os itens. | `beta` |
 | [Skeleton](skeleton.md) | ocupar o lugar de um conteúdo que ainda está carregando, com a forma dele, para a página não pular quando o dado chega. | `stable` |
+| [Page Progress](page-progress.md) | mostrar, numa barra fina logo abaixo do cabeçalho global, que a página nova está carregando depois de um clique no menu ou num link. | `beta` |
+| [Load More](load-more.md) | fechar uma lista que carrega aos poucos, com a contagem do que está na tela e o botão "Carregar mais", o erro com "Tentar novamente" e o fim da lista. | `beta` |
+| [Refresh Status](refresh-status.md) | avisar, de forma discreta, que a tela está recarregando dados em segundo plano sem apagar o que já está nela: "Atualizando…" e depois "Atualizado às 16:42". | `beta` |
+| [Batch Toast](batch-toast.md) | mostrar o andamento de uma ação demorada sobre vários itens num aviso que segue em segundo plano, com Cancelar quando a ação permite, e o resultado com sucesso, falha e o link para ver as falhas. | `beta` |
 | [Table](table.md) | mostrar registros da mesma entidade em linhas e colunas, para comparar, ordenar, selecionar e agir sobre eles. | `beta` |
 | [Separator](separator.md) | uma linha fina que separa dois blocos de conteúdo, quando o espaço sozinho não basta. | `stable` |
 | [Item](item.md) | uma linha com ícone, texto e ações: a aprovação de uma ação do agente, um resultado ou um item de lista. | `beta` |
+| [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |
 
 ## Navegação e conteúdo
 

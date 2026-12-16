@@ -62,9 +62,9 @@ Nenhuma. O gatilho segue a ficha do Button (`link` ou `ghost`).
 |---|---|---|
 | Fechado | Gatilho com a seta para baixo; o trecho não aparece | Padrão |
 | Hover | O hover do Button escolhido | Ponteiro em cima do gatilho |
-| Foco | Anel de foco do Button | Navegando pelo teclado |
+| Foco | O contorno de foco do Button (2px na cor `--ring`, afastado 2px, decisão 18) | Navegando pelo teclado |
 | Aberto | Seta virada para cima, rótulo trocado e o trecho à vista | Depois do clique, Enter ou Espaço |
-| Desabilitado | Opacidade de 50% no gatilho, não abre (decisão 4, em revisão pela paleta da decisão 17) | O trecho existe, mas não está disponível agora |
+| Desabilitado | O desabilitado do Button escolhido no gatilho (cores de desabilitado, sem opacidade, decisão 18), não abre | O trecho existe, mas não está disponível agora |
 
 **Erro dentro de um trecho fechado:** ao enviar, o trecho com campo em erro abre sozinho, como no Accordion. Erro escondido é erro que a pessoa não vê.
 
@@ -88,7 +88,7 @@ Nenhuma. O gatilho segue a ficha do Button (`link` ou `ghost`).
 - O componente liga o gatilho ao trecho e informa se está aberto ou fechado (`aria-expanded` e `aria-controls`, do Base UI).
 - **O gatilho é um botão**, nunca um link: ele não muda o endereço (Guia 5).
 - A seta é decorativa e fica escondida do leitor de tela; o estado vem do próprio gatilho e do rótulo.
-- Foco sempre visível. Nunca tire o anel de foco.
+- Foco sempre visível. Nunca tire o contorno de foco.
 
 ## Faça / Não faça
 

@@ -76,14 +76,32 @@ O Dialog tem três partes, nesta ordem:
 |---|---|---|
 | Fechado | Não aparece | Padrão |
 | Aberto | Painel centralizado, fundo da tela escurecido, página atrás sem rolagem | Depois do clique no gatilho |
-| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho e X já aparecem | O conteúdo vem do servidor |
+| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (`DialogBody` com `loading`) |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
 | Erro ao salvar | O Dialog **continua aberto**, o botão volta ao rótulo, mensagem no campo ou Alert no topo do corpo (Guia 8) | O servidor recusou |
 | Com alterações não salvas | Ao pedir para fechar, aparece o aviso de descarte (ver "Comportamento") | A pessoa mexeu e não salvou |
 
 ## Carregamento
 
-O primário do rodapé segue o Guia 8, "Carregamento no botão":
+**Abrir carregando** (o conteúdo vem do servidor):
+
+- O corpo mostra o Skeleton com a forma do conteúdo; **cabeçalho, X e rodapé ficam** na tela desde a abertura.
+- O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
+- Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
+- Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (`loading` desligado e o Alert como filho do corpo).
+- No código: `<DialogBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
+
+```tsx
+<DialogBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
+  <FormularioDoContato dados={dados} />
+</DialogBody>
+<DialogFooter>
+  <Button variant="secondary">Cancelar</Button>
+  <Button disabled={carregando}>Salvar</Button>
+</DialogFooter>
+```
+
+**Salvar.** O primário do rodapé segue o Guia 8, "Carregamento no botão":
 
 - O botão mostra o anel e não aceita outro clique. Os outros botões que gravam ficam bloqueados.
 - **Cancelar e o X continuam ativos.**
@@ -145,6 +163,8 @@ Do código, hoje: larguras máximas de 320px (`sm`, 384px a partir de 1280), 512
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
+- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Espera decisão: mover o foco para o primeiro campo quando a carga termina.*
+- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Espera decisão: o principal fica desabilitado enquanto o erro está na tela.*
 - **Rodapé:** o espaço entre botões é 16px; no Sheet é 8px. Alinhar. *Espera decisão: qual dos dois espaços vale para os rodapés.*
 - **Sombra entre cabeçalho e corpo:** o Sheet tem `shadow-header-bottom` quando o corpo rola; o Dialog não. Avaliar a mesma sombra.
 - **`DialogMedia`:** existe no Dialog, mas o ícone é do Alert Dialog. Avaliar tirar.

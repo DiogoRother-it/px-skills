@@ -84,9 +84,9 @@ O Checkbox não tem variante visual nem tamanho no código. O que muda é como e
 | Marcado | Fundo e borda `--primary`, check em `--primary-foreground` | A opção está escolhida |
 | Indeterminado | Igual ao marcado, com traço no lugar do check | Grupo com parte das opções marcadas |
 | Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
-| Foco | Borda `--ring` e anel de 3px a 50% | Navegando pelo teclado |
-| Erro | Borda e anel na cor `destructive`, mensagem embaixo | Aceite obrigatório não marcado, grupo obrigatório vazio |
-| Desabilitado | **Opacidade de 50%** (decisão 4: controles usam opacidade). Hoje o código usa as cores de campo (`--disabled-bg`, `--disabled-fill`). Ver "O que muda no código" | A opção não se aplica agora |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
+| Erro | Borda `destructive` sólida, mensagem embaixo | Aceite obrigatório não marcado, grupo obrigatório vazio |
+| Desabilitado | Caixa em `--disabled-fill`, marcada ou não, e o marcador em `--disabled-text`; rótulo em `--disabled-text`. Sem opacidade (decisão 18) | A opção não se aplica agora |
 | Somente leitura | Mostra o estado e não muda ao clicar. Não existe no código | Tela de detalhe que reaproveita o formulário |
 
 **Desabilitado sem explicação** só quando o motivo é óbvio na tela. Se a pessoa vai se perguntar, a ajuda do campo diz o motivo.
@@ -100,7 +100,7 @@ O Checkbox não tem variante visual nem tamanho no código. O que muda é como e
 
 ## Responsivo
 
-- Área de toque de no mínimo 44px de altura no celular: a linha inteira (caixa e rótulo) é clicável e ganha essa altura.
+- Área de toque de no mínimo 44 × 44px no celular (decisão 18): abaixo de 768px, a caixa de 16px tem uma área invisível de 44px em volta, por o utilitário `touch-target` do tema, sem mudar o desenho. O rótulo ligado também é clicável. Entre dois Checkbox lado a lado, deixe pelo menos 28px, para as áreas não se cruzarem.
 - O grupo continua vertical. Rótulo longo quebra em mais linhas, alinhado à direita da caixa, nunca embaixo dela.
 
 ## Acessibilidade
@@ -132,9 +132,7 @@ Do código, hoje: caixa de 16px, raio de 4px, borda de 1px (`--input`), check e 
 
 ## O que muda no código
 
-- **Desabilitado (decisão 4):** o Checkbox usa as cores de campo (`--disabled-bg`, `--disabled-border`, `--disabled-fill`). A decisão diz opacidade de 50% para controles. Trocar para `data-disabled:opacity-50`, mantendo as cores da caixa. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Hover:** não há estilo de hover. A documentação antiga lista o estado. *Espera decisão: o tom da borda no hover.*
 - **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo. *Espera decisão: o desenho do somente leitura.*
 - **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`). *Espera decisão: embrulhar o `CheckboxGroup` no @cit.*
-- **Área de toque de 44px no celular:** nada no código garante; depende de quem monta. *Espera decisão: área de toque de 44px no celular.*
 - **Documentação antiga:** diz "Hover" como estado existente e não cita grupo, somente leitura nem a regra do indeterminado. Esta ficha passa a ser a regra.

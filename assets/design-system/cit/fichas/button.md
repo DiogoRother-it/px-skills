@@ -57,22 +57,43 @@
 |---|---|---|
 | Padrão | Cor da variante | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
-| Foco | Contorno de 2px na cor `--ring`, afastado 2px, mais um anel de 3px a 50% | Navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Pressionado | Fundo `--accent` e anel interno | Botão que liga e desliga, em barra de ferramentas (`active`) |
-| Carregando | Anel girando no lugar do ícone final (ou do ícone, se só com ícone); não aceita outro clique | Requisição ao servidor (ver "Carregamento") |
-| Desabilitado | Opacidade de 50%, sem hover nem clique, fora da ordem do Tab | A ação não existe neste momento e não precisa de explicação |
+| Carregando | Anel girando no lugar do ícone final (ou do ícone, se só com ícone); não aceita outro clique. No nível 2, o texto da fase no lugar do rótulo, com a largura do maior texto | Requisição ao servidor (ver "Carregamento") |
+| Sucesso | Check no lugar do ícone final (ou do ícone), desabilitado, por 700 ms (400 ms com movimento reduzido) | A requisição terminou bem (`success`) |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border` e texto `--disabled-text`, em toda variante com fundo (o Primário e o Perigo também ficam cinza); o Fantasma e o Link só com o texto. Sem opacidade (decisão 18). Sem hover nem clique, fora da ordem do Tab | A ação não existe neste momento e não precisa de explicação |
 | Bloqueado | Igual ao desabilitado, mas alcança foco e ponteiro, e o tooltip diz o motivo | A ação existe, mas falta algo ("Falta: ação") |
-| Erro | Borda e anel na cor de erro | O botão faz parte de um campo com erro |
+| Erro | Borda `destructive` sólida | O botão faz parte de um campo com erro |
 
 **Desabilitado ou bloqueado?** Se a pessoa vai se perguntar por que não pode clicar, é bloqueado, com o motivo no tooltip. Desabilitado mudo só quando o motivo é óbvio na tela.
 
 ## Carregamento
 
-Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, "Carregamento no botão":
+Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, "Carregamento no botão". São dois níveis:
 
-- O nome do botão não muda para o leitor de tela; ele fica marcado como ocupado.
-- Os outros botões que gravam ou excluem ficam bloqueados até a resposta. Cancelar e Fechar continuam ativos.
-- No sucesso, check no botão e toast. No erro, o botão volta ao rótulo e a superfície continua aberta.
+| Nível | Quando | Como fica | No código |
+|---|---|---|---|
+| 1, padrão | Toda requisição | Anel na posição do ícone final, com o rótulo mantido; o layout não mexe | `loading` |
+| 2 | Com reenvio ou etapas automáticas | O texto da fase no lugar do rótulo ("Salvando…", "Tentativa 2 de 4…", "Tentando novamente em 3s…", "Conferindo…"), com o anel. O botão tem a largura do maior texto possível e não muda de largura entre as fases, nem entre o rótulo e a fase | `loading` + `loadingText` (a fase atual) + `loadingTexts` (todas as fases, para reservar a largura) |
+
+**Fluxo:** clique, anel e texto da fase, check de sucesso, a superfície fecha. No erro, o botão volta ao rótulo e a superfície continua aberta, com a mensagem de erro.
+
+**Sucesso:** com `success`, o check entra no lugar do ícone final (ou do ícone, no só com ícone) e o botão fica desabilitado. Depois de 700 ms (400 ms com movimento reduzido), o botão chama `onSuccessEnd`: é ali que quem usa desliga o `success` ou fecha a superfície. **O toast de sucesso é de quem usa e aparece sempre**, junto com o check: o botão não dispara toast.
+
+**Outros botões da superfície:** os que gravam ou excluem ficam bloqueados até a resposta. Cancelar e Fechar continuam ativos.
+
+```tsx
+<Button
+  loading={enviando}
+  loadingText={fase}                                  // "Salvando…", depois "Tentativa 2 de 4…"
+  loadingTexts={["Salvando…", "Tentativa 2 de 4…"]}   // todas, desde a montagem
+  success={salvo}
+  onSuccessEnd={() => setSalvo(false)}                // ou fechar a superfície
+  announce={{ start: "Salvando", end: "Salvo", error: erro }}
+>
+  Salvar
+</Button>
+```
 
 ## Comportamento
 
@@ -83,13 +104,15 @@ Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, 
 ## Responsivo
 
 - No celular, botões de rodapé podem ocupar a largura toda, empilhados, com o primário **em cima**.
-- Área de toque de no mínimo 44px no celular: o denso (24) e o pequeno (32) ficam dentro de uma área maior.
+- Área de toque de no mínimo 44 × 44px abaixo de 768px (decisão 18), por dentro e sem mudar o desenho: o denso (24), o pequeno (32) e o médio (40) ficam dentro de uma área invisível maior, centrada no botão. Já vem no Button; quem usa só o `buttonVariants` (o dia do Calendar, a Pagination) não ganha a área, porque ali as células são vizinhas.
 
 ## Acessibilidade
 
 - **Só com ícone: tooltip obrigatório**, e é dele que sai o nome acessível. O tipo não aceita `icon-xs`, `icon-sm`, `icon` ou `icon-lg` sem `tooltip`. Um `aria-label` explícito vence o tooltip quando o nome precisa ser mais longo ("Mais ações do chamado 123").
 - **Bloqueado: tooltip obrigatório** (é o motivo) e nome acessível obrigatório, mesmo com rótulo.
 - Abre em outra aba: avisar o leitor de tela ("abre em nova aba"), além do ícone. O `external` faz isso com um texto só para leitor de tela (`externalLabel`, padrão "abre em nova aba"); no só com ícone, o aviso entra no fim do nome acessível.
+- **Carregando:** o nome do botão continua o rótulo ("Salvar"), mesmo com o texto da fase na tela, e o botão fica com `aria-busy` durante o envio.
+- **Anúncio do envio:** uma região `aria-live="polite"` ao lado do botão, e não dentro (para não entrar no nome dele), anuncia só o início ("Salvando") e o fim ("Salvo" ou o erro). As fases do meio só quando mudam o que a pessoa deve fazer ("Tentando novamente em 3s"). É a opção `announce`: `start` (padrão: o `loadingText` sem as reticências, ou "Carregando"), `end` (padrão: "Concluído"), `error` (a mensagem do erro, sem padrão) e `phase` (a fase do meio que deve ser lida). A região existe quando `announce` ou `loadingTexts` é passado desde a montagem; `announce={false}` desliga.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
 ## Faça / Não faça
@@ -111,5 +134,4 @@ Do código, hoje: rótulo de 14px peso 500, espaço de 8px entre ícone e rótul
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- Texto da fase e largura mínima no carregamento com reenvio, e a região de anúncio. *Espera decisão: o documento de referência da UX do carregamento no botão (Guia 8, nível 2).*
+Nenhuma diferença entre esta ficha e o código atual.

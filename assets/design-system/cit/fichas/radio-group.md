@@ -81,9 +81,9 @@ Regras que valem para os dois:
 | Desmarcado | Círculo com borda `--input`, fundo transparente | Sempre |
 | Marcado | Bolinha de 8px em `--primary` no centro do círculo | A opção escolhida |
 | Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
-| Foco | Borda `--ring` e anel de 3px a 50%, na opção com foco | Navegando pelo teclado |
-| Erro | Borda e anel na cor `destructive` em todas as opções, mensagem embaixo do grupo. Vale com `error` no `FieldSet` ou com o `RadioGroup` num `FieldControl` com erro | Grupo obrigatório sem escolha |
-| Desabilitado (grupo ou opção) | **Opacidade de 50%**, na bolinha e no rótulo (decisão 4: controles usam opacidade). Hoje o código mostra a bolinha com as cores de campo (`--disabled-bg`, `--disabled-border`) e o rótulo a 50%. Ver "O que muda no código" | O grupo ou a opção não se aplica agora |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), na opção com foco | Navegando pelo teclado |
+| Erro | Borda `destructive` sólida em todas as opções, mensagem embaixo do grupo. Vale com `error` no `FieldSet` ou com o `RadioGroup` num `FieldControl` com erro | Grupo obrigatório sem escolha |
+| Desabilitado (grupo ou opção) | Bolinha em `--disabled-fill`, o ponto em `--disabled-text` e o rótulo em `--disabled-text`. Sem opacidade (decisão 18) | O grupo ou a opção não se aplica agora |
 | Somente leitura | Mostra a escolha e não muda ao clicar. Não existe no código | Tela de detalhe que reaproveita o formulário |
 
 **Opção desabilitada:** se a pessoa vai estranhar, explique na ajuda da opção ou do grupo.
@@ -97,7 +97,7 @@ Regras que valem para os dois:
 ## Responsivo
 
 - No celular, o grupo é vertical.
-- Área de toque de no mínimo 44px de altura no celular: a linha inteira de cada opção é clicável e ganha essa altura.
+- Área de toque de no mínimo 44 × 44px no celular (decisão 18): abaixo de 768px, a bolinha de 16px tem uma área invisível de 44px em volta, por o utilitário `touch-target` do tema, sem mudar o desenho. O rótulo ligado também é clicável.
 - Rótulo longo quebra em mais linhas, alinhado à direita da bolinha.
 
 ## Acessibilidade
@@ -126,8 +126,6 @@ Do código, hoje: círculo de 16px, borda de 1px (`--input`), bolinha de 8px em 
 
 ## O que muda no código
 
-- **Desabilitado com as cores de campo:** o seletor já é `data-disabled:` (o `disabled:` nunca casava no `<span>` do Base UI), e a bolinha aparece com `--disabled-bg` e `--disabled-border`. Pela decisão 4, controles usam opacidade de 50%. *Espera decisão: tratamento do desabilitado (decisão 4, em revisão pela paleta da decisão 17).*
 - **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular. *Espera decisão: prop de orientação.*
 - **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`. *Espera decisão: o desenho do hover e do somente leitura.*
-- **Área de toque de 44px no celular:** nada no código garante. *Espera decisão: área de toque de 44px no celular.*
 - **Documentação antiga:** não cita orientação nem a regra do valor inicial além de "pré-selecionado ou nenhum, quando permitido". Esta ficha passa a ser a regra.

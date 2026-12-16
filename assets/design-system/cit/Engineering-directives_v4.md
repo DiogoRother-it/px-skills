@@ -33,7 +33,7 @@ Esta seção não define regra nova — só diz como cada regra do `ds-foundatio
 | Espaçamento em múltiplos de 8px | Restringir a escala de espaçamento do Tailwind no `tailwind.config` a valores que resultam em 8/16/24/32/48px. Lint bloqueia classe fora da escala |
 | Border radius na escala (4/8/12/16/999) | Uma única variável `--radius` no `:root`; os demais valores derivam dela via `calc()`. Não declarar radius solto em componente individual |
 | Ícones via Lucide | Importar de `lucide-react`, tamanho via prop `size` (16/20/24). Não precisa de helper de CSS — é SVG com dimensão própria, sem espaço fantasma de glifo de fonte |
-| Foco visível padrão | Usar a classe `focus-visible:ring-2` já presente nos componentes shadcn, com a cor do token `ring` ajustada pro projeto |
+| Foco visível padrão | Usar o utilitário `focus-visible:focus-ring` do tema (contorno sólido de 2px na cor `--ring`, afastado 2px, decisão 18), já presente nos componentes do @cit |
 | Motion (`transform`/`opacity` apenas) | Componentes shadcn com animação (Dialog, Accordion, etc.) já seguem isso via Radix + `tailwindcss-animate`. Não adicionar animação de outra propriedade |
 | Sem gradiente decorativo | Revisão manual — não é lintável |
 | UX Writing (sem travessão, sem caixa alta total) | Lint de conteúdo separado, varre strings literais em JSX. Independente do shadcn |

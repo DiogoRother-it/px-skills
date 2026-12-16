@@ -3,6 +3,15 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.33.1 — 2026-12-16
+
+**Fichas do DS em dia com o @cit 1.1.0** (tag `v1.1.0`, commit `22f0297`).
+
+- Decisão 18: desabilitado em cores, sem opacidade; foco de 2px afastado 2px; tamanho `sm` em toda a família de campos e área de toque de 44px no celular; botão com carregamento em fases (Guia 8).
+- Seis fichas novas, 51 no total: `exception-state` (telas de exceção, com o hook `use-retry` e o fluxo de tentativas), `empty` (estado vazio com o visual do @cit), `page-progress`, `load-more`, `refresh-status` e `batch-toast`.
+- Fichas do Skeleton, Sheet, Dialog, Select e Combobox com os esqueletos prontos e o carregamento dentro de Sheet, Dialog e Select.
+- Guia 8 com a tabela "Qual carregamento usar quando".
+
 ## 1.33.0 — 2026-12-16
 
 **Menos perguntas, mesma régua.** Uma PX relatou que, numa tela nova pelo caminho épico, request, proto, story e handoff, as perguntas pareciam uma prova. As skills perguntavam bloco a bloco, pediam "confirma?" ao fim de cada bloco e perguntavam o que a skill anterior, as fichas ou o `PX-PROGRESS` já respondiam.

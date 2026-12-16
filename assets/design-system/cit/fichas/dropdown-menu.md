@@ -67,7 +67,7 @@ O gatilho segue a ficha do Button:
 | Aberto | Menu com sombra sobre a tela; a linha da tabela fica destacada enquanto ele está aberto | Clique ou Enter no gatilho |
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% | Ponteiro ou teclado |
-| Item desabilitado | Opacidade de 50%, sem clique | A ação não vale para este item, e o motivo é óbvio |
+| Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
 | Item marcado | Check à esquerda (liga e desliga) ou ponto (um entre vários) | Opção ativa |
 | Submenu aberto | O item que abriu fica com o fundo `accent` | Submenu à vista |
 
@@ -89,7 +89,7 @@ O gatilho segue a ficha do Button:
 
 ## Responsivo
 
-- No celular, o menu continua ancorado no gatilho; os itens já têm altura confortável para o toque. Sem painel vindo de baixo: o Drawer saiu do DS (decisão 10). Menu longo no celular é sinal de que a tela precisa de outra organização.
+- No celular, o menu continua ancorado no gatilho; abaixo de 768px, cada item (comum, de marcar, de escolha e o que abre submenu) tem no mínimo 44px de altura, a área de toque da decisão 18. Sem painel vindo de baixo: o Drawer saiu do DS (decisão 10). Menu longo no celular é sinal de que a tela precisa de outra organização.
 - O gatilho "…" de 24px fica dentro de uma área de toque de 44px.
 - Context Menu no toque abre por pressão longa; por isso ele nunca pode ser o único caminho.
 - Submenu no celular: evite.
@@ -117,7 +117,7 @@ O gatilho segue a ficha do Button:
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: menu com largura mínima de 128px, a 4px do gatilho, 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` (`--sh-priority`) e cantos `rounded-md`. Camada `--z-overlay`; abre e fecha em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída. Item com 8px de espaço nos dois eixos, texto de 14px, ícone de 16px na cor `muted-foreground` a 8px do rótulo. Item recuado começa a 32px. Separador de 1px na cor `border`, com 4px acima e abaixo. Atalho em 12px, cinza, alinhado à direita. Rótulo de grupo em 14px peso 500. Desabilitado com opacidade de 50%. O Context Menu usa as mesmas classes.
+Do código, hoje: menu com largura mínima de 128px, a 4px do gatilho, 4px de espaço interno, borda, fundo `popover`, sombra `shadow-priority` (`--sh-priority`) e cantos `rounded-md`. Camada `--z-overlay`; abre e fecha em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída. Item com 8px de espaço nos dois eixos, texto de 14px, ícone de 16px na cor `muted-foreground` a 8px do rótulo. Item recuado começa a 32px. Separador de 1px na cor `border`, com 4px acima e abaixo. Atalho em 12px, cinza, alinhado à direita. Rótulo de grupo em 14px peso 500. Desabilitado com o texto e o ícone em `--disabled-text`, sem opacidade. O Context Menu usa as mesmas classes.
 
 ## O que muda no código
 

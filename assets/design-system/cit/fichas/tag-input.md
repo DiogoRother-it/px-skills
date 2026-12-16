@@ -53,7 +53,12 @@ O Tag input não tem variante visual. O que muda é o tipo do valor.
 
 ## Tamanhos
 
-Um só: altura mínima de 40px, a mesma do Input, crescendo em linhas conforme os chips. Altura máxima e rolagem com muitos chips: não existe no código; **A decidir pela UX**.
+| Tamanho | Altura mínima | Nome no código | Quando usar |
+|---|---|---|---|
+| Pequeno | 32 | `size="sm"` | Filtros acima de tabela e barras de ferramentas, ao lado de campos e botões `sm`. Uso denso no computador (decisão 18) |
+| Médio | 40 | padrão | Formulários. A mesma do Input |
+
+Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px de respiro em cima e embaixo (o chip mede 26px) e o campo de digitação mede 22px, para fechar em 32 com uma linha. Altura máxima e rolagem com muitos chips: não existe no código; **A decidir pela UX**.
 
 ## Conteúdo
 
@@ -71,10 +76,10 @@ Um só: altura mínima de 40px, a mesma do Input, crescendo em linhas conforme o
 |---|---|---|
 | Vazio | Borda `--input`, fundo `--background`, placeholder | Sem valores |
 | Com valores | Chips dentro da caixa, cursor depois do último | Um ou mais valores |
-| Foco | Borda `--ring` e anel de 3px a 50% na caixa toda | Cursor no campo de digitação |
-| Chip marcado | Anel de 2px `--ring` no último chip | Primeiro Backspace com o campo vazio |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18), na caixa toda | Cursor no campo de digitação |
+| Chip marcado | O contorno de foco (2px `--ring`, afastado 2px) no último chip | Primeiro Backspace com o campo vazio |
 | Erro | Borda `destructive`, também com o foco; o valor recusado fica no campo e a mensagem em `--destructive-ink` aparece embaixo | Um valor não passou em `validate` |
-| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, sem sombra; chips sem X. Sem opacidade (decisão 4, em revisão por causa da paleta da decisão 17) | O campo não se aplica agora |
+| Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, sem sombra; chips em `--disabled-fill` com texto `--disabled-text`, sem X; dica em `--disabled-text`. Sem opacidade (decisão 18) | O campo não se aplica agora |
 | Somente leitura | Não existe no código. Valores gravados exibidos como chips sem X, fora de campo: **A decidir pela UX** | Os e-mails em cópia de um chamado fechado |
 
 ## Validação
@@ -97,7 +102,7 @@ Um só: altura mínima de 40px, a mesma do Input, crescendo em linhas conforme o
 ## Responsivo
 
 - No celular, o texto sobe para 16px, para o navegador não dar zoom ao tocar. A partir de 768px, volta a 14px.
-- No celular, o X do chip (14px) ganha área de toque de 46px, e o espaço entre chips vai a 16px, para o toque num chip não remover o vizinho.
+- Abaixo de 768px, o X do chip (14px) tem área de toque de 44px, que vem do próprio Badge (decisão 18), e o espaço entre chips vai a 16px, para o toque num chip não remover o vizinho.
 - Os chips quebram em linhas; o campo de digitação vai para a linha de baixo quando não cabe (mínimo de 160px).
 - Com `type="email"` ou `inputMode`, o celular abre o teclado certo.
 
@@ -124,16 +129,13 @@ Um só: altura mínima de 40px, a mesma do Input, crescendo em linhas conforme o
 
 Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
 
-Do código, hoje: caixa com altura mínima de 40px, padding de 8px nas laterais e 4px em cima e embaixo, 8px entre chips (16px abaixo de 640px), borda de 1px (`--input`), raio de 8px (`--radius-md`), sombra `shadow-flat`. Campo de digitação de 32px de altura e no mínimo 160px de largura, padding lateral de 4px, texto de 16px no celular e 14px a partir de 768px. Chip: `Badge` `secondary`, 12px, peso 500, raio total, X de 14px. 8px entre a caixa, a dica, o aviso e o erro, todos de 12px. No tema escuro, fundo `--input` a 30%.
+Do código, hoje: caixa com altura mínima de 40px (32px no `sm`), padding de 8px nas laterais e 4px em cima e embaixo (1px no `sm`), 8px entre chips (16px abaixo de 768px), borda de 1px (`--input`), raio de 8px (`--radius-md`), sombra `shadow-flat`. Campo de digitação de 32px de altura (22px no `sm`) e no mínimo 160px de largura, padding lateral de 4px, texto de 16px no celular e 14px a partir de 768px. Chip: `Badge` `secondary`, 12px, peso 500, raio total, X de 14px. 8px entre a caixa, a dica, o aviso e o erro, todos de 12px. No tema escuro, fundo `--input` a 30%.
 
 ## O que muda no código
 
 - **Sem integração com o Field:** o componente não aceita `aria-invalid` nem `aria-describedby` de fora. O erro do `Field` (obrigatório vazio ao enviar) não pinta a borda nem é ligado ao campo. O `FieldControl` injeta os dois, e o componente os ignora.
 - **Ajuda, dica e erro em dobro:** o componente tem dica e erro próprios, de 12px, e o `Field` tem ajuda e erro de 14px. Dentro de um `Field`, a pessoa pode ver dois erros e duas ajudas. Proposta: a dica e o erro do componente passam pelo `Field`, e o erro aparece no lugar da ajuda.
 - **O erro some cedo:** qualquer tecla esconde o erro, mesmo com o valor ainda inválido. A decisão 14 diz que ele some quando o valor fica válido.
-- **Desabilitado no tema escuro:** o `dark:bg-input/30` da caixa vence o fundo de desabilitado.
-- **Chip desabilitado:** perde o X, mas mantém as cores normais. Com a caixa em cinza, o chip não parece desabilitado.
-- **Anel do chip marcado:** `ring-2` (2px) fixo, fora do token de foco (`--focus-ring-width`). O X do `Badge` também usa `ring-2`.
 - **Nome padrão da lista** "Valores" não diz de qual campo. Ligar a lista ao rótulo do campo, ou exigir o nome.
 - **Repetido sem aviso:** depende da decisão da UX acima.
 - **Sem altura máxima** com muitos chips. Depende da decisão da UX acima.

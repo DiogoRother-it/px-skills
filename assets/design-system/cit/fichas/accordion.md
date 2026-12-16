@@ -70,9 +70,9 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 |---|---|---|
 | Fechado | Cabeçalho com a seta para baixo | Padrão |
 | Hover | Fundo do cabeçalho em `muted` a 50% | Ponteiro em cima do cabeçalho |
-| Foco | Anel de 3px a 50%, por dentro do card | Navegando pelo teclado |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Seta virada para cima e o conteúdo embaixo do cabeçalho | Depois do clique ou do Enter |
-| Desabilitado | Opacidade de 50%, não abre (decisão 4) | O bloco existe, mas não está disponível agora |
+| Desabilitado | Texto do cabeçalho em `--disabled-text`, sem opacidade (decisão 18), não abre | O bloco existe, mas não está disponível agora |
 
 **Erro dentro de um bloco fechado:** ao enviar, os blocos com campo em erro abrem sozinhos, e o resumo de erros leva a cada um. Erro escondido num bloco fechado é erro que a pessoa não vê.
 
@@ -96,7 +96,7 @@ O `collapsible.tsx` é o primitivo cru: abre e fecha um trecho, sem visual nenhu
 - O componente liga cada cabeçalho ao seu conteúdo e informa se está aberto ou fechado.
 - **O cabeçalho é um título** (h3 por padrão). O nível tem que seguir a hierarquia da página: abaixo de um h2 da seção, h3; dentro de um Sheet com título h2, h3. Troque com `level` no `AccordionTrigger` (2 a 6).
 - A seta é decorativa e fica escondida do leitor de tela; o estado vem do próprio cabeçalho.
-- Foco sempre visível. Nunca tire o anel de foco.
+- Foco sempre visível. Nunca tire o contorno de foco.
 
 ## Faça / Não faça
 

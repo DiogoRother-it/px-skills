@@ -74,10 +74,10 @@ Um só no código: área de texto com altura mínima de 200px, como o Textarea, 
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Borda `--input`, fundo `--background`, linha `--input` entre a barra e o texto | Sempre |
-| Foco | Borda `--ring` e anel de 3px a 50% na caixa toda | Cursor no texto ou foco na barra |
+| Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18), na caixa toda com o cursor no texto; cada botão da barra com o próprio contorno | Cursor no texto ou foco na barra |
 | Formato ativo | Botão da barra com fundo `--accent` | O cursor está num trecho com aquele formato |
 | Erro | Borda na cor `destructive`, mensagem embaixo | `aria-invalid`, vindo do `Field` |
-| Desabilitado | Caixa com `--disabled-bg`, `--disabled-border` e `--disabled-text` (campo); botões da barra com opacidade de 50% (controle). Decisão 4, em revisão por causa da paleta da decisão 17 | O campo não se aplica agora |
+| Desabilitado | Caixa com `--disabled-bg`, `--disabled-border` e `--disabled-text`; botões da barra com o texto em `--disabled-text`. Sem opacidade, no claro e no escuro (decisão 18) | O campo não se aplica agora |
 | Somente leitura | Não existe no editor. Texto gravado é exibido pelo `RichTextContent` (D5, recomendação A). Escrever como regra: **A decidir pela UX** | O texto existe e não pode mudar (descrição de chamado fechado) |
 | Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao `minLength` |
 | Limite do contador | Contador na cor de erro | O texto chegou ao `maxLength` |
@@ -138,7 +138,6 @@ Do código, hoje: caixa com borda de 1px (`--input`), raio de 8px (`--radius-md`
 - **Cor do contador (decisão 6):** `text-destructive`. Passa a `text-destructive-ink`.
 - **Contador anunciado a cada tecla** (`aria-live="polite"`) e fora do `aria-describedby`. Mesmo ajuste do Textarea.
 - **Edição falsa ao montar:** o `setEditable(!disabled)` dispara o `onChange` sem a pessoa editar, e o formulário pode nascer com alterações não salvas. O ITSM já corrigiu com `setEditable(!disabled, false)`.
-- **Desabilitado no tema escuro:** o `dark:bg-input/30` da caixa vence o `bg-disabled-bg`.
 - **Tokens sem reserva:** `border-disabled-border`, `bg-disabled-bg` e `text-disabled-text` só existem na marca `centralit`. O Tag input usa `var(--disabled-bg, var(--muted))`; fazer igual.
 - **Link sem texto selecionado:** o Aplicar não faz nada. Endereço com protocolo recusado (`javascript:`) some sem aviso. O ITSM já insere o endereço como texto e avisa o recusado.
 - **Ordem dos botões da faixa do link:** Aplicar vem primeiro, à esquerda. Pela regra de filas de botões da UX, o principal vai por último, à direita: Cancelar, Remover link, Aplicar. Remover link usa `outline`, que passa a `secondary` (decisão 1).
