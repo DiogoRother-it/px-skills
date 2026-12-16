@@ -12,6 +12,7 @@
 
 ## Acessibilidade
 
+- A lista (`MessageScrollerContent`) é um `role="log"` com `aria-live="off"`: não anuncia cada pedaço da resposta. Quem anuncia, uma vez no fim, é o `Message` com `status` (ficha do Message).
 - Os textos do botão vêm por prop, em pt-BR por padrão (ADR-0014).
 - Com "reduzir movimento", a rolagem não anima.
 

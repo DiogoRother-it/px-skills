@@ -3,6 +3,13 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.33.2 — 2026-12-16
+
+**Fichas do DS em dia com o @cit 1.2.0** (tag `v1.2.0`, commit `99c772d`). Fecha a decisão 19, das telas de IA.
+
+- Balão (Bubble) com três variantes: Secundário para a pessoa (o padrão), Fantasma para a IA e Perigo para o erro. Primário, Suave, Tingido e Contorno saem do DS.
+- Erro e resposta interrompida vêm prontos no Message (`MessageError` e `MessageStopped`), com o anúncio da resposta ao leitor de tela só no fim (`status`).
+
 ## 1.33.1 — 2026-12-16
 
 **Fichas do DS em dia com o @cit 1.1.0** (tag `v1.1.0`, commit `22f0297`).
