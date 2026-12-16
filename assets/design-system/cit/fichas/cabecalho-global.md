@@ -63,6 +63,7 @@ Nos dois estados oficiais:
 
 | Parte | Medida | Origem |
 |---|---|---|
+| Padding lateral da barra | 24px à esquerda e à direita a partir de 768px, e 16px abaixo disso: sempre o mesmo padding lateral do corpo da página (fundamentos, seção 4), para a marca e o conteúdo começarem na mesma linha. Substitui os 32px anteriores | decisão do Diogo (PX), 16/12/2026 |
 | Botões de ícone (nove pontos, IA, busca, ajuda, notificações, conta) | 40px | arquivo de referência (RQ-05) |
 | Faixa embaixo da barra | 2px | arquivo de referência (RQ-04) |
 | Cortes de largura | 640, 1280 e 1440px | arquivo de referência (RQ-08) |

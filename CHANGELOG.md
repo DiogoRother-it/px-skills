@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.1 — 2026-12-16
+
+**Fundamentos e fichas em dia com o @cit 1.5.1** (tag `v1.5.1`, commit `70a954c`): margem lateral do corpo e do cabeçalho global de 16px no celular e 24px de 768px em diante (o grid dava 40px no desktop, e o cabeçalho, 32px).
+
 ## 1.36.0 — 2026-12-16
 
 **O DS vira contrato sem stack e as skills seguem o combinado com a engenharia em 16/12.** Fichas em dia com o @cit 1.5.0 (tag `v1.5.0`, commit `5d2243d`).
