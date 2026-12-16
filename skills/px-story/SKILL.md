@@ -17,12 +17,12 @@ Contexto inicial via slash: `$ARGUMENTS` (caminho do `px-request`, descrição, 
 
 ## As 7 regras da entrevista (inegociáveis)
 
-1. **Uma coisa de cada vez** — formule/confirme um critério (ou micro-lote) por rodada.
-2. **Sempre explique o porquê** — por que aquele critério importa e o que ele previne.
-3. **Sempre dê exemplo + default recomendado** — proponha o critério pronto; o líder só ajusta.
+1. **Proponha a história inteira.** A `px-request` e o proto aprovado já responderam propósito, público, dados, ações, estados e textos: a skill escreve a narrativa, os critérios, a rubrica e os cenários a partir deles, de uma vez.
+2. **Pergunte só a lacuna que muda a decisão**: o que nem o request nem o proto respondem e muda o que o dev vai construir. Junte numa rodada só (até 4 perguntas por chamada de `AskUserQuestion`).
+3. **Sempre dê exemplo + default recomendado** — o critério já vem pronto; o líder só ajusta.
 4. **Enumerou? Pergunta estruturada** (`AskUserQuestion`).
 5. **"Não sei / tanto faz" não trava** — proponha o default e registre como Premissa.
-6. **Eco ao fim de cada bloco** — releia os critérios formulados e confirme.
+6. **Um eco só, no fim** (S7). Nada de "confirma?" ao fim de cada bloco.
 7. **Nunca pule um estado em silêncio** — todo estado do `px-request` (empty/error/loading/read-only) precisa virar critério e cenário. Definition of Ready no fim não tem lacuna.
 
 ## Idioma
@@ -89,9 +89,9 @@ História e cenários em pt-BR. Gherkin em português: `Funcionalidade / Cenári
 **Divergência proto ↔ request:** se o proto contradiz o request (ex: o request tem um modelo de status revisado que o proto nunca implementou), **não silencie**: registre a divergência, aponte qual prevalece (regra: a spec aprovada vence o proto desatualizado) e leve como pendência ao líder.
 
 ## S4 — Critérios de usabilidade (rubrica ux-persona, dimensão por dimensão)
-**Decidir:** o critério concreto de CADA dimensão que o `ux-persona` avalia. Vá **uma dimensão por vez** — é aqui que "fácil de usar" vira algo checável.
+**Decidir:** o critério concreto de CADA dimensão que o `ux-persona` avalia. É aqui que "fácil de usar" vira algo checável. **Proponha as sete dimensões de uma vez**, derivadas dos estados (B7), dos textos (B8) e da acessibilidade (B10) do `px-request` e do proto aprovado; pergunte só a dimensão que nenhum deles responde.
 **Por que importa:** é o que separa "o código roda" de "a pessoa consegue". O dev valida isto no Playwright; o `ux-persona`, no walkthrough.
-Para cada dimensão, pergunte/proponha o critério desta tela:
+Para cada dimensão, o critério desta tela:
 - **Descoberta** — "o público acha a ação sem adivinhar?" *ex: ação visível na linha, não escondida.*
 - **Clareza** — "os textos são claros pro nível de familiaridade do público?" *ex: Status com rótulo + cor, não só cor.*
 - **Feedback** — "toda ação responde (sucesso/erro/loading)?" *ex: botão mostra loading; sucesso vira toast.*

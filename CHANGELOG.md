@@ -3,6 +3,21 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.33.0 — 2026-12-16
+
+**Menos perguntas, mesma régua.** Uma PX relatou que, numa tela nova pelo caminho épico, request, proto, story e handoff, as perguntas pareciam uma prova. As skills perguntavam bloco a bloco, pediam "confirma?" ao fim de cada bloco e perguntavam o que a skill anterior, as fichas ou o `PX-PROGRESS` já respondiam.
+
+- **Propor é o padrão** (protocolo e skills do caminho): a skill preenche o artefato com o que já está escrito (semente do épico, `publico-alvo.md`, decisões travadas, fichas, guias, código) e mostra a proposta com as fontes.
+- **Só a lacuna que muda a decisão vira pergunta**, todas numa rodada (até 4 por chamada), nunca uma rodada por bloco.
+- **Um eco só, no fim** de cada skill, no lugar do "confirma?" por bloco (`px-request`, `px-epic`, `px-story`).
+- **`px-request`:** Passo 0b herda a semente do épico; novo modo enxuto para tela simples; a skill escreve os N/A; componente trivial herda propósito e estados da tela; o campo `Tipo` registra se a tela é nova.
+- **`px-epic`:** a lista de telas é validada de uma vez, não tela por tela.
+- **`px-story`:** a rubrica de usabilidade vem proposta inteira a partir do request e do proto.
+- **`px-proto`:** a ambiguidade entre componentes é resolvida pela ficha e pelo guia, com a fonte escrita; só o que eles não decidem vira pergunta, junto com os pontos "A decidir pela UX" numa rodada.
+- **`px-handoff`:** repositório do dev, repositório central e código para consulta são lidos da entrega anterior; "esta tela já existe?" vem do campo `Tipo` do request.
+
+O gate ⚠️ de componente fora do catálogo e o aceite antes de push continuam sendo sempre perguntados.
+
 ## 1.32.1 — 2026-12-15
 
 **Fichas do DS em dia com o `@cit`** (commit 3e98be8). Os lotes 4 a 6 aplicaram as fichas de formulários, sobreposições e exibição; cada item aplicado saiu da seção "O que muda no código" da ficha, e os que esperam decisão estão marcados. A `px-proto` passa a ler o comportamento atual (por exemplo, o Multi-select com busca no servidor e "Selecionar os N encontrados", e o Switch com estado salvando).

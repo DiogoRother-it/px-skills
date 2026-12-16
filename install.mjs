@@ -230,6 +230,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.33.0": [
+    "Menos perguntas: as skills propoem o que ja esta escrito (epico, fichas,",
+    "  decisoes travadas) e perguntam so as lacunas, numa rodada, com um eco no fim.",
+    "px-request ganha modo enxuto para tela simples e herda a semente do epico.",
+  ],
   "1.32.1": [
     "Fichas do DS atualizadas com os lotes 4 a 6 do @cit (formularios,",
     "  sobreposicoes e exibicao): o que ja foi aplicado saiu de cada ficha.",

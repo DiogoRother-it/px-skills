@@ -17,17 +17,17 @@ Contexto inicial via slash: `$ARGUMENTS` (o pedido do líder). Se vazio, pergunt
 
 ## As 7 regras da entrevista (inegociáveis)
 
-1. **Uma coisa de cada vez.** Uma pergunta (ou micro-lote de 2–3 muito ligadas) por rodada. Espere a resposta antes de seguir. Nunca despeje um questionário inteiro.
-2. **Sempre explique o porquê.** Toda pergunta vem com *por que isso importa* — em linguagem de gente, não de UX. Quem responde precisa entender o que está em jogo.
-3. **Sempre dê exemplo + default recomendado.** Ninguém trava numa pergunta. Ofereça um exemplo concreto e a opção que você recomendaria, marcada. Assim um leigo só precisa dizer "pode ser o recomendado".
-4. **Enumerou? Use pergunta estruturada.** Se as respostas são conhecidas, use `AskUserQuestion` com 2–4 opções e a recomendada marcada `(Recomendado)`. Texto livre só para nomes/valores que não dá pra listar.
-5. **"Não sei / tanto faz" não trava.** Proponha o default, **registre como Premissa** no artefato (marcada, pra revisão depois) e siga. O fluxo nunca para por indecisão — só o gate ⚠️ do "Outro" (Bloco 6) exige decisão humana.
-6. **Eco ao fim de cada bloco.** Antes de virar de bloco, repita com suas palavras o que capturou: *"Então até aqui: ... — confirma?"*. Isso pega mal-entendido cedo, não no handoff.
-7. **Nunca pule um bloco em silêncio.** Todo bloco é respondido ou marcado **N/A com justificativa**. No fim, o checklist de *Definition of Ready* (Bloco 12) não pode ter campo vazio. Isso vale em especial para os blocos 11b e 11c: **"nenhuma divergência" é uma resposta e precisa estar escrita** — em branco é indistinguível de "ninguém olhou".
+1. **Proponha, não interrogue.** Antes de perguntar, preencha o bloco com o que já está escrito, nesta ordem: o pedido; a semente do épico (`epics/NN-…/NN-<tela>.md`), quando houver; o `publico-alvo.md` e as *Decisões de produto travadas* do `PX-PROGRESS.md`; as fichas, os guias e as decisões do DS; o código. O que estiver lá entra como proposta, com a fonte, e não vira pergunta.
+2. **Pergunte só a lacuna que muda a decisão.** Uma pergunta existe quando nenhuma fonte da regra 1 responde **e** a resposta muda o que vai ser construído. Junte as lacunas de vários blocos numa rodada só (`AskUserQuestion` leva até 4 perguntas por chamada). Nunca faça uma rodada por bloco nem pergunte o que a própria skill consegue responder.
+3. **Sempre dê exemplo + default recomendado**, com o porquê em uma frase de gente. Assim um leigo só precisa dizer "pode ser o recomendado".
+4. **Enumerou? Use pergunta estruturada.** 2–4 opções, a recomendada marcada `(Recomendado)`. Texto livre só para nomes/valores que não dá pra listar.
+5. **"Não sei / tanto faz" não trava.** Proponha o default, **registre como Premissa** no artefato (marcada, pra revisão depois) e siga. O fluxo nunca para por indecisão: só o gate ⚠️ do "Outro" (Bloco 6) exige decisão humana.
+6. **Um eco só, no fim.** Mostre a proposta inteira de uma vez (o artefato preenchido, com fontes e premissas marcadas) e peça uma confirmação: *"Isto bate, ou ajusto?"*. Não existe "confirma?" ao fim de cada bloco: confirmar o que a pessoa acabou de dizer é parada sem decisão.
+7. **Nenhum bloco some em silêncio, mas quem escreve o N/A é a skill.** Bloco que não se aplica é marcado **N/A com o motivo** pela própria skill, sem perguntar. No fim, o checklist de *Definition of Ready* (Bloco 12) não pode ter campo vazio. Isso vale em especial para os blocos 11b e 11c: **"nenhuma divergência" é uma resposta e precisa estar escrita**; em branco é indistinguível de "ninguém olhou".
 
 ## Abrangência (vale para TODO componente, sem exceção)
 
-- **Nada entra na tela sem propósito.** Qualquer componente — por mais trivial (um botão, um badge, um separador) — dispara os blocos de **propósito** (B1) e **usabilidade/estados** (B7): por que está sendo incluído, pra quem, e em que estado. Não existe componente "óbvio demais" pra pular o porquê.
+- **Nada entra na tela sem propósito.** Todo componente, por mais trivial (um botão, um badge, um separador), tem **propósito** (B1) e **estados** (B7) registrados no artefato. Para o componente trivial, a skill escreve os dois a partir do propósito da tela e da ficha dele, sem perguntar: pergunta só quando o propósito do componente não decorre do da tela.
 - **Todo componente com variação fecha com a variação definida.** Se o pedido tem variação (Select, Tabela, Card, Date, Upload, Ação…), o artefato **não fica ready** enquanto a variação não estiver registrada (Bloco 6). A exceção é só quem *pergunta*: ver a regra do "já definido no comando" no Bloco 6.
 
 ## Idioma, escopo e pré-requisito
@@ -64,18 +64,35 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 
 **Critério quando houver dúvida:** se a tela, a rota e o propósito continuam os mesmos, é ajuste. Se nasce uma rota, um fluxo ou um propósito novo, é tela nova.
 
+**Registre a classificação** no topo do artefato (`Tipo: tela nova` ou `Tipo: refazer tela existente`). A `px-handoff` lê esse campo e não pergunta de novo se a tela já existe.
+
+## Passo 0b — Herdar antes de perguntar
+
+**Fazer:** antes do Bloco 1, leia o que a cadeia já decidiu e preencha o artefato com isso:
+- **Semente do épico** (`planning/<iniciativa>/epics/NN-…/NN-<tela>.md` e o `00-overview.md`): objetivo da tela → B1; público(s) → B2; jornada e telas vizinhas → B3; família provável → ponto de partida do B6.
+- **`publico-alvo.md`**: familiaridade e prioridade de cada público → B2.
+- **`PX-PROGRESS.md`**, seção *Decisões de produto travadas*: o que já vale para todas as telas (rota base, padrão de navegação, idioma, responsividade).
+- **Fichas, guias e decisões do DS**: variação recomendada, estados, textos padrão e acessibilidade de cada componente → B6, B7, B8 e B10.
+
+O que vier daqui é proposta com fonte, não pergunta. A rodada de perguntas fica só com o que faltar.
+
+## Modo enxuto (tela simples)
+
+**Quando:** a tela usa uma família de componentes do catálogo, não tem regra de negócio própria (nada calculado, nenhum status com transição, nenhuma permissão diferente por papel) e não é redesign.
+**Como:** a skill preenche B1 a B8 pelas fontes do Passo 0b e marca B9, B9b, B11, B11b com **N/A e o motivo** escrito por ela (por exemplo: "N/A, tela sem regra de negócio própria"). B10 e B11c seguem as fichas. Uma rodada de lacunas e o eco final fecham a tela. Se no meio aparecer regra de negócio, saia do modo enxuto e complete os blocos.
+
 **Chegando da `px-change`** (o ajuste cresceu): não recomece. Os blocos dela viram o início desta entrevista, já respondidos: Propósito e escopo → **B1**, Estados impactados → **B7** (parcial: complete os estados que ela não tocou), Ancoragem no DS → **B6**, Copy → **B8**. Ecoe o que foi herdado e siga a partir do **B2**, marcando nos blocos herdados só o que faltar.
 
 ---
 
 # Os 12 blocos da entrevista (14 com os dois de divergência)
 
-> Avance na ordem. Cada bloco abaixo diz: **o que decidir**, **por que importa**, e **como perguntar** (com exemplo + default). Registre tudo no template `templates/request.md`.
+> Cada bloco abaixo diz **o que decidir**, **por que importa** e o roteiro do que precisa estar respondido. **O "Perguntar" de cada bloco é a lista do que o artefato precisa conter, não uma lista de perguntas a fazer:** responda pelas fontes do Passo 0b e leve para a rodada de lacunas (regra 2) só o que nenhuma fonte responder. Registre tudo no template `templates/request.md`.
 
 ## BLOCO 1 — Propósito (por quê existe)
 **Decidir:** qual problema de negócio essa tela/componente resolve.
 **Por que importa:** sem o porquê, é impossível recomendar variação — uma "tabela" para um cidadão ler é diferente de uma para um gestor editar. Tudo depois deriva daqui.
-**Perguntar (livre, uma de cada vez):**
+**Precisa estar respondido (texto livre; vem da semente do épico quando houver):**
 - "Em uma frase: pra que serve isso? Que trabalho a pessoa vem fazer aqui?" — *ex: "o gestor vem revogar acessos de quem saiu da empresa".*
 - "Se essa tela não existisse, o que a pessoa faria hoje? Qual a dor?" — expõe o valor real.
 - "Como você saberá que ela deu certo?" — vira critério de sucesso lá no fim.
@@ -139,7 +156,7 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 - **`internal-control`** — modal de controle interno com abas Atualizações, Backlog PX e Backlog Arquitetura. Visível só em homologação; em produção exibe apenas a Nota de Atualização. Integrado à Navbar do design system (confira no `src/components/ui/` do sandbox). Usar quando a tela precisar expor rastreabilidade de entrega — **não criar componente customizado** para esse fim.
 
 **Alertas obrigatórios ao ancorar a variação (dispare quando a família for a do caso):**
-- **Accordion → pergunte o modo de abertura.** O DS aceita os dois, e a escolha é do designer (decisão da UX de 2026-11-26). Pergunte com `AskUserQuestion`: **vários abertos** (cada bloco abre e fecha sozinho; recomende quando a pessoa trabalha em mais de um bloco ou compara blocos, como seções de detalhe e grupos de filtro) ou **um por vez** (abrir um fecha o anterior; recomende quando cada bloco se lê sozinho ou o espaço é contido, como perguntas frequentes, Sheet e Popover). Registre o modo no artefato; o `px-proto` usa `multiple` no `Accordion` quando for vários abertos.
+- **Accordion → defina o modo de abertura.** O DS aceita os dois, e a escolha é do designer (decisão da UX de 2026-11-26). Proponha o modo pelo critério abaixo, que vai no eco final para o PX validar; leve para a rodada de lacunas só quando o conteúdo da tela não deixar claro qual dos dois casos é: **vários abertos** (cada bloco abre e fecha sozinho; recomende quando a pessoa trabalha em mais de um bloco ou compara blocos, como seções de detalhe e grupos de filtro) ou **um por vez** (abrir um fecha o anterior; recomende quando cada bloco se lê sozinho ou o espaço é contido, como perguntas frequentes, Sheet e Popover). Registre o modo no artefato; o `px-proto` usa `multiple` no `Accordion` quando for vários abertos.
 - **Tabela → alerte sobre rolagem horizontal.** Ao recomendar qualquer variação de Table, avise o UX: *uma tabela idealmente não tem scroll horizontal*. Se as colunas levantadas no Bloco 4 sugerem que não cabem, a **sugestão é sempre reduzir colunas** — priorizar as essenciais e realocar o secundário (Table com Expansão, tooltip, ou Sheet de detalhe ao clicar na linha), nunca ativar `overflow-x`. Registre no artefato quais colunas são essenciais × secundárias. Ver Table família em `ds-components_v4.md`.
 - **Dialog/Sheet/Popover → alerte sobre empilhamento (Guia 3 do DS, validado pela UX em 2026-11-26).** Ao recomendar um overlay, avise que é **um overlay por vez**: nada de Dialog sobre Dialog nem Sheet sobre Sheet; nesses casos é *troca* (fecha um, abre o outro). A **única** sobreposição aceita é o **Sheet abrindo um Dialog ou um Alert Dialog** por cima (ex: formulário no Sheet → confirmação). **Confirmação destrutiva dentro de um Dialog é um Alert Dialog que substitui o Dialog** (troca): o Dialog fecha, o Alert Dialog abre no lugar e, ao cancelar, o Dialog volta com os dados preenchidos. Nunca resolva a confirmação dentro do próprio Dialog. **Popover** pode abrir dentro de Dialog ou Sheet (as listas dos campos dependem disso), mas nunca abre outro overlay. O **Drawer saiu do DS**: painel lateral é Sheet, pela direita. Se o fluxo desta tela abrir um overlay a partir de outro, registre qual é o padrão (troca × Sheet→Dialog).
 

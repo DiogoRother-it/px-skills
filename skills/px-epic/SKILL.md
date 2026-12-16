@@ -26,13 +26,13 @@ Contexto inicial via slash: `$ARGUMENTS` (caminho do `intake.md`, nome da inicia
 
 Idênticas às do `px-request`:
 
-1. **Uma coisa de cada vez.** Uma pergunta (ou micro-lote de 2–3) por rodada. Espere a resposta. Nunca despeje o questionário inteiro.
-2. **Sempre explique o porquê**, em linguagem de gente.
-3. **Sempre dê exemplo + default recomendado.** Um leigo só precisa dizer "pode ser o recomendado".
+1. **Proponha, não interrogue.** Preencha cada bloco com o que já está escrito (o `intake.md`, o `publico-alvo.md`, o `PX-PROGRESS.md`, o código e o produto atual) e apresente como proposta, com a fonte.
+2. **Pergunte só a lacuna que muda a decisão**, juntando as lacunas numa rodada só (até 4 perguntas por chamada de `AskUserQuestion`).
+3. **Sempre dê exemplo + default recomendado**, com o porquê em uma frase.
 4. **Enumerou? Use pergunta estruturada** (`AskUserQuestion`, recomendada marcada `(Recomendado)`). Texto livre só pra nomes/valores.
 5. **"Não sei / tanto faz" não trava.** Proponha o default e **registre como Premissa**.
-6. **Eco ao fim de cada bloco.**
-7. **Nunca pule um bloco em silêncio.** Todo bloco é respondido ou **N/A com justificativa**. No fim, a *Definition of Ready do épico* (Bloco 6) não pode ter campo vazio.
+6. **Um eco só, no fim** (Bloco 6). Nada de "confirma?" ao fim de cada bloco.
+7. **Nenhum bloco some em silêncio.** Todo bloco é respondido ou **N/A com justificativa**, escrita pela própria skill. No fim, a *Definition of Ready do épico* (Bloco 6) não pode ter campo vazio.
 
 ## Premissa vs Pergunta em aberto
 
@@ -76,15 +76,15 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 ## BLOCO 2 — Públicos e jornadas (a base do recorte)
 **Decidir:** quais públicos (do `px-kickoff`) a iniciativa serve e qual a jornada de cada um.
 **Por que importa:** telas quase sempre se organizam por público + jornada. Um gestor e um auditor percorrem caminhos diferentes → telas diferentes.
-**Perguntar (estruturada — listar os públicos do `publico-alvo.md`):**
-- "Quais públicos essa iniciativa atende?" (múltiplos permitidos).
-- Para cada um: "Qual a jornada dele, do começo ao fim? Que passos ele percorre?" — *ex: gestor: vê lista → seleciona funcionário → revoga acesso → confirma.* Cada passo relevante é candidato a tela.
+**Propor (a partir do `publico-alvo.md` e do `intake.md`), perguntando só o que faltar:**
+- Quais públicos essa iniciativa atende (múltiplos permitidos).
+- Para cada um, a jornada do começo ao fim, passo a passo — *ex: gestor: vê lista → seleciona funcionário → revoga acesso → confirma.* Cada passo relevante é candidato a tela.
 
 ## BLOCO 3 — Backlog de telas (a decomposição)
 **Decidir:** a lista de telas/modais, cada uma como fatia vertical de valor.
 **Por que importa:** é o coração do épico. Cada item vira uma `px-request`; recorte errado propaga pra toda a cadeia.
 **Fazer, mastigando tela a tela:**
-- A partir das jornadas (B2), proponha a lista de telas e **confirme uma a uma**. Para cada tela registre:
+- A partir das jornadas (B2), proponha a **lista inteira** de telas numa tabela e peça uma validação só ("esta lista bate, ou ajusto?"). Não confirme tela por tela. Para cada tela registre:
   - **Nome** (kebab-case) + **objetivo em 1 linha** — *ex: `lista-funcionarios` — gestor encontra e filtra quem administrar.*
   - **Público(s)** que a usam.
   - **Tamanho** (P/M/G) — sinaliza esforço da `px-request` depois.

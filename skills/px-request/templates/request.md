@@ -1,6 +1,7 @@
 # Request de UI — <Tela/Componente>
 
 **Origem:** `px-request` · **Iniciativa:** <iniciativa> · **Data:** <YYYY-MM-DD>
+**Tipo:** tela nova | refazer tela existente · **Modo:** completo | enxuto
 **Status:** em entrevista | ready
 
 ## B1 — Propósito
