@@ -23,6 +23,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Context Menu](context-menu.md) | atalho pelo botão direito (ou pressão longa no toque) para as ações de um item, repetindo ações que já estão visíveis em outro lugar. | `beta` |
 | [Toggle](toggle.md) | ligar ou desligar um formato ou um filtro numa barra de ferramentas, com um botão que fica pressionado enquanto está ligado. | `stable` |
 | [Toggle Group](toggle-group.md) | alternar como o mesmo conteúdo aparece, ou filtrar uma lista entre opções que se excluem, com botões lado a lado em que um fica pressionado. | `stable` |
+| [Bulk Actions Bar](bulk-actions-bar.md) | oferecer ações para vários itens selecionados ("3 selecionados", as ações e o X que limpa), anunciada ao leitor de tela quando aparece. | `beta` |
 
 ## Campos e formulários
 
@@ -43,6 +44,14 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Signature pad](signature-pad.md) | capturar uma assinatura feita à mão, com o mouse, a caneta ou o dedo, e guardar como imagem. | `beta` |
 | [Unsaved Guard](unsaved-guard.md) | avisar a pessoa antes de fechar um Sheet ou um Dialog em que ela mexeu e não salvou, para ela não perder o que digitou sem querer. | `beta` |
 | [Input Group](input-group.md) | um campo com peças coladas: o campo de pergunta da IA com anexar e enviar, ou um campo com ícone, texto ou botão dentro. | `beta` |
+| [Masked input](masked-input.md) | receber um valor brasileiro de formato fixo (CPF, CNPJ, CEP, telefone, data, hora), com a máscara enquanto a pessoa digita e o valor limpo saindo do campo. | `beta` |
+| [Number input](number-input.md) | receber um número, um valor em dinheiro ou um percentual, com o separador e o símbolo do idioma (pt-BR por padrão). | `beta` |
+| [Time picker](time-picker.md) | receber um horário de 24 horas (hh:mm) digitado do jeito que a pessoa escreve: 930, 9:30 e 9h30 viram 09:30. | `beta` |
+| [Validações BR](validacoes-br.md) | validar e formatar os dados brasileiros (CPF, CNPJ, CEP, telefone, datas, números, moeda, senha e arquivo) com as mesmas regras e mensagens em qualquer tela e em qualquer stack, e buscar endereço e empresa pelo fornecedor do produto. | `beta` |
+| [Formatos regionais](formatos-regionais.md) | mostrar datas, horas, números e dinheiro como cada idioma escreve (pt-BR e en), sem montar o formato à mão na tela. | `beta` |
+| [OTP Input](otp-input.md) | receber um código de uso único (segundo fator, confirmação de telefone ou e-mail), com uma casa por caractere, colar o código inteiro e o preenchimento do celular. | `beta` |
+| [Filter Chip](filter-chip.md) | mostrar um filtro que está valendo numa lista ("Status: Aberto") e removê-lo pelo X, sem abrir o painel de filtros. | `beta` |
+| [Filter Panel](filter-panel.md) | reunir a busca e os filtros de uma lista, com o painel de filtros avançados, "Limpar" e "Aplicar" e a contagem de filtros ativos. | `beta` |
 
 ## Sobreposições
 
@@ -73,6 +82,25 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Item](item.md) | uma linha com ícone, texto e ações: a aprovação de uma ação do agente, um resultado ou um item de lista. | `beta` |
 | [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |
 
+## Dados
+
+| Componente | Para que serve | Status |
+|---|---|---|
+| [Avatar](avatar.md) | mostrar quem é a pessoa, com a foto ou as iniciais, e várias pessoas juntas, com o excedente "+N" (`AvatarStack`). | `beta` |
+| [Trend](trend.md) | mostrar, ao lado de um número, a direção e o tamanho de uma variação (alta, queda ou estável), com seta, sinal e texto, e se subir é bom ou ruim. | `beta` |
+| [Metric Card](metric-card.md) | destacar um indicador num card: o que mede, o valor, a variação e o contexto, com carregando, sem valor e erro prontos. | `beta` |
+| [Stat Group](stat-group.md) | mostrar de 2 a 4 números do mesmo assunto lado a lado, numa superfície só, cada um com rótulo, valor e tendência. | `beta` |
+| [Sparkline](sparkline.md) | mostrar a tendência de uma série curta numa linha pequena, sem eixo, ao lado de um número, com o resumo em texto alternativo. | `beta` |
+| [Chart Table](chart-table.md) | dar a um gráfico a alternativa em texto: a tabela com os mesmos dados (para o leitor de tela, ou na tela) e a legenda em texto de cada série. | `beta` |
+| [Description List](description-list.md) | mostrar os pares de rótulo e valor de um registro (dados do solicitante, resumo do chamado), em uma ou duas colunas, que empilham no celular. | `beta` |
+| [Timeline](timeline.md) | mostrar o histórico de eventos de um registro, em ordem, numa linha do tempo vertical, com data e hora por Intl. | `beta` |
+| [Activity Feed](activity-feed.md) | mostrar quem fez o quê e quando, agrupado por dia (Hoje, Ontem e a data), com o avatar de quem fez. | `beta` |
+| [Audit Trail](audit-trail.md) | mostrar as alterações de um registro: quem alterou, quando e, campo a campo, o valor de antes e o de depois. | `beta` |
+| [Tree Table](tree-table.md) | mostrar registros com hierarquia numa tabela, com grupos que abrem e fecham pelo mouse ou pelas setas do teclado. | `beta` |
+| [Column Picker](column-picker.md) | deixar a pessoa escolher quais colunas aparecem numa tabela e em que ordem, por Checkbox e botões de subir e descer. | `beta` |
+| [Virtual List](virtual-list.md) | mostrar uma lista muito longa (milhares de itens de mesma altura) sem pesar a página: só os itens à vista existem na tela. | `beta` |
+| [Record Cards](record-cards.md) | listar registros em cartões que se adaptam ao celular, cada um com título, status, campos e ações: a alternativa à tabela em tela estreita. | `beta` |
+
 ## Navegação e conteúdo
 
 | Componente | Para que serve | Status |
@@ -83,6 +111,9 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Accordion](accordion.md) | mostrar vários blocos do mesmo tipo, cada um com um cabeçalho, que a pessoa abre e fecha para ver o conteúdo sem sair da rolagem. | `stable` |
 | [Collapsible](collapsible.md) | abrir e fechar um único trecho opcional, por um gatilho próprio no meio do conteúdo ("Mostrar mais", "Ver detalhes técnicos"). | `stable` |
 | [Command](command.md) | buscar e executar comandos ou ir a uma tela pelo teclado, numa lista que filtra enquanto a pessoa digita. Fica fora de formulário. | `stable` |
+| [Tree](tree.md) | navegar e escolher um item numa hierarquia (pastas, categorias, organograma), pelo teclado de árvore, com seleção simples ou múltipla. | `beta` |
+| [Page Header](page-header.md) | identificar a página e concentrar as ações dela: título, descrição, breadcrumb opcional, status e as ações, com a principal por último à direita. | `beta` |
+| [Page Toc](page-toc.md) | o sumário de uma página longa: as seções, com a atual marcada enquanto a pessoa rola. | `beta` |
 
 ## IA
 
@@ -94,8 +125,23 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Attachment](attachment.md) | um arquivo anexado a uma mensagem ou a um campo, com o estado do envio. | `beta` |
 | [Trace](trace.md) | o que a IA fez para responder, em linhas que abrem e fecham: o raciocínio, as fontes e as tarefas do agente. | `beta` |
 
+## Acesso
+
+| Componente | Para que serve | Status |
+|---|---|---|
+| [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
+
 ## Ferramentas internas
 
 | Componente | Para que serve | Status |
 |---|---|---|
 | [Internal Control](internal-control.md) | mostrar, dentro do produto, o que já foi entregue em cada versão e o que falta (backlog de PX e de arquitetura), para quem acompanha o produto até a homologação. Some em produção. | `beta` |
+
+## Acessibilidade
+
+| Componente | Para que serve | Status |
+|---|---|---|
+| [Visually Hidden](visually-hidden.md) | texto que só o leitor de tela lê, fora da tela mas na árvore de acessibilidade: o nome completo de um ícone, um título de seção. | `beta` |
+| [Live Region e Announcer](live-region.md) | anunciar ao leitor de tela uma mudança na tela sem mover o foco: a contagem de resultados, um filtro removido, um rascunho salvo. | `beta` |
+| [Skip Link](skip-link.md) | o "Pular para o conteúdo", primeiro elemento da página na ordem do Tab, que leva o foco ao conteúdo principal. | `beta` |
+| [Accessibility Panel](accessibility-panel.md) | um botão com o símbolo de acessibilidade, para o cabeçalho global, que abre as preferências visuais (tamanho do texto, contraste, movimento, espaçamento, links e foco), guardadas no navegador. | `beta` |
