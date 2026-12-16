@@ -1,7 +1,7 @@
 # Toggle
 
 **Para que serve:** ligar ou desligar um formato ou um filtro numa barra de ferramentas, com um botão que fica pressionado enquanto está ligado.
-**Status:** `stable` (0.0.0) · **Código:** `registry/cit/ui/toggle.tsx`
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -14,7 +14,7 @@
 | | Trocar de conteúdo na mesma página (Dados, Histórico, Anexos) → **Tabs** (Guia 2) |
 | | Executar uma ação que não fica ligada (Exportar, Atualizar) → **Button** (Guia 5) |
 
-**Parecidos:** Guia 2 (ligar e escolher). O Button também tem um estado pressionado (`active`), descrito na ficha dele para a barra de ferramentas. Qual dos dois a barra usa: ver "O que muda no código".
+**Parecidos:** Guia 2 (ligar e escolher). O Button também tem um estado pressionado (ativo), descrito na ficha dele para a barra de ferramentas. Qual dos dois a barra usa: ver "O que muda no código".
 
 ## Qual usar (Guia 2)
 
@@ -29,38 +29,63 @@
 
 **O Toggle mora na barra de ferramentas.** Fora dela, uma opção binária é Checkbox (com Salvar) ou Switch (sem Salvar).
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Botão | `Toggle` (botão nativo, com `aria-pressed`) | Sim |
-| Ícone | Filho do `Toggle`, 16px | Não. Sem rótulo, o ícone é obrigatório |
-| Rótulo | Texto filho do `Toggle` | Não. Sem rótulo, nome acessível e tooltip (ver "Acessibilidade") |
-
-Vários Toggles da mesma barra podem ficar juntos num **Toggle Group com `multiple`**, que dá a navegação por setas. É o que a barra do Rich Text Editor faz. Cada item continua sendo um Toggle: liga e desliga sozinho.
-
 ## Variantes
 
-| Variante | Nome no código | Quando usar |
+| Variante | Identificador | Quando usar |
 |---|---|---|
 | Sem borda | `default` | Dentro de uma barra que já tem borda ou fundo (a barra do editor) |
 | Com borda | `outline` | Solto na tela, acima da tabela, onde precisa parecer um controle |
 
 ## Tamanhos
 
-| Tamanho | Altura | Nome no código | Quando usar |
+| Tamanho | Altura | Identificador | Quando usar |
 |---|---|---|---|
 | Pequeno | 32 | `sm` | Barras de ferramentas e filtros, como o Button `sm` |
-| Médio | 40 | padrão | Toggle solto na tela, o caso comum |
+| Médio | 40 | `default` (padrão) | Toggle solto na tela, o caso comum |
 | Grande | 48 | `lg` | A decidir pela UX. O Button `lg` é só para ação principal isolada, e o Toggle nunca é ação principal |
 
 A escala segue a do Button (decisão 3), sem o denso de 24px.
+
+## Especificação
+
+**Anatomia**
+
+| Parte | Obrigatória |
+|---|---|
+| 1. Botão: um botão nativo, com `aria-pressed` | Sim |
+| 2. Ícone, 16px | Não. Sem rótulo, o ícone é obrigatório |
+| 3. Rótulo | Não. Sem rótulo, nome acessível e tooltip (ver "Acessibilidade") |
+
+Vários Toggles da mesma barra podem ficar juntos num **Toggle Group de seleção múltipla**, que dá a navegação por setas. É o que a barra do Rich Text Editor faz. Cada item continua sendo um Toggle: liga e desliga sozinho.
+
+**Medidas por tamanho**
+
+| Identificador | Altura | Largura mínima | Padding lateral | Gap ícone e rótulo | Raio | Ícone | Fonte |
+|---|---|---|---|---|---|---|---|
+| `sm` | 32px (`h-8`) | 32px (`min-w-8`) | 8px (`px-2`) | 8px (`gap-2`) | 8px (`rounded-md` = `--radius`) | 16px (`size-4`) | 14px peso 500 (`text-sm font-medium`) |
+| `default` | 40px (`h-10`) | 40px (`min-w-10`) | 8px (`px-2`) | 8px | 8px | 16px | 14px peso 500 |
+| `lg` | 48px (`h-12`) | 48px (`min-w-12`) | 16px (`px-4`) | 8px | 8px | 16px | 14px peso 500 |
+
+O `outline` tem borda de 1px. Área de toque abaixo de 768px: no mínimo 44 × 44px, por dentro (utilitário `touch-target` do tema).
+
+**Cores por variante e estado** (fundo / texto / borda)
+
+| Identificador | Solto | Hover | Pressionado | Desabilitado | Pressionado e desabilitado |
+|---|---|---|---|---|---|
+| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
+| `outline` | transparente / herdado / `--input`; sombra `--shadow-flat` | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` / `--disabled-border`, sem sombra | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+
+Foco, nas duas variantes: contorno sólido de 2px em `--ring`, afastado 2px. Erro (`aria-invalid`): borda `--destructive`. Sem opacidade no desabilitado (decisão 18).
+
+Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212f1e no escuro.
+
+**Tipografia:** `text-label` (14/20px, peso 500). Uma linha só, sem quebra.
 
 ## Conteúdo
 
 - **O rótulo diz o que fica ligado**, e não muda com o estado: "Só os meus", nunca "Mostrar só os meus" que vira "Mostrar todos". Mesma regra do Switch.
 - **Afirmativo.** Pressionado quer dizer sim.
-- **Curto:** uma ou duas palavras. O botão não quebra linha (`whitespace-nowrap`).
+- **Curto:** uma ou duas palavras. O botão não quebra linha.
 - **Só com ícone** quando o ícone é conhecido de quem usa (negrito, itálico, lista). Filtro leva rótulo.
 - Primeira letra maiúscula, o resto minúsculo. Sem ponto final.
 
@@ -85,7 +110,7 @@ A escala segue a do Button (decisão 3), sem o denso de 24px.
 
 ## Responsivo
 
-- No celular, a área de toque é de no mínimo 44 × 44px (decisão 18): abaixo de 768px, o utilitário `touch-target` do tema estende a área por dentro, sem mudar o desenho. A barra do Rich Text Editor, além disso, aumenta os botões para 44px abaixo de 640px.
+- No celular, a área de toque é de no mínimo 44 × 44px (decisão 18): abaixo de 768px, a área se estende por dentro, sem mudar o desenho. A barra do Rich Text Editor, além disso, aumenta os botões para 44px abaixo de 640px.
 - Barra com mais Toggles do que cabe na largura: A decidir pela UX (quebrar a linha, rolar de lado ou levar os menos usados para um menu).
 
 ## Acessibilidade
@@ -105,11 +130,9 @@ A escala segue a do Button (decisão 3), sem o denso de 24px.
 | Checkbox para a opção do formulário de categoria com Salvar | Toggle dentro de formulário com Salvar |
 | Toggle Group para lista ou grade | Dois Toggles soltos, "Lista" e "Grade", que podem ficar os dois ligados |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
-
-Do código, hoje: alturas de 32, 40 e 48px (`sm`, padrão, `lg`), com largura mínima igual à altura; padding lateral de 8px (`sm` e padrão) e 16px (`lg`); 8px entre ícone e rótulo; ícone de 16px; texto de 14px peso 500; raio `rounded-md` (8px no tema centralit). `outline` com borda de 1px em `--input` (#71717a no tema centralit) e sombra `shadow-flat`. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro) com texto `--accent-foreground`. Hover em `--muted` com texto `--muted-foreground` (`default`). Desabilitado com o texto em `--disabled-text`, sem opacidade. Foco com o contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`).
+Arquivo: `registry/cit/ui/toggle.tsx`. O componente `Toggle` é um botão nativo com `aria-pressed`; ícone e rótulo entram como filhos. Variante e tamanho pelas props `variant` e `size`, com os identificadores acima (classes no `toggleVariants`). Estado controlado pelas props do Base UI, `pressed` e `onPressedChange`. A área de toque vem do utilitário `touch-target` e o não quebrar linha, do `whitespace-nowrap`. Para a barra, vários `Toggle` dentro de um `ToggleGroup` com `multiple`.
 
 ## O que muda no código
 

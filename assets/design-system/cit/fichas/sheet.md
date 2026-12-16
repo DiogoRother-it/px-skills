@@ -1,7 +1,7 @@
 # Sheet
 
 **Para que serve:** abrir uma tarefa secundária num painel lateral, sem sair da tela: editar, filtrar, ver o detalhe de um item.
-**Status:** `stable` · **Código:** `registry/cit/ui/sheet.tsx` (aviso de alterações não salvas em `registry/cit/ui/unsaved-guard.tsx`)
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha (aviso de alterações não salvas na ficha do Unsaved Guard)
 
 ## Use quando / Não use quando
 
@@ -20,9 +20,9 @@
 
 ## Variantes
 
-O Sheet não tem variante de cor. O que varia é o lado de onde ele entra (`side`).
+O Sheet não tem variante de cor. O que varia é o lado de onde ele entra.
 
-| Lado | Nome no código | Quando usar |
+| Lado | Identificador | Quando usar |
 |---|---|---|
 | Direita | `right` (padrão) | **Sempre.** É o Sheet do DS (Guia 3) |
 | Esquerda | `left` | **Só para navegação**: o menu da Sidebar no celular (decisão da UX, 2026-11-26) |
@@ -33,40 +33,88 @@ O Sheet não tem variante de cor. O que varia é o lado de onde ele entra (`side
 
 Largura, nos lados `right` e `left`, a partir de 640px de tela. Abaixo disso, o Sheet ocupa 75% da tela em qualquer tamanho.
 
-| Tamanho | Largura máxima | Nome no código | Quando usar |
+| Tamanho | Largura máxima | Identificador | Quando usar |
 |---|---|---|---|
 | Pequeno | 320 | `sm` | Filtros, poucos campos curtos |
-| Médio | 384 | padrão | Formulário de edição comum, detalhe de um item |
+| Médio | 384 | `default` (padrão) | Formulário de edição comum, detalhe de um item |
 | Grande | 512 | `lg` | Formulário com campos lado a lado ou texto longo |
 | Extra grande | 672 | `xl` | Detalhe com várias seções ou abas |
 | Tabela | 60% da tela | `2xl` | Sheet que carrega uma **tabela**. É o único em porcentagem da tela, porque o que manda é quantas colunas cabem. Mais que 60% e o Sheet vira outra tela |
 
-**Piso de largura** (`floor`): garante no mínimo 35% da tela a partir de 640px, para o Sheet não virar uma faixa estreita longe do conteúdo. **Ligado por padrão**; desligar só com motivo (decisão da UX, 2026-11-26). Com piso, o piso vence o tamanho.
+**Piso de largura:** garante no mínimo 35% da tela a partir de 640px, para o Sheet não virar uma faixa estreita longe do conteúdo. **Ligado por padrão**; desligar só com motivo (decisão da UX, 2026-11-26). Com piso, o piso vence o tamanho.
 
 A documentação antiga fala em Pequeno, Médio, Grande e Full. **Full não existe no código** e não entra: tarefa que pede a tela toda é página própria.
+
+## Especificação
+
+**Anatomia**
+
+1. Fundo da tela escurecido.
+2. Painel: encostado na borda do lado de onde entra, na altura toda.
+3. Cabeçalho: título, descrição opcional e a sombra que o separa do corpo.
+4. X do canto: Button `secondary` só com ícone, com tooltip.
+5. Corpo: a única parte que rola.
+6. Rodapé: os botões da tarefa, fixo no fim do painel.
+
+**Medidas por tamanho** (lados direita e esquerda)
+
+| Identificador | Largura máxima a partir de 640px | Com o piso de 35% da tela, o piso assume a partir de | Origem no código |
+|---|---|---|---|
+| `sm` | 320px | 915px de tela | `sm:max-w-xs` |
+| `default` | 384px | 1098px | `sm:max-w-sm` |
+| `lg` | 512px | 1463px | `sm:max-w-lg` |
+| `xl` | 672px | 1921px | `sm:max-w-2xl` |
+| `2xl` | 60% da tela | nunca (60% passa de 35%) | `sm:max-w-[60vw]` |
+
+Largura base: 75% da tela (`w-3/4`), que vale sozinha abaixo de 640px. Piso: 35% da tela a partir de 640px (`sm:min-w-[35vw]`), ligado por padrão. A largura fica em no mínimo 35% e no máximo o menor entre 75% e o teto do tamanho; o piso vence. Altura: a tela toda.
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Painel | 16px entre cabeçalho, corpo e rodapé; sem espaço interno próprio; borda de 1px só no lado de dentro; sem raio | `gap-4`, `border-s` (direita) ou `border-e` (esquerda) |
+| Cabeçalho | 16px de espaço interno, 8px entre título e descrição | `p-4`, `gap-2` |
+| Corpo | 16px de espaço interno | `p-4` |
+| Rodapé | 16px de espaço interno, 8px entre os botões; em fila à direita a partir de 768px, empilhados abaixo, com o primário em cima | `p-4`, `gap-2`, `flex-col-reverse md:flex-row md:justify-end` |
+| X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda e sombra |
+|---|---|---|---|
+| Fundo da tela | `--overlay-scrim` (preto a 50% no claro, a 65% no escuro) | não se aplica | não se aplica |
+| Painel | `--background` | herdado | borda `--border`; sombra `--shadow-modal` |
+| Cabeçalho | herdado | herdado | sombra `--shadow-header-bottom` embaixo |
+| Título | não se aplica | `--foreground` | não se aplica |
+| Descrição | não se aplica | `--muted-foreground` | não se aplica |
+| X | as do Button `secondary` | idem | idem |
+
+**Tipografia:** título em peso 600, tamanho não definido no código (herda da página); descrição em `text-body` (14/20px, peso 400).
+
+**Movimento e camada:** camada `--z-overlay`. O painel entra deslizando 40px a partir do seu lado, em `--duration-slower` (500ms) com `--ease-enter`, e sai em `--duration-slow` (300ms) com `--ease-exit`. O fundo esmaece em `--duration-base` (200ms).
+
+**Tempos:** até 300ms de carga, o corpo fica vazio; depois, o Skeleton.
 
 ## Conteúdo
 
 O Sheet tem três partes, nesta ordem:
 
-| Parte | Nome no código | O que leva |
-|---|---|---|
-| Cabeçalho | `SheetHeader` | Título (`SheetTitle`), descrição opcional (`SheetDescription`) e o X de fechar no canto. Fica fixo; uma sombra embaixo separa do corpo quando o conteúdo rola por baixo |
-| Corpo | `SheetBody` | O conteúdo. **É a única parte que rola** |
-| Rodapé | `SheetFooter` | Os botões da tarefa. Fica fixo no fim do painel |
+| Parte | O que leva |
+|---|---|
+| Cabeçalho | Título, descrição opcional e o X de fechar no canto. Fica fixo; uma sombra embaixo separa do corpo quando o conteúdo rola por baixo |
+| Corpo | O conteúdo. **É a única parte que rola** |
+| Rodapé | Os botões da tarefa. Fica fixo no fim do painel |
 
 - **Título com o objeto da tarefa:** "Editar chamado", "Filtros", "Detalhe do contrato". Primeira letra maiúscula, o resto minúsculo.
 - **Descrição** só quando ajuda a decidir: o número do item, o que acontece ao salvar. Uma linha.
 - **Título longo** quebra em duas linhas; não corta com reticências.
 - **Rodapé só quando há ação.** Sheet só de leitura (detalhe) não tem rodapé; fecha pelo X.
-- **Rótulo do X:** "Fechar" por padrão (`closeLabel`). Ele é o tooltip e o nome acessível.
+- **Rótulo do X:** "Fechar" por padrão. Ele é o tooltip e o nome acessível.
 
 ## Posição
 
 - **Rodapé: o primário fica sempre por último, à direita.** Cancelar (Secundário), depois Salvar (Primário), o grupo alinhado à direita.
 - **Excluir** no rodapé usa o **Perigo secundário** (`destructive-secondary`), à esquerda do rodapé, separado do grupo Cancelar e Salvar. Ele abre o Alert Dialog, que tem o Perigo cheio.
 - Informação de apoio no rodapé (um resumo, "3 filtros ativos") vai à esquerda do grupo.
-- No código, o `SheetFooter` já monta a fila à direita (a partir de 768px) e a pilha com o primário em cima (abaixo de 768px): basta pôr os botões na ordem Cancelar, Salvar. Excluir ou a informação de apoio vêm antes, com `className="md:me-auto"`.
+- O rodapé já monta a fila à direita (a partir de 768px) e a pilha com o primário em cima (abaixo de 768px): basta pôr os botões na ordem Cancelar, Salvar. Excluir ou a informação de apoio vêm antes, empurrados para o início.
 - Um único Primário no Sheet.
 
 ## Estados
@@ -75,7 +123,7 @@ O Sheet tem três partes, nesta ordem:
 |---|---|---|
 | Fechado | Não aparece | Padrão |
 | Aberto | Painel na lateral direita, fundo da página escurecido, página atrás sem rolagem | Depois do clique no gatilho |
-| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (`SheetBody` com `loading`) |
+| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (corpo em carregamento) |
 | Vazio | Estado vazio no corpo, com título específico e a ação, se houver | O item não tem o que mostrar |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
 | Erro ao salvar | O Sheet **continua aberto**, o botão volta ao rótulo, mensagem no campo ou Alert no topo do corpo (Guia 8) | O servidor recusou |
@@ -88,18 +136,8 @@ O Sheet tem três partes, nesta ordem:
 - O corpo mostra o Skeleton com a forma do conteúdo; **cabeçalho, X e rodapé ficam** na tela desde a abertura.
 - O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
-- Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (`loading` desligado e o Alert como filho do corpo).
-- No código: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
-
-```tsx
-<SheetBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
-  <FormularioDoContato dados={dados} />
-</SheetBody>
-<SheetFooter>
-  <Button variant="secondary">Cancelar</Button>
-  <Button disabled={carregando}>Salvar</Button>
-</SheetFooter>
-```
+- Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
+- O esqueleto padrão tem a forma de um formulário; para ver o detalhe de um registro, use o esqueleto de detalhe.
 
 **Salvar.** O Salvar do rodapé segue o Guia 8, "Carregamento no botão":
 
@@ -121,14 +159,14 @@ O Sheet tem três partes, nesta ordem:
   - botões "Continuar editando" (Secundário) e "Descartar" (Perigo), nesta ordem.
   - Esc ou "Continuar editando" fecham só o aviso; o Sheet continua com o que foi digitado. "Descartar" fecha os dois.
   - Salvar não dispara o aviso.
-  - **O gatilho é um Button comum** com `guard.setOpen(true)`. O `SheetTrigger` abre por fora do controle do aviso; não use os dois juntos.
+  - **O gatilho é um Button comum**, que abre o Sheet pelo controle do aviso. O gatilho próprio do Sheet abre por fora desse controle; não use os dois juntos.
 - **Por cima do Sheet**, só Dialog ou Alert Dialog. Com eles abertos, Esc e clique fora agem só sobre eles.
 
 ## Responsivo
 
 - Abaixo de 640px o Sheet ocupa 75% da largura. No celular (abaixo de 768), o Sheet ocupa a **largura toda**.
 - Rodapé no celular: botões na largura toda, empilhados, com o primário **em cima** (regra do Button).
-- Tabela dentro do Sheet empilha pela largura do painel, não da tela (`stackOnNarrow`, ver ficha da Table).
+- Tabela dentro do Sheet empilha pela largura do painel, não da tela (ver ficha da Table).
 - Área de toque do X: 32px no código; no celular, dentro de uma área de 44px.
 
 ## Acessibilidade
@@ -150,11 +188,31 @@ O Sheet tem três partes, nesta ordem:
 | Página própria para o fluxo de várias etapas | Wizard dentro do Sheet |
 | Alert Dialog por cima do Sheet | Sheet por cima de Sheet, ou Dialog que abre Sheet |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/sheet.tsx` (o aviso de descarte em `registry/cit/ui/unsaved-guard.tsx`).
 
-Do código, hoje: larguras máximas de 320, 384, 512 e 672px e 60% da tela (`sm` a `2xl`), 75% da tela abaixo de 640px, piso de 35% da tela, ligado por padrão (`floor`). Espaço interno de 16px no cabeçalho, no corpo e no rodapé; 16px entre as partes; 8px entre título e descrição e entre os botões do rodapé, em fila à direita a partir de 768px e empilhados abaixo disso, com o primário em cima. X de 32px (`icon-sm`, variante `secondary`), a 16px do topo e da direita. Título em peso 600; descrição de 14px na cor `muted-foreground`. Sombra `shadow-header-bottom` sob o cabeçalho. Fundo escurecido em `--overlay-scrim` (preto a 50%). Camada `--z-overlay`. Abre em `--duration-slower` (500ms) com `ease-enter` e fecha em `--duration-slow` (300ms) com `ease-exit`, deslocando 40px.
+| Peça da ficha | Componente e props |
+|---|---|
+| Painel, lado e tamanho | `SheetContent` com `side` (padrão `right`), `size` (padrão `default`) e `floor` (piso, padrão `true`) |
+| X do canto | `showCloseButton` (padrão `true`) e `closeLabel` (padrão "Fechar") no `SheetContent` |
+| Cabeçalho | `SheetHeader`, com `SheetTitle` e `SheetDescription` |
+| Corpo | `SheetBody`; carregando com `loading`, esqueleto em `fallback` (padrão `FormSkeleton`; `DetailSkeleton` para detalhe) e `loadingLabel` |
+| Rodapé | `SheetFooter`; Excluir ou a informação de apoio vêm antes, com `className="md:me-auto"` |
+| Gatilho com aviso de descarte | um `Button` com `guard.setOpen(true)` (do `useUnsavedGuard`), no lugar do `SheetTrigger` |
+| Tabela no Sheet | `stackOnNarrow` da Table |
+
+Carregando: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
+
+```tsx
+<SheetBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
+  <FormularioDoContato dados={dados} />
+</SheetBody>
+<SheetFooter>
+  <Button variant="secondary">Cancelar</Button>
+  <Button disabled={carregando}>Salvar</Button>
+</SheetFooter>
+```
 
 ## O que muda no código
 

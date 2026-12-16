@@ -1,7 +1,7 @@
 # Tabs
 
 **Para que serve:** trocar o conteúdo de uma área da página entre seções do mesmo assunto, sem sair da página (Dados, Histórico, Anexos).
-**Status:** `stable` · **Código:** `registry/cit/ui/tabs.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -21,25 +21,74 @@
 
 ## Variantes
 
-| Variante | Nome no código | Quando usar |
+A variante é da fila de abas.
+
+| Variante | Identificador | Quando usar |
 |---|---|---|
-| Sublinhado | `line` (padrão, no `TabsList`) | Toda aba de página e de detalhe. É o estilo do DS |
-| Segmentado | `default` (no `TabsList`) | **Sai do DS** (decisão 15). No código, `@deprecated`: ainda aceita até sair, não use. Tabs é sempre sublinhada; a aparência segmentada é só do Toggle Group, para quem vê saber pela forma se troca de conteúdo ou filtra |
+| Sublinhado | `line` (padrão) | Toda aba de página e de detalhe. É o estilo do DS |
+| Segmentado | `default` | **Sai do DS** (decisão 15). Na implementação, está marcada como obsoleta: ainda é aceita até sair, não use. Tabs é sempre sublinhada; a aparência segmentada é só do Toggle Group, para quem vê saber pela forma se troca de conteúdo ou filtra |
 
-**Orientação** (`orientation`, no `Tabs`):
+**Orientação** (do conjunto):
 
-| Orientação | Quando usar |
-|---|---|
-| Horizontal (padrão) | Quase sempre: abas acima do conteúdo |
-| Vertical | Página de configurações com várias seções, lista à esquerda e conteúdo à direita, a partir de 1024px |
+| Orientação | Identificador | Quando usar |
+|---|---|---|
+| Horizontal | `horizontal` (padrão) | Quase sempre: abas acima do conteúdo |
+| Vertical | `vertical` | Página de configurações com várias seções, lista à esquerda e conteúdo à direita, a partir de 1024px |
 
 ## Tamanhos
 
 Um só. As abas não têm tamanho no código.
 
-## Conteúdo
+## Especificação
 
-**Partes:** `Tabs` (o conjunto), `TabsList` (a fila de abas), `TabsTrigger` (cada aba) e `TabsContent` (o conteúdo de cada aba).
+### Anatomia
+
+1. **Conjunto:** envolve a fila e os painéis.
+2. **Fila de abas:** a linha (ou coluna, na vertical) com as abas.
+3. **Aba:** ícone opcional, rótulo e contagem opcional.
+4. **Ícone** (opcional), à esquerda do rótulo.
+5. **Rótulo.**
+6. **Contagem** (opcional): um Badge depois do rótulo.
+7. **Sublinhado** da aba ativa (só na `line`).
+8. **Painel:** o conteúdo de cada aba.
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Fila, altura (horizontal) | 36px | `h-9` |
+| Fila, espaço interno | 4px | `p-1` |
+| Fila `line`, espaço entre abas | 4px | `gap-1` |
+| Fila `line`, altura no celular (abaixo de 768px) | 44px por dentro, com 8px de espaço interno vertical devolvidos com margem negativa de 4px | `max-md:h-11`, `max-md:py-2`, `max-md:-my-1` |
+| Esmaecido na borda que rola | 24px | máscara de gradiente na fila |
+| Aba, espaço interno | 8px nas laterais, 4px em cima e embaixo | `px-2`, `py-1` |
+| Aba, altura | a da fila menos 1px; 28px no celular, com área de toque de 44px | `h-[calc(100%-1px)]`, `max-md:h-7` |
+| Aba, espaço entre ícone, rótulo e contagem | 8px | `gap-2` |
+| Aba, borda | 1px, transparente | `border border-transparent` |
+| Ícone | 16px | `size-4` |
+| Sublinhado | 2px de espessura, 5px abaixo da aba | `h-0.5`, `bottom-[-5px]` |
+| Espaço entre a fila e o painel | 8px | `gap-2` |
+| Raio, fila `default` | 12px | `rounded-lg` (`--radius` + 4px) |
+| Raio, fila `line` | 0 | `rounded-none` |
+| Raio, aba | 8px | `rounded-md` (`--radius`) |
+
+### Cores por estado
+
+| Estado | Texto | Fundo | Outros |
+|---|---|---|---|
+| Padrão | `--foreground` a 60% (no escuro, `--muted-foreground`) | transparente | |
+| Hover | `--foreground` | transparente | |
+| Ativa, `line` | `--foreground` | transparente | sublinhado em `--foreground` |
+| Ativa, `default` | `--foreground` | `--background` (no escuro, `--input` a 30% e borda `--input`) | sombra `--shadow-flat` |
+| Foco | | | contorno de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`) |
+| Desabilitado | `--disabled-text`, sem opacidade | transparente | |
+| Fila `default` | `--muted-foreground` | `--muted` | |
+
+### Tipografia
+
+Rótulo da aba em `text-label` (14/20px, peso 500); no código está como `text-sm font-medium`, com os mesmos valores.
+
+## Conteúdo
 
 - **Rótulo: substantivo curto, uma ou duas palavras.** "Dados", "Histórico", "Anexos". Sem verbo: a aba não executa ação.
 - **Primeira letra maiúscula, o resto minúsculo.** Sem caixa alta, sem dois-pontos.
@@ -49,16 +98,16 @@ Um só. As abas não têm tamanho no código.
 
 ### Contagem na aba
 
-- A contagem vai num **Badge** depois do rótulo, pela prop `count` do `TabsTrigger`: "Anexos 3". Variante `secondary`; `default` só quando o número pede atenção ("Pendências 2"), com `countVariant="default"`. Regra do Badge de contagem: só o número, acima de 99 vira "99+".
+- A contagem vai num **Badge** depois do rótulo: "Anexos 3". Variante `secondary`; `default` só quando o número pede atenção ("Pendências 2"). Regra do Badge de contagem: só o número, acima de 99 vira "99+".
 - **Conta o que está dentro da aba**, e nada mais. Status com cor (`success`, `warning`) não vai na aba.
-- **Com zero, sem Badge**. O número só aparece quando há o que contar (o `count` faz isso, e o "99+").
+- **Com zero, sem Badge**. O número só aparece quando há o que contar (a implementação já faz isso, e o "99+").
 - Contagem que muda com a pessoa na página (um anexo novo) atualiza na hora, sem recarregar.
 
 ### Muitas abas e rolagem
 
 - **Até 7 abas visíveis** (documentação do @cit). Acima disso, reagrupe as seções ou leve para navegação lateral.
 - **Quando as abas não cabem na largura** (celular, Sheet, coluna estreita), a fila **rola na horizontal**, numa linha só, e a aba ativa fica sempre à vista. Nunca quebra em duas linhas, nunca encolhe o rótulo.
-- Um sinal na borda (sombra ou esmaecido) mostra que há mais abas para o lado. No código, a fila rola sem barra à vista, a borda do lado que ainda rola esmaece e a aba ativa é levada à vista quando muda.
+- Um sinal na borda (sombra ou esmaecido) mostra que há mais abas para o lado. Na implementação, a fila rola sem barra à vista, a borda do lado que ainda rola esmaece e a aba ativa é levada à vista quando muda.
 - Sem menu "Mais" escondendo abas: a pessoa perde de vista que a seção existe.
 
 ## Posição
@@ -96,9 +145,9 @@ Um só. As abas não têm tamanho no código.
 
 ## Acessibilidade
 
-- Os papéis de lista de abas, aba e painel vêm do componente, junto com a ligação entre cada aba e o seu painel.
+- A fila tem `role="tablist"`, cada aba `role="tab"` com `aria-selected` e `aria-controls`, e cada painel `role="tabpanel"` ligado à sua aba por `aria-labelledby`.
 - **Mais de uma fila de abas na mesma página:** cada uma com nome acessível ("Seções do chamado").
-- **A contagem faz parte do nome da aba** e o leitor de tela lê "Anexos, 3" (o `count` põe a vírgula só para o leitor de tela).
+- **A contagem faz parte do nome da aba** e o leitor de tela lê "Anexos, 3": a vírgula vai num texto só para o leitor de tela.
 - Ícone decorativo, escondido do leitor de tela; o nome vem do rótulo.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
@@ -113,14 +162,37 @@ Um só. As abas não têm tamanho no código.
 | Skeleton só dentro da aba que carrega | Tela inteira carregando ao trocar de aba |
 | Formulário longo em seções na mesma página | Formulário dividido em abas com um Salvar só |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: altura da fila, padding de cada aba, espessura e cor do sublinhado e token de cada parte, em cada estado. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/tabs.tsx`, sobre o Tabs do Base UI.
 
-Do código, hoje: fila de 36px de altura com 4px de espaço interno e 4px entre as abas (`line`); aba com 8px de padding lateral e 4px vertical, texto de 14px peso 500, 8px entre ícone, rótulo e Badge; ícone de 16px. Sublinhado de 2px na cor de primeiro plano, 5px abaixo da aba. No celular, a fila sublinhada tem 44px por dentro (8px de espaço interno, devolvidos com margem negativa) e a aba 28px. Esmaecido de 24px na borda que rola. Segmentado (`@deprecated`) com fundo `muted`, cantos de 12px na fila e 8px na aba. 8px entre a fila e o conteúdo.
+| Parte | Componente | Props |
+|---|---|---|
+| Conjunto | `Tabs` | `orientation` (`horizontal` ou `vertical`), `value`, `defaultValue`, `onValueChange` |
+| Fila | `TabsList` | `variant` (`line`, padrão, ou `default`, `@deprecated`) |
+| Aba | `TabsTrigger` | `value`, `count` (contagem), `countVariant` (`secondary`, padrão, ou `default`), `disabled` |
+| Painel | `TabsContent` | `value` |
+
+```tsx
+<Tabs defaultValue="dados">
+  <TabsList aria-label="Seções do chamado">
+    <TabsTrigger value="dados">Dados</TabsTrigger>
+    <TabsTrigger value="historico">Histórico</TabsTrigger>
+    <TabsTrigger value="anexos" count={3}>Anexos</TabsTrigger>
+  </TabsList>
+  <TabsContent value="dados">…</TabsContent>
+</Tabs>
+```
+
+O que o React já faz sozinho:
+- Os papéis e a ligação entre aba e painel vêm do Base UI.
+- O `count` some com zero, vira "99+" acima de 99 e põe a vírgula só para o leitor de tela.
+- O `TabsList` mede a rolagem (`data-overflow`), esmaece a borda do lado que ainda rola e leva a aba ativa à vista quando ela muda, mexendo só na rolagem da fila.
+- A área de toque de 44px no celular é um pseudoelemento da aba, por dentro da fila.
 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
 - **Aba na URL:** não há apoio no componente; depende de cada produto.
 - A variante segmentada (`default`) sai de vez quando os produtos deixarem de usar (hoje `@deprecated`, decisão 15).
+- As medidas da ficha foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.

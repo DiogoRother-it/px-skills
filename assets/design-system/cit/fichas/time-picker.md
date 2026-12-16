@@ -1,7 +1,7 @@
 # Time picker
 
 **Para que serve:** receber um horário de 24 horas (hh:mm) digitado do jeito que a pessoa escreve: "930", "9:30" e "9h30" viram 09:30.
-**Status:** `beta` (0.0.0) · **Código:** `registry/cit/ui/time-picker.tsx` (campo), `registry/cit/lib/br/datas.ts` (`lerHora`, `validarHora`)
+**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. A leitura e a validação da hora são as da ficha [Validações BR](validacoes-br.md).
 
 ## Use quando / Não use quando
 
@@ -9,18 +9,7 @@
 |---|---|
 | Só a hora importa: início de expediente, horário de uma janela de manutenção, hora de corte | Data e hora juntas → **Date Time Picker** |
 | A pessoa sabe a hora e quer digitar rápido | A hora tem que sair de uma lista fechada (horários livres de uma agenda) → **Select** ou **Combobox** |
-| | Uma duração ("2h30 de atendimento") → **Number input** com `unidade` |
-
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Rótulo | `FieldLabel` | Sim, sempre visível |
-| Ícone de relógio | `startIcon` (padrão `Clock`, 16px) | Sim. Troque pelo `startIcon`, ou passe `null` para tirar |
-| Campo | `FieldControl` com o `TimePicker` dentro | Sim |
-| Ajuda | `FieldDescription` | Não. "Digite 930, 9:30 ou 9h30." ajuda quem usa pela primeira vez |
-| Erro | prop `error` do `Field` | Só com erro |
-| Valor do envio | `<input type="hidden">`, criado pelo `name` | Só com `name` |
+| | Uma duração ("2h30 de atendimento") → **Number input** com unidade |
 
 ## Variantes
 
@@ -28,14 +17,65 @@ Uma só. O ícone na ponta esquerda segue o calendário do Date Picker.
 
 ## Tamanhos
 
-Os do Input (decisão 18): médio (40, padrão) e `size="sm"` (32).
+Os do Input (decisão 18):
+
+| Identificador | Altura | Uso |
+|---|---|---|
+| `default` | 40px | Formulário (padrão) |
+| `sm` | 32px | Uso denso no computador |
+
+## Especificação
+
+### Anatomia
+
+1. **Rótulo**: obrigatório, sempre visível.
+2. **Ícone de relógio**: na ponta esquerda, 16px. Sim por padrão; a tela pode trocar o ícone ou tirar.
+3. **Campo**: o Input com a hora.
+4. **Ajuda**: opcional. "Digite 930, 9:30 ou 9h30." ajuda quem usa pela primeira vez.
+5. **Erro**: só com erro.
+6. **Valor do envio**: campo escondido (`<input type="hidden">`) com "hh:mm", só quando o campo tem nome no formulário (atributo `name`).
+
+### Medidas
+
+As do [Input](input.md) com ícone:
+
+| Medida | `default` | `sm` | Origem |
+|---|---|---|---|
+| Altura | 40px | 32px | `--control-h-md` e `--control-h-sm` |
+| Espaçamento horizontal | 16px | 16px | `px-4` |
+| Ícone | 16px | 16px | `size-4` |
+| Distância do ícone ao texto | 8px | 8px | `gap-2` |
+| Raio | 8px | 8px | `rounded-md` (`--radius`) |
+| Borda | 1px | 1px | `border` |
+
+### Cores
+
+| Estado | Fundo | Borda | Texto | Ícone |
+|---|---|---|---|---|
+| Padrão | `--background` | `--input` | `--foreground`; placeholder `--muted-foreground` | `--muted-foreground` |
+| Foco | `--background` | contorno de 2px `--ring` afastado 2px | `--foreground` | `--muted-foreground` |
+| Erro | `--background` | `--destructive` | `--foreground` | `--muted-foreground` |
+| Desabilitado | `--disabled-bg` | `--disabled-border` | `--disabled-text` | `--disabled-text` |
+| Somente leitura | `--muted` | `--input` | `--foreground` | `--muted-foreground` |
+
+### Tipografia
+
+- Hora e placeholder: `text-body-lg` (16px) abaixo de 768px e `text-body` (14px) a partir de 768px.
+
+### Regras mensuráveis
+
+- **Caracteres aceitos na digitação:** dígitos, ":" e "h" (também "H"), até 5 caracteres.
+- **Faixa:** de 00:00 a 23:59, sempre 24 horas.
+- **Saída:** "hh:mm", com dois dígitos em cada parte.
 
 ## Conteúdo
 
-- **Placeholder** "hh:mm" (padrão, `placeholder`), o mesmo do campo de hora do Date Time Picker.
-- **Erro** pelo `validarHora`: "Hora inválida. Use hh:mm, de 00:00 a 23:59."
+- **Placeholder** "hh:mm" (padrão), o mesmo do campo de hora do Date Time Picker.
+- **Erro** pela validação de hora: "Hora inválida. Use hh:mm, de 00:00 a 23:59."
 
 ## Como lê o que foi digitado
+
+A regra completa está na ficha [Validações BR](validacoes-br.md), seção Hora.
 
 | Digitado | Vira |
 |---|---|
@@ -51,24 +91,25 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 ## Validação
 
 - **Em tempo real, só a limpeza:** entram dígitos, ":" e "h", até 5 caracteres.
-- **Ao sair do campo**, a hora válida volta como hh:mm. A inválida fica como foi digitada, para a pessoa corrigir, e a tela mostra o erro: `onValueChange(valor, { texto, valido })` diz se o texto é uma hora.
+- **Ao sair do campo**, a hora válida volta como hh:mm. A inválida fica como foi digitada, para a pessoa corrigir, e a tela mostra o erro: a cada mudança, o campo entrega a hora, o texto digitado e se o texto é uma hora (vazio conta como válido).
 - O erro some assim que o valor fica válido (decisão 14).
 
 ## Comportamento
 
-- **Controlado:** `value` e `onValueChange` em "hh:mm"; `undefined` com o campo vazio ou inválido.
-- **Envio nativo:** com `name`, o formulário envia "hh:mm".
+- **Valor:** o que entra e sai do campo é "hh:mm"; campo vazio ou inválido é "sem valor".
+- **Envio nativo:** com nome no formulário, o formulário envia "hh:mm".
 - Sem lista de horários e sem passo (de 30 em 30 minutos, por exemplo): **A decidir pela UX**.
 
 ## Responsivo
 
 - Texto de 16px abaixo de 768px; campo na largura toda no celular.
-- Teclado numérico. Ele não tem ":", e por isso "930" funciona.
+- Teclado numérico (`inputmode="numeric"`). Ele não tem ":", e por isso "930" funciona.
 
 ## Acessibilidade
 
-- Rótulo, ajuda e erro ligados pelo `Field`; o erro é anunciado quando aparece.
+- Rótulo, ajuda e erro ligados pelo Field; o erro é anunciado quando aparece.
 - O ícone é decorativo; o nome do campo vem do rótulo.
+- `autocomplete="off"`.
 
 ## Faça / Não faça
 
@@ -78,12 +119,32 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 | Mostrar o erro ao sair do campo | Apagar a hora inválida que a pessoa digitou |
 | Date Time Picker para agendar um dia e uma hora | Um Date Picker e um Time picker soltos para o mesmo momento |
 
-## Medidas
+## Implementação React (@cit)
 
-As do [Input](input.md) com ícone: ícone de 16px a 8px do texto.
+**Arquivo:** `registry/cit/ui/time-picker.tsx`, em cima do `Input`. A leitura da hora é o `lerHora` e a validação o `validarHora`, de `registry/cit/lib/br/datas.ts`.
+
+| Parte | No código |
+|---|---|
+| Rótulo | `FieldLabel` |
+| Ícone de relógio | `startIcon` (padrão `Clock` do Lucide); `null` tira |
+| Campo | `FieldControl` com o `TimePicker` dentro |
+| Ajuda | `FieldDescription` |
+| Erro | prop `error` do `Field` |
+| Valor do envio | `<input type="hidden">`, criado pelo `name` |
+
+**Props:** `value` e `defaultValue` em "hh:mm"; `onValueChange(valor, { texto, valido })`, com `valor` `undefined` quando vazio ou inválido; `placeholder` (padrão "hh:mm"); `size` (`"default"` ou `"sm"`); `name`.
+
+```tsx
+<Field label="Início do expediente" error={erro}>
+  <FieldControl>
+    <TimePicker value={hora} onValueChange={(v, { texto }) => { setHora(v); setTexto(texto) }}
+      onBlur={() => setErro(validarHora(texto))} />
+  </FieldControl>
+</Field>
+```
 
 ## O que muda no código
 
 - **A decidir pela UX:** lista de horários e passo, como no Date Time Picker.
 - **A decidir pela UX:** formato de 12 horas (AM e PM) para o inglês. Hoje é sempre 24 horas.
-- O Date Time Picker tem a própria leitura da hora; unificar com o `lerHora` (que aceita "930" e "9h30") é trabalho de código, sem mudança de regra.
+- O Date Time Picker tem a própria leitura da hora; unificar com a leitura desta ficha (que aceita "930" e "9h30") é trabalho de código, sem mudança de regra.

@@ -1,4 +1,4 @@
-# DS Foundations v4 — Stack shadcn/ui
+# DS Foundations v4
 
 > **O que é este arquivo**
 > Define os elementos fundamentais que sustentam todas as interfaces — cores, tipografia, espaçamento, ícones, grid, motion, border radius, sombras e princípios de UX.
@@ -13,6 +13,17 @@
 > `Engineering-directives_v4.md` → como essas regras viram código na stack shadcn/ui
 
 ---
+
+## Tokens em qualquer stack
+
+Os fundamentos valem para qualquer stack (decisão 22). Os tokens existem em dois formatos, com os mesmos nomes e valores:
+
+| Formato | Arquivo | Para quem |
+|---|---|---|
+| Variáveis CSS | `registry/cit/theme/brands.css` | Qualquer app web. É a fonte |
+| JSON no padrão DTCG | `registry/cit/theme/tokens.json` | Qualquer stack ou ferramenta de tokens (Style Dictionary, Tokens Studio, preset do Tailwind, Angular, app nativo) |
+
+O JSON é gerado do CSS (`node scripts/build-tokens.mjs`, que roda no build) e traz, para cada marca, o tema claro e o escuro já resolvidos. Um teste falha se os dois saírem de sincronia. O nome do token é o mesmo nos dois: `primary` no JSON é `--primary` no CSS.
 
 ## 1. Cores
 

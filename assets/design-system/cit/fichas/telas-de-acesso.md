@@ -1,47 +1,124 @@
 # Telas de acesso
 
 **Para que serve:** montar as telas por onde a pessoa entra e se mantém no produto: entrar, esqueci a senha, nova senha, segundo fator e o aviso de sessão expirando, com a força da senha e o layout da página.
-**Status:** `beta` · **Código:** `registry/cit/ui/auth-layout.tsx`, `sign-in-form.tsx`, `password-strength.tsx`, `forgot-password.tsx`, `new-password.tsx`, `two-factor.tsx` e `session-timeout.tsx`. O campo do código tem ficha própria (`otp-input.md`).
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. O campo do código tem ficha própria ([`otp-input.md`](otp-input.md)).
 
-**Por que uma ficha só.** Os sete são blocos do mesmo fluxo e dividem as mesmas regras: o layout, o título como `h1`, a fila de botões, o carregamento, o erro que não revela dados da conta, o `autocomplete` de cada campo e os textos por prop. Separados, cada ficha repetiria essas regras. O OTP Input fica fora porque é um campo, usado também fora do acesso (confirmar telefone ou e-mail), e segue a ficha do Input.
+**Por que uma ficha só.** Os sete são blocos do mesmo fluxo e dividem as mesmas regras: o layout, o título como `h1`, a fila de botões, o carregamento, o erro que não revela dados da conta, o `autocomplete` de cada campo e os textos trocáveis. Separados, cada ficha repetiria essas regras. O OTP Input fica fora porque é um campo, usado também fora do acesso (confirmar telefone ou e-mail), e segue a ficha do Input.
 
-**São blocos de composição, sem regra de autenticação.** Cada bloco entrega os dados à aplicação por callback (`onSubmit`, `onResend`, `onContinue`) e mostra os estados enviando, erro e sucesso. Quem decide se a senha confere, se a conta existe, quanto dura a sessão e como o código é gerado é o produto.
+**São blocos de composição, sem regra de autenticação.** Cada bloco entrega os dados à aplicação (o envio, o pedido de reenvio, o pedido de continuar conectado) e mostra os estados enviando, erro e sucesso. Quem decide se a senha confere, se a conta existe, quanto dura a sessão e como o código é gerado é o produto.
 
 ## Use quando / Não use quando
 
 | Use quando | Não use quando, e use |
 |---|---|
-| A tela de entrada do produto, com usuário e senha | O produto entra só por SSO, sem formulário → um Button "Entrar com…" na mesma página do `AuthLayout` |
-| A pessoa pediu para recuperar a senha ou chegou pelo link de nova senha | A pessoa troca a senha dentro do produto, já conectada → formulário comum com `PasswordInput` e `PasswordStrength` |
-| O produto pede o segundo fator | O código confirma um dado (telefone, e-mail) dentro de um formulário → **OTP Input** no `Field` |
+| A tela de entrada do produto, com usuário e senha | O produto entra só por SSO, sem formulário → um Button "Entrar com…" na mesma página do layout de acesso |
+| A pessoa pediu para recuperar a senha ou chegou pelo link de nova senha | A pessoa troca a senha dentro do produto, já conectada → formulário comum com o Password Input e a força da senha |
+| O produto pede o segundo fator | O código confirma um dado (telefone, e-mail) dentro de um formulário → **OTP Input** no Field |
 | A sessão vai expirar por falta de atividade | A sessão já expirou ao abrir a página → **Exception State** `session-expired` |
 
 **Parecidos:** Exception State (sessão expirada), Input e Field.
 
-## Anatomia
+## Variantes
 
-| Peça | Nome no código | O que tem |
+Os sete blocos. O identificador é o nome do bloco em qualquer stack.
+
+| Bloco | Identificador | O que tem |
 |---|---|---|
-| Layout | `AuthLayout` | Lateral livre (`aside`) e a coluna do formulário com a marca (`brand`), o conteúdo e o rodapé (`footer`) |
-| Topo de cada tela | `AuthHeader` | Título (`h1`) e texto de apoio |
-| Fila de botões | `AuthActions` | Secundário antes, principal por último |
-| Entrar | `SignInForm` | Usuário, senha (com mostrar), Lembrar de mim, Esqueci a senha, Entrar |
-| Força da senha | `PasswordStrength` | Barra de três níveis, o nível escrito e a lista de requisitos |
-| Esqueci a senha | `ForgotPasswordForm` | E-mail, Voltar para entrar, Enviar link, e a confirmação neutra |
-| Nova senha | `NewPasswordForm` | Nova senha com a força, confirmação, Cancelar, Salvar nova senha |
-| Segundo fator | `TwoFactorForm` | Código (OTP Input), Reenviar código, Usar outro método, Confirmar |
-| Sessão expirando | `SessionTimeout` | Dialog com a contagem, Sair e Continuar conectado; ao expirar, o Exception State |
+| Layout | `auth-layout` | Lateral livre e a coluna do formulário com a marca, o conteúdo e o rodapé. Tem também o topo de cada tela (título e texto de apoio) e a fila de botões |
+| Entrar | `sign-in-form` | Usuário, senha (com mostrar), Lembrar de mim, Esqueci a senha, Entrar |
+| Força da senha | `password-strength` | Barra de três níveis, o nível escrito e a lista de requisitos |
+| Esqueci a senha | `forgot-password` | E-mail, Voltar para entrar, Enviar link, e a confirmação neutra |
+| Nova senha | `new-password` | Nova senha com a força, confirmação, Cancelar, Salvar nova senha |
+| Segundo fator | `two-factor` | Código (OTP Input), Reenviar código, Usar outro método, Confirmar |
+| Sessão expirando | `session-timeout` | Dialog com a contagem, Sair e Continuar conectado; ao expirar, o Exception State |
+
+Lado da lateral: `start` (padrão) ou `end`.
+
+## Especificação
+
+### Anatomia do layout
+
+1. **Lateral livre**: marca, imagem ou um texto do produto. Opcional; o conteúdo é do produto.
+2. **Coluna do formulário**:
+   1. **Marca** do produto, em cima.
+   2. **Conteúdo**, no meio da altura: o topo da tela (título e texto de apoio), o Alert de erro do envio quando há, os campos e a fila de botões.
+   3. **Rodapé**, embaixo.
+
+### Anatomia da força da senha
+
+1. **Título** "Força da senha" e o **nível escrito**.
+2. **Barra** de três segmentos.
+3. **Lista de requisitos**, cada um com ícone de cumprido ou não.
+
+### Regras mensuráveis
+
+| Regra | Valor |
+|---|---|
+| Lateral e formulário | meio a meio a partir de 768px; abaixo, a lateral some |
+| Coluna do formulário | até 400px, centralizada |
+| Margem lateral da coluna | 16px no celular, 32px a partir de 768px; 32px em cima e embaixo |
+| Altura da página | a tela inteira, no mínimo |
+| Espera do reenvio do código | 30s (padrão) |
+| Antecedência do aviso de sessão | 120s antes do fim (padrão) |
+| Check de sucesso do botão | 700ms; 400ms com movimento reduzido |
+| Envio sozinho ao completar o código | desligado (padrão) |
+| Requisitos padrão da senha | 8 caracteres, uma maiúscula, um número e um caractere especial (os do Password Input, ver [Validações BR](validacoes-br.md)) |
+
+**Nível da força**, pela conta dos requisitos atendidos:
+
+| Nível | Identificador | Quando | Segmentos acesos |
+|---|---|---|---|
+| Sem senha | `empty` | Campo vazio | 0, sem nível escrito |
+| Fraca | `weak` | Menos da metade dos requisitos | 1 |
+| Média | `medium` | Metade ou mais, sem todos | 2 |
+| Forte | `strong` | Todos | 3 |
+
+### Medidas
+
+Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit (prancha 11) ainda estão **a gerar**.
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Coluna do formulário | até 400px | `max-w-100` |
+| Entre marca, conteúdo e rodapé | 32px | `gap-8` |
+| Entre topo, Alert, campos e botões | 24px | `gap-6` |
+| Título até o texto de apoio | 8px | `gap-2` |
+| Botões | 48px de altura (`lg`), 8px entre eles | Button `lg`, `gap-2` |
+| Segmento da barra de força | 4px de altura, 4px entre eles, redondo | `h-1`, `gap-1`, `rounded-full` |
+| Requisitos | ícone de 16px, 4px entre as linhas | ícone de 16, `gap-1` |
+| Entre a barra e a lista | 8px | `gap-2` |
+
+### Cores
+
+| Parte | Token |
+|---|---|
+| Página | `--background` |
+| Lateral | `--muted` |
+| Título | `--foreground` |
+| Texto de apoio e rodapé | `--muted-foreground` |
+| Segmento apagado | `--muted` |
+| Segmento aceso | Fraca `--destructive`, Média `--warning`, Forte `--success` (a cor pura no indicador, decisão 6) |
+| Nível escrito | `--foreground`, peso 500 |
+| Requisito atendido | `--success-ink` |
+| Requisito não atendido | `--muted-foreground` |
+
+### Tipografia
+
+- Título: `text-title-1` (24px, peso 600).
+- Texto de apoio: `text-body` (14px), com linha mais aberta (`leading-relaxed`).
+- Força da senha e requisitos: `text-body` (14px).
+- Rodapé: `text-body-sm` (12px), centralizado.
 
 ## Layout
 
-- **Duas regiões:** a lateral livre e o formulário, meio a meio a partir de 768px. A lateral leva marca, imagem ou um texto do produto; o conteúdo é do produto. `asidePosition="end"` passa a lateral para o outro lado. Sem `aside`, o formulário ocupa a página.
-- **No celular** (abaixo de 768px, decisão 9), a lateral some. A marca do produto vai em cima do formulário (`brand`).
+- **Duas regiões:** a lateral livre e o formulário, meio a meio a partir de 768px. A lateral leva marca, imagem ou um texto do produto; o conteúdo é do produto. O lado `end` passa a lateral para o outro lado. Sem lateral, o formulário ocupa a página.
+- **No celular** (abaixo de 768px, decisão 9), a lateral some. A marca do produto vai em cima do formulário.
 - **Coluna do formulário:** até 400px, centralizada; a marca em cima, o formulário no meio da altura, o rodapé embaixo. Margem lateral de 16px no celular e 32px a partir de 768.
 - **Título:** um `h1` por tela, o do formulário. A lateral não tem título.
 
 ## Conteúdo
 
-Textos padrão (todos trocáveis por `labels`, ADR-0014):
+Textos padrão (todos trocáveis, ADR-0014):
 
 | Tela | Título | Texto de apoio | Ações |
 |---|---|---|---|
@@ -61,14 +138,14 @@ Textos padrão (todos trocáveis por `labels`, ADR-0014):
 - **Erro de credencial não diz qual campo errou:** "Usuário ou senha incorretos. Confira os dois e tente de novo." num Alert de erro no topo do formulário. Nenhum dos dois campos fica marcado com erro.
 - **A confirmação do "Esqueci a senha" é neutra:** o mesmo texto com ou sem conta. O produto responde do mesmo jeito nos dois casos; só uma falha do serviço vira erro ("Não foi possível enviar agora").
 - **O código do segundo fator errado** fica no campo ("Código incorreto"), sem apagar o que foi digitado.
-- **`autocomplete` certo em todo campo**, para o gerenciador de senhas e o celular: `username` no usuário, `current-password` na senha de entrar, `new-password` na nova senha e na confirmação, `one-time-code` no código, `email` no e-mail do "Esqueci a senha". A nova senha leva o usuário num campo escondido (`username`) para o gerenciador salvar a senha na conta certa.
+- **`autocomplete` certo em todo campo**, para o gerenciador de senhas e o celular: `username` no usuário, `current-password` na senha de entrar, `new-password` na nova senha e na confirmação, `one-time-code` no código, `email` no e-mail do "Esqueci a senha". A nova senha leva o usuário num campo escondido (`autocomplete="username"`) para o gerenciador salvar a senha na conta certa.
 
 ## Força da senha
 
 - **Nunca só por cor.** O nível vem escrito ("Força da senha: Média") e cada requisito tem o ícone de cumprido (check) ou não (x), com "cumprido" e "não cumprido" para o leitor de tela.
-- **Níveis:** Fraca, Média e Forte, numa barra de três segmentos (`destructive`, `warning`, `success`, a cor pura no indicador, decisão 6). Sem senha, a barra fica vazia e sem nível.
-- **A conta** (`getPasswordStrength`): todos os requisitos atendidos, Forte; metade ou mais, Média; menos, Fraca. O produto troca por `strength` quando a conta é outra.
-- **Requisitos:** os do `PasswordInput` (8 caracteres, maiúscula, número, especial), trocáveis por `requirements`. Requisito atendido em `success-ink`; não atendido em `muted-foreground`.
+- **Níveis:** Fraca, Média e Forte, numa barra de três segmentos (`--destructive`, `--warning`, `--success`, a cor pura no indicador, decisão 6). Sem senha, a barra fica vazia e sem nível.
+- **A conta:** todos os requisitos atendidos, Forte; metade ou mais, Média; menos, Fraca. O produto pode passar outro nível quando a conta dele é outra.
+- **Requisitos:** os do Password Input (8 caracteres, maiúscula, número, especial), trocáveis pelo produto. Requisito atendido em `--success-ink`; não atendido em `--muted-foreground`.
 - Fica sempre à vista, embaixo do campo da nova senha e do erro dele.
 
 ## Estados
@@ -76,23 +153,23 @@ Textos padrão (todos trocáveis por `labels`, ADR-0014):
 | Estado | Como fica | Quando |
 |---|---|---|
 | Parado | Campos e botões disponíveis | A tela aparece |
-| Enviando | O botão principal com o carregando nível 2 do Button ("Entrando…", "Enviando…", "Salvando…", "Conferindo…", "Renovando…"), sem aceitar outro clique; o foco fica no botão | `onSubmit` devolveu uma promessa que ainda não terminou, ou `loading` |
+| Enviando | O botão principal com o carregando nível 2 do Button ("Entrando…", "Enviando…", "Salvando…", "Conferindo…", "Renovando…"), sem aceitar outro clique; o foco fica no botão | O envio foi entregue à aplicação e ainda não terminou, ou a tela marcou como carregando |
 | Campo com erro | Mensagem embaixo do campo, no lugar da ajuda | Campo vazio ao enviar ("Informe o usuário"), e-mail inválido ao sair do campo, requisitos ou confirmação |
-| Erro do envio | Alert de erro no topo do formulário, com título e o que fazer; os dados continuam nos campos | A promessa rejeitou, ou `error` |
-| Sucesso | O check do Button por 700ms (400ms com movimento reduzido), e depois `onSuccess` | A promessa resolveu |
+| Erro do envio | Alert de erro no topo do formulário, com título e o que fazer; os dados continuam nos campos | O envio falhou, ou a tela passou um erro |
+| Sucesso | O check do Button por 700ms (400ms com movimento reduzido), e depois o bloco avisa a tela | O envio deu certo |
 | Confirmação | O formulário dá lugar ao texto neutro, com o foco no título | "Esqueci a senha" enviado |
-| Reenvio em espera | "Reenviar código em 24 s", bloqueado, com a contagem | Logo depois de enviar ou reenviar o código (`resendCooldown`, padrão 30s) |
-| Sessão expirando | Dialog com a contagem | Faltam `warningSeconds` (padrão 120) para `expiresAt` |
-| Sessão expirada | Exception State `session-expired` em tela cheia, por cima da página | `expiresAt` chegou |
+| Reenvio em espera | "Reenviar código em 24 s", bloqueado, com a contagem | Logo depois de enviar ou reenviar o código (espera padrão de 30s) |
+| Sessão expirando | Dialog com a contagem | Faltam 120s (padrão) para o fim da sessão |
+| Sessão expirada | Exception State `session-expired` em tela cheia, por cima da página | O fim da sessão chegou |
 
 ## Comportamento
 
 - **Validação** segue a decisão 14 e a ficha do Field: campo vazio aparece ao enviar; e-mail e confirmação, ao sair do campo e ao enviar; o erro some assim que o valor fica válido. Ao enviar com erro, o foco vai para o primeiro campo com erro.
-- **Enter** envia o formulário. O botão principal é o `submit`.
-- **Esqueci a senha, Voltar, Cancelar, Usar outro método:** um destino (`…Href`) ou uma função (`on…`). Sem nenhum dos dois, o botão não aparece.
+- **Enter** envia o formulário. O botão principal é o de envio do formulário (`type="submit"`).
+- **Esqueci a senha, Voltar, Cancelar, Usar outro método:** um destino (link) ou uma ação. Sem nenhum dos dois, o botão não aparece.
 - **Reenviar código:** bloqueado durante a espera, mas continua no Tab. Ao reenviar, o código digitado é apagado e a espera recomeça. Falha no reenvio aparece embaixo do botão.
-- **Segundo fator:** envia pelo Confirmar. `submitOnComplete` envia sozinho quando a última casa é preenchida (padrão desligado).
-- **Sessão expirando:** o aviso abre sozinho; "Continuar conectado" chama `onContinue` e o produto passa o novo `expiresAt`, que fecha o aviso. Fechar o aviso (X, Esc ou clique fora, como todo Dialog) só esconde o aviso: a contagem segue e, em zero, vem a tela de sessão expirada. O foco abre em "Continuar conectado". "Entrar de novo" vai para `signInHref` ou chama `onSignIn`.
+- **Segundo fator:** envia pelo Confirmar. A tela pode ligar o envio sozinho quando a última casa é preenchida (padrão desligado).
+- **Sessão expirando:** o aviso abre sozinho; "Continuar conectado" pede a renovação à aplicação, e o produto informa o novo fim da sessão, que fecha o aviso. Fechar o aviso (X, Esc ou clique fora, como todo Dialog) só esconde o aviso: a contagem segue e, em zero, vem a tela de sessão expirada. O foco abre em "Continuar conectado". "Entrar de novo" vai para a tela de entrar (um destino ou uma ação).
 
 ## Responsivo
 
@@ -122,11 +199,31 @@ Textos padrão (todos trocáveis por `labels`, ADR-0014):
 | Contagem visível e anúncio só no fim da espera | Região viva que lê "29, 28, 27…" |
 | Deixar colar a senha e o código | Bloquear o colar |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit (prancha 11).
+**Arquivos** em `registry/cit/ui/`: `auth-layout.tsx`, `sign-in-form.tsx`, `password-strength.tsx`, `forgot-password.tsx`, `new-password.tsx`, `two-factor.tsx` e `session-timeout.tsx`. O código usa o `OtpInput` de `otp-input.tsx`.
 
-Do código, hoje: coluna do formulário de até 400px (`max-w-100`), 32px entre marca, conteúdo e rodapé; 24px entre topo, Alert, campos e botões; título `text-2xl` (24px) peso 600 com 8px até o texto de apoio em 14px; botões `lg` (48px) com 8px entre eles; barra da força com segmentos de 4px de altura e 4px entre eles; requisitos em 14px, ícone de 16px, 4px entre as linhas; rodapé em 12px.
+| Peça | No código | Props principais |
+|---|---|---|
+| Layout | `AuthLayout` | `aside` (a lateral), `asidePosition` (`"start"` ou `"end"`), `brand`, `footer` |
+| Topo de cada tela | `AuthHeader` | `title` (o `h1`, nível por `headingLevel`), `description` |
+| Fila de botões | `AuthActions` | secundário antes, principal por último |
+| Entrar | `SignInForm` | `onSubmit`, `onSuccess`, `loading`, `error`, `forgotPasswordHref` ou `onForgotPassword`, `labels` |
+| Força da senha | `PasswordStrength` | `value`, `requirements`, `strength`, `labels`; a conta é `getPasswordStrength(valor, requisitos)` |
+| Esqueci a senha | `ForgotPasswordForm` | `onSubmit`, `onBack` ou `backHref`, `labels` (inclui `sentTitle` e `sentDescription` da confirmação) |
+| Nova senha | `NewPasswordForm` | `onSubmit`, `onCancel` ou `cancelHref`, `username` (o campo escondido), `requirements`, `labels` |
+| Segundo fator | `TwoFactorForm` | `onSubmit`, `onResend`, `resendCooldown` (padrão 30), `submitOnComplete` (padrão `false`), `destination`, `onAnotherMethod` ou `anotherMethodHref`, `length` e `mode` (do `OtpInput`), `labels` |
+| Sessão expirando | `SessionTimeout` | `expiresAt`, `warningSeconds` (padrão 120), `onContinue`, `onSignOut`, `onExpire`, `signInHref` ou `onSignIn`, `labels` e `expiredLabels` |
+
+- **Envio:** cada bloco chama `onSubmit` com os dados. Se `onSubmit` devolve uma promessa, o bloco mostra o carregando enquanto ela não termina, o check quando resolve (e chama `onSuccess`) e o Alert de erro quando rejeita.
+- **Destinos:** os botões secundários aceitam um destino (`…Href`) ou uma função (`on…`); sem nenhum, o botão não aparece.
+- **Textos:** todos por `labels`, com o padrão pt-BR de cada bloco.
+
+```tsx
+<AuthLayout aside={<Lateral />} brand={<Marca />}>
+  <SignInForm onSubmit={entrar} forgotPasswordHref="/esqueci-a-senha" onSuccess={irParaInicio} />
+</AuthLayout>
+```
 
 ## O que muda no código
 

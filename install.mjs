@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.36.0": [
+    "DS como contrato sem stack (@cit 1.5.0, decisao 22). px-proto explora no",
+    "  canvas antes de construir; stack indefinida nao trava a descoberta.",
+  ],
   "1.35.0": [
     "Fundamentos do DS em dia com o @cit 1.4.0: tipografia em tokens, cores de",
     "  grafico no escuro, regra de movimento e a ficha Telas de IA (decisao 21).",

@@ -1,7 +1,7 @@
 # Dialog
 
 **Para que serve:** abrir uma tarefa curta que pede foco total, como preencher poucos campos, escolher uma opção ou ler um detalhe, interrompendo a tela até a pessoa terminar ou sair.
-**Status:** `stable` · **Código:** `registry/cit/ui/dialog.tsx` (forma para celular em `registry/cit/ui/responsive-dialog.tsx`, status `beta`; aviso de alterações não salvas em `registry/cit/ui/unsaved-guard.tsx`)
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha (forma para celular na ficha do Responsive Dialog, status `beta`; aviso de alterações não salvas na ficha do Unsaved Guard)
 
 ## Use quando / Não use quando
 
@@ -24,42 +24,90 @@
 
 O Dialog não tem variante de cor. O que varia é a composição:
 
-| Formato | Nome no código | Quando usar |
+| Formato | Identificador | Quando usar |
 |---|---|---|
-| Com X no canto | `showCloseButton` (padrão `true`) no `DialogContent` | **Sempre** |
-| Sem X | `showCloseButton={false}` | Não use. A saída pelo X é a que a pessoa procura primeiro |
-| Com ícone | `DialogMedia` | Não use no Dialog. Ícone de alerta é do Alert Dialog, e só em ação irreversível |
-| Botão Fechar no rodapé | `showCloseButton` no `DialogFooter` (padrão `false`) | Dialog só de leitura que precisa de uma saída no rodapé. Rótulo "Fechar" (`closeLabel`) |
+| Com X no canto | X do painel ligado (padrão) | **Sempre** |
+| Sem X | X do painel desligado | Não use. A saída pelo X é a que a pessoa procura primeiro |
+| Com ícone | mídia | Não use no Dialog. Ícone de alerta é do Alert Dialog, e só em ação irreversível |
+| Botão Fechar no rodapé | Fechar do rodapé ligado (padrão desligado) | Dialog só de leitura que precisa de uma saída no rodapé. Rótulo "Fechar" |
 
 ## Tamanhos
 
-| Tamanho | Largura máxima | Nome no código | Quando usar |
+| Tamanho | Largura máxima | Identificador | Quando usar |
 |---|---|---|---|
-| Pequeno | 320 (384 a partir de 1280) | `size="sm"` | Uma pergunta com um ou dois campos: motivo, escolha |
-| Médio | 512 a partir de 640 | padrão | Formulário curto numa coluna, detalhe simples |
-| Grande | 768 a partir de 640 | `size="lg"` | Campos lado a lado, uma tabela pequena, uma prévia |
-| Tela cheia | Tela toda menos 16px de cada lado | `size="fullscreen"` | Só para visualizar um documento, imagem ou anexo grande, sem formulário (decisão da UX, 2026-11-26). Tarefa que pede a tela toda é página própria |
+| Pequeno | 320 (384 a partir de 1280) | `sm` | Uma pergunta com um ou dois campos: motivo, escolha |
+| Médio | 512 a partir de 640 | `default` (padrão) | Formulário curto numa coluna, detalhe simples |
+| Grande | 768 a partir de 640 | `lg` | Campos lado a lado, uma tabela pequena, uma prévia |
+| Tela cheia | Tela toda menos 16px de cada lado | `fullscreen` | Só para visualizar um documento, imagem ou anexo grande, sem formulário (decisão da UX, 2026-11-26). Tarefa que pede a tela toda é página própria |
 
 **Padrão do DS:** o tamanho padrão. Suba para `lg` só quando os campos ficam apertados numa coluna.
 
 Abaixo de 640px, todos os tamanhos ocupam a largura toda menos 16px de cada lado.
 
+## Especificação
+
+**Anatomia**
+
+1. Fundo da tela escurecido.
+2. Painel: centralizado, com borda, raio e sombra.
+3. Cabeçalho: título e descrição opcional.
+4. Corpo: a única parte que rola.
+5. Rodapé: os botões da tarefa.
+6. X do canto: Button `secondary` só com ícone, com tooltip.
+
+**Medidas por tamanho**
+
+| Identificador | Largura máxima | Altura | Origem no código |
+|---|---|---|---|
+| `sm` | 320px; 384px a partir de 1280px | até a tela menos 64px | `max-w-xs`, `xl:max-w-sm` |
+| `default` | 512px a partir de 640px | até a tela menos 64px | `sm:max-w-lg` |
+| `lg` | 768px a partir de 640px | até a tela menos 64px | `sm:max-w-3xl` |
+| `fullscreen` | a tela menos 32px | a tela menos 32px | `max-w-[calc(100vw-2rem)]`, `h-[calc(100dvh-2rem)]` |
+| todos, abaixo de 640px | a tela menos 32px | até a tela menos 64px | `max-w-[calc(100%-2rem)]`, `max-h-[calc(100dvh-4rem)]` |
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Painel | padding de 24px; 16px entre cabeçalho, corpo e rodapé; borda de 1px; raio 12px (decisão 8) | `p-6`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
+| Cabeçalho | 8px entre título e descrição; centralizado abaixo de 640px, alinhado ao início a partir dele | `gap-2`, `text-center sm:text-start` |
+| Corpo | vai de borda a borda do painel, com os mesmos 24px por dentro, para a barra de rolagem ficar na borda | `-mx-6 px-6` |
+| Rodapé | 16px entre os botões; empilhados abaixo de 768px, com o primário em cima; em fila à direita a partir de 768px | `gap-4`, `flex-col-reverse md:flex-row md:justify-end` |
+| X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
+| Mídia (não use) | círculo de 48px, ícone de 24px | `size-12`, `size-6` |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda |
+|---|---|---|---|
+| Fundo da tela | `--overlay-scrim` (preto a 50% no claro, a 65% no escuro) | não se aplica | não se aplica |
+| Painel | `--background`; sombra `--shadow-modal` | herdado | `--border` |
+| Título | não se aplica | `--foreground` | não se aplica |
+| Descrição | não se aplica | `--muted-foreground` | não se aplica |
+| X | as do Button `secondary` | as do Button `secondary` | as do Button `secondary` |
+
+O Dialog não tem estados de cor próprios: os estados são dos controles dentro dele.
+
+**Tipografia:** título em `text-title-3` (18px peso 600), com a linha igual ao tamanho; descrição em `text-body` (14/20px, peso 400).
+
+**Movimento e camada:** camada `--z-overlay`; fundo e painel aparecem em `--duration-base` (200ms), com `--ease-enter` na entrada e `--ease-exit` na saída; o fundo esmaece e o painel esmaece com leve zoom (95%).
+
+**Tempos:** até 300ms de carga, o corpo fica vazio; depois, o Skeleton.
+
 ## Conteúdo
 
 O Dialog tem três partes, nesta ordem:
 
-| Parte | Nome no código | O que leva |
-|---|---|---|
-| Cabeçalho | `DialogHeader` | Título (`DialogTitle`) e descrição opcional (`DialogDescription`). O X fica no canto do painel |
-| Corpo | `DialogBody` | O conteúdo. **É a única parte que rola**, e todo o conteúdo vai nela |
-| Rodapé | `DialogFooter` | Os botões da tarefa |
+| Parte | O que leva |
+|---|---|
+| Cabeçalho | Título e descrição opcional. O X fica no canto do painel |
+| Corpo | O conteúdo. **É a única parte que rola**, e todo o conteúdo vai nela |
+| Rodapé | Os botões da tarefa |
 
 - **Título com o objeto da tarefa:** "Novo contato", "Motivo da reabertura", "Escolher a fila". Nunca "Atenção" ou "Formulário".
 - **Descrição** só quando ajuda a decidir: o que acontece ao salvar, a que item se refere. Uma ou duas linhas.
 - **Título longo** quebra em duas linhas; não corta com reticências.
 - **Botão primário com o verbo da tarefa:** "Criar contato", "Reabrir chamado". Nunca "OK" ou "Confirmar" sem dizer o quê.
 - **Rodapé só quando há ação.** Dialog só de leitura fecha pelo X ou por um "Fechar" no rodapé.
-- **Rótulo do X:** "Fechar" por padrão (`closeLabel`). Ele é o tooltip e o nome acessível.
+- **Rótulo do X:** "Fechar" por padrão. Ele é o tooltip e o nome acessível.
 - **Sem etapas.** Se a tarefa pede "Próximo" e "Voltar", é página própria.
 - Primeira letra maiúscula, o resto minúsculo. Sem caixa alta e sem travessão.
 
@@ -76,7 +124,7 @@ O Dialog tem três partes, nesta ordem:
 |---|---|---|
 | Fechado | Não aparece | Padrão |
 | Aberto | Painel centralizado, fundo da tela escurecido, página atrás sem rolagem | Depois do clique no gatilho |
-| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (`DialogBody` com `loading`) |
+| Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (corpo em carregamento) |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
 | Erro ao salvar | O Dialog **continua aberto**, o botão volta ao rótulo, mensagem no campo ou Alert no topo do corpo (Guia 8) | O servidor recusou |
 | Com alterações não salvas | Ao pedir para fechar, aparece o aviso de descarte (ver "Comportamento") | A pessoa mexeu e não salvou |
@@ -88,18 +136,8 @@ O Dialog tem três partes, nesta ordem:
 - O corpo mostra o Skeleton com a forma do conteúdo; **cabeçalho, X e rodapé ficam** na tela desde a abertura.
 - O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
-- Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (`loading` desligado e o Alert como filho do corpo).
-- No código: `<DialogBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
-
-```tsx
-<DialogBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
-  <FormularioDoContato dados={dados} />
-</DialogBody>
-<DialogFooter>
-  <Button variant="secondary">Cancelar</Button>
-  <Button disabled={carregando}>Salvar</Button>
-</DialogFooter>
-```
+- Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
+- O esqueleto padrão tem a forma de um formulário; para ver o detalhe de um registro, use o esqueleto de detalhe.
 
 **Salvar.** O primário do rodapé segue o Guia 8, "Carregamento no botão":
 
@@ -115,12 +153,12 @@ O Dialog tem três partes, nesta ordem:
 - **Foco:** ao abrir, vai para dentro do Dialog e fica preso nele. Vai para o primeiro campo quando há formulário. Ao fechar, volta ao elemento que abriu.
 - **Teclado:** Tab circula só dentro do Dialog. Esc fecha (ou abre o aviso de descarte).
 - **Página atrás:** não rola enquanto o Dialog está aberto.
-- **Rolagem do corpo:** o Dialog cresce com o conteúdo até a altura da tela menos 32px em cima e embaixo. Daí em diante, só o corpo (`DialogBody`) rola; cabeçalho e rodapé ficam fixos, com o título e os botões sempre visíveis. O `DialogContent` não rola: conteúdo fora do `DialogBody` vaza do painel. Conteúdo que precisa rolar muito é sinal de Sheet ou página própria.
-- **Fechar com dados preenchidos:** se a pessoa mexeu e pede para fechar (X, Esc, clique fora ou Cancelar), o Dialog não fecha e aparece o aviso de descarte, igual ao do Sheet (ver ficha `unsaved-guard`):
+- **Rolagem do corpo:** o Dialog cresce com o conteúdo até a altura da tela menos 32px em cima e embaixo. Daí em diante, só o corpo rola; cabeçalho e rodapé ficam fixos, com o título e os botões sempre visíveis. O painel não rola: conteúdo fora do corpo vaza do painel. Conteúdo que precisa rolar muito é sinal de Sheet ou página própria.
+- **Fechar com dados preenchidos:** se a pessoa mexeu e pede para fechar (X, Esc, clique fora ou Cancelar), o Dialog não fecha e aparece o aviso de descarte, igual ao do Sheet (ver ficha do Unsaved Guard):
   - título "Descartar alterações?";
   - texto "Você tem alterações não salvas. Se sair agora, elas serão perdidas.";
   - botões "Continuar editando" (Secundário) e "Descartar" (Perigo), nesta ordem.
-  - **No Dialog, o aviso substitui o Dialog** (troca), pela regra de um overlay por vez. "Continuar editando" e Esc trazem o Dialog de volta como estava, com o que foi digitado. "Descartar" fecha tudo. No código, `useUnsavedGuard(dirty, { surface: "dialog" })`, com o estado do formulário fora do `DialogContent` (ele desmonta durante a troca).
+  - **No Dialog, o aviso substitui o Dialog** (troca), pela regra de um overlay por vez. "Continuar editando" e Esc trazem o Dialog de volta como estava, com o que foi digitado. "Descartar" fecha tudo. O estado do formulário fica fora do painel, que sai da tela durante a troca.
   - Salvar não dispara o aviso.
 - **Clique fora sem alterações** fecha na hora, sem aviso.
 
@@ -128,7 +166,7 @@ O Dialog tem três partes, nesta ordem:
 
 - **Abaixo de 640px**, o Dialog ocupa a largura toda menos 16px de cada lado e o cabeçalho fica centralizado.
 - **No celular (abaixo de 768)**, os botões do rodapé ficam empilhados na largura toda, com o primário **em cima**. A partir de 768, ficam em fila à direita, com o primário por último.
-- **No celular (abaixo de 768), use o Responsive Dialog** (`responsive-dialog.tsx`). Ele é o mesmo Dialog no computador e vira um painel que sobe da base da tela no celular, com cantos de cima arredondados, até 90% da altura e o corpo rolando. As partes têm os mesmos nomes com o prefixo `ResponsiveDialog` (`ResponsiveDialogContent`, `ResponsiveDialogBody`, `ResponsiveDialogFooter`...).
+- **No celular (abaixo de 768), use o Responsive Dialog.** Ele é o mesmo Dialog no computador e vira um painel que sobe da base da tela no celular, com cantos de cima arredondados, até 90% da altura e o corpo rolando. As partes são as mesmas.
 - **Todo Dialog com formulário, em produto que roda no celular, é Responsive Dialog**. O Dialog puro fica para telas que só existem no computador.
 - O painel de baixo do celular é sempre o Responsive Dialog. O Sheet `bottom` saiu do DS.
 - Área de toque do X e dos botões: no mínimo 44px no celular.
@@ -154,11 +192,33 @@ O Dialog tem três partes, nesta ordem:
 | Página própria para o fluxo de várias etapas | Wizard dentro do Dialog |
 | Sheet para editar o item da linha | Dialog que abre um Sheet |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: largura por tamanho, padding, raio, sombra, fonte e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/dialog.tsx` (a forma para celular em `registry/cit/ui/responsive-dialog.tsx`; o aviso de descarte em `registry/cit/ui/unsaved-guard.tsx`).
 
-Do código, hoje: larguras máximas de 320px (`sm`, 384px a partir de 1280), 512px (padrão) e 768px (`lg`), a partir de 640px de tela; abaixo disso, a tela menos 32px. Altura máxima da tela menos 64px. Padding de 24px, 16px entre cabeçalho, corpo e rodapé, 8px entre título e descrição, 16px entre os botões do rodapé, que empilham abaixo de 768px. Raio `rounded-lg` (12px no tema centralit, igual à decisão 8). Título de 18px peso 600 em `foreground`; descrição de 14px em `muted-foreground`. X de 32px (`icon-sm`, variante `secondary`, ícone de 16px), a 16px do topo e da direita. Sombra `shadow-modal` (`--sh-modal`). Fundo da tela em `--overlay-scrim` (preto a 50%). Camada `--z-overlay`. Animação de `--duration-base` (200ms), com `ease-enter` na entrada e `ease-exit` na saída. Responsive Dialog no celular: altura máxima de 90% da tela.
+| Peça da ficha | Componente e props |
+|---|---|
+| Painel e tamanho | `DialogContent` com `size` (`default`, `sm`, `lg`, `fullscreen`) |
+| X do painel | `showCloseButton` no `DialogContent` (padrão `true`); rótulo em `closeLabel` (padrão "Fechar") |
+| Fechar do rodapé | `showCloseButton` no `DialogFooter` (padrão `false`), com `closeLabel` |
+| Mídia | `DialogMedia` |
+| Cabeçalho | `DialogHeader`, com `DialogTitle` e `DialogDescription` |
+| Corpo | `DialogBody`; carregando com `loading`, esqueleto em `fallback` (padrão `FormSkeleton`; `DetailSkeleton` para detalhe) e `loadingLabel` |
+| Rodapé | `DialogFooter` |
+| Aviso de descarte | `useUnsavedGuard(dirty, { surface: "dialog" })`, com o estado do formulário fora do `DialogContent` (ele desmonta durante a troca) |
+| Responsive Dialog | as mesmas partes com o prefixo `ResponsiveDialog` (`ResponsiveDialogContent`, `ResponsiveDialogBody`, `ResponsiveDialogFooter`...) |
+
+Carregando: `<DialogBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
+
+```tsx
+<DialogBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
+  <FormularioDoContato dados={dados} />
+</DialogBody>
+<DialogFooter>
+  <Button variant="secondary">Cancelar</Button>
+  <Button disabled={carregando}>Salvar</Button>
+</DialogFooter>
+```
 
 ## O que muda no código
 

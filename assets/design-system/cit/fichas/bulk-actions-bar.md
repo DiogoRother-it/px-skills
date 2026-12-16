@@ -1,7 +1,7 @@
 # Bulk Actions Bar
 
 **Para que serve:** oferecer ações para vários itens selecionados de uma lista ("3 selecionados", as ações e o X que limpa a seleção), avisando o leitor de tela quando aparece.
-**Status:** `beta` · **Código:** `registry/cit/ui/bulk-actions-bar.tsx` (seleção pelo `useRowSelection` de `table.tsx`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -11,20 +11,48 @@
 | Lista de cards, árvore ou tabela com seleção | Ação da página inteira → **Page Header** |
 | | Mostrar o andamento da ação em lote → **Batch Toast** |
 
-**Parecidos:** a barra de seleção da Table (`TableSelectionBar`), que tem o mesmo desenho; esta é a versão para qualquer lista, com anúncio e foco. Guia 8 (Batch Toast para o andamento).
-
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Barra | `BulkActionsBar` (`role="toolbar"`, "Ações da seleção") | Sim |
-| Contador | `countLabel` ("3 selecionados") | Sim |
-| Ações | `children`: `TableSelectionAction` (ícone em cima, rótulo embaixo) na tabela | Sim |
-| Divisória e X | X "Limpar seleção", Fantasma, com tooltip | Sim |
+**Parecidos:** a barra de seleção da Table, que tem o mesmo desenho; esta é a versão para qualquer lista, com anúncio e foco. Guia 8 (Batch Toast para o andamento).
 
 ## Variantes
 
 Nenhuma. Mesmo desenho da barra da Table.
+
+## Especificação
+
+**Anatomia**
+
+| Parte | Obrigatória |
+|---|---|
+| 1. Barra (`role="toolbar"`, nome "Ações da seleção") | Sim |
+| 2. Contador ("3 selecionados") | Sim |
+| 3. Ações: na tabela, as ações da barra de seleção da Table (ícone em cima, rótulo embaixo) | Sim |
+| 4. Divisória | Sim (some abaixo de 640px) |
+| 5. X "Limpar seleção": Button Fantasma só com ícone, com tooltip | Sim |
+
+**Medidas**
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Posição | fixa, a 24px do fim da tela, centralizada | `fixed bottom-6 left-1/2 -translate-x-1/2` |
+| Largura | a dos itens, com teto da tela menos 16px de cada lado | `w-max max-w-[calc(100%-2rem)]` |
+| Barra | padding de 24px nas laterais e 8px em cima e embaixo; 16px entre os blocos; borda de 1px; raio 12px | `px-6 py-2`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
+| Ações | 8px entre elas, centralizadas, quebram linha se não cabem | `gap-2`, `flex-wrap` |
+| Divisória | 1 × 32px | `w-px h-8` |
+| X | 32 × 32px, ícone de 16px | Button `ghost`, `icon-sm` |
+| Abaixo de 640px | a 16px de cada lado da tela; duas linhas (contador e X em cima, ações embaixo, na largura toda); 8px entre as linhas; padding lateral de 16px; sem divisória | `inset-x-4`, `flex-wrap`, `gap-y-2`, `px-4` |
+| Camada | 40, escrita como número (é o valor de `--z-dropdown`) | `z-40` |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda |
+|---|---|---|---|
+| Barra | `--background` | herdado | `--border`; sombra `--shadow-priority` |
+| Divisória | `--border` | não se aplica | não se aplica |
+| X | as do Button `ghost` | as do Button `ghost` | as do Button `ghost` |
+
+**Tipografia:** contador em 14/20px peso 600, numa linha só. Não há estilo `text-*` com esse peso: o `text-label` é 14/20px peso 500.
+
+**Tempos:** entra deslizando 8px de baixo para cima, com esmaecimento, em 200ms; sem animação com movimento reduzido.
 
 ## Conteúdo
 
@@ -40,9 +68,9 @@ Nenhuma. Mesmo desenho da barra da Table.
 
 ## Comportamento
 
-- Liga direto no `useRowSelection`: `<BulkActionsBar selection={sel}>`. Ou `count` e `onClear`.
+- Liga direto na seleção da lista: recebe a quantidade selecionada e como limpar.
 - Quando aparece, anuncia "3 selecionados. Ações em lote disponíveis." sem mover o foco. As marcações seguintes o próprio checkbox anuncia.
-- O X limpa a seleção e a barra some; o foco vai para `focusAfterClear` (o checkbox "marcar todos"), não para o topo da página.
+- O X limpa a seleção e a barra some; o foco vai para um elemento indicado pela tela (o checkbox "marcar todos"), não para o topo da página.
 - **Ordem do Tab:** a barra flutua, mas fica no código logo depois da lista, para o Tab do último checkbox chegar às ações.
 
 ## Responsivo
@@ -53,7 +81,7 @@ Nenhuma. Mesmo desenho da barra da Table.
 ## Acessibilidade
 
 - Barra de ferramentas com nome ("Ações da seleção").
-- Anúncio pela região educada (`live-region`).
+- Anúncio pela região educada (`aria-live="polite"`, ficha da Live Region).
 - O X é botão só com ícone, com tooltip e nome (decisão 2).
 
 ## Faça / Não faça
@@ -61,21 +89,35 @@ Nenhuma. Mesmo desenho da barra da Table.
 | Faça | Não faça |
 |---|---|
 | Barra logo depois da lista no código | Barra no fim da página, longe da lista na ordem do Tab |
-| `focusAfterClear` no "marcar todos" | Deixar o foco sumir com a barra |
-
-## Medidas
-
-Geradas do código, nunca escritas à mão. **A gerar**.
-
-Do código, hoje: as da barra da Table (24px do fim da tela, 16px entre os blocos, divisória de 32px).
+| Foco depois de limpar no "marcar todos" | Deixar o foco sumir com a barra |
 
 ## A decidir pela UX
 
-- A Table passa a usar esta barra no lugar da `TableSelectionBar` (mesmo desenho, com anúncio e foco)?
+- A Table passa a usar esta barra no lugar da barra de seleção dela (mesmo desenho, com anúncio e foco)?
 - Esc limpa a seleção quando o foco está na barra?
 - Anunciar também cada mudança de contagem, ou só quando aparece (como está)?
 - Texto do anúncio ("Ações em lote disponíveis").
 - Barra dentro de um Sheet ou card (sem flutuar), para listas que não ocupam a página.
+
+## Implementação React (@cit)
+
+Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelection` de `registry/cit/ui/table.tsx`; a barra de seleção da Table é a `TableSelectionBar`, e as ações dela, `TableSelectionAction`.
+
+| Conceito da ficha | Prop |
+|---|---|
+| Seleção da lista | `selection` (o retorno do `useRowSelection`, ou qualquer `{ count, clear }`); ou `count` e `onClear` |
+| Foco depois de limpar | `focusAfterClear` (uma ref) |
+| Texto do contador | `countLabel` (recebe a quantidade) |
+| Tooltip e nome do X | `clearLabel` (padrão "Limpar seleção") |
+| Anúncio ao aparecer | `appearAnnouncement`; `false` desliga. Sai pelo `useAnnouncer` da Live Region |
+| Nome da barra | `aria-label` (padrão "Ações da seleção") |
+| Ações | `children` |
+
+```tsx
+<BulkActionsBar selection={sel} focusAfterClear={marcarTodosRef}>
+  <TableSelectionAction icon={<DownloadIcon />}>Exportar</TableSelectionAction>
+</BulkActionsBar>
+```
 
 ## O que muda no código
 

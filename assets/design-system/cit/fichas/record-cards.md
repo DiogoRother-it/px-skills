@@ -1,46 +1,83 @@
 # Record Cards
 
 **Para que serve:** listar registros em cartões que se adaptam ao celular, cada um com o título, o status, os campos e as ações: a alternativa à tabela em tela estreita.
-**Status:** `beta` · **Código:** `registry/cit/ui/record-cards.tsx` (`RecordCards` e `RecordCard`; monta `Card` e `DescriptionList`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
 | Use quando | Não use quando, e use |
 |---|---|
-| A tela é estreita (celular, painel) e a tabela não cabe nem empilhada | A pessoa compara muitos registros lado a lado, ordena e age em lote → **Table** (no celular, `stackOnMobile`) |
+| A tela é estreita (celular, painel) e a tabela não cabe nem empilhada | A pessoa compara muitos registros lado a lado, ordena e age em lote → **Table** (no celular, empilhada) |
 | Cada registro tem poucos campos (até 4) e uma ou duas ações | Cada item tem mais contexto visual que dados (imagem, texto) → **Card** comum, padrão Listagem em cards |
 | | Fluxo por etapas → Kanban |
 
-**Parecidos:** a Table empilhada (`stackOnMobile`) já vira cartões no celular. Use Record Cards quando a tela é só de cartões, em qualquer largura, ou quando o cartão precisa de título e ações próprias.
-
-## Anatomia
-
-Lista (`ul`) em grade. Cada cartão (`RecordCard`) é um Card `compact`: título (o identificador do registro), linha de apoio, status (Badge), os campos numa Description List com o rótulo ao lado, e as ações no rodapé ou o "…" no canto.
+**Parecidos:** a Table empilhada no celular já vira cartões. Use Record Cards quando a tela é só de cartões, em qualquer largura, ou quando o cartão precisa de título e ações próprias.
 
 ## Variantes e tamanhos
 
 | Forma | Como | Quando |
 |---|---|---|
-| Clicável inteiro | `titleRender` (link ou botão), sem `actions` | Um destino só: abrir o detalhe |
-| Com "…" | `titleRender` e `menu` | Abrir mais ações raras |
-| Com ações | `actions` (botões no rodapé), sem `titleRender` | Duas ações frequentes |
+| Clicável inteiro | o título é o link ou botão para o detalhe, sem ações no rodapé | Um destino só: abrir o detalhe |
+| Com "…" | o título é o link ou botão, e o "…" no canto | Abrir mais ações raras |
+| Com ações | botões no rodapé, o título é só texto | Duas ações frequentes |
 
-É a regra "um só jeito de usar o card" da ficha do Card. `accent` só reforça o status.
+É a regra "um só jeito de usar o card" da ficha do Card. O acento só reforça o status.
+
+## Especificação
+
+**Anatomia**
+
+1. Lista em grade.
+2. Cada cartão é um **Card** `compact`.
+3. Título: o identificador do registro.
+4. Linha de apoio opcional (solicitante, categoria).
+5. "…" no canto, opcional.
+6. Status (**Badge**).
+7. Os campos numa **Description List** `horizontal`.
+8. Ações no rodapé, opcional.
+
+**Medidas**
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Espaço entre os cartões | 16px | `gap-4` |
+| Espaço entre status e campos | 16px | `gap-4` |
+| Espaço entre Badges do status | 8px | `gap-2` |
+| Espaço entre botões do rodapé | 8px | `gap-2` |
+| Cartões da mesma fila | mesma altura; o rodapé vai para o fim | `h-full`, `mt-auto` |
+| Superfície, preenchimento, raio, borda | as do Card `compact` | ficha do Card |
+| Campos | as da Description List `horizontal` | ficha da Description List |
+
+**Cores**
+
+| Parte | Token |
+|---|---|
+| Título | a cor do título do Card |
+| Linha de apoio | `muted-foreground` |
+| Status | as do Badge, texto `-ink` (decisão 6) |
+| Acento | o do Card, na cor do status |
+| Superfície, hover e foco | as do Card |
+
+**Tipografia**
+
+- Título: 16px peso 600 (`text-title-4` em tamanho e peso), com linha de 22px (`leading-snug`), não os 24px do estilo.
+- Linha de apoio: `text-body` (14px).
+- Campos: os da Description List (`text-body` no rótulo, `text-label` no valor).
 
 ## Conteúdo
 
 - **Título:** o número e o assunto ("INC-1042 Impressora do 3º andar").
 - **Status:** Badge, com texto `-ink` (decisão 6).
-- **Campos:** até 4, os mesmos em todos os cartões, valores por Intl. Vazio: "Não informado" (`emptyLabel`).
+- **Campos:** até 4, os mesmos em todos os cartões, valores formatados pelo idioma (Intl). Vazio: "Não informado" (configurável).
 - **Ações:** secundário antes, primário por último, à direita.
 
 ## Estados
 
-Os do Card: hover e foco só no clicável inteiro; carregando com `CardSkeleton` em grade; vazio com **Empty**.
+Os do Card: hover e foco só no clicável inteiro; carregando com o Skeleton de card em grade; vazio com **Empty**.
 
 ## Comportamento e teclado
 
-Clicável inteiro: Tab chega no título, Enter abre. Com ações: o Tab passa pelos botões.
+Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o cartão todo, e o "…" fica por cima dele. Com ações: o Tab passa pelos botões.
 
 ## Responsivo
 
@@ -50,8 +87,8 @@ Clicável inteiro: Tab chega no título, Enter abre. Com ações: o Tab passa pe
 
 ## Acessibilidade
 
-- Lista de cartões (`ul`), com a contagem anunciada.
-- Título como h3 (padrão, `titleLevel`).
+- Lista de cartões (`ul` e `li`), com a contagem anunciada.
+- Título como h3 (padrão; o nível é configurável de h2 a h6).
 - "…" com nome que diz o registro ("Ações do chamado INC-1042").
 
 ## Faça / Não faça
@@ -62,11 +99,24 @@ Clicável inteiro: Tab chega no título, Enter abre. Com ações: o Tab passa pe
 | Badge "Atrasado" e acento `destructive` | Só a barra vermelha |
 | Table para comparar 40 contratos | Grade de 40 cartões para comparar |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+- **Arquivo:** `registry/cit/ui/record-cards.tsx`, com `RecordCards` (o `ul` em grade) e `RecordCard`. Monta `Card` e `DescriptionList`.
+- **Props do `RecordCard`:** `title`, `titleLevel` (padrão 3), `titleRender` (o título como `a` ou `button`; sem `actions`, o card fica `interactive`), `subtitle`, `status`, `fields` (`label` e `value`), `actions`, `menu` (botão `icon-sm` com Dropdown Menu), `accent` e `emptyLabel`.
+- Na Table, a forma empilhada é o `stackOnMobile`. Carregando: `CardSkeleton`.
+- Exemplo:
 
-Do código, hoje: as do Card `compact` e da Description List; título de 16px; 16px entre os cartões e entre as partes.
+```tsx
+<RecordCards>
+  <RecordCard
+    title="INC-1042 Impressora do 3º andar"
+    titleRender={<a href="/chamados/1042" />}
+    status={<Badge variant="destructive">Atrasado</Badge>}
+    accent="destructive"
+    fields={[{ label: "Solicitante", value: "Ana Paula Souza" }]}
+  />
+</RecordCards>
+```
 
 ## O que muda no código
 

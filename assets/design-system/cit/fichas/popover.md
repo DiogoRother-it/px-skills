@@ -1,7 +1,7 @@
 # Popover
 
 **Para que serve:** mostrar conteúdo ou uma ação rápida ancorada num elemento, que abre no clique e pode ter coisas para clicar, sem tirar a pessoa da tela.
-**Status:** `stable` · **Código:** `registry/cit/ui/popover.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -34,26 +34,51 @@ Se tem algo para clicar ou ler com calma, é Popover. Se a pessoa precisa termin
 
 ## Variantes
 
-Uma variante só: painel claro (`popover`), com borda, sombra e texto `popover-foreground`. Sem seta. Não há Popover colorido por status.
-
-As partes:
-
-| Parte | Nome no código | O que leva |
-|---|---|---|
-| Gatilho | `PopoverTrigger` | O botão ou elemento que abre |
-| Fechar | `PopoverClose` | Opcional: o botão de dentro que fecha o painel ("Cancelar", ou a ação que conclui) |
-| Âncora | `PopoverAnchor` | Opcional: outro elemento onde o painel se prende, quando não é o gatilho |
-| Painel | `PopoverContent` | O conteúdo |
-| Cabeçalho | `PopoverHeader`, com `PopoverTitle` e `PopoverDescription` | Título e descrição, quando o painel tem mais que uma frase |
+Uma variante só: painel claro (`--popover`), com borda, sombra e texto `--popover-foreground`. Sem seta. Não há Popover colorido por status.
 
 ## Tamanhos
 
-Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Tooltip. Conteúdo mais largo, como um calendário ou uma paleta, pode mudar a largura pelo `className` (só para conteúdo de forma fixa, nunca para caber mais texto). Se o texto não cabe em 288px, é Dialog ou Sheet.
+Um tamanho padrão: 288px de largura, a mesma largura máxima do Tooltip. Conteúdo mais largo, como um calendário ou uma paleta, pode mudar a largura do painel (só para conteúdo de forma fixa, nunca para caber mais texto). Se o texto não cabe em 288px, é Dialog ou Sheet.
+
+## Especificação
+
+**Anatomia**
+
+| Parte | O que leva |
+|---|---|
+| 1. Gatilho | O botão ou elemento que abre |
+| 2. Âncora | Opcional: outro elemento onde o painel se prende, quando não é o gatilho |
+| 3. Painel | O conteúdo |
+| 4. Cabeçalho | Título e descrição, quando o painel tem mais que uma frase |
+| 5. Fechar | Opcional: o botão de dentro que fecha o painel ("Cancelar", ou a ação que conclui) |
+
+**Medidas**
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Painel | largura fixa de 288px; padding de 16px; borda de 1px; raio 8px; sem seta | `w-72`, `p-4`, `border`, `rounded-md` (`--radius`) |
+| Distância do gatilho | 4px, embaixo e centralizado por padrão | posição `bottom`, alinhamento `center`, distância 4px |
+| Cabeçalho | 4px entre título e descrição | `gap-1` |
+| Altura máxima | não definida no código | não se aplica |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda e sombra |
+|---|---|---|---|
+| Painel | `--popover` | `--popover-foreground` | borda `--border`; sombra `--shadow-priority` |
+| Título | não se aplica | herdado | não se aplica |
+| Descrição | não se aplica | `--muted-foreground` | não se aplica |
+
+O painel não tem estados de cor próprios: os estados são dos controles dentro dele.
+
+**Tipografia:** título em `text-label` (14/20px, peso 500); descrição em `text-body` (14/20px, peso 400). O texto solto no painel, fora do cabeçalho, não tem tamanho definido no código (herda da página).
+
+**Movimento e camada:** camada `--z-overlay`; abre com esmaecimento, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída.
 
 ## Conteúdo
 
 - **Curto e de uma coisa só.** Uma explicação, um resumo ou uma ação. Sem rolagem dentro do Popover.
-- **Título** (`PopoverTitle`) quando há mais que uma frase: o assunto, em poucas palavras ("Regras de SLA", "Responsável").
+- **Título** quando há mais que uma frase: o assunto, em poucas palavras ("Regras de SLA", "Responsável").
 - **Até dois campos** num mini formulário. Mais que isso é Dialog.
 - **Botões dentro:** no máximo dois, no fim do painel, secundário antes e primário por último à direita. O primário com verbo ("Aplicar", "Salvar cor").
 - **Link "Saiba mais"** pode fechar uma ajuda; se abre em outra aba, ícone `arrow-up-right` à direita (Guia 5).
@@ -61,9 +86,9 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 
 ## Posição
 
-- **Embaixo do gatilho por padrão** (`side="bottom"`), centralizado (`align="center"`), afastado 4px. Se não há espaço embaixo, abre em cima sozinho, como as listas que abrem.
+- **Embaixo do gatilho por padrão** (`bottom`), centralizado (`center`), afastado 4px. Se não há espaço embaixo, abre em cima sozinho, como as listas que abrem.
 - Os outros lados existem (`top`, `left`, `right`). Use quando embaixo cobriria o que a pessoa precisa ver.
-- Gatilho na borda da tela (fim de linha de tabela, canto do cabeçalho): alinhe o painel pela borda (`align="end"` ou `"start"`) para ele não sair da tela.
+- Gatilho na borda da tela (fim de linha de tabela, canto do cabeçalho): alinhe o painel pela borda (`end` ou `start`) para ele não sair da tela.
 
 ## Estados
 
@@ -77,8 +102,8 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 
 ## Comportamento
 
-- **Abre no clique** ou no toque, nunca no mouse em cima. Abrir no mouse em cima é do Tooltip: não use o `openOnHover` do gatilho.
-- **Fecha** com: clique fora, Esc, clique de novo no gatilho, e ao concluir a ação de dentro (`PopoverClose`, ou o estado controlado quando a ação espera o servidor). Sair do painel com Tab também fecha.
+- **Abre no clique** ou no toque, nunca no mouse em cima. Abrir no mouse em cima é do Tooltip: não ligue a abertura por mouse em cima no gatilho.
+- **Fecha** com: clique fora, Esc, clique de novo no gatilho, e ao concluir a ação de dentro (pelo botão de fechar, ou pela tela, quando a ação espera o servidor). Sair do painel com Tab também fecha.
 - **Foco:** ao abrir, vai para o primeiro elemento clicável dentro do painel. Ao fechar, volta para o gatilho.
 - **Teclado:** Enter ou Espaço no gatilho abrem; Tab percorre o que há dentro; Esc fecha e devolve o foco ao gatilho.
 - **Não modal:** o Popover não escurece a tela, não trava a rolagem e não prende o foco. É isso que o separa do Dialog.
@@ -94,7 +119,7 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 
 - **O gatilho é um botão**, com nome acessível. Se é só ícone, tooltip obrigatório (regra do Button).
 - O gatilho diz que abre algo e se está aberto: o componente já marca `aria-expanded`.
-- Título (`PopoverTitle`) vira o nome do painel e a descrição (`PopoverDescription`) a descrição, para o leitor de tela. Use quando o painel tem mais que uma frase.
+- O título vira o nome do painel e a descrição, a descrição dele, para o leitor de tela. Use quando o painel tem mais que uma frase.
 - O foco entra no painel ao abrir e volta ao gatilho ao fechar.
 - Foco sempre visível nos controles dentro do painel.
 
@@ -109,11 +134,19 @@ Um tamanho padrão: 288px de largura (`w-72`), a mesma largura máxima do Toolti
 | Dropdown Menu para a lista de ações da linha | Popover com uma lista de botões fazendo papel de menu |
 | Popover alinhado pela borda no fim da linha | Painel cortado na borda da tela |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: largura, padding, raio, sombra, fonte e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/popover.tsx`.
 
-Do código, hoje: largura de 288px (`w-72`), padding de 16px, raio `rounded-md` (8px no tema centralit), borda, sombra `shadow-priority` (`--sh-priority`), fundo `popover` e texto `popover-foreground`, afastado 4px do gatilho (`sideOffset`), embaixo e centralizado por padrão, sem seta. Cabeçalho com 4px entre título e descrição, texto de 14px; título peso 500; descrição em `muted-foreground`. Camada `--z-overlay`. Abre com fade, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída.
+| Peça da ficha | Componente e props |
+|---|---|
+| Gatilho | `PopoverTrigger` (não use o `openOnHover`) |
+| Fechar | `PopoverClose`, ou o estado controlado (`open`) quando a ação espera o servidor |
+| Âncora | `PopoverAnchor` |
+| Painel | `PopoverContent`, com `side` (padrão `bottom`), `align` (padrão `center`), `sideOffset` (padrão 4) e `alignOffset` |
+| Cabeçalho | `PopoverHeader`, com `PopoverTitle` e `PopoverDescription` |
+
+Para conteúdo de forma fixa mais largo (calendário, paleta), a largura muda pelo `className` do `PopoverContent`.
 
 ## O que muda no código
 

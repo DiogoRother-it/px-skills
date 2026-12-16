@@ -1,7 +1,7 @@
 # Rich text editor
 
 **Para que serve:** receber um texto de várias linhas com formatação mínima (negrito, itálico, listas e link), para um texto que será lido depois.
-**Status:** `beta` (0.0.0) · **Código:** `registry/cit/ui/rich-text-editor.tsx` (editor e leitura, sobre o Tiptap) e `registry/cit/lib/rich-text-html.ts` (texto puro, sem carregar o editor)
+**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -10,7 +10,7 @@
 | O texto será lido depois e fica mais claro com negrito, listas e links: descrição do chamado, comunicado aos agentes | O texto não precisa de formatação (observação, justificativa, comentário) → **Textarea** (Guia 6) |
 | A pessoa escreve passos ou itens que pedem lista: "Passos para reproduzir" | O valor cabe numa linha (assunto do chamado) → **Input** |
 | | É um documento completo, com títulos, tabelas e imagens (artigo de conhecimento) → **Rich Text Editor, barra completa** (Guia 6). Hoje não existe no código (ver "Variantes") |
-| | O texto gravado só é exibido → **`RichTextContent`**, e não o editor desabilitado |
+| | O texto gravado só é exibido → a **leitura** do editor (ver "Variantes"), e não o editor desabilitado |
 | | A pessoa digita vários valores separados (etiquetas) → **Tag input** (Guia 1) |
 
 **Parecidos:** Guias 6 (texto longo) e 1 (escolher valores). Regras gerais de campo (rótulo, ajuda, erro, obrigatório, validação) na ficha do **Field**.
@@ -27,46 +27,85 @@
 
 **Resposta ao solicitante**, que vai por e-mail e é lida depois: Textarea ou barra curta? **A decidir pela UX** (D4 do `editor-rico-comparacao.md`; a recomendação é a barra curta para a resposta e Textarea para o comentário interno).
 
-## Anatomia
-
-Todo editor de formulário vai dentro de um **Field**, que liga rótulo, ajuda e erro.
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Rótulo | `FieldLabel` | Sim, sempre visível |
-| Caixa | `RichTextEditor`, com a mesma borda do Textarea | Sim |
-| Barra de formatação | `ToggleGroup` no topo da caixa, com tooltip em cada botão | Sim |
-| Faixa do link | `Input` de endereço com Aplicar, Remover link e Cancelar, entre a barra e o texto | Só ao criar ou editar um link |
-| Área de texto | `EditorContent` | Sim |
-| Contador | `showCount` com `maxLength` e/ou `minLength` | Não. Embaixo, à direita |
-| Ajuda | `FieldDescription` | Não. Embaixo do campo |
-| Erro | prop `error` do `Field` | Só com erro. Embaixo do campo, no lugar da ajuda |
-
-**Leitura:** o texto gravado é exibido pelo `RichTextContent`, que passa o HTML pelo mesmo esquema do editor. Só sobrevivem os cinco formatos, e link com endereço perigoso é descartado. Busca pode realçar os termos (`highlight`).
-
 ## Variantes
 
-| Forma | Nome no código | Quando usar |
-|---|---|---|
-| Barra curta | `RichTextEditor` (a única que existe) | Negrito, itálico, lista com marcadores, lista numerada e link. O caso comum |
-| Barra completa | Não existe no código | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra, imagem na barra curta e fontes e cores da completa: **A decidir pela UX** (D1, D2 e D3 do `editor-rico-comparacao.md`) |
-| Com contador | `showCount` com `maxLength` e/ou `minLength` | Mesmas regras do Textarea. O contador conta o texto, não o HTML |
-| Leitura | `RichTextContent` | Exibir o texto gravado, em detalhe, lista ou card |
-| Texto puro | `richTextToPlainText` e as funções de `rich-text-html.ts` | Busca, contagem, prévia numa lista, sem carregar o editor |
+| Forma | Quando usar |
+|---|---|
+| Barra curta (a única que existe) | Negrito, itálico, lista com marcadores, lista numerada e link. O caso comum |
+| Barra completa (não existe no código) | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra, imagem na barra curta e fontes e cores da completa: **A decidir pela UX** (D1, D2 e D3 do `editor-rico-comparacao.md`) |
+| Com contador (máximo e/ou mínimo) | Mesmas regras do Textarea. O contador conta o texto, não o HTML |
+| Leitura | Exibir o texto gravado, em detalhe, lista ou card |
+| Texto puro | Busca, contagem, prévia numa lista, sem carregar o editor |
+
+**Leitura:** o texto gravado é exibido passando o HTML pelo mesmo esquema do editor. Só sobrevivem os cinco formatos, e link com endereço perigoso (`javascript:`) é descartado. Texto sem nenhuma marcação (dados antigos) aparece com as quebras de linha. A busca pode realçar os termos: a comparação ignora maiúsculas e acentos ("manutencao" acha "manutenção") e o realce não muda a formatação; um termo partido entre duas formatações não é realçado.
+
+**Texto puro:** o HTML vira texto sem marcação, para busca, contagem e prévia, sem carregar o editor. Há também a conferência de "editor vazio".
 
 ## Tamanhos
 
-Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto e sem teto. A tela pode mudar a altura por `contentClassName`. Uma altura compacta, como a do Textarea (decisão 15), só faz sentido onde o Guia 6 permite o editor; se entra: **A decidir pela UX**.
+Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto e sem teto. A tela pode mudar a altura. Uma altura compacta, como a do Textarea (decisão 15), só faz sentido onde o Guia 6 permite o editor; se entra: **A decidir pela UX**.
+
+## Especificação
+
+### Anatomia
+
+Todo editor de formulário vai dentro de um **Field**, que liga rótulo, ajuda e erro.
+
+1. **Rótulo**: obrigatório, sempre visível.
+2. **Caixa**: com a mesma borda do Textarea.
+3. **Barra de formatação**: um Toggle Group no topo da caixa, com tooltip em cada botão. Obrigatória.
+4. **Faixa do link**: um campo de endereço com Aplicar, Remover link e Cancelar, entre a barra e o texto. Só ao criar ou editar um link.
+5. **Área de texto**: obrigatória.
+6. **Contador**: opcional, embaixo, à direita.
+7. **Ajuda**: opcional, embaixo do campo.
+8. **Erro**: só com erro, embaixo do campo, no lugar da ajuda.
+
+### Medidas
+
+Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Caixa | borda de 1px, raio de 8px | `border`, `rounded-md` (`--radius`) |
+| Barra | 8px nas laterais, 4px em cima e embaixo, 4px entre os botões, linha de 1px embaixo | `px-2`, `py-1`, `gap-1`, `border-b` |
+| Botão da barra | 32 × 32px; 44 × 44px abaixo de 640px | `h-8 min-w-8`; `max-sm:h-11 max-sm:min-w-11` |
+| Ícone do botão | 16px | `size-4` |
+| Área de texto | altura mínima de 200px; 16px nas laterais, 8px em cima e embaixo | `min-h-50`, `px-4`, `py-2` |
+| Listas | recuo de 24px | `ps-6` |
+| Entre parágrafos | 8px | `mt-2` |
+| Faixa do link | 8px de espaçamento e 8px entre as partes, linha de 1px embaixo | `px-2`, `py-2`, `gap-2`, `border-b` |
+| Campo e botões da faixa | 32px; 44px abaixo de 640px | `h-8`; `max-sm:h-11` |
+| Contador | 4px abaixo da caixa, à direita | `gap-1` |
+| Teto de altura | não definido no código | |
+
+### Cores
+
+| Estado | Fundo | Borda | Texto |
+|---|---|---|---|
+| Padrão | `--background` (no tema escuro, `--input` a 30%), sombra `--shadow-flat` | `--input`; linha `--input` entre a barra e o texto | `--foreground`; placeholder `--muted-foreground` |
+| Foco | `--background` | contorno de 2px `--ring` afastado 2px, na caixa toda; a borda não muda | `--foreground` |
+| Botão de formato ativo | `--accent` | | `--accent-foreground` |
+| Erro | `--background` | `--destructive` | `--foreground` |
+| Desabilitado | `--disabled-bg`, sem sombra | `--disabled-border` | `--disabled-text`, também nos botões da barra |
+| Link no texto | | | `--primary`, sublinhado |
+| Realce da busca | `--warning` a 30% | | `--warning-ink` |
+| Contador | | | `--muted-foreground`; no limite, a cor de erro |
+
+### Tipografia
+
+- Texto e placeholder: `text-body-lg` (16px) abaixo de 768px e `text-body` (14px) a partir de 768px.
+- Contador: `text-body-sm` (12px).
+- Botões da faixa do link: os do Button `sm`.
 
 ## Conteúdo
 
 - **Rótulo sempre visível**, acima do campo, substantivo curto, sem dois-pontos: "Descrição", "Comunicado".
 - **Placeholder** com um exemplo do que escrever ("Descreva o problema, quando começou e o que já foi tentado"), ou vazio. Nunca no lugar do rótulo.
 - **Ajuda** quando a pessoa precisa saber quem vai ler: "Visível para o solicitante e enviada por e-mail."
-- **Limite:** se há `maxLength`, diga o limite na ajuda ("Até 2.000 caracteres"), além do contador.
+- **Limite:** se há máximo, diga o limite na ajuda ("Até 2.000 caracteres"), além do contador.
 - **Formatos:** só os cinco da barra. Nada de título, cor, tabela ou alinhamento na barra curta: o texto sai do produto (e-mail, outra tela) e cada formato a mais precisa ser exibido no destino.
-- **Rótulos da barra** (Negrito, Itálico, Lista com marcadores, Lista numerada, Link) saem de `labels`, em pt-BR por padrão (ADR-0014).
-- **Obrigatório:** asterisco vermelho depois do rótulo (`required` no `Field`), como em todo campo. O editor vazio devolve `""`, e o obrigatório se confere como no Textarea.
+- **Textos da barra**, em pt-BR por padrão e trocáveis (ADR-0014): nome da barra "Formatação"; botões "Negrito", "Itálico", "Lista com marcadores", "Lista numerada" e "Link"; faixa do link "Endereço do link" (nome do campo), placeholder "https://", "Aplicar", "Remover link" e "Cancelar".
+- **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo. O editor vazio devolve texto vazio, e o obrigatório se confere como no Textarea.
 - **Largura:** ocupa a coluna do grid, a largura toda no formulário.
 
 ## Estados
@@ -76,11 +115,11 @@ Um só no código: área de texto com altura mínima de 200px, como o Textarea, 
 | Padrão | Borda `--input`, fundo `--background`, linha `--input` entre a barra e o texto | Sempre |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18), na caixa toda com o cursor no texto; cada botão da barra com o próprio contorno | Cursor no texto ou foco na barra |
 | Formato ativo | Botão da barra com fundo `--accent` | O cursor está num trecho com aquele formato |
-| Erro | Borda na cor `destructive`, mensagem embaixo | `aria-invalid`, vindo do `Field` |
+| Erro | Borda na cor `--destructive`, mensagem embaixo | `aria-invalid`, vindo do Field |
 | Desabilitado | Caixa com `--disabled-bg`, `--disabled-border` e `--disabled-text`; botões da barra com o texto em `--disabled-text`. Sem opacidade, no claro e no escuro (decisão 18) | O campo não se aplica agora |
-| Somente leitura | Não existe no editor. Texto gravado é exibido pelo `RichTextContent` (D5, recomendação A). Escrever como regra: **A decidir pela UX** | O texto existe e não pode mudar (descrição de chamado fechado) |
-| Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao `minLength` |
-| Limite do contador | Contador na cor de erro | O texto chegou ao `maxLength` |
+| Somente leitura | Não existe no editor. Texto gravado é exibido pela leitura (D5, recomendação A). Escrever como regra: **A decidir pela UX** | O texto existe e não pode mudar (descrição de chamado fechado) |
+| Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao mínimo |
+| Limite do contador | Contador na cor de erro | O texto chegou ao máximo |
 
 ## Validação
 
@@ -92,10 +131,10 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 ## Comportamento
 
 - **Teclado:** Tab entra na barra (um ponto só) e depois no texto; dentro da barra, as setas andam entre os botões. **Enter quebra o parágrafo**, nunca envia o formulário.
-- **Atalhos** do Tiptap: Ctrl+B negrito, Ctrl+I itálico, Ctrl+Shift+8 lista com marcadores, Ctrl+Shift+7 lista numerada, Ctrl+Z desfazer. O link não tem atalho.
+- **Atalhos:** Ctrl+B negrito, Ctrl+I itálico, Ctrl+Shift+8 lista com marcadores, Ctrl+Shift+7 lista numerada, Ctrl+Z desfazer. O link não tem atalho.
 - **Clicar num botão da barra não tira o cursor do texto.** O formato vale para o trecho selecionado ou para o que a pessoa digitar a seguir.
 - **Link:** o botão abre a faixa do endereço com o foco no campo. Enter aplica, Esc fecha. Endereço sem protocolo ganha `https://`. Endereço digitado no texto vira link sozinho.
-- **Valor:** a tela recebe HTML a cada mudança, ou `""` quando o editor fica vazio. O valor mudado por fora (um modelo aplicado) atualiza o texto sem pular o cursor.
+- **Valor:** a tela recebe HTML a cada mudança, ou texto vazio quando o editor fica vazio. O valor mudado por fora (um modelo aplicado) atualiza o texto sem pular o cursor.
 - **Contador:** conta o texto enquanto a pessoa digita. Hoje não trava no máximo (ver "O que muda no código").
 
 ## Responsivo
@@ -107,12 +146,12 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 
 ## Acessibilidade
 
-- **Rótulo ligado ao texto**, pelo `Field`: o editor repassa `id`, `aria-invalid`, `aria-required` e `aria-describedby` ao texto editável, que é anunciado como caixa de texto de várias linhas.
+- **Rótulo ligado ao texto**, pelo Field: o texto editável recebe `id`, `aria-invalid`, `aria-required` e `aria-describedby`, e é anunciado como caixa de texto de várias linhas (`role="textbox"`, `aria-multiline="true"`).
 - **Campo sem rótulo visível:** nome acessível obrigatório (`aria-label`).
 - **A barra tem nome** ("Formatação") e cada botão tem nome e tooltip (decisão 2). O leitor de tela anuncia se o formato está ativo.
 - **O placeholder não é lido** pelo leitor de tela. Exemplo de formato importante vai na ajuda.
 - **O contador é anunciado sem interromper a pessoa**: perto do limite e no limite, não a cada letra.
-- Texto exibido pelo `RichTextContent` mantém listas e links como listas e links para o leitor de tela.
+- O texto exibido pela leitura mantém listas e links como listas e links para o leitor de tela.
 
 ## Faça / Não faça
 
@@ -120,16 +159,42 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 |---|---|
 | Editor na descrição do chamado, que será lida depois | Editor num comentário de uma frase |
 | Textarea para a justificativa de uma reprovação | Editor só "por garantia", onde ninguém vai formatar |
-| `RichTextContent` para exibir a descrição de um chamado fechado | Editor desabilitado para exibir texto gravado |
-| `richTextToPlainText` para a prévia da descrição numa lista | Carregar o editor só para mostrar duas linhas de texto |
+| Leitura para exibir a descrição de um chamado fechado | Editor desabilitado para exibir texto gravado |
+| Texto puro para a prévia da descrição numa lista | Carregar o editor só para mostrar duas linhas de texto |
 | "Até 2.000 caracteres" na ajuda e o contador embaixo | Contador que só aparece em vermelho no fim |
-| Exibir HTML de outra pessoa pelo `RichTextContent` | Exibir o HTML gravado com `dangerouslySetInnerHTML` direto |
+| Exibir HTML de outra pessoa pela leitura, que passa pelo esquema do editor | Exibir o HTML gravado direto, sem passar pelo esquema |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivos:** `registry/cit/ui/rich-text-editor.tsx` (editor e leitura, sobre o Tiptap) e `registry/cit/lib/rich-text-html.ts` (texto puro, sem carregar o editor).
 
-Do código, hoje: caixa com borda de 1px (`--input`), raio de 8px (`--radius-md`), sombra `shadow-flat`. Barra com padding de 8px nas laterais e 4px em cima e embaixo, 4px entre os botões, botões `sm` de 32px (44px abaixo de 640px), ícones de 16px, linha de 1px (`--input`) embaixo. Área de texto com altura mínima de 200px, padding de 16px nas laterais e 8px em cima e embaixo, texto de 16px no celular e 14px a partir de 768px; listas com recuo de 24px; 8px entre parágrafos; link em `--primary`, sublinhado. Faixa do link com padding de 8px e 8px entre as partes; campo e botões de 32px (44px abaixo de 640px). Contador de 12px, à direita, 4px abaixo da caixa. No tema escuro, fundo `--input` a 30%. Realce da busca: `--warning` a 30% com texto `--warning-ink`.
+| Parte | No código |
+|---|---|
+| Rótulo | `FieldLabel` |
+| Caixa | `RichTextEditor` (`data-slot="rich-text-editor"`) |
+| Barra de formatação | `ToggleGroup` `multiple` `size="sm"`, com `Tooltip` em cada `ToggleGroupItem` |
+| Faixa do link | `Input` `type="url"` e três `Button` `size="sm"` (Aplicar padrão, Remover link `outline`, Cancelar `ghost`) |
+| Área de texto | `EditorContent` do Tiptap (`.tiptap`) |
+| Contador | `showCount` com `maxLength` e/ou `minLength`; texto por `counterLabel` |
+| Ajuda | `FieldDescription` |
+| Erro | prop `error` do `Field` |
+
+**Props do editor:** `value` e `onChange(html)` (HTML, ou `""` vazio), `disabled`, `placeholder`, `labels` (os textos da barra; padrão em `DEFAULT_RICH_TEXT_EDITOR_LABELS`, chaves `toolbar`, `bold`, `italic`, `bulletList`, `orderedList`, `link`, `linkUrl`, `linkApply`, `linkRemove`, `linkCancel`, `linkUrlPlaceholder`), `showCount`, `maxLength`, `minLength`, `counterLabel`, `autoFocus`, `className`, `contentClassName` (muda a altura da área de texto) e os `aria-*`.
+
+**Leitura:** `RichTextContent` com `value` e `highlight` (uma string é uma frase; uma lista realça cada termo). Passa o HTML por `generateJSON` e `generateHTML` com as mesmas extensões do editor e marca o realce com `<mark data-slot="rich-text-highlight">`.
+
+**Texto puro** (`rich-text-html.ts`): `richTextToPlainText`, `richTextToReadableText`, `richTextIsEmpty`, `isRichTextHtml`. `richTextToPlainText` também é exportado do editor, para quem já o importava.
+
+```tsx
+<Field label="Descrição" description="Visível para o solicitante e enviada por e-mail.">
+  <FieldControl>
+    <RichTextEditor value={html} onChange={setHtml} showCount maxLength={2000} />
+  </FieldControl>
+</Field>
+<RichTextContent value={chamado.descricao} highlight={busca} />
+```
+
+Faça `RichTextContent` para exibir HTML de outra pessoa; não use `dangerouslySetInnerHTML` direto com o HTML gravado.
 
 ## O que muda no código
 

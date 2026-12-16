@@ -1,7 +1,7 @@
 # Badge
 
 **Para que serve:** marcar um item com uma informação curta que não se clica: o status, uma contagem ou uma etiqueta.
-**Status:** `stable` · **Código:** `registry/cit/ui/badge.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -22,15 +22,15 @@ O Badge tem três usos. Cada um tem a sua forma, e eles não se misturam.
 
 | Uso | Como fica | Variante | Exemplo |
 |---|---|---|---|
-| **Status** | Texto na cor `-ink` sobre fundo claro da mesma cor (tinta a 15%), com ou sem ponto (`dot`) | `success`, `warning`, `info`, `destructive`; `secondary` para o neutro | "Em andamento", "Atrasado", "Concluído" |
+| **Status** | Texto na cor `-ink` sobre fundo claro da mesma cor (tinta a 15%), com ou sem ponto | `success`, `warning`, `info`, `destructive`; `secondary` para o neutro | "Em andamento", "Atrasado", "Concluído" |
 | **Contagem** | Número sozinho, sem ponto e sem X | `default` ou `secondary` | Aba "Pendentes 12", "+3" num Multi-select |
-| **Etiqueta removível** | Rótulo com X à direita (`onRemove`) | `secondary` | Filtro aplicado "Grupo: Suporte N1" |
+| **Etiqueta removível** | Rótulo com X à direita | `secondary` | Filtro aplicado "Grupo: Suporte N1" |
 
-**Etiqueta removível ou Tag input?** Se a pessoa **digita** os valores, é Tag input: ele já junta a caixa, os chips e o teclado (Enter, vírgula, colar uma lista, Backspace). Se os valores **vêm de uma lista**, é Multi-select com `variant="badges"`. Badges removíveis soltos só para mostrar o que já foi escolhido em outro lugar, como os filtros aplicados acima de uma tabela. Nunca monte um campo de valores juntando Input e Badges.
+**Etiqueta removível ou Tag input?** Se a pessoa **digita** os valores, é Tag input: ele já junta a caixa, os chips e o teclado (Enter, vírgula, colar uma lista, Backspace). Se os valores **vêm de uma lista**, é Multi-select no modo `badges`. Badges removíveis soltos só para mostrar o que já foi escolhido em outro lugar, como os filtros aplicados acima de uma tabela. Nunca monte um campo de valores juntando Input e Badges.
 
 ## Variantes
 
-| Variante | Nome no código | Quando usar |
+| Variante | Identificador | Quando usar |
 |---|---|---|
 | Sucesso | `success` | Status concluído, aprovado, ativo, dentro do prazo |
 | Atenção | `warning` | Status que pede atenção sem estar errado: perto do prazo, pendente de alguém |
@@ -39,16 +39,63 @@ O Badge tem três usos. Cada um tem a sua forma, e eles não se misturam.
 | Primário | `default` | Contagem que precisa de destaque. Fundo cheio na cor primária |
 | Secundário | `secondary` | Status neutro (rascunho, inativo), contagem discreta e etiqueta removível |
 | Contorno | `outline` | **Etiqueta de categoria** (Hardware, Rede, Financeiro): classifica, não indica estado (decisão da UX, 2026-11-26) |
-| Fantasma | `ghost` | **Sai do DS** (decisão 13). No código, `@deprecated`: ainda aceito até sair, não use |
-| Link | `link` | **Sai do DS**: navegar é papel do Link (Guia 5) (decisão 13). No código, `@deprecated`: ainda aceito até sair, não use |
+| Fantasma | `ghost` | **Sai do DS** (decisão 13). Obsoleto: ainda aceito até sair, não use |
+| Link | `link` | **Sai do DS**: navegar é papel do Link (Guia 5) (decisão 13). Obsoleto: ainda aceito até sair, não use |
 
 As quatro de status usam texto na cor `-ink` (decisão 6). A cor pura não serve para o texto: sobre a tinta de 15% ela não passa no contraste. O `destructive` também é tinta, e não fundo cheio. Não há variante neutra própria: o status neutro é o `secondary`.
 
-**O que não é variante:** `dot` (ponto antes do rótulo) e `onRemove` (X à direita) valem em qualquer variante.
+**O que não é variante:** o ponto antes do rótulo e o X de remover à direita valem em qualquer variante.
 
 ## Tamanhos
 
 Um só. O Badge não tem tamanho no código.
+
+## Especificação
+
+**Anatomia**
+
+1. Contêiner: pílula de borda totalmente arredondada, numa linha só.
+2. Ponto (opcional): círculo na cor do texto, antes do rótulo, decorativo.
+3. Ícone (opcional, no lugar do ponto): antes do rótulo.
+4. Rótulo: o texto ou o número.
+5. Remover (opcional): botão X à direita.
+
+**Medidas**
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Altura | Pelo conteúdo: 16px de linha mais 4px em cima e embaixo (24px), sem altura fixa | `py-1` e `text-xs` |
+| Padding lateral | 8px (4px à direita no removível) | `px-2` (`pe-1`) |
+| Padding vertical | 4px | `py-1` |
+| Espaço entre as partes | 4px | `gap-1` |
+| Raio | total (pílula) | `rounded-full` |
+| Borda | 1px, transparente (visível em `outline` e no erro) | `border border-transparent` |
+| Ícone | 12px | `size-3` |
+| Ponto | 6px | `size-1.5` |
+| X de remover | desenho de 10px dentro de um botão de 14px | `size-2.5` em `size-3.5` |
+| Área de toque do X | 44 × 44px abaixo de 768px, sem mudar o desenho | `touch-target` (decisão 18) |
+
+**Cores por variante e estado**
+
+| Variante | Fundo | Texto | Borda | Hover (só quando é link) |
+|---|---|---|---|---|
+| `default` | `--primary` | `--primary-foreground` | transparente | `--primary` a 90% |
+| `secondary` | `--secondary` | `--secondary-foreground` | transparente | `--secondary` a 90% |
+| `success` | `--success` a 15% | `--success-ink` | transparente | `--success` a 25% |
+| `warning` | `--warning` a 15% | `--warning-ink` | transparente | `--warning` a 25% |
+| `info` | `--info` a 15% | `--info-ink` | transparente | `--info` a 25% |
+| `destructive` | `--destructive` a 15% | `--destructive-ink` | transparente | `--destructive` a 25% |
+| `outline` | sem fundo | `--foreground` | `--border` | fundo `--accent`, texto `--accent-foreground` |
+| `ghost` (obsoleto) | sem fundo | herdado | transparente | fundo `--accent`, texto `--accent-foreground` |
+| `link` (obsoleto) | sem fundo | `--primary` | transparente | sublinhado |
+
+- **Foco** (Badge que é link, ou o X): contorno sólido de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`).
+- **Erro** (`aria-invalid`): borda `--destructive`.
+- **X de remover:** cor do texto a 70%; no hover, cor cheia com fundo da cor do texto a 20%.
+
+**Tipografia**
+
+12px, peso 500 (`text-xs font-medium`, o mesmo que `text-caption`), sem quebra de linha.
 
 ## Conteúdo
 
@@ -57,14 +104,14 @@ Um só. O Badge não tem tamanho no código.
 - **Mesmo status, mesma cor, no produto inteiro.** Defina a tabela de status por produto e não troque de cor por tela.
 - **Contagem:** só o número. Acima de 99, mostre "99+".
 - **Texto não quebra:** o Badge fica numa linha só. Se o texto não cabe, o rótulo está longo demais.
-- **Ícone** de 12px, antes do rótulo. Use ponto (`dot`) ou ícone, não os dois. O Badge não é controle, então fica fora da regra de 16px em controles (decisão 7): o ícone acompanha o texto de 12px.
+- **Ícone** de 12px, antes do rótulo. Use ponto ou ícone, não os dois. O Badge não é controle, então fica fora da regra de 16px em controles (decisão 7): o ícone acompanha o texto de 12px.
 
 ## Estados
 
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Cor da variante | Sempre |
-| Hover | Fundo um tom acima | Só quando o Badge é um link (`render`). O Badge comum não reage ao ponteiro |
+| Hover | Fundo um tom acima | Só quando o Badge é um link. O Badge comum não reage ao ponteiro |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Badge que é link, ou o X do removível |
 | Erro | Borda `destructive` sólida | O Badge faz parte de um campo com erro (`aria-invalid`) |
 
@@ -72,7 +119,7 @@ O Badge não tem desabilitado nem carregando.
 
 ## Comportamento
 
-- **Removível:** o X é um botão próprio. Clicar nele chama `onRemove` e não aciona o que estiver em volta (a linha da tabela, o card).
+- **Removível:** o X é um botão próprio. Clicar nele remove o valor e não aciona o que estiver em volta (a linha da tabela, o card).
 - **Teclado:** o Badge comum não recebe foco. O X do removível recebe foco pelo Tab e remove com Enter ou Espaço.
 - **Depois de remover, o foco vai para um lugar que continua na tela** (o próximo Badge ou o campo), e não se perde (o Tag input já faz isso).
 
@@ -83,9 +130,9 @@ O Badge não tem desabilitado nem carregando.
 
 ## Acessibilidade
 
-- **O X precisa de nome acessível que diga o quê:** `removeLabel` com "Remover Suporte N1", e não só "Remover", que é o padrão.
+- **O X precisa de nome acessível que diga o quê:** "Remover Suporte N1", e não só "Remover", que é o padrão.
 - **Contagem precisa de contexto:** "12" sozinho não diz nada ao leitor de tela. O rótulo ao lado, ou um texto só para leitor de tela, diz "12 pendentes".
-- O ponto (`dot`) é decorativo e fica escondido do leitor de tela. O texto é quem informa.
+- O ponto é decorativo e fica escondido do leitor de tela (`aria-hidden="true"`). O texto é quem informa.
 
 ## Faça / Não faça
 
@@ -94,15 +141,34 @@ O Badge não tem desabilitado nem carregando.
 | "Atrasado" em `destructive`, texto `-ink` sobre fundo claro | Texto branco sobre vermelho cheio |
 | Status com texto e cor | Ponto colorido sem texto |
 | Tag input para a pessoa digitar e-mails | Input mais uma fila de Badges removíveis montada à mão |
-| Multi-select com `variant="badges"` para escolher grupos | Badges removíveis embaixo de um Select comum |
+| Multi-select no modo `badges` para escolher grupos | Badges removíveis embaixo de um Select comum |
 | Link para ir ao chamado | Badge clicável que troca de página |
-| `removeLabel` "Remover Suporte N1" | X com o nome "Remover" em cinco Badges iguais |
+| Nome do X "Remover Suporte N1" | X com o nome "Remover" em cinco Badges iguais |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/badge.tsx`. Exporta `Badge` e `badgeVariants`.
 
-Do código, hoje: texto de 12px peso 500, padding de 8px nas laterais e 4px em cima e embaixo (4px à direita no removível), espaço de 4px entre as partes, raio total (`rounded-full`), borda de 1px transparente. Ícone de 12px, ponto de 6px, X de 10px dentro de um botão de 14px. Tinta de status a 15% da cor (25% no hover do link).
+| Prop | Parte da regra |
+|---|---|
+| `variant` | as variantes acima; `default` é o padrão. `ghost` e `link` estão `@deprecated` |
+| `dot` | o ponto antes do rótulo |
+| `onRemove` | quando passada, mostra o X e vira etiqueta removível. O clique chama `stopPropagation()` para não acionar o que está em volta |
+| `removeLabel` | o nome acessível do X (padrão "Remover") |
+| `render` | troca o elemento (por exemplo, um link). Nesse modo o conteúdo passa cru, sem ponto nem X |
+
+- O Multi-select mostra os escolhidos como Badges com `variant="badges"`.
+- O hover só existe quando o Badge é um `<a>` (seletor `[a&]:hover`).
+- No removível, o rótulo corta no próprio `span` (`truncate`) e o Badge fica `max-md:overflow-visible`, para a área de toque de 44px do X não ser cortada.
+- O `useRender` é chamado sem condição (regra dos hooks).
+
+```tsx
+<Badge variant="destructive" dot>Atrasado</Badge>
+<Badge variant="secondary">12</Badge>
+<Badge variant="secondary" onRemove={() => tirar("n1")} removeLabel="Remover Suporte N1">
+  Grupo: Suporte N1
+</Badge>
+```
 
 ## O que muda no código
 

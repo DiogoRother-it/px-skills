@@ -1,7 +1,7 @@
 # Tooltip
 
 **Para que serve:** explicar um elemento com um texto curto, que aparece ao passar o mouse, ao chegar pelo teclado ou ao tocar, sem nenhuma interação dentro dele.
-**Status:** `stable` · **Código:** `registry/cit/ui/tooltip.tsx`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -29,11 +29,40 @@ Se tem algo para clicar ou ler com calma, é Popover.
 
 ## Variantes
 
-Uma variante só: balão escuro (`foreground`) com texto claro (`background`) e seta apontando para o gatilho. Não há tooltip colorido por status.
+Uma variante só: balão escuro (`--foreground`) com texto claro (`--background`) e seta apontando para o gatilho. Não há tooltip colorido por status.
 
 ## Tamanhos
 
-Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`, uns 48 caracteres por linha). **Sem outra largura** (decisão da UX, 2026-11-26).
+Um tamanho só: a largura acompanha o texto até o máximo de 288px (uns 48 caracteres por linha). **Sem outra largura** (decisão da UX, 2026-11-26).
+
+## Especificação
+
+**Anatomia**
+
+1. Gatilho: o elemento que o tooltip explica. Precisa receber foco.
+2. Balão: o texto.
+3. Seta: aponta para o gatilho.
+
+**Medidas**
+
+| Parte | Medida | Origem no código |
+|---|---|---|
+| Balão | largura do texto, até 288px; padding de 16px nas laterais e 8px em cima e embaixo; raio 8px; sem borda | `w-fit max-w-72`, `px-4 py-2`, `rounded-md` (`--radius`) |
+| Seta | quadrado de 10px girado 45°, raio 2px | `size-2.5 rotate-45 rounded-[2px]` |
+| Distância do gatilho | 0 (a seta encosta no gatilho); em cima e centralizado por padrão | posição `top`, alinhamento `center`, distância 0 |
+
+**Cores**
+
+| Parte | Fundo | Texto | Borda |
+|---|---|---|---|
+| Balão | `--foreground` | `--background` | sem borda |
+| Seta | `--foreground` | não se aplica | sem borda |
+
+O balão não tem estados de cor: ou está aberto, ou não existe.
+
+**Tipografia:** `text-body-sm` (12/16px, peso 400).
+
+**Tempos:** atraso de 500ms para abrir no mouse; na hora com teclado e toque. Abre com esmaecimento, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída. Camada `--z-overlay`.
 
 ## Conteúdo
 
@@ -48,7 +77,7 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`,
 
 ## Posição
 
-- **Em cima do gatilho por padrão** (`side="top"`), centralizado (`align="center"`).
+- **Em cima do gatilho por padrão** (`top`), centralizado (`center`).
 - Os outros lados existem (`bottom`, `left`, `right`). Use quando o de cima cobriria o que a pessoa precisa ver, ou no topo da tela. Se não houver espaço, o balão troca de lado sozinho.
 - **Nunca cubra o resultado da ação**, como o menu que o botão acabou de abrir.
 
@@ -59,22 +88,22 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`,
 | Fechado | Não aparece | Sempre, até a pessoa chegar no gatilho |
 | Abrindo | Aparece com fade e leve zoom, deslizando a partir do gatilho | Depois do atraso, ou na hora com teclado e toque |
 | Aberto | Balão com seta | Enquanto o mouse, o foco ou o toque estão no gatilho |
-| Desativado | Não abre (`disabled`) | Quando o tooltip não deve aparecer naquele momento |
+| Desativado | Não abre | Quando o tooltip não deve aparecer naquele momento |
 
 ## Comportamento
 
-- **Atraso de 500 ms** no mouse, para não abrir quando o ponteiro só passa a caminho de um clique. O tempo vem do `TooltipProvider` (`delay`) e só muda com motivo.
+- **Atraso de 500 ms** no mouse, para não abrir quando o ponteiro só passa a caminho de um clique. O tempo é um só para a tela inteira e só muda com motivo.
 - **Teclado:** abre quando o gatilho recebe foco pelo Tab e fecha ao sair dele ou com Esc. O tooltip nunca recebe foco.
-- **Toque no celular e no tablet:** um toque no gatilho abre, outro toque no gatilho fecha, e um toque fora fecha. O `openOnTouch` decide quando o toque abre:
+- **Toque no celular e no tablet:** um toque no gatilho abre, outro toque no gatilho fecha, e um toque fora fecha. A opção "abrir pelo toque" decide quando o toque abre:
 
-| `openOnTouch` | O toque abre o tooltip? | Quando usar |
+| Abrir pelo toque | O toque abre o tooltip? | Quando usar |
 |---|---|---|
-| omitido (padrão) | Só quando o gatilho não é uma ação: ícone, ponto de ajuda, botão bloqueado | Quase sempre |
-| `true` | Sempre, e a ação acontece junto | Botão de ação cujo tooltip precisa aparecer mesmo no toque |
-| `false` | Nunca | Gatilho dentro de algo clicável (linha de tabela, card), em que o toque já age no que está em volta |
+| automático (padrão) | Só quando o gatilho não é uma ação: ícone, ponto de ajuda, botão bloqueado | Quase sempre |
+| sempre | Sempre, e a ação acontece junto | Botão de ação cujo tooltip precisa aparecer mesmo no toque |
+| nunca | Nunca | Gatilho dentro de algo clicável (linha de tabela, card), em que o toque já age no que está em volta |
 
 - **O gatilho precisa receber foco.** Um ícone solto ou um ponto de ajuda (?) vira um botão focável, senão o teclado não chega nele.
-- **Botão bloqueado:** use o `blocked` do Button com o `tooltip`. Ele já alcança foco e ponteiro para o tooltip abrir. Não ponha tooltip num botão `disabled`: ele não recebe foco nem ponteiro, e o tooltip nunca abre.
+- **Botão bloqueado:** use o estado bloqueado do Button, com o tooltip. Ele já alcança foco e ponteiro para o tooltip abrir. Não ponha tooltip num botão desabilitado: ele não recebe foco nem ponteiro, e o tooltip nunca abre.
 
 ## Responsivo
 
@@ -88,7 +117,7 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`,
 - **Exceções obrigatórias:** o nome do botão só com ícone e o motivo do botão bloqueado moram no tooltip (decisão 2 e Button). Por isso o toque abre o tooltip, e por isso o tooltip é obrigatório nesses dois casos.
 - No botão só com ícone, o texto do tooltip vira o nome acessível (`aria-label`), sem precisar repetir.
 - Não dependa só do mouse: abrir por foco e por toque é obrigatório, e o componente já faz.
-- Contraste do balão: texto claro sobre fundo escuro, com os tokens `background` e `foreground`.
+- Contraste do balão: texto claro sobre fundo escuro, com os tokens `--background` e `--foreground`.
 
 ## Faça / Não faça
 
@@ -101,11 +130,18 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (`max-w-72`,
 | Regra do campo escrita embaixo do campo | Regra do campo só no tooltip do (?) |
 | Ponto de ajuda (?) num botão focável | Ícone (?) solto que o teclado não alcança |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão: padding, raio, fonte, largura máxima, seta e token de cada parte. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/tooltip.tsx`.
 
-Do código, hoje: texto de 12px (`text-xs`), padding de 16px nas laterais e 8px em cima e embaixo, raio `rounded-md` (8px no tema centralit), largura máxima de 288px, seta de 10px, sem afastamento do gatilho (`sideOffset` 0), atraso de 500 ms (`delay` do `TooltipProvider`). Camada `--z-overlay`. Abre com fade e zoom em `--duration-fast` (150ms), com `ease-enter` na entrada e `ease-exit` na saída.
+| Conceito da ficha | Componente e props |
+|---|---|
+| Atraso da tela | `delay` do `TooltipProvider` (padrão 500) |
+| Gatilho | `TooltipTrigger` |
+| Balão | `TooltipContent`, com `side` (padrão `top`), `align` (padrão `center`), `sideOffset` (padrão 0) e `alignOffset` |
+| Abrir pelo toque | `openOnTouch` no `Tooltip`: omitido é o automático (abre quando o gatilho não é uma ação), `true` sempre, `false` nunca |
+| Desativado | `disabled` no `Tooltip` |
+| Botão só com ícone ou bloqueado | a prop `tooltip` do `Button` (com `blocked` no bloqueado), que monta o tooltip e o `aria-label` |
 
 ## O que muda no código
 

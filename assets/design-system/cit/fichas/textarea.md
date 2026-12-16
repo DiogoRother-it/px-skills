@@ -1,7 +1,7 @@
 # Textarea
 
 **Para que serve:** receber um texto livre de várias linhas, sem formatação: observação, justificativa, comentário, descrição curta.
-**Status:** `stable` · versão 0.1.0 · **Código:** `registry/cit/ui/textarea.tsx` (campo) e `registry/cit/ui/field.tsx` (rótulo, ajuda e erro)
+**Status:** `stable` · versão 0.1.0 · **Implementação de referência:** React (@cit), no fim da ficha. Rótulo, ajuda e erro seguem a ficha do [Field](field.md)
 
 ## Use quando / Não use quando
 
@@ -18,51 +18,87 @@
 
 **Parecidos:** Guias 6 (texto longo) e 1 (escolher valores). Regras gerais de campo (rótulo, ajuda, erro, obrigatório, validação) na ficha do **Field**.
 
-## Anatomia
-
-Todo Textarea de formulário vai dentro de um **Field**, que monta as partes e liga a acessibilidade sozinho.
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Rótulo | `FieldLabel` | Sim, sempre visível |
-| Campo | `FieldControl` com o `Textarea` dentro | Sim |
-| Contador | `showCount` com `maxLength` e/ou `minLength` | Não. Embaixo do campo, à direita |
-| Ajuda | `FieldDescription` | Não. Embaixo do campo |
-| Erro | prop `error` do `Field` (vira `FieldError`) | Só com erro. Embaixo do campo, no lugar da ajuda |
-
 ## Variantes
 
 O Textarea não tem variante visual. O que muda é o contador.
 
-| Forma | Nome no código | Quando usar |
+| Forma | Identificador | Quando usar |
 |---|---|---|
-| Campo puro | `Textarea` | O caso comum |
-| Com limite máximo | `showCount` com `maxLength` | Há um limite de caracteres e a pessoa pode chegar perto dele. Mostra "120/500" |
-| Com mínimo | `showCount` com `minLength` | A regra de negócio exige um texto mínimo (justificativa de reprovação, motivo de cancelamento). Mostra quantos caracteres faltam |
-| Com mínimo e máximo | `showCount`, `minLength` e `maxLength` | As duas regras juntas. Mostra "12/500 · faltam 8" |
+| Campo puro | padrão | O caso comum |
+| Com limite máximo | contador com máximo (`maxlength`) | Há um limite de caracteres e a pessoa pode chegar perto dele. Mostra "120/500" |
+| Com mínimo | contador com mínimo (`minlength`) | A regra de negócio exige um texto mínimo (justificativa de reprovação, motivo de cancelamento). Mostra quantos caracteres faltam |
+| Com mínimo e máximo | contador com mínimo e máximo | As duas regras juntas. Mostra "12/500 · faltam 8" |
 
 Use mínimo só quando a regra de negócio pede. Mínimo para "forçar a escrever mais" não entra.
 
 ## Tamanhos
 
-**Duas alturas** (decisão da UX, 2026-11-26), pela prop `size`:
+**Duas alturas** (decisão da UX, 2026-11-26):
 
-| Altura | Nome no código | Quando usar |
+| Altura | Identificador | Quando usar |
 |---|---|---|
-| Padrão, 200px | `size="default"` (padrão) | Descrição e texto longo |
-| Compacta, cerca de 3 linhas (80px) | `size="compact"` | Comentário e observação rápida, em Sheet, Dialog ou linha de histórico |
+| Padrão, 200px | `default` (padrão) | Descrição e texto longo |
+| Compacta, cerca de 3 linhas (80px) | `compact` | Comentário e observação rápida, em Sheet, Dialog ou linha de histórico |
 
 As duas crescem com o texto. Ninguém troca a altura na tela: escolhe uma das duas.
+
+## Especificação
+
+### Anatomia
+
+Todo Textarea de formulário vai dentro de um **Field** (rótulo, ajuda e erro: ver a ficha do Field).
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | Rótulo (do Field) | Sim, sempre visível |
+| 2 | Campo, com a borda e a alça de redimensionar do navegador | Sim |
+| 3 | Texto digitado ou placeholder | Sim |
+| 4 | Contador | Não. Embaixo do campo, à direita |
+| 5 | Ajuda ou erro (do Field) | Não. Embaixo do campo; o erro no lugar da ajuda |
+
+### Medidas por tamanho
+
+| Medida | `default` | `compact` | Origem |
+|---|---|---|---|
+| Altura mínima | 200px, crescendo com o texto | 80px, crescendo com o texto | `min-h-50`, `min-h-20`, `field-sizing-content` |
+| Altura máxima | não definida no código | não definida no código | |
+| Padding lateral | 16px | 16px | `px-4` |
+| Padding vertical | 8px | 8px | `py-2` |
+| Raio | 8px | 8px | `rounded-md` = `--radius` |
+| Borda | 1px | 1px | `border` |
+| Ícone | não tem | não tem | |
+| Fonte do texto | 16px abaixo de 768px, 14px a partir de 768px, peso 400 | igual | `text-base`, `md:text-sm`, `font-normal` |
+| Contador | 12px, à direita, 4px abaixo do campo | igual | `text-xs`, `gap-1` |
+| Sombra | `--sh-flat` | `--sh-flat` | `shadow-flat` |
+
+### Cores por estado
+
+| Estado | Fundo | Texto | Borda |
+|---|---|---|---|
+| Padrão | `--background` (no escuro, `--input` a 30%) | herda o texto da página (`--foreground`); placeholder em `--muted-foreground` | `--input` |
+| Hover | não definido no código | não definido no código | não definido no código |
+| Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
+| Erro | igual ao padrão | igual ao padrão | `--destructive` |
+| Desabilitado | `--disabled-bg` | `--disabled-text` | `--disabled-border`, sem sombra |
+| Somente leitura | `--muted` | igual ao padrão | `--input` |
+
+Contador em `--muted-foreground`, também abaixo do mínimo; em `--destructive-ink` ao chegar ao máximo.
+
+### Tipografia
+
+- Texto digitado: `text-body-lg` (16px) abaixo de 768px e `text-body` (14px) a partir de 768px.
+- Contador: `text-body-sm` (12px).
+- Rótulo, ajuda e erro: ver a ficha do Field.
 
 ## Conteúdo
 
 - **Rótulo sempre visível**, acima do campo, substantivo curto, sem dois-pontos: "Observação", "Justificativa". Regras completas na ficha do Field.
 - **Placeholder** para um exemplo do que escrever ("Descreva o que aconteceu e quando"), ou vazio. Nunca no lugar do rótulo.
 - **Ajuda** quando a pessoa precisa saber o que escrever ou para quem: "Visível para o solicitante." Uma frase.
-- **Limite:** se há `maxLength`, diga o limite na ajuda ("Até 500 caracteres"), além do contador.
-- **Texto do contador** sai do `counterLabel`, em pt-BR por padrão: "120/500", "12/500 · faltam 8", "Mínimo 20 caracteres · faltam 8".
+- **Limite:** se há máximo, diga o limite na ajuda ("Até 500 caracteres"), além do contador.
+- **Texto do contador** é configurável por idioma, em pt-BR por padrão: "120/500", "12/500 · faltam 8", "Mínimo 20 caracteres · faltam 8".
 - **Erro específico:** "Escreva a justificativa, com pelo menos 20 caracteres.", e não "Campo inválido".
-- **Obrigatório:** asterisco vermelho depois do rótulo (`required` no `Field`), como em todo campo.
+- **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo.
 - **Largura:** ocupa a coluna do grid, a largura toda no formulário. Textarea nunca fica numa coluna estreita.
 
 ## Estados
@@ -74,8 +110,8 @@ As duas crescem com o texto. Ninguém troca a altura na tela: escolhe uma das du
 | Erro | Borda `destructive` sólida, mensagem embaixo | Valor que não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
 | Somente leitura | Fundo `--muted`, cursor comum; o foco continua visível. Texto legível e copiável | O texto existe e é mostrado no formulário, mas a pessoa não pode mudar (justificativa de quem aprovou) |
-| Abaixo do mínimo | Contador neutro mostra quantos faltam | O texto ainda não chegou ao `minLength` |
-| Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxLength` |
+| Abaixo do mínimo | Contador neutro mostra quantos faltam | O texto ainda não chegou ao mínimo (`minlength`) |
+| Limite do contador | Contador em `destructive-ink` | O texto chegou ao máximo (`maxlength`) |
 
 **Desabilitado ou somente leitura?** Mesma regra do Input: somente leitura mostra um texto que vale e que a pessoa pode ler e copiar; desabilitado é um campo que não se aplica agora. Texto longo já gravado quase sempre é somente leitura, ou nem é campo: texto comum.
 
@@ -104,10 +140,10 @@ Mesma regra de todo campo (decisão 14, detalhada na ficha do Field):
 
 ## Acessibilidade
 
-- **Rótulo ligado ao campo**, sempre, pelo `Field`. Campo sem rótulo visível (caixa de comentário numa linha do tempo): nome acessível obrigatório (`aria-label`).
+- **Rótulo ligado ao campo**, sempre, pelo Field. Campo sem rótulo visível (caixa de comentário numa linha do tempo): nome acessível obrigatório (`aria-label`).
 - **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`.
 - O erro é anunciado assim que aparece.
-- **O contador é anunciado sem interromper a pessoa.** Ele não deve falar a cada letra: anuncia ao se aproximar do limite e ao chegar nele. Hoje o código anuncia ao chegar ao limite, e o contador fica ligado ao campo por `aria-describedby` (lido ao entrar no campo).
+- **O contador é anunciado sem interromper a pessoa.** Ele não deve falar a cada letra: anuncia ao se aproximar do limite e ao chegar nele. Hoje a implementação de referência anuncia ao chegar ao limite, e o contador fica ligado ao campo por `aria-describedby` (lido ao entrar no campo).
 - O limite também está na ajuda, para quem usa leitor de tela saber antes de começar a escrever.
 
 ## Faça / Não faça
@@ -121,11 +157,32 @@ Mesma regra de todo campo (decisão 14, detalhada na ficha do Field):
 | Erro do mínimo ao sair do campo | "Faltam 20" em vermelho antes de a pessoa escrever |
 | Somente leitura para a justificativa já gravada | Desabilitado para um texto que a pessoa precisa ler e copiar |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivos:** `registry/cit/ui/textarea.tsx` (campo) e `registry/cit/ui/field.tsx` (rótulo, ajuda e erro).
 
-Do código, hoje: altura mínima de 200px (80px no `compact`), crescendo com o conteúdo; padding de 16px nas laterais e 8px em cima e embaixo; raio de 8px (`--radius-md`); borda de 1px (`--input`); sombra `shadow-flat` do DS; texto de 16px no celular e 14px a partir de 768px, peso 400. Contador de 12px, à direita, 4px abaixo do campo, em `--muted-foreground` (em `--destructive-ink` no limite). No tema escuro, fundo `--input` a 30%.
+| Contrato | No React |
+|---|---|
+| Rótulo, campo, ajuda, erro | `FieldLabel`, `FieldControl` com o `Textarea` dentro, `FieldDescription`, prop `error` do `Field` (vira `FieldError`) |
+| Altura | `size="default"` (padrão) ou `size="compact"` |
+| Contador | `showCount` com `maxLength` e/ou `minLength` |
+| Texto do contador | `counterLabel({ count, maxLength, minLength, missing })`, com o padrão em pt-BR |
+| Somente leitura | `readOnly` |
+| Obrigatório | `required` no `Field` |
+
+O que o React já faz sozinho:
+- O contador ganha um id e entra no `aria-describedby` do campo; uma região `sr-only` com `aria-live="polite"` anuncia só ao chegar ao `maxLength`.
+- A altura mínima fica fora do `data-[size]`, para um `min-h-*` do consumidor ainda vencer pelo `cn`.
+
+```tsx
+<Field error={erro} required>
+  <FieldLabel>Justificativa</FieldLabel>
+  <FieldControl>
+    <Textarea size="compact" showCount minLength={20} maxLength={500} />
+  </FieldControl>
+  <FieldDescription>Até 500 caracteres.</FieldDescription>
+</Field>
+```
 
 ## O que muda no código
 

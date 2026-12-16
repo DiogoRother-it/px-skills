@@ -1,7 +1,7 @@
 # Toggle Group
 
 **Para que serve:** alternar como o mesmo conteúdo aparece, ou filtrar uma lista entre opções que se excluem, com botões lado a lado em que um fica pressionado.
-**Status:** `stable` (0.0.0) · **Código:** `registry/cit/ui/toggle-group.tsx` (usa o `toggleVariants` do `toggle.tsx`)
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha (usa o visual do Toggle)
 
 ## Use quando / Não use quando
 
@@ -9,7 +9,7 @@
 |---|---|
 | Alternar a exibição: lista ou grade dos chamados, dia ou semana na agenda de atendimentos | Trocar de conteúdo na mesma página (Dados, Histórico, Anexos do chamado) → **Tabs** (Guia 2) |
 | Filtrar a lista entre opções que se excluem: Todos, Abertos, Fechados | Ligar um único formato ou filtro ("Só os meus") → **Toggle** (Guia 2) |
-| Agrupar os Toggles de uma barra de ferramentas, como a do editor (`multiple`) | Escolher o valor de um campo de formulário → **Radio** (Guia 2) ou **Select** (Guia 1) |
+| Agrupar os Toggles de uma barra de ferramentas, como a do editor (seleção múltipla) | Escolher o valor de um campo de formulário → **Radio** (Guia 2) ou **Select** (Guia 1) |
 | São poucas opções curtas, e todas cabem à vista | Executar 2 a 5 ações relacionadas (Aprovar, Reprovar) → **Button Group** (Guia 4) |
 | | Escolher a ordem da lista ("Ordenar por") → **Dropdown Menu** com item de rádio, em menu de exibição |
 | | Uma configuração com efeito imediato → **Switch** (Guia 2) |
@@ -29,38 +29,69 @@
 
 Não use Tabs para filtrar uma lista (use Toggle Group).
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Grupo | `ToggleGroup` (`role="group"`) | Sim |
-| Itens | `ToggleGroupItem`, cada um com `value` | Sim, dois ou mais |
-| Nome do grupo | `aria-label` no `ToggleGroup`, ou rótulo visível ligado a ele | Sim (ver "Acessibilidade") |
-| Ícone do item | Filho do item, 16px | Não. Sem rótulo, o ícone é obrigatório |
-
 ## Variantes
 
 O que varia é o modo de escolha e a forma.
 
-| Formato | Nome no código | Quando usar |
+| Formato | Identificador | Quando usar |
 |---|---|---|
-| Uma opção | padrão (`multiple` desligado) | **Alternar a exibição e filtrar entre opções que se excluem.** É o caso do Guia 2 |
-| Várias opções | `multiple` | Só para juntar Toggles de uma barra de ferramentas (negrito, itálico, lista). Cada item liga e desliga sozinho |
-| Segmentado | `variant="outline"` com `spacing` 0 (padrão): itens colados, borda única | **O padrão do DS** para alternar a exibição e filtrar |
-| Sem borda | `variant="default"` | Dentro de uma barra que já tem borda ou fundo (a barra do editor) |
-| Separado | `spacing` maior que 0: itens com espaço entre si | A decidir pela UX. Hoje aparece em exemplos da vitrine (horários de agendamento), que pelo Guia 1 seriam Radio |
+| Uma opção | seleção única (padrão) | **Alternar a exibição e filtrar entre opções que se excluem.** É o caso do Guia 2 |
+| Várias opções | seleção múltipla | Só para juntar Toggles de uma barra de ferramentas (negrito, itálico, lista). Cada item liga e desliga sozinho |
+| Segmentado | `outline` com espaçamento 0 (padrão): itens colados, borda única | **O padrão do DS** para alternar a exibição e filtrar |
+| Sem borda | `default` | Dentro de uma barra que já tem borda ou fundo (a barra do editor) |
+| Separado | espaçamento maior que 0: itens com espaço entre si | A decidir pela UX. Hoje aparece em exemplos da vitrine (horários de agendamento), que pelo Guia 1 seriam Radio |
 
-**Filtros rápidos com várias escolhas ao mesmo tempo** (por exemplo, prioridade Alta e Crítica juntas, na barra acima da tabela): A decidir pela UX entre Toggle Group `multiple` e Multi-select. Os padrões de tela falam em "chips ou toggles" sem regra.
+**Filtros rápidos com várias escolhas ao mesmo tempo** (por exemplo, prioridade Alta e Crítica juntas, na barra acima da tabela): A decidir pela UX entre Toggle Group de seleção múltipla e Multi-select. Os padrões de tela falam em "chips ou toggles" sem regra.
 
 ## Tamanhos
 
-| Tamanho | Altura | Nome no código | Quando usar |
+| Tamanho | Altura | Identificador | Quando usar |
 |---|---|---|---|
-| Pequeno | 32 | `size="sm"` | Barras de ferramentas e filtros acima da tabela |
-| Médio | 40 | padrão | Alternar a exibição no cabeçalho da página ou da seção |
-| Grande | 48 | `size="lg"` | A decidir pela UX |
+| Pequeno | 32 | `sm` | Barras de ferramentas e filtros acima da tabela |
+| Médio | 40 | `default` (padrão) | Alternar a exibição no cabeçalho da página ou da seção |
+| Grande | 48 | `lg` | A decidir pela UX |
 
 O tamanho vem do grupo e vale para todos os itens.
+
+## Especificação
+
+**Anatomia**
+
+| Parte | Obrigatória |
+|---|---|
+| 1. Grupo (`role="group"`) | Sim |
+| 2. Itens, cada um com um valor próprio | Sim, dois ou mais |
+| 3. Nome do grupo: `aria-label` no grupo, ou rótulo visível ligado a ele | Sim (ver "Acessibilidade") |
+| 4. Ícone do item, 16px | Não. Sem rótulo, o ícone é obrigatório |
+| 5. Rótulo do item | Não |
+
+**Medidas por tamanho** (do item)
+
+| Identificador | Altura | Largura mínima | Padding lateral | Gap ícone e rótulo | Ícone | Fonte |
+|---|---|---|---|---|---|---|
+| `sm` | 32px (`h-8`) | nenhuma (`min-w-0`) | 16px (`px-4`) | 8px (`gap-2`) | 16px (`size-4`) | 14px peso 500 |
+| `default` | 40px (`h-10`) | nenhuma | 16px | 8px | 16px | 14px peso 500 |
+| `lg` | 48px (`h-12`) | nenhuma | 16px | 8px | 16px | 14px peso 500 |
+
+Sem largura mínima, o item só com ícone fica mais largo que alto.
+
+| Espaçamento | Cantos | Borda (`outline`) | Espaço entre itens |
+|---|---|---|---|
+| 0 (padrão, segmentado) | só o primeiro e o último, 8px (`rounded-md` = `--radius`); os do meio, retos | 1px em `--input`, sem dobrar entre os itens (o item seguinte não tem borda inicial) | 0 |
+| maior que 0 (separado) | 8px nos quatro cantos de cada item | 1px em cada item | 4px por unidade de espaçamento |
+
+O grupo ocupa só a largura dos itens, até a largura disponível, e os itens quebram para a linha de baixo quando não cabem. Área de toque abaixo de 768px: no mínimo 44 × 44px por item, por dentro.
+
+**Cores por variante e estado** (fundo / texto / borda): as mesmas do Toggle.
+
+| Identificador | Solto | Hover | Pressionado | Desabilitado | Pressionado e desabilitado |
+|---|---|---|---|---|---|
+| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
+| `outline` | transparente / herdado / `--input`; no segmentado, sem sombra | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` / `--disabled-border` | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+
+Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. Sem opacidade no desabilitado (decisão 18). No tema centralit, `--accent` é #f4f9ec no claro e #212f1e no escuro.
+
+**Tipografia:** `text-label` (14/20px, peso 500). O item não quebra linha.
 
 ## Conteúdo
 
@@ -79,11 +110,11 @@ O tamanho vem do grupo e vale para todos os itens.
 | Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
 | Pressionado | Fundo `--accent` e texto `--accent-foreground` | Opção escolhida |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), por cima dos vizinhos | Navegando pelo teclado |
-| Desabilitado | Texto em `--disabled-text` no item ou no grupo inteiro (`disabled`); pressionado e desabilitado, fundo `--disabled-bg`. Sem opacidade (decisão 18) | A opção não se aplica agora |
+| Desabilitado | Texto em `--disabled-text` no item ou no grupo inteiro; pressionado e desabilitado, fundo `--disabled-bg`. Sem opacidade (decisão 18) | A opção não se aplica agora |
 
 ## Comportamento
 
-- **Teclado:** Tab entra no grupo uma vez só; as setas andam entre os itens, voltando ao primeiro depois do último (`loopFocus`); Espaço ou Enter pressiona. Tab de novo sai do grupo.
+- **Teclado:** Tab entra no grupo uma vez só; as setas andam entre os itens, voltando ao primeiro depois do último; Espaço ou Enter pressiona. Tab de novo sai do grupo.
 - **Uma opção:** pressionar um item solta o outro. **Sempre há um item pressionado**: a lista sempre aparece de algum jeito, e o filtro sempre tem um valor ("Todos"). Clicar no item já pressionado não solta (ver "O que muda no código").
 - **Efeito imediato.** A exibição troca na hora; o filtro aplica na hora (decisão 14).
 - **A escolha da exibição fica guardada** entre visitas: A decidir pela UX.
@@ -91,8 +122,8 @@ O tamanho vem do grupo e vale para todos os itens.
 
 ## Responsivo
 
-- No celular, área de toque de no mínimo 44 × 44px em cada item (decisão 18), pelo `touch-target` que vem do Toggle, sem mudar o desenho.
-- Grupo que não cabe na largura: hoje os itens quebram para a linha de baixo (`flex-wrap`), o que desmancha o segmentado. A decidir pela UX: rolar de lado, encurtar para só ícone ou virar Select no celular.
+- No celular, área de toque de no mínimo 44 × 44px em cada item (decisão 18), a mesma do Toggle, sem mudar o desenho.
+- Grupo que não cabe na largura: hoje os itens quebram para a linha de baixo, o que desmancha o segmentado. A decidir pela UX: rolar de lado, encurtar para só ícone ou virar Select no celular.
 
 ## Acessibilidade
 
@@ -113,11 +144,22 @@ O tamanho vem do grupo e vale para todos os itens.
 | Ícones de lista e grade com tooltip | Ícones sem nome acessível |
 | Button Group para Aprovar e Reprovar | Toggle Group com ações que não ficam pressionadas |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+Arquivo: `registry/cit/ui/toggle-group.tsx`, que usa o `toggleVariants` do `registry/cit/ui/toggle.tsx`.
 
-Do código, hoje: itens nas alturas do Toggle (32, 40 e 48px), com padding lateral de 16px e sem largura mínima (o item só com ícone fica mais largo que alto); texto de 14px peso 500; ícone de 16px; 8px entre ícone e rótulo. Com `spacing` 0, itens colados: só o primeiro e o último têm cantos de 8px (`rounded-md`), e no `outline` a borda de 1px em `--input` não dobra entre os itens. Com `spacing` maior que 0, o espaço é de 4px por unidade e cada item tem os quatro cantos. Pressionado em `--accent` (#f4f9ec claro, #212f1e escuro). Desabilitado com o texto em `--disabled-text`, sem opacidade. Foco com o contorno de 2px na cor `--ring`, afastado 2px (`focus-ring`).
+| Conceito da ficha | Na implementação |
+|---|---|
+| Grupo | `ToggleGroup` (`role="group"`), com `variant`, `size` e `spacing` (número; padrão 0) |
+| Item e seu valor | `ToggleGroupItem` com `value` |
+| Seleção múltipla | `multiple` no `ToggleGroup`; sem ele, seleção única |
+| Volta ao primeiro depois do último | `loopFocus` (Base UI) |
+| Grupo inteiro desabilitado | `disabled` no `ToggleGroup` |
+| Espaço entre itens | `gap` de `--spacing` vezes o `spacing` |
+| Quebra de linha | `flex-wrap` no grupo |
+| Área de toque | `touch-target`, vindo do Toggle |
+
+O item troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`.
 
 ## O que muda no código
 

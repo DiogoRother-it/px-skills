@@ -1,7 +1,7 @@
 # Navigation Menu
 
 **Para que serve:** a fila de domínios do menu do produto no cabeçalho global, em que cada domínio abre a lista das suas telas.
-**Status:** `stable` (0.0.0) · **Código:** `registry/cit/ui/navigation-menu.tsx`
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Onde cabe no ecossistema
 
@@ -28,23 +28,66 @@ Outro uso fora do cabeçalho global (um portal sem o cabeçalho, por exemplo): *
 
 **Parecidos:** Guia 5 (ir ou fazer). A ficha do **Cabeçalho global** é a regra da barra.
 
-## Anatomia
-
-| Parte | Nome no código | Obrigatória |
-|---|---|---|
-| Menu | `NavigationMenu` | Sim |
-| Fila | `NavigationMenuList` | Sim |
-| Posição | `NavigationMenuItem` | Sim, uma por domínio |
-| Domínio que abre telas | `NavigationMenuTrigger`, com a seta para baixo à direita | Sim, quando o domínio tem telas |
-| Painel das telas | `NavigationMenuContent` | Junto do gatilho |
-| Tela | `NavigationMenuLink` | Sim |
-| Painel flutuante | `NavigationMenuViewport` (montado pelo próprio `NavigationMenu`) | Automático |
-
-**Domínio sem telas** é um `NavigationMenuLink` direto na fila, sem seta. Se o menu do produto aceita domínio sem telas: **A decidir pela UX** (a ficha do cabeçalho só fala de domínios com subitens).
-
 ## Variantes
 
 Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
+
+## Especificação
+
+### Anatomia
+
+| # | Parte | Obrigatória |
+|---|---|---|
+| 1 | **Menu**: o conjunto | Sim |
+| 2 | **Fila** de domínios | Sim |
+| 3 | **Posição** na fila | Sim, uma por domínio |
+| 4 | **Domínio que abre telas**: um botão, com a seta para baixo à direita | Sim, quando o domínio tem telas |
+| 5 | **Seta** do domínio | Junto do domínio |
+| 6 | **Painel das telas** de cada domínio | Junto do domínio |
+| 7 | **Tela**: um link, com descrição opcional embaixo do nome | Sim |
+| 8 | **Painel flutuante**: a caixa que mostra o painel do domínio aberto, montada pelo próprio menu | Automático |
+
+**Domínio sem telas** é um link direto na fila, sem seta. Se o menu do produto aceita domínio sem telas: **A decidir pela UX** (a ficha do cabeçalho só fala de domínios com subitens).
+
+### Medidas
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Fila, espaço entre os domínios | 4px | `gap-1` |
+| Domínio, altura | 36px, com área de toque mínima | `h-9`, `touch-target` |
+| Domínio, espaço interno | 16px nas laterais, 8px em cima e embaixo | `px-4 py-2` |
+| Domínio, raio | 8px | `rounded-md` (`--radius`) |
+| Seta | 16px, a 4px do texto, 1px abaixo do centro; gira 180 graus em 300ms | `size-4`, `ms-1`, `top-[1px]`, `duration-300` |
+| Painel flutuante, distância do domínio | 8px, embaixo, alinhado ao início | deslocamento de 8 |
+| Painel flutuante, raio e borda | 8px, borda de 1px | `rounded-md`, `border` |
+| Painel flutuante, deslocamento entre domínios | 350ms, curva de saída suave | `duration-[0.35s]`, `ease-[cubic-bezier(0.22,1,0.36,1)]`, fora dos tokens de movimento |
+| Painel flutuante, ao abrir e fechar | cresce de 90% e aparece | `scale-90`, `opacity-0` |
+| Painel das telas, espaço interno | 8px | `p-2` |
+| Tela, espaço interno | 8px | `p-2` |
+| Tela, espaço entre o nome e a descrição | 4px | `gap-1` |
+| Tela, raio | 4px | `rounded-sm` (`--radius` - 4px) |
+| Ícone na tela | 16px | `size-4` |
+
+### Cores por estado
+
+| Parte e estado | Texto | Fundo | Outros |
+|---|---|---|---|
+| Domínio, fechado | herdado do cabeçalho | `--background` | |
+| Domínio, hover | `--accent-foreground` | `--accent` | |
+| Domínio, foco | `--accent-foreground` | `--accent` | contorno de 2px em `--ring`, afastado 2px |
+| Domínio, aberto | `--accent-foreground` | `--accent` a 50% (no hover e no foco, `--accent`) | |
+| Domínio, desabilitado | `--disabled-text` | | |
+| Painel flutuante | `--popover-foreground` | `--popover` | borda `--border`, sombra `shadow` do Tailwind (ver "O que muda no código") |
+| Tela, hover e foco | `--accent-foreground` | `--accent` | |
+| Tela atual | `--accent-foreground` | `--accent` a 50% | |
+| Ícone na tela | `--muted-foreground` | | |
+
+### Tipografia
+
+| Parte | Estilo | No código |
+|---|---|---|
+| Domínio | `text-label` (14/20px, peso 500) | `text-sm font-medium` |
+| Tela | `text-body` (14/20px, peso 400) | `text-sm` |
 
 ## Conteúdo
 
@@ -52,7 +95,7 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 - **Telas só com texto, sem ícone.**
 - **Nome do domínio:** substantivo curto, do vocabulário do produto ("Atendimento", "Mudanças"). Primeira letra maiúscula, o resto minúsculo.
 - **Nome da tela:** o mesmo título que a tela mostra no topo ("Fila de chamados", "Base de conhecimento").
-- Descrição curta embaixo do nome da tela (o `NavigationMenuLink` aceita): **A decidir pela UX**.
+- Descrição curta embaixo do nome da tela (a implementação aceita): **A decidir pela UX**.
 - Quantos domínios cabem na fila e quantas telas por domínio: **A decidir pela UX**.
 
 ## Estados
@@ -91,8 +134,8 @@ O Navigation Menu só aparece a partir de 1280px. Abaixo disso, o cabeçalho tro
 ## Acessibilidade
 
 - O menu do produto fica num `<nav>` com nome: "Navegação do {Produto}" (ficha do cabeçalho global).
-- **Tela atual com `aria-current="page"`**, não só a cor. O `NavigationMenuLink` faz isso com a prop `active`.
-- O domínio é um botão que abre e fecha, com o estado anunciado; as telas são links.
+- **Tela atual com `aria-current="page"`**, não só a cor.
+- O domínio é um botão que abre e fecha, com o estado anunciado (`aria-expanded`); as telas são links.
 - A seta é decorativa e fica escondida do leitor de tela.
 - Foco sempre visível, no domínio e na tela.
 - Contraste AA no claro e no escuro (RQ-30), com a primária da decisão 17.
@@ -108,11 +151,43 @@ O Navigation Menu só aparece a partir de 1280px. Abaixo disso, o cabeçalho tro
 | Tela atual com `aria-current="page"` | Tela atual marcada só pela cor |
 | Esc fecha e o foco volta ao domínio | Painel que só fecha clicando fora |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+**Arquivo:** `registry/cit/ui/navigation-menu.tsx`, sobre o Navigation Menu do Base UI.
 
-Do código, hoje: fila com 4px entre os domínios. Domínio com 36px de altura, 16px nas laterais, texto de 14px peso 500, cantos `rounded-md`, fundo `background`; seta de 16px a 4px do texto, gira 180 graus em 300ms. Painel a 8px do domínio, alinhado ao início, cantos `rounded-md`, borda, fundo `popover`, sombra `shadow` do Tailwind, 8px de espaço interno. Tela com 8px de espaço, texto de 14px, 4px entre título e descrição, cantos `rounded-sm`, ícone de 16px em `muted-foreground`.
+| Parte | Componente | Props |
+|---|---|---|
+| Menu | `NavigationMenu` | `align` (padrão `start`); monta sozinho o painel flutuante |
+| Fila | `NavigationMenuList` | |
+| Posição | `NavigationMenuItem` | |
+| Domínio que abre telas | `NavigationMenuTrigger` | |
+| Painel das telas | `NavigationMenuContent` | |
+| Tela | `NavigationMenuLink` | `href`, `active` (põe `aria-current="page"`) |
+| Painel flutuante | `NavigationMenuViewport` e `NavigationMenuPositioner` | `side` (padrão `bottom`), `sideOffset` (padrão 8), `align`, `alignOffset` |
+| Estilo do domínio | `navigationMenuTriggerStyle` | para um `NavigationMenuLink` direto na fila |
+
+```tsx
+<nav aria-label="Navegação do ITSM">
+  <NavigationMenu>
+    <NavigationMenuList>
+      <NavigationMenuItem>
+        <NavigationMenuTrigger>
+          <HeadsetIcon aria-hidden /> Atendimento
+        </NavigationMenuTrigger>
+        <NavigationMenuContent>
+          <NavigationMenuLink href="/fila" active>Fila de chamados</NavigationMenuLink>
+          <NavigationMenuLink href="/kb">Base de conhecimento</NavigationMenuLink>
+        </NavigationMenuContent>
+      </NavigationMenuItem>
+    </NavigationMenuList>
+  </NavigationMenu>
+</nav>
+```
+
+O que o React já faz sozinho:
+- O Base UI abre e fecha o painel, dá o teclado (Enter, Espaço, seta para baixo, Esc com o foco de volta ao domínio), anuncia o estado do domínio e move o painel entre domínios sem fechar.
+- Abre também ao passar o ponteiro, depois de 50ms (padrão do Base UI).
+- A seta do domínio já sai com `aria-hidden`.
 
 ## O que muda no código
 
@@ -128,4 +203,5 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **Tela atual:** pinta o fundo `accent` a 50%. Seguir o arquivo de referência do cabeçalho, como no `NavbarLink`.
 - **Corte de 768px:** o painel muda de forma em `md` (768px). O cabeçalho usa 640, 1280 e 1440px.
 - **Movimento reduzido:** falta o `motion-reduce` na seta, no painel e no deslocamento entre domínios.
+- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Exemplo da vitrine:** "Catálogo" e "Docs" soltos no card, fora de um cabeçalho. Trocar por um menu do produto do ITSM dentro do cabeçalho global.

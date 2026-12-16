@@ -1,7 +1,7 @@
 # Timeline
 
 **Para que serve:** mostrar o histórico de eventos de um registro, em ordem, numa linha do tempo vertical.
-**Status:** `beta` · **Código:** `registry/cit/ui/timeline.tsx` (`Timeline` e `TimelineItem`)
+**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -13,15 +13,11 @@
 
 **Parecidos:** a Timeline é a base do Activity Feed e do Audit Trail, que já vêm prontos.
 
-## Anatomia
-
-Lista ordenada (`ol`). Cada evento (`TimelineItem`): marcador de 32px (ponto, ícone ou um marcador próprio, como o avatar), trilho vertical até o próximo, título, data e hora à direita, descrição e conteúdo opcionais.
-
 ## Variantes e tamanhos
 
-Tom do marcador (`tone`), só reforço:
+Tom do marcador, só reforço:
 
-| Tom | Nome no código | Quando usar |
+| Tom | Identificador | Quando usar |
 |---|---|---|
 | Neutro | `default` (padrão) | Quase sempre |
 | Informação | `info` | Atribuição, encaminhamento |
@@ -31,16 +27,61 @@ Tom do marcador (`tone`), só reforço:
 
 Mesmo evento, mesmo tom, no produto inteiro, igual ao Badge.
 
+## Especificação
+
+**Anatomia**
+
+1. Lista ordenada de eventos.
+2. Em cada evento: marcador (ponto, ícone ou um marcador próprio, como o avatar).
+3. Trilho vertical até o próximo evento (some no último).
+4. Título.
+5. Data e hora, à direita do título.
+6. Descrição opcional.
+7. Conteúdo opcional.
+
+**Medidas**
+
+| Parte | Medida | Origem |
+|---|---|---|
+| Marcador | 32px, circular, borda de 1px | `size-8`, `rounded-full`, `border` |
+| Ícone no marcador | 16px | `size-4` |
+| Ponto no marcador (sem ícone) | 8px | `size-2` |
+| Marcador próprio (avatar) | ocupa os mesmos 32px | `size-8` |
+| Trilho | 1px, centrado no marcador, do fim do marcador até o próximo evento | `w-px` |
+| Espaço entre marcador e texto | 16px | `gap-4` |
+| Espaço entre eventos | 24px | `pb-6` |
+| Texto | começa 4px abaixo do topo do marcador; 4px entre título, descrição e conteúdo | `pt-1`, `gap-1` |
+| Espaço entre título e data | 16px na horizontal, 4px na vertical quando quebra | `gap-x-4`, `gap-y-1` |
+| Conteúdo | 4px a mais acima | `pt-1` |
+
+**Cores do marcador por tom**
+
+| Tom | Fundo | Borda | Ícone ou ponto |
+|---|---|---|---|
+| `default` | `background` | `border` | `muted-foreground` |
+| `info` | `info-bg` | `info-border` | `info-ink` |
+| `success` | `success-bg` | `success-border` | `success-ink` |
+| `warning` | `warning-bg` | `warning-border` | `warning-ink` |
+| `destructive` | `destructive-bg` | `destructive-border` | `destructive-ink` |
+
+Outras cores: trilho `border`; título `foreground`; data e descrição `muted-foreground`.
+
+**Tipografia**
+
+- Título: `text-label` (14px, peso 500).
+- Data e hora: `text-body-sm` (12px), com algarismos de mesma largura.
+- Descrição e conteúdo: `text-body` (14px).
+
 ## Conteúdo
 
 - **Título:** o que aconteceu, no passado ("Chamado resolvido"). É ele que diz o evento, não a cor.
-- **Data e hora:** `time` (Date), por Intl (`dateFormat`, padrão data curta e hora; `locale` padrão `pt-BR`), com `dateTime` para máquina.
+- **Data e hora:** formatadas pelo idioma (Intl, padrão data curta e hora; idioma padrão `pt-BR`), no elemento `time` com o atributo `datetime` em ISO para máquina.
 - **Descrição:** uma linha de apoio (quem, por onde).
 - **Ordem:** **A decidir pela UX** (mais novo em cima ou mais antigo em cima). O componente mostra na ordem que recebe.
 
 ## Estados
 
-Não é interativo. Carregando: `ListSkeleton` com `avatar` (ficha do Skeleton). Sem eventos: **Empty**.
+Não é interativo. Carregando: Skeleton de lista com avatar (ficha do Skeleton). Sem eventos: **Empty**.
 
 ## Comportamento e teclado
 
@@ -53,22 +94,29 @@ Data e hora vão para baixo do título quando não cabem ao lado. O marcador e o
 ## Acessibilidade
 
 - `ol`: o leitor de tela anuncia a quantidade de eventos e a posição.
-- O marcador é decorativo; o título informa.
-- `titleLevel` põe o título na navegação por títulos, quando cada evento é uma seção.
+- O marcador e o trilho são decorativos (`aria-hidden`); o título informa.
+- O título pode virar um título de verdade (h3 a h6), para entrar na navegação por títulos quando cada evento é uma seção. Sem isso, é um parágrafo.
 
 ## Faça / Não faça
 
 | Faça | Não faça |
 |---|---|
 | "SLA de resposta cumprido" com tom `success` | Só um marcador verde, sem dizer o que foi |
-| Data por Intl | "2026-12-16T09:12" na tela |
+| Data formatada pelo idioma | "2026-12-16T09:12" na tela |
 | Activity Feed para a atividade da equipe | Timeline com cinquenta eventos de pessoas diferentes sem agrupar |
 
-## Medidas
+## Implementação React (@cit)
 
-Geradas do código, nunca escritas à mão. **A gerar** com o script de medidas da `px-handoff` sobre a vitrine do @cit.
+- **Arquivo:** `registry/cit/ui/timeline.tsx`, com `Timeline` (o `ol`) e `TimelineItem`.
+- **`TimelineItem`:** `title`, `time` (Date ou texto ISO), `dateFormat` (opções do `Intl.DateTimeFormat`, padrão `dateStyle: "short"` e `timeStyle: "short"`), `locale` (padrão `pt-BR`), `icon`, `marker` (troca o marcador inteiro), `tone`, `description`, `titleLevel` (3 a 6) e o conteúdo como filho.
+- Carregando: `ListSkeleton` com `avatar`.
+- Exemplo:
 
-Do código, hoje: marcador de 32px com ícone de 16px ou ponto de 8px; trilho de 1px `border`; 16px entre marcador e texto; 24px entre eventos; título de 14px peso 500; data de 12px em `muted-foreground`.
+```tsx
+<Timeline>
+  <TimelineItem title="SLA de resposta cumprido" time={new Date()} tone="success" />
+</Timeline>
+```
 
 ## O que muda no código
 
