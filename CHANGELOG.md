@@ -3,6 +3,13 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.34.0 — 2026-12-16
+
+**Fichas do DS em dia com o @cit 1.3.0** (tag `v1.3.0`, commit `9a94058`).
+
+- Decisão 20: o @cit é o design system oficial de toda a empresa. O DS de outra área (`@citsmart/ui`) não é usado nos protótipos.
+- 31 fichas novas, 82 no total: máscaras e validações brasileiras (CPF, CNPJ alfanumérico, CEP, telefone, datas, moeda; campo com máscara, numérico e de horário), componentes de dados (métrica, tendência, minigráfico, linha do tempo, feed, trilha de auditoria, tabela em árvore, seletor de colunas, lista virtual, cartões de registro, avatar), telas de acesso (entrar, senha, código de verificação, duas etapas, sessão expirando) e navegação, listas e acessibilidade (árvore, cabeçalho de página, sumário, filtros, ações em massa, pular para o conteúdo, painel de acessibilidade).
+
 ## 1.33.2 — 2026-12-16
 
 **Fichas do DS em dia com o @cit 1.2.0** (tag `v1.2.0`, commit `99c772d`). Fecha a decisão 19, das telas de IA.
