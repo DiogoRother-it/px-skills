@@ -128,7 +128,7 @@ Este mapeamento é **público** — mostre ao PX antes de codar.
   comentados decisão por decisão, e **essas decisões não estão em lugar nenhum além do
   arquivo**. É a régua mais precisa que existe, e ela é invisível para quem lê só a doc.
 - **O que a ficha acrescenta**: abra `docs/design-system/fichas/<nome>.md` e traga o "Use quando / Não use quando", o guia do grupo (Guia N, em `guias-de-escolha.md`) e as regras de conteúdo, estados e acessibilidade que valem para esta tela. Componente sem ficha: o `fichas/README.md` diz onde está a regra dele (a seção do `ds-components_v4.md` ou a ficha de outro componente). Escreva qual foi a fonte. **Todo componente do catálogo tem regra**; não achar a ficha é sinal de nome errado, nunca de ausência de régua.
-- **Ponto "A decidir pela UX" na ficha, e a tela depende dele?** É regra de negócio de interface: **pergunte ao PX** (`AskUserQuestion`), que é o dono do produto, registre a resposta no `px-request` da tela e avise que a ficha precisa ser atualizada no @cit. Nunca escolha em silêncio.
+- **Ponto "A decidir pela UX" na ficha, e a tela depende dele?** É regra de negócio de interface e quem decide é o PX, que é o dono do produto. Antes de perguntar, veja se o `px-request` da tela ou as *Decisões de produto travadas* do `PX-PROGRESS.md` já respondem. Se não, **junte esses pontos com as perguntas do Passo 2 numa rodada só** (`AskUserQuestion`, até 4 por chamada), registre as respostas no `px-request` e avise que a ficha precisa ser atualizada no @cit. Nunca escolha em silêncio, e nunca pergunte um ponto de que a tela não depende.
 - **"O que muda no código" da ficha** lista o que o componente ainda não segue. Não corrija no projeto: use o componente como está e, se a falha aparece na tela, registre como débito externo no `PX-PROGRESS` (é do @cit).
 
 ⛔ **Trava:** linha com qualquer das três colunas do meio vazia **reprova o inventário**.
@@ -173,9 +173,11 @@ depende de alguém achar que o caso é difícil:
 > `collapsible` sem que o `accordion` — o certo — fosse sequer citado. Quem escolhe em
 > silêncio não sabe que escolheu.
 
-Elementos que tipicamente exigem confirmação:
+**Antes de perguntar, resolva pelas fontes.** Quando o `px-request` registrou a variação, ou quando a ficha e o guia do grupo decidem entre os candidatos (por exemplo, o Guia 1 decide entre ToggleGroup e Select pelo número de opções, e a ficha do cabeçalho decide breadcrumb ou só título), escreva no inventário os candidatos, a escolha e a fonte. Isso não é escolha em silêncio: está escrita e rastreável. Só o que nenhuma fonte decide vira pergunta.
 
-| Padrão ambíguo | Pergunta obrigatória |
+Elementos que tipicamente caem nessa rodada, quando nem o request nem as fichas decidem:
+
+| Padrão ambíguo | Pergunta, se nenhuma fonte decidir |
 |---|---|
 | Seletor de opções (período, filtro, modo) | ToggleGroup, Select dropdown, ou botões segmentados? |
 | Ícone ao lado de texto ou em contexto de seção | Decorativo (muted) ou funcional (primary/destructive)? |
@@ -184,7 +186,7 @@ Elementos que tipicamente exigem confirmação:
 | Header de tela | Breadcrumb com navegação ou só H1 (sem router nesta tela)? |
 | Chips / pills | Display apenas ou filtros clicáveis? Se clicáveis, o que filtram? |
 
-Use `AskUserQuestion` para esses casos — 2–4 opções com a recomendada marcada. Resolva todos
+Use **uma** rodada de `AskUserQuestion` para todos esses casos juntos (até 4 por chamada), 2–4 opções com a recomendada marcada. Resolva todos
 antes de escrever a primeira linha de código. **Ambiguidade resolvida em silêncio =
 retrabalho garantido.**
 

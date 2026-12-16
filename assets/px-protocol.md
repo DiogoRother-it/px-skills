@@ -60,7 +60,7 @@ A IA nunca desenha a partir de um prompt vago. Interroga o propósito e ancora n
 ### Nível Tela/Componente — recorrente, a cada pedido
 - **Passo 0 — Propósito primeiro:** objetivo de negócio, público, onde vive. Pedido vago → não construir.
 - **Passo 1 — Ancorar na biblioteca:** consultar `ds-components_v4.md`. O pedido mapeia para uma família com variações. Reusar antes de criar.
-- **Passo 2 — Recomendar + perguntar:** recomendar a variação (justificar pelo "Quando usar"), listar alternativas, perguntar. Se o comando já nomeou a variação, confirmar em eco e seguir.
+- **Passo 2 — Recomendar:** recomendar a variação (justificar pela ficha e pelo guia do grupo) e listar alternativas. Perguntar só quando nem o pedido nem as fichas decidem; a recomendação vai no eco final. Se o comando já nomeou a variação, registrar e seguir.
 - **Passo 3 — "Outro" (fora do catálogo) = gate:** marca **⚠️ REQUER VALIDAÇÃO UX/PX** e não avança sem aprovação do líder.
 - **Passo 4 — Estados + handoff:** cobrir a matriz de estados (default/loading/empty/error/disabled/read-only/…), mock data, e seguir o handoff → dev (fechado pela `px-handoff`).
 
@@ -79,6 +79,10 @@ A IA nunca desenha a partir de um prompt vago. Interroga o propósito e ancora n
 
 ## Skill Prompting Conventions
 
+- **Propor é o padrão; perguntar é a exceção.** Antes de qualquer pergunta, a skill preenche o que já está escrito: o pedido, o artefato da skill anterior (semente do épico, `px-request`, proto aprovado), o `publico-alvo.md`, as *Decisões de produto travadas* do `PX-PROGRESS.md`, as fichas, os guias e as decisões do DS, e o código. O que estiver lá entra como proposta com a fonte.
+- **Pergunta só a lacuna que muda a decisão**, e todas juntas: uma rodada por skill sempre que possível, até 4 perguntas por chamada de `AskUserQuestion`. Nunca uma rodada por bloco.
+- **Um eco só, no fim de cada skill.** A proposta inteira de uma vez, com fontes e premissas marcadas: "isto bate, ou ajusto?". Nada de "confirma?" ao fim de cada bloco.
+- **Resposta estável não se pergunta duas vezes.** O que já foi respondido numa skill anterior ou numa entrega anterior é lido de lá, nunca perguntado de novo.
 - **Decisões enumeráveis** (variação, modo, sim/não, caminho, fonte) → pergunta estruturada (`AskUserQuestion`), 2–4 opções, recomendada marcada `(Recomendado)`.
 - **Valores livres** (nome de iniciativa em kebab-case, slug, copy, cores de marca) → texto livre.
 - **Gate de governança** — qualquer "Outro"/fora do catálogo é marcado ⚠️ REQUER VALIDAÇÃO UX/PX e não avança sem aprovação.

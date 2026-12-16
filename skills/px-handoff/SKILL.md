@@ -115,7 +115,7 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 - **Repositório do @cit** acessível (clone local), para o `brands.css` que o `gerar-tokens.mjs` compara.
 - **Delta automático:** compare com a última entrega aceita na branch de UX (`git diff <tag-anterior>..origin/ux/ui -- handoff-ux/` e as histórias *ready* ainda não entregues) para montar o delta desta leva. O PX confirma o que entra.
 
-**Perguntas obrigatórias antes de montar o pacote (`AskUserQuestion`):**
+**Perguntas obrigatórias antes de montar o pacote (`AskUserQuestion`).** As respostas de 1, 2 e 4 não mudam de uma entrega para outra: **leia-as do `planning/<iniciativa>/handoff/fechamento.md` da entrega anterior ou do `PX-PROGRESS.md`** e só mostre no eco final. Pergunte apenas na primeira entrega, ou quando o PX disser que algo mudou. Junte as que restarem numa rodada só (até 4 por chamada):
 > 1. "Já existe o repositório oficial do dev para receber a entrega, e você consegue escrever nele?" (três respostas, não duas)
 >    **Sim, existe e eu alcanço** → peça o caminho local/URL; o push roda no BLOCO 7.
 >    **Não existe ainda** → organize o pacote **localmente** em `handoff-ux/` na raiz do projeto atual e **pule o push** (fica pendente para quando o repo existir). Registre isso no `planning/<iniciativa>/handoff/fechamento.md`.
@@ -125,7 +125,7 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada pra decisões en
 >    **Não** → seguir só com o destino dev; não oferecer `px-sync` no fechamento.
 > 3. **Modelo de entrega: Tradicional ou Novo.** Não pergunte no escuro: analise o repo do dev primeiro (ver "Modelo de entrega" abaixo), apresente a evidência e a recomendação, e só então peça a escolha com `AskUserQuestion`, a recomendada primeiro.
 > 4. **Código para consulta:** "A engenharia deste produto combinou receber o código do protótipo como consulta opcional?" Padrão recomendado: **Não**. Só **Sim** quando a engenharia pediu, e o combinado vai escrito no `planning/<iniciativa>/handoff/fechamento.md` (quem pediu, data). A resposta não muda nada dentro do pacote.
-> 5. **Para cada tela da entrega: "Esta tela já existe no produto?"** Pergunte antes de varrer as histórias, tela por tela (ou por grupo, quando o PX disser que todas estão no mesmo caso):
+> 5. **Para cada tela da entrega: "Esta tela já existe no produto?"** Leia primeiro o campo `Tipo` do `px-request` de cada tela (`tela nova` ou `refazer tela existente`) e o registro da `px-change`, quando o ajuste veio por ela. Pergunte só as telas sem esse registro, todas numa pergunta (ou por grupo, quando o PX disser que todas estão no mesmo caso):
 >    **Não, é nova** → precisa de história *ready* com BDD completo, como sempre.
 >    **Sim, e muda comportamento ou regra** → a história de negócio **existente** é atualizada (`vN · <label>`), nunca duplicada. Se o produto não tem história escrita dessa tela, a `px-story` escreve **só o que muda**.
 >    **Sim, só aplicação do DS ou ajuste visual** → **sem história nova.** O comportamento é o que o produto já faz, e as histórias de negócio continuam as dele. A tela entra com spec, referências e medidas; no `mapa-de-telas.md` a coluna História diz `existente, sem mudança de comportamento`, e o `handoff.md` declara isso com a lista das telas. Se no caminho aparecer uma mudança de comportamento (um estado que o produto não tinha, um texto que muda o que o usuário entende), a tela passa para a resposta de cima.
