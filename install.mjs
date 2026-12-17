@@ -230,6 +230,9 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.36.6": [
+    "Regras de sombra: mapa de elevacao por tipo de elemento no @cit.",
+  ],
   "1.36.5": [
     "Fichas do teste 3: Toast, padrao de Endereco, formulario em pagina e",
     "  falha ao salvar pela causa.",

@@ -55,7 +55,7 @@ Um tamanho só, com largura fixa no desktop e a largura da tela no celular.
 | Espaço entre título e descrição | 2px | padrão da biblioteca |
 | Raio | 8px | `--radius` |
 | Borda | 1px | `--border` |
-| Sombra | 0 4px 12px, preto a 10% | padrão da biblioteca |
+| Sombra | `--shadow-priority` (0 4px 12px, preto a 10% no claro; a 50% no escuro) | `shadow-priority!` no `classNames.toast` |
 | Ícone | 20px | `size-5` |
 | Título | 14px, altura de linha 20px, peso 500 | `text-body` com peso 500 |
 | Descrição | 14px, altura de linha 20px, peso 400 | `text-body` |

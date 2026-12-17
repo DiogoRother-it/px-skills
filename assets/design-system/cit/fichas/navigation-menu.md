@@ -75,7 +75,7 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Domínio, hover | `--accent-foreground` | `--accent` | |
 | Domínio, foco | `--accent-foreground` | `--accent` | contorno de 2px em `--ring`, afastado 2px |
 | Domínio, aberto | `--accent-foreground` | `--accent` a 50% (no hover e no foco, `--accent`) | |
-| Painel flutuante | `--popover-foreground` | `--popover` | borda `--border`, sombra `shadow` do Tailwind (ver "O que muda no código") |
+| Painel flutuante | `--popover-foreground` | `--popover` | borda `--border`, sombra `--shadow-priority` |
 | Tela, hover e foco | `--accent-foreground` | `--accent` | |
 | Tela atual | `--accent-foreground` | `--accent` a 50% | |
 | Ícone na tela | `--muted-foreground` | | |
@@ -195,7 +195,6 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **Classes que nunca valem:** o `NavigationMenuContent` tem um bloco inteiro em `group-data-[viewport=false]`, também do Radix. O `NavigationMenu` do Base UI não tem essa opção. Tirar ou reescrever.
 - **`NavigationMenuIndicator` usa a parte errada:** monta a seta de indicação sobre o `NavigationMenu.Icon`, que no Base UI é o ícone do gatilho. Conferir se aparece; tirar ou trocar pela parte de seta.
 - **Altura do domínio:** 36px (`h-9`), fora da escala de 24, 32, 40 e 48 (decisão 3). Os botões do cabeçalho global têm 40px. Alinhar com o arquivo de referência.
-- **Sombra:** usa a `shadow` do Tailwind; os menus do @cit usam `shadow-priority` (correção 3.5, trocar as sombras do Tailwind).
 - **Abre ao passar o ponteiro:** padrão do Base UI, depois de 50ms. Pela decisão de 17/12, o painel abre só pelo clique: desligar a abertura pelo ponteiro.
 - **Domínio sem ícone:** o gatilho não tem lugar para o ícone; cada tela monta o seu.
 - **Tela atual:** pinta o fundo `accent` a 50%. Seguir o arquivo de referência do cabeçalho, como no `NavbarLink`.

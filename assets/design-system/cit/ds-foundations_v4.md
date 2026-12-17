@@ -240,11 +240,31 @@ Decisão 7 da UX (2026-11-26).
 | `--sh-card` | `shadow-card` | `0 2px 6px rgba(0,0,0,.08)` | Cards padrão, leve separação do fundo |
 | `--sh-priority` | `shadow-priority` | `0 4px 12px rgba(0,0,0,.10)` | Cards em destaque, menus, popovers, listas e elementos flutuantes (Tour, botão flutuante) |
 | `--sh-modal` | `shadow-modal` | `0 8px 32px rgba(0,0,0,.14)` | Dialog, Alert Dialog e Sheet, máxima elevação |
+| `--sh-header-bottom` | `shadow-header-bottom` | `0 6px 6px -6px rgba(0,0,0,.12)` | Só embaixo do cabeçalho ou rodapé fixo, quando a página já rolou |
 
 No tema escuro, as sombras ficam mais densas (de 0,3 a 0,6 de opacidade) para continuarem visíveis sobre fundo escuro. Fora do `centralit` (run2biz, apigate), as sombras, os status e o desabilitado valem igual: ficam no `:root` do tema.
 
+### Mapa de elevação (decidido em 17/12/2026)
+
+Cada tipo de elemento tem um nível fixo. Quem monta a tela não escolhe a sombra: ela vem do componente.
+
+| Nível | Token | Elementos |
+|---|---|---|
+| 0 | nenhum | Conteúdo da página: seções, tabela, lista, Alert, Badge, Empty State, Tooltip |
+| 1 | `shadow-flat` | Controles: campo, botão, checkbox, radio, switch, toggle, abas |
+| 2 | `shadow-card` | Card `elevated`, Sidebar flutuante ou inset |
+| 3 | `shadow-priority` | Tudo que flutua sobre a página: Dropdown Menu, Context Menu, Popover, lista do Select, do Combobox e do Multi-select, painel do Navigation Menu, Toast, Tour, Floating Action Button, barra de ações em lote, Skip Link |
+| 4 | `shadow-modal` | Dialog, Alert Dialog, Sheet |
+| fixo | `shadow-header-bottom` | Cabeçalho e rodapé fixos, só com a página rolada; no topo da página, sem sombra |
+
+O Tooltip fica sem sombra: o fundo escuro sobre o claro já o destaca, e ele some sozinho.
+
 ### Regras de uso
-- Sombra comunica hierarquia e elevação — usar de forma consistente
+- Sombra comunica hierarquia e elevação; o nível vem do mapa acima
+- **Hover:** só o Card clicável inteiro muda de sombra, subindo um nível (de `shadow-card` para `shadow-priority`). Botão, campo e item de lista mudam de cor no hover, não de sombra
+- **Borda com sombra:** opcional. O elemento com sombra pode ter ou não a borda de 1px (`--border`). No tema escuro a sombra aparece pouco, então sem borda a separação fica só pela diferença de fundo
+- Uma camada sobre a outra usa o nível da camada de cima: um menu aberto dentro de um Dialog continua `shadow-priority`
+- Valor de sombra escrito à mão (`shadow-[...]`) só para anel de destaque que não é elevação, como o indicador da Sidebar
 - Nunca usar as classes utilitárias do Tailwind (`shadow-sm/md/lg/xl`) — usar apenas os tokens semânticos acima
 - Não usar gradientes decorativos — gradientes apenas para encoding de dado físico/contínuo
 
