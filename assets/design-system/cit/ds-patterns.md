@@ -23,6 +23,7 @@
 - **Página de Listagem** — exibição e gestão de coleções de dados
 - **Página de Detalhe** — visualização completa de um registro
 - **Formulários** — criação e edição de dados
+- **Endereço**: campos de endereço brasileiro, com preenchimento pelo CEP
 - **Dashboard** — visão geral com métricas e indicadores
 - **Kanban** — gestão visual de itens por status
 - **Estados Vazios** — ausência de dados ou primeiro acesso
@@ -125,7 +126,7 @@ Usuário precisa visualizar informações completas de um registro / entidade co
   Nome ou identificador principal do item
   Informações secundárias (status, código, categoria)
   Ações principais (editar, excluir, duplicar)
-  Ação de voltar para listagem
+  Caminho de volta para a listagem: só o breadcrumb, sem botão "Voltar" (ficha do Page Header)
 
 [ Área de resumo (overview) ]
   Informações mais importantes do item
@@ -191,20 +192,25 @@ Criar novos registros / editar informações existentes / coleta estruturada de 
 **Estrutura base**
 
 ```
-[ Header do formulário ]
-  Título da ação ("Criar item", "Editar plano")
+[ Page Header ]
+  Título da ação ("Criar fornecedor", "Editar plano")
   Contexto do registro (quando edição)
-  Ações principais: Salvar / Cancelar / Salvar e continuar
+  Breadcrumb como caminho de volta
 
 [ Corpo do formulário ]
   Organizado em seções com título e agrupamento lógico
   Campos ordenados por prioridade e fluxo de preenchimento
   Helper texts próximos aos campos que precisam de contexto
 
-[ Footer com ações ]
-  Posicionado de forma sempre acessível (fixo ou no final)
-  Hierarquia: Salvar (primário) / Cancelar (secundário)
+[ Ações no fim do formulário ]
+  Cancelar (secundário) antes, Salvar (primário) por último, à direita
 ```
+
+**Moldura e largura do formulário em página** (decidido em 17/12/2026):
+- **Sem Card em volta.** O formulário fica direto no corpo da página; as seções se separam pelo título do grupo (`FieldSet` com `FieldLegend`) e pelo espaço, não por caixas.
+- **Largura máxima de 8 das 12 colunas** no desktop, alinhado à esquerda, no início do grid. Linha de campo larga demais cansa a leitura. No tablet (8 colunas) e no celular (4 colunas), a largura toda.
+- **Ações no fim do formulário**, alinhadas à direita da largura do formulário: Cancelar antes, Salvar por último. Não repita as ações no Page Header. No celular, empilhadas na largura toda, com o primário em cima (ficha do Button).
+- Formulário em Dialog ou Sheet segue a ficha da superfície, não esta regra.
 
 **Componentes utilizados**
 Input Text, Textarea, Select, Checkbox, Radio, Date Picker, Upload, Button, Alert (erros de validação global), Toast (feedback de sucesso). O Switch fica fora: ele vale na hora, e num formulário com Salvar a escolha é Checkbox (Guia 2).
@@ -233,13 +239,51 @@ Input Text, Textarea, Select, Checkbox, Radio, Date Picker, Upload, Button, Aler
 - Minimizar quantidade de campos
 - Usar defaults inteligentes
 - Fornecer exemplos no helper text quando o formato não é óbvio
-- Manter botão de salvar sempre acessível
+- Manter o botão de salvar no fim do formulário, sem esconder: num formulário longo, o fim da página é o lugar esperado
 
 **O que evitar**
 - Formulários longos sem agrupamento ou seções
 - Labels ambíguos ou placeholders como única instrução
 - Validação apenas ao submeter (para formatos de dado)
 - Erro genérico no topo sem indicar qual campo
+
+---
+
+## Endereço
+
+**O que é**
+O bloco de campos de endereço brasileiro dentro de um formulário, com o CEP primeiro e o preenchimento pelo CEP (decidido em 17/12/2026).
+
+**Quando usar**
+O formulário pede um endereço postal no Brasil: cadastro de fornecedor, de cliente, de unidade, entrega. Endereço estrangeiro não segue este padrão: é decisão do produto.
+
+**Estrutura base**
+
+```
+[ Seção "Endereço" (FieldSet com FieldLegend) ]
+  CEP              (Masked Input, máscara cep)        3 colunas
+  Logradouro       (Input)                            6 colunas
+  Número           (Input)                            2 colunas
+  Complemento      (Input, opcional)                  4 colunas
+  Bairro           (Input)                            4 colunas
+  Cidade           (Input)                            6 colunas
+  UF               (Combobox com as 27 siglas)        2 colunas
+```
+
+As colunas são do grid do formulário (8 colunas no desktop); no celular, um campo por linha. Rótulos: "CEP", "Logradouro", "Número", "Complemento", "Bairro", "Cidade", "UF".
+
+**Comportamento**
+- **CEP primeiro.** Com o CEP completo, a tela busca o endereço pelo preenchimento assistido da ficha [Validações BR](fichas/validacoes-br.md): o carregando aparece dentro do campo do CEP, o endereço preenche só os campos vazios e o foco vai para o Número.
+- **Nada trava.** Se o CEP não existir ou o serviço falhar, a pessoa preenche à mão ("CEP não encontrado. Preencha o endereço."). Todos os campos continuam editáveis depois do preenchimento.
+- O serviço de CEP é do produto; o @cit não chama nenhum serviço.
+
+**Componentes utilizados**
+Field, Masked Input (`cep`), Input, Combobox (UF), e o preenchimento assistido de Validações BR.
+
+**O que evitar**
+- Endereço num campo só, quando o produto precisa filtrar por cidade ou UF
+- Travar os campos preenchidos pelo CEP
+- Pedir o CEP depois dos outros campos
 
 ---
 

@@ -127,7 +127,7 @@
 - **Placeholder** diz o que escolher: "Selecione os grupos". O padrão da implementação de referência, "Selecionar...", é genérico: troque sempre.
 - **Contagem com o nome do que se conta**, no plural certo: "1 grupo selecionado", "3 grupos selecionados". Nunca "3 selecionado(s)". O padrão da implementação de referência já faz o plural ("1 selecionado", "3 selecionados"), mas sem o nome: escreva o texto da contagem com o nome.
 - **Placeholder da busca** diz o que se procura: "Buscar grupo", com o mesmo verbo no nome acessível da busca.
-- **Sem resultados:** diga o que não foi achado, "Nenhum grupo encontrado.".
+- **Sem resultados:** o texto padrão é "Nada encontrado.". Quando a tela sabe o que se procura, diga o que não foi achado: "Nenhum grupo encontrado.".
 - **Opções curtas**, uma linha, primeira letra maiúscula. A etiqueta repete o rótulo da opção, então rótulo longo vira etiqueta longa.
 - **Ordem das etiquetas:** a mesma da lista, e não a ordem em que a pessoa marcou. É o que a implementação de referência faz.
 - **Ordem das opções:** alfabética, ou a ordem natural quando existe (como no Select).
@@ -144,7 +144,7 @@
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com busca no topo e rodapé | Depois do clique, Enter ou Espaço |
 | Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
 | Com escolha | Contagem no campo; no `badges`, etiquetas embaixo | Uma ou mais opções marcadas |
-| Sem resultados | "Nada encontrado." no lugar das opções. O rodapé continua | A busca não achou nada |
+| Sem resultados | O texto de sem resultados (padrão "Nada encontrado.") no lugar das opções. O rodapé continua | A busca não achou nada |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Obrigatório sem nenhuma escolha, ou escolha que não vale |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 18). Etiquetas sem X | O campo não se aplica agora |
 | Somente leitura | Fundo `--muted`; o foco continua visível. Mostra a contagem e as etiquetas, sem X, e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |

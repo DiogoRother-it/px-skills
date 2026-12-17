@@ -20,11 +20,11 @@ Acima da seção 8 não entra código React: nem tag de componente, nem prop, ne
 
 - Qual usar entre componentes parecidos: [`guias-de-escolha.md`](../guias-de-escolha.md) (as fichas citam "Guia 2").
 - Decisões numeradas: [`decisoes-ux.md`](../decisoes-ux.md) (as fichas citam "decisão 4").
-- Não há pontos em aberto nas fichas (todos decididos em 17/12/2026). Se surgir um ponto novo, ele entra marcado **"A decidir pela UX"**: ainda não é regra, quem decide é o PX, e até lá siga o código e não invente.
+- Não há pontos em aberto nas fichas. Se surgir um ponto novo, ele entra marcado **"A decidir pela UX"**: ainda não é regra, quem decide é o PX, e até lá siga o código e não invente.
 - Componente novo só entra no catálogo com ficha.
 
 Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-components_v4.md`](../ds-components_v4.md).
-- **Regra em `ds-components_v4.md`** (sem ficha ainda): `breadcrumb`, `button-group`, `date-picker`, `date-range-picker` e `date-time-picker` (família Date Picker), `floating-action-button`, `link`, `loading`, `navbar`, `pagination`, `progress`, `sidebar`, `slider`, `split-button`, `stepper`, `tour`, `upload` e `sonner` (seção Toast).
+- **Regra em `ds-components_v4.md`** (sem ficha ainda): `breadcrumb`, `button-group`, `date-picker`, `date-range-picker` e `date-time-picker` (família Date Picker), `floating-action-button`, `link`, `loading`, `navbar`, `pagination`, `progress`, `sidebar`, `slider`, `split-button`, `stepper`, `tour` e `upload`.
 - **Seguem a ficha de outro:** `label` segue a do `field`; `password-input`, a do `input`.
 - **Sem regra:** os componentes que o @cit puxa direto do shadcn oficial (decisão 10: os úteis ganham ficha quando entrarem no visual do @cit; o `empty` já entrou).
 
@@ -82,6 +82,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 
 | Componente | Para que serve | Status |
 |---|---|---|
+| [Toast](sonner.md) | dar o resultado de uma ação que a pessoa acabou de fazer (salvo, enviado, falhou por servidor ou rede) num aviso curto no canto da tela, que some sozinho e não interrompe o trabalho. | `stable` |
 | [Alert](alert.md) | mostrar na página ou na seção uma condição que continua valendo, como um aviso, um erro ao carregar ou a falta de permissão, sem bloquear o fluxo. | `stable` |
 | [Badge](badge.md) | marcar um item com uma informação curta que não se clica: o status, uma contagem ou uma etiqueta. | `stable` |
 | [Card](card.md) | agrupar numa superfície informações do mesmo assunto, ou representar um item numa lista ou grade, como uma métrica, um produto ou um chamado no quadro. | `stable` |

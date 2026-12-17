@@ -62,7 +62,7 @@ O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele
 
 | Parte | Estilo | No código |
 |---|---|---|
-| Título | `text-title-1` (24/32px, peso 600), com letras um pouco mais juntas | `text-2xl font-semibold tracking-tight` |
+| Título | `text-title-1` (24/32px, peso 600), sem ajuste nas letras | `text-2xl font-semibold` |
 | Descrição | `text-body` (14/20px, peso 400) | `text-sm` |
 
 ## Conteúdo
@@ -140,4 +140,4 @@ O que o React já faz sozinho:
 - Componente novo (decisão 20). Os padrões da documentação já citavam "Page Header", sem componente.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Descrição sem limite de linhas:** o código não corta a descrição. Pela decisão de 17/12, ela tem até 2 linhas: limitar a 2 linhas.
-- **Padrão Página de Detalhe:** cita uma "ação de voltar". Pela decisão de 17/12, a volta é só pelo breadcrumb: tirar o botão "Voltar" do padrão e dos exemplos.
+- **Exemplos com botão "Voltar" no detalhe:** tirar dos exemplos da vitrine, se houver. O padrão Página de Detalhe já diz que a volta é só pelo breadcrumb.

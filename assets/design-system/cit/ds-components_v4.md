@@ -616,9 +616,9 @@ Feedback temporário e não intrusivo após uma ação.
 - **Removido o next-themes** — o dark mode do projeto é a classe `.dark` manual, então o tema é lido dela direto, sem depender de `ThemeProvider`.
 - **Superfície neutra (popover)** — sem fundo tingido; o sinal semântico vem do ícone + do texto (cor nunca é o único sinal).
 - **Ícone preenchido (filled)** por variante: disco na cor semântica via `fill="var(--…)"` no ícone Lucide + glifo no token `-foreground` (branco em success/error/info, escuro no warning) — garante contraste do glifo. Setado inline no `sonner.tsx`.
-- **Título** em `popover-foreground` e **descrição** em `muted-foreground`, estilizados no index.css (mesma filosofia do Alert, texto sempre legível). A descrição usa `!important` porque o Sonner injeta a cor dela com seletor mais específico em runtime.
+- **Título** em `popover-foreground` e **descrição** em `muted-foreground`, estilizados pelos `classNames` do `Toaster`, em 14/20px (mesma filosofia do Alert, texto sempre legível). A descrição usa `!important` porque o Sonner injeta a cor dela com seletor mais específico em runtime.
 - **Posição fixa topo-direita** (`position="top-right"`).
-- **Barra de contagem regressiva** por toast: pseudo-elemento `::after` que encolhe (`scaleX` 1→0) na duração do toast (`--toast-duration`, default 4000ms), na cor da variante (primary quando sem tipo). Pausa no hover (junto com o auto-dismiss do Sonner) e é desligada em `prefers-reduced-motion`. Duração custom exige passar o mesmo valor em `style: { "--toast-duration" }` na chamada.
+- **Barra de contagem regressiva** por toast (ficha do Toast, decidido em 17/12/2026): pseudo-elemento `::after` que encolhe (`scaleX` 1→0) na duração do toast (`--toast-duration`, default 4000ms), na cor da variante (primary quando sem tipo). Pausa no hover (junto com o auto-dismiss do Sonner) e é desligada em `prefers-reduced-motion`. Duração custom exige passar o mesmo valor em `style: { "--toast-duration" }` na chamada.
 - Spinner de loading respeita `motion-reduce`.
 
 ---

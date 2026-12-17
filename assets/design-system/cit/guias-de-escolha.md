@@ -106,6 +106,11 @@ A parte de carregamento em botão será detalhada com o documento de referência
 
 Não use Toast para erro que a pessoa precisa corrigir (use Alert ou a mensagem do campo), nem Loading em tela inteira quando dá para usar Skeleton.
 
+**Falha ao salvar, pela causa** (decidido em 17/12/2026):
+
+- **Servidor ou rede** (a pessoa não tem o que corrigir, só tentar de novo): Toast de erro com "Tentar novamente". O formulário ou a superfície continua aberto, com o que foi digitado.
+- **Dado inválido** (a pessoa precisa corrigir): mensagem no campo. Se forem vários campos, também um Alert `destructive` no topo do formulário, que fica até a pessoa salvar de novo.
+
 **Qual carregamento usar quando.** Até 300ms nada aparece (padrão Loading State), salvo a barra de troca de página, que tem limiar próprio. O que já está na tela nunca some enquanto o novo carrega.
 
 | Situação | Use | Regra |
