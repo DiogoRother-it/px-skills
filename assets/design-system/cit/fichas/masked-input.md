@@ -160,7 +160,8 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro (borda `--destructi
 - `inputMode` e `autoComplete` trocam os da predefinição.
 
 ```tsx
-<Field label="CPF" error={erro}>
+<Field error={erro}>
+  <FieldLabel>CPF</FieldLabel>
   <FieldControl>
     <MaskedInput
       mask="cpf"

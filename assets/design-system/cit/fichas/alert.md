@@ -7,9 +7,9 @@
 
 | Use quando | Não use quando, e use |
 |---|---|
-| A condição continua valendo enquanto a pessoa está na tela | É o resultado de uma ação que acabou de acontecer (salvo, enviado, falhou) → **Toast** (Guia 8) |
+| A condição continua valendo enquanto a pessoa está na tela | É o resultado de uma ação que acabou de acontecer (salvo, enviado, ou falhou por servidor ou rede) → **Toast** (Guia 8) |
 | A pessoa precisa saber disso para seguir: configuração faltando, prazo vencendo, dados que não carregaram | O erro é de um campo do formulário → **mensagem do campo** (Guia 8) |
-| Um erro precisa ser corrigido e não pode sumir sozinho | A pessoa precisa decidir antes de seguir, e a ação é destrutiva ou irreversível → **Alert Dialog** (Guia 3) |
+| Um erro precisa ser corrigido e não pode sumir sozinho, como vários campos inválidos ao salvar (Guia 8, "Falha ao salvar") | A pessoa precisa decidir antes de seguir, e a ação é destrutiva ou irreversível → **Alert Dialog** (Guia 3) |
 | Falta permissão para uma parte da página | A tela inteira está sem conteúdo ou sem acesso → **estado vazio ou de erro** da página |
 | | É uma dica sobre um elemento → **Tooltip** (Guia 3) |
 
@@ -24,7 +24,7 @@
 | Atenção | `warning` | Algo pode dar errado se a pessoa não agir: prazo perto do fim, configuração incompleta |
 | Erro | `destructive` | Algo deu errado e continua errado: falha ao carregar, sem permissão, integração fora do ar |
 
-**Cor de erro:** o nome é `destructive` (decisão 5). `error` ainda é aceito como sinônimo obsoleto, até sair.
+**Cor de erro:** o nome é `destructive` (decisão 5). `error` ainda é aceito como sinônimo obsoleto, até sair. No Toast, o erro sai por `toast.error()`, que é o nome da função da biblioteca do Toast e usa a mesma cor `destructive`: não é outra variante.
 
 Cada variante tem o próprio ícone, que dá o sinal junto com a cor: `info` (círculo com i), `success` (círculo com check), `warning` (triângulo), `destructive` (círculo com x). **O ícone é obrigatório**, de 20px: a cor nunca é o único sinal (decisão da UX, 2026-11-26). O ícone pode ser trocado por outro do mesmo sentido, nunca tirado: um ícone vazio cai no ícone da variante.
 
@@ -150,7 +150,7 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descriç�
 - O contêiner usa flex (`relative flex w-full items-start gap-2 rounded-md border p-4 text-sm`), não o grid do shadcn. O fechar é um `<Button variant="ghost" size="icon-sm">` com `className="-my-1"` para não aumentar a altura.
 
 ```tsx
-<Alert variant="destructive" action={<Button variant="outline" size="sm">Tentar novamente</Button>}>
+<Alert variant="destructive" action={<Button variant="secondary" size="sm">Tentar novamente</Button>}>
   <AlertTitle>Não foi possível carregar os chamados</AlertTitle>
   <AlertDescription>Verifique a conexão e tente de novo.</AlertDescription>
 </Alert>

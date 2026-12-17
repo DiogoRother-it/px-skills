@@ -8,7 +8,7 @@
 | Use quando | Não use quando, e use |
 |---|---|
 | A página inteira não pode aparecer: o endereço não existe, falta permissão para a tela, o servidor falhou ao carregar | Só uma parte da página não carregou ou não tem permissão → **Alert** na seção (Guia 8) |
-| O produto todo está fora: sem rede ao abrir, em manutenção | A ação que a pessoa fez falhou (salvar, enviar) → **Toast** ou mensagem no lugar (Guia 8) |
+| O produto todo está fora: sem rede ao abrir, em manutenção | A ação que a pessoa fez falhou (salvar, enviar) → **Toast** de erro, se foi o servidor ou a rede; **mensagem do campo**, se foi dado inválido (Guia 8, "Falha ao salvar") |
 | A sessão acabou e a pessoa precisa entrar de novo | Os dados ainda estão chegando → **Skeleton** (Guia 8) |
 | | A lista só está vazia (nenhum chamado, nenhum resultado) → **estado vazio** da lista, não é exceção |
 | | O erro é de um campo → **mensagem do campo** (Guia 8) |

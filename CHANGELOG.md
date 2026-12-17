@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.5 — 2026-12-17
+
+**Fichas em dia com a main do @cit (d00d9d8, depois da 1.6.0), com o que o teste 3 do prompt de consultor encontrou.** Entram a ficha nova do Toast (texto de 14px, barra de tempo e, no celular, o Toast com ação fica até a pessoa fechar), o padrão de Endereço (CEP primeiro, com o preenchimento pelo CEP), o formulário em página (sem Card, até 8 colunas, ações no fim), a falha ao salvar decidida pela causa (Toast quando é servidor ou rede, campo e Alert quando é dado inválido), o hover do Primário pelo token, o Page Header sem ajuste nas letras e o Unsaved Guard também ao sair da página.
+
 ## 1.36.4 — 2026-12-17
 
 **Fichas sem nenhum ponto "A decidir pela UX".** Todas as decisões da UX de 17/12 entraram nas fichas e nos fundamentos do @cit: listagens e filtros (Multi-select para filtro de várias escolhas, "Limpar filtros" secundário, anúncio do "Nenhum resultado", busca com Input Group), campos (máscaras, Tag Input, Calendar, Signature Pad, Input "só letras"), navegação (Command com Ctrl/Cmd + K), Toggle com borda no pressionado, IA, carregamentos, tipografia, movimento e a regra geral da ordem do Tab. Onde a decisão ainda pede código, a ficha diz em "O que muda no código".

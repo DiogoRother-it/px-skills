@@ -1,6 +1,6 @@
 # Unsaved Guard
 
-**Para que serve:** avisar a pessoa antes de fechar um Sheet ou um Dialog em que ela mexeu e não salvou, para ela não perder o que digitou sem querer.
+**Para que serve:** avisar a pessoa antes de fechar um Sheet ou um Dialog, ou de sair da página, quando ela mexeu e não salvou, para ela não perder o que digitou sem querer.
 **Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
@@ -21,7 +21,7 @@
 - **Avise em qualquer pedido de fechar:** X do canto, Esc, clique fora e Cancelar no rodapé. Todos passam pelo mesmo aviso.
 - **Não avise ao salvar.** Salvar com sucesso fecha direto, sem aviso. No erro de salvar, a superfície continua aberta, com o que foi digitado (Guia 8).
 - **Não avise na abertura.** Abrir nunca pede confirmação.
-- **Sair da página** com um Sheet ou Dialog alterado (trocar de rota, voltar no navegador) também deveria avisar. O código hoje não cobre isso (ver "O que muda no código").
+- **Sair da página** com alterações (trocar de rota, voltar no navegador, fechar a aba) também avisa, com a mesma regra: só quando há alteração de fato (decidido em 17/12/2026). Vale para formulário de página inteira e para Sheet ou Dialog aberto. O código hoje só cobre fechar o Sheet e o Dialog (ver "O que muda no código").
 
 ## Variantes
 

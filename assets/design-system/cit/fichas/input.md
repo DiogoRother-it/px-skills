@@ -79,7 +79,7 @@ Todo Input de formulário vai dentro de um **Field** (rótulo, ajuda e erro: ver
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
 | Padrão | `--background` (no escuro, `--input` a 30%) | herda o texto da página (`--foreground`); placeholder em `--muted-foreground` | `--input` |
-| Hover | não definido no código | não definido no código | não definido no código |
+| Hover | igual ao padrão | igual ao padrão | igual ao padrão. O campo não muda no hover: a borda e o foco já mostram onde ele está (decidido em 17/12/2026) |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`) |
 | Erro | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text` (também ícones, prefixo e sufixo) | `--disabled-border`, sem sombra |

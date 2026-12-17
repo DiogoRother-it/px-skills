@@ -68,7 +68,7 @@ O raio vem do `--radius` do tema (0.5rem, 8px). A borda, quando a variante tem, 
 
 | Identificador | Padrão | Hover | Desabilitado |
 |---|---|---|---|
-| `default` | `--primary` / `--primary-foreground` / transparente | `--primary` a 90% | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+| `default` | `--primary` / `--primary-foreground` / transparente | `--primary-hover` | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 | `destructive` | `--destructive-strong` (sem ele, `--destructive`) / branco / transparente. No escuro, `--destructive` a 60% | o mesmo fundo a 90% | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 | `destructive-secondary` | `--background` / `--destructive-ink` (sem ele, `--destructive` misturado a 25% de `--foreground`) / `--destructive` a 40%; sombra `--shadow-flat`. No escuro, fundo `--input` a 30% e borda `--destructive` a 60% | fundo `--destructive` a 10% (a 20% no escuro) | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 | `secondary` | `--background` / `--foreground` / `--border`; sombra `--shadow-flat` | fundo `--border` (`--muted` no escuro) | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
