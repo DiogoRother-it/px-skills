@@ -96,7 +96,7 @@ Marque N/A com motivo para os estados que não são afetados. **Nunca assuma que
 - Se sim: confirmar a variação exata.
 - Se não existe: **gate "Outro"** — marcar **⚠️ REQUER VALIDAÇÃO UX/PX** e **não avançar** sem aprovação explícita do líder. Nunca criar componente customizado em silêncio.
 - Se for só mudança de token/classe (ex: cor, spacing, label): confirmar que usa `var(--token)` ou classe Tailwind, nunca valor hardcoded.
-- **Abra o `.tsx` do componente antes de compor à mão.** A prop que resolve o ajuste costuma já existir e não estar documentada: **17 dos 53 componentes não têm entrada própria** no `ds-components_v4.md`, e nesses casos **o arquivo é a spec**. Um multiselect ganhou busca difusa reimplementada porque ninguém viu que o `CommandInput` já estava lá.
+- **Abra o `.tsx` do componente antes de compor à mão.** A prop que resolve o ajuste costuma já existir: leia a ficha do componente (`docs/design-system/fichas/`) e o arquivo juntos. Um multiselect ganhou busca difusa reimplementada porque ninguém viu que o `CommandInput` já estava lá.
 
 **Gate de divergência do design system (o gate ⚠️ não cobre isto):**
 

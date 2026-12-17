@@ -113,7 +113,8 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 
 - **Cabeçalho:** rótulo curto, substantivo, primeira letra maiúscula. Sem caixa alta. Não quebra linha.
 - **Colunas:** só as essenciais para a tarefa. A primeira identifica o registro (número, nome).
-- **Alinhamento: tudo centralizado**, cabeçalho e células, como o código já faz (decisão da UX, 2026-11-26). **Exceção: colunas de valores financeiros ou comparativos** (preço, total, saldo): os números ficam alinhados à direita entre si, num bloco que continua centralizado na coluna, com algarismos de mesma largura e o total na mesma régua. Exemplo: R$ 100,00 / R$ 1.500,00 / R$ 100.000,00 com as vírgulas uma embaixo da outra. Todas as células da coluna e o total usam o mesmo bloco de valor, com a mesma largura mínima (padrão 12 caracteres), larga o bastante para o maior valor.
+- **Alinhamento: tudo centralizado**, cabeçalho e células, como o código já faz.
+- **Dados quantitativos: coluna centralizada, valores alinhados.** Nas colunas de dados quantitativos (valores, quantidades, totais, percentuais), a coluna continua centralizada e os números ficam alinhados à direita entre si, num bloco que continua centralizado na coluna, com algarismos de mesma largura e o total na mesma régua. Exemplo: R$ 100,00 / R$ 1.500,00 / R$ 100.000,00 com as vírgulas uma embaixo da outra. Todas as células da coluna e o total usam o mesmo bloco de valor, com a mesma largura mínima (padrão 12 caracteres), larga o bastante para o maior valor.
 - **Texto longo** na célula: corta com reticências e mostra o texto inteiro no tooltip, ou no Sheet de detalhe.
 - **Célula sem valor:** em coluna de texto, "Não informado". Em coluna de número ou valor, um traço, com "Sem valor" para o leitor de tela. Zero nunca vira traço: zero é 0 ou 0,00.
 - **Status** na célula usa Badge, com texto na cor `-ink` (decisão 6).

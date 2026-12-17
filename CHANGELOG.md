@@ -3,6 +3,12 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.2 — 2026-12-17
+
+**Fichas em dia com o @cit 1.5.2.** Navegação dos produtos no cabeçalho global (sem menu lateral), alinhamento de números na Table, Guia 8 e fichas do Field e do Cabeçalho global corrigidas.
+
+- `px-proto` e `px-change` deixam de citar a contagem antiga do catálogo (53): hoje o `@cit` tem 118 itens, e as regras de todos os componentes estão nas fichas.
+
 ## 1.36.1 — 2026-12-16
 
 **Fundamentos e fichas em dia com o @cit 1.5.1** (tag `v1.5.1`, commit `70a954c`): margem lateral do corpo e do cabeçalho global de 16px no celular e 24px de 768px em diante (o grid dava 40px no desktop, e o cabeçalho, 32px).

@@ -949,7 +949,7 @@ Precisa mostrar detalhes adicionais sem poluir a tabela?
 Data Grid (edição na célula, colunas configuráveis) fica fora do DS até um produto pedir.
 
 **Data Table (básica)**
-Leitura passiva, sem interação complexa. Priorizar legibilidade e alinhamento correto de dados: tudo centralizado, e colunas de valores com `TableCell numeric` (números à direita entre si, num bloco centralizado). Variações: com/sem zebra (`striped`), com/sem footer.
+Leitura passiva, sem interação complexa. Priorizar legibilidade e alinhamento correto de dados: tudo centralizado; em dados quantitativos (valores, quantidades, totais, percentuais), a coluna continua centralizada e os valores ficam alinhados entre si, à direita num bloco centralizado (`TableCell numeric`). Variações: com/sem zebra (`striped`), com/sem footer.
 
 **Table com Interações**
 CRUDs e gestão de dados. Suporta ações por linha (inline ou no "…" da linha, que é um Dropdown Menu; o Context Menu do botão direito só repete essas ações), seleção com checkbox (`useRowSelection`, com "Selecionar todos os N resultados" no `TableSelectAllBanner`), e ordenação por coluna (`useTableSort`). Não sobrecarregar cada linha com excesso de ações.
