@@ -63,7 +63,7 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 | Borda | 1px | 1px | `border-y`, `border-s`, `border-e` (`spaced`); `border-b` (`divided`) |
 | Seta de ordenação | 16px, 4px do rótulo | | `gap-1` |
 | Coluna de valores | largura mínima do bloco de números: 12 caracteres, ajustável | | `12ch` |
-| Linha de estado | 160px de altura, ícone de 32px, 8px entre as partes, 8px acima da ação | | `h-40`, `size-8`, `gap-2`, `mt-2` |
+| Linha de estado | 160px de altura mínima (cresce com o conteúdo), ícone de 32px, 8px entre as partes, 8px acima da ação | | `h-40`, `size-8`, `gap-2`, `mt-2` |
 | Legenda | 16px acima | | `mt-4` |
 | Botão de ação na linha | 24px (`icon-xs`), área de toque de 44px | | Button |
 | Faixa "selecionar todos" | padding 16px nas laterais e 8px em cima e embaixo, raio 8px, 8px entre as partes | | `px-4 py-2 rounded-md gap-x-2` |

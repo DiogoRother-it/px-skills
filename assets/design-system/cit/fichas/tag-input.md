@@ -44,7 +44,7 @@ O Tag input não tem variante visual. O que muda é o tipo do valor.
 | Pequeno | 32 | `sm` | Filtros acima de tabela e barras de ferramentas, ao lado de campos e botões `sm`. Uso denso no computador (decisão 18) |
 | Médio | 40 | `default` | Formulários. A mesma do Input |
 
-Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px de respiro em cima e embaixo (o chip mede 26px) e o campo de digitação mede 22px, para fechar em 32 com uma linha. Altura máxima e rolagem com muitos chips: não existe na implementação de referência; **A decidir pela UX**.
+Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px de respiro em cima e embaixo (o chip mede 24px) e o campo de digitação mede 22px, para fechar em 32 com uma linha. Altura máxima e rolagem com muitos chips: não existe na implementação de referência; **A decidir pela UX**.
 
 ## Especificação
 
@@ -74,7 +74,7 @@ Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px d
 | Borda | 1px | 1px | `border` |
 | Sombra | `--sh-flat` | igual | `shadow-flat` |
 | Campo de digitação | 32px de altura, no mínimo 160px de largura, 4px nas laterais | 22px de altura, igual no resto | `h-8`, `h-[1.375rem]`, `min-w-40`, `px-1` |
-| Chip | 26px de altura, 8px nas laterais, 4px em cima e embaixo, cantos redondos, X de 14px | igual | Badge: `px-2 py-1`, `rounded-full`, `size-3.5` |
+| Chip | 24px de altura; 8px à esquerda e 4px à direita, ao lado do X; cantos redondos, X de 14px (é o Badge removível) | igual | Badge: `ps-2 pe-1`, `rounded-full`, `size-3.5` |
 | Fonte do texto digitado | 16px abaixo de 768px, 14px a partir de 768px | igual | `text-base`, `md:text-sm` |
 | Dica, aviso e erro | 12px, 8px abaixo da caixa e entre si | igual | `text-xs`, `gap-2` |
 

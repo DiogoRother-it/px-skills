@@ -33,7 +33,7 @@ As do Badge. As geradas pelo script de medidas ainda estão **a gerar**.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Espaçamento interno | 4px em cima e embaixo, 8px nas laterais | `py-1`, `px-2` |
+| Espaçamento interno | 4px em cima e embaixo; 8px à esquerda e 4px à direita, ao lado do X (como o Badge removível) | `py-1`, `ps-2`, `pe-1` |
 | Entre o texto e o X | 4px | `gap-1` |
 | Raio | redondo | `rounded-full` |
 | Borda | 1px | `border` |

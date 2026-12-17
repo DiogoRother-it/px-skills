@@ -105,7 +105,7 @@ Contador em `--muted-foreground`, também abaixo do mínimo; em `--destructive-i
 
 | Estado | Como fica | Quando |
 |---|---|---|
-| Padrão | Borda `--input`, fundo transparente | Sempre |
+| Padrão | Borda `--input`, fundo `--background` (no escuro, `--input` a 30%) | Sempre |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18) | Campo com o cursor |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Valor que não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |

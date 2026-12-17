@@ -67,7 +67,7 @@ Nos dois estados oficiais:
 | Botões de ícone (nove pontos, IA, busca, ajuda, notificações, conta) | 40px | arquivo de referência (RQ-05) |
 | Faixa embaixo da barra | 2px | arquivo de referência (RQ-04) |
 | Cortes de largura | 640, 1280 e 1440px | arquivo de referência (RQ-08) |
-| Altura da barra | não definido na ficha nem no código | |
+| Altura da barra | 56px | decisão do Diogo (PX), 17/12/2026 |
 | Espaços entre as partes, tamanho da marca, da pílula e dos painéis | não definidos na ficha nem no código | |
 
 ### Cores

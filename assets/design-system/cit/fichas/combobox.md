@@ -95,12 +95,12 @@ Muda só a altura do gatilho, como no Select: o padding, o texto, a lista e as o
 
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
-| Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--border` |
-| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--border` |
+| Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--input` |
+| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--input` |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro do campo | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text`, também o placeholder | `--disabled-border`, sem sombra |
-| Somente leitura | `--muted`, também no hover | igual ao padrão | `--border` |
+| Somente leitura | `--muted`, também no hover | igual ao padrão | `--input` |
 | X de limpar | | `--foreground` a 50%; 100% no hover | |
 | Lista aberta | `--popover` | `--popover-foreground` | `--border` |
 | Busca | transparente | placeholder e lupa em `--muted-foreground` (lupa a 50%) | `--border` embaixo |
@@ -142,7 +142,7 @@ Muda só a altura do gatilho, como no Select: o padding, o texto, a lista e as o
 
 | Estado | Como fica | Quando |
 |---|---|---|
-| Padrão | Borda e placeholder em `--muted-foreground` | Sempre |
+| Padrão | Borda `--input` (a mesma do Input e do Select), placeholder em `--muted-foreground` | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com a busca no topo (a partir de 8 opções ou vinda do servidor) | Depois do clique, Enter ou Espaço |

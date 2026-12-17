@@ -79,7 +79,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 
 | Medida | `default` | `sm` | Origem |
 |---|---|---|---|
-| Altura do gatilho | 40px | 32px | `h-10`, `h-8` |
+| Altura do gatilho | 40px | 32px | `--control-h-md`, `--control-h-sm` |
 | Padding do gatilho | 16px nas laterais, 8px em cima e embaixo | igual | `px-4`, `py-2` |
 | Espaço entre valor e seta | 8px | 8px | `gap-2` |
 | Raio do gatilho e da lista | 8px | 8px | `rounded-md` = `--radius` |

@@ -35,7 +35,7 @@ Nenhuma. Mesmo desenho da barra da Table.
 |---|---|---|
 | Posição | fixa, a 24px do fim da tela, centralizada | `fixed bottom-6 left-1/2 -translate-x-1/2` |
 | Largura | a dos itens, com teto da tela menos 16px de cada lado | `w-max max-w-[calc(100%-2rem)]` |
-| Barra | padding de 24px nas laterais e 8px em cima e embaixo; 16px entre os blocos; borda de 1px; raio 12px | `px-6 py-2`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
+| Barra | padding de 24px nas laterais (16px abaixo de 640px) e 8px em cima e embaixo; 16px entre os blocos; borda de 1px; raio 12px | `px-6 py-2` (`max-sm:px-4`), `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
 | Ações | 8px entre elas, centralizadas, quebram linha se não cabem | `gap-2`, `flex-wrap` |
 | Divisória | 1 × 32px | `w-px h-8` |
 | X | 32 × 32px, ícone de 16px | Button `ghost`, `icon-sm` |
