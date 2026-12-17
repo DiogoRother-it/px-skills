@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.6 — 2026-12-17
+
+**Regras de sombra nos fundamentos do @cit (c577635).** Entra o mapa de elevação: cada tipo de elemento tem um nível fixo de sombra, do conteúdo sem sombra ao Dialog. Só o Card clicável inteiro sobe um nível no hover, a borda junto com a sombra é opcional, e o Toast e o painel do Navigation Menu passam a usar `shadow-priority`.
+
 ## 1.36.5 — 2026-12-17
 
 **Fichas em dia com a main do @cit (d00d9d8, depois da 1.6.0), com o que o teste 3 do prompt de consultor encontrou.** Entram a ficha nova do Toast (texto de 14px, barra de tempo e, no celular, o Toast com ação fica até a pessoa fechar), o padrão de Endereço (CEP primeiro, com o preenchimento pelo CEP), o formulário em página (sem Card, até 8 colunas, ações no fim), a falha ao salvar decidida pela causa (Toast quando é servidor ou rede, campo e Alert quando é dado inválido), o hover do Primário pelo token, o Page Header sem ajuste nas letras e o Unsaved Guard também ao sair da página.
