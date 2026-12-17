@@ -79,6 +79,9 @@ Os do Card: hover e foco só no clicável inteiro; carregando com o Skeleton de 
 
 Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o cartão todo, e o "…" fica por cima dele. Com ações: o Tab passa pelos botões.
 
+- **Sem seleção em lote nos cartões.** Seleção e ação em lote são na Table (decidido em 17/12/2026).
+- **Trocar entre tabela e cartões:** a pessoa pode trocar a vista com um Toggle Group, e a escolha fica guardada por tela (decidido em 17/12/2026).
+
 ## Responsivo
 
 - Grade: 1 coluna abaixo de 640px, 2 a partir de 640, 3 a partir de 1024.
@@ -121,4 +124,4 @@ Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o c
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** seleção em lote nos cartões (a ficha do Card diz que não existe); trocar entre tabela e cartões pela pessoa.
+- Trocar entre tabela e cartões: falta o Toggle Group de troca e guardar a escolha por tela.

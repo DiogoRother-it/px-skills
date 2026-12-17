@@ -14,7 +14,7 @@
 | | Trocar de conteúdo na mesma página (Dados, Histórico, Anexos) → **Tabs** (Guia 2) |
 | | Executar uma ação que não fica ligada (Exportar, Atualizar) → **Button** (Guia 5) |
 
-**Parecidos:** Guia 2 (ligar e escolher). O Button também tem um estado pressionado (ativo), descrito na ficha dele para a barra de ferramentas. Qual dos dois a barra usa: ver "O que muda no código".
+**Parecidos:** Guia 2 (ligar e escolher). O Button também tem um estado pressionado (ativo). **Na barra de ferramentas, o pressionado é sempre o Toggle**, e o Button `active` tem o mesmo visual do Toggle pressionado (decidido em 17/12/2026).
 
 ## Qual usar (Guia 2)
 
@@ -42,9 +42,8 @@
 |---|---|---|---|
 | Pequeno | 32 | `sm` | Barras de ferramentas e filtros, como o Button `sm` |
 | Médio | 40 | `default` (padrão) | Toggle solto na tela, o caso comum |
-| Grande | 48 | `lg` | A decidir pela UX. O Button `lg` é só para ação principal isolada, e o Toggle nunca é ação principal |
 
-A escala segue a do Button (decisão 3), sem o denso de 24px.
+A escala segue a do Button (decisão 3), sem o denso de 24px e **sem o grande de 48px** (`lg`): o Button `lg` é só para ação principal isolada, e o Toggle nunca é ação principal (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -64,7 +63,6 @@ Vários Toggles da mesma barra podem ficar juntos num **Toggle Group de seleçã
 |---|---|---|---|---|---|---|---|
 | `sm` | 32px (`h-8`) | 32px (`min-w-8`) | 8px (`px-2`) | 8px (`gap-2`) | 8px (`rounded-md` = `--radius`) | 16px (`size-4`) | 14px peso 500 (`text-sm font-medium`) |
 | `default` | 40px (`h-10`) | 40px (`min-w-10`) | 8px (`px-2`) | 8px | 8px | 16px | 14px peso 500 |
-| `lg` | 48px (`h-12`) | 48px (`min-w-12`) | 16px (`px-4`) | 8px | 8px | 16px | 14px peso 500 |
 
 O `outline` tem borda de 1px. Área de toque abaixo de 768px: no mínimo 44 × 44px, por dentro (utilitário `touch-target` do tema).
 
@@ -72,10 +70,10 @@ O `outline` tem borda de 1px. Área de toque abaixo de 768px: no mínimo 44 × 4
 
 | Identificador | Solto | Hover | Pressionado | Desabilitado | Pressionado e desabilitado |
 |---|---|---|---|---|---|
-| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
-| `outline` | transparente / herdado / `--input`; sombra `--shadow-flat` | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text` / `--disabled-border`, sem sombra | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
+| `outline` | transparente / herdado / `--input`; sombra `--shadow-flat` | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` / `--disabled-border`, sem sombra | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 
-Foco, nas duas variantes: contorno sólido de 2px em `--ring`, afastado 2px. Erro (`aria-invalid`): borda `--destructive`. Sem opacidade no desabilitado (decisão 18).
+**Pressionado com contraste de 3:1 ou mais:** borda de 1px na cor `--primary` e texto `--accent-foreground`, nas duas variantes (decidido em 17/12/2026). Foco, nas duas variantes: contorno sólido de 2px em `--ring`, afastado 2px. Erro (`aria-invalid`): borda `--destructive`. Sem opacidade no desabilitado (decisão 18).
 
 Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212f1e no escuro.
 
@@ -95,7 +93,7 @@ Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212
 |---|---|---|
 | Solto | Fundo transparente (`default`) ou com borda `--input` (`outline`) | Desligado |
 | Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
-| Pressionado | Fundo `--accent` e texto `--accent-foreground` | Ligado |
+| Pressionado | Fundo `--accent`, texto `--accent-foreground` e borda de 1px na cor `--primary` (3:1 ou mais) | Ligado |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Desabilitado | Texto em `--disabled-text`; pressionado e desabilitado, fundo `--disabled-bg`; no `outline`, borda `--disabled-border`. Sem opacidade (decisão 18), sem clique | O formato ou filtro não se aplica agora (editor desabilitado, nada selecionado) |
 
@@ -105,19 +103,19 @@ Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212
 
 - **Teclado:** Tab chega ao Toggle; Espaço ou Enter liga e desliga. Dentro de um Toggle Group, as setas andam entre os itens.
 - **O efeito é imediato.** O formato vale no texto selecionado; o filtro vale na lista na hora (decisão 14: filtros rápidos aplicam na hora).
-- **Filtro que vai ao servidor:** a lista mostra o carregamento dela (Skeleton, Guia 8). O Toggle não ganha anel de carregamento. A decidir pela UX se o Toggle fica bloqueado até a lista voltar.
+- **Filtro que vai ao servidor:** a lista mostra o carregamento dela (Skeleton, Guia 8). O Toggle não ganha anel de carregamento e **não fica bloqueado** até a lista voltar (decidido em 17/12/2026).
 - **Sem confirmação.** Se ligar precisa de "Tem certeza?", não é Toggle.
 
 ## Responsivo
 
 - No celular, a área de toque é de no mínimo 44 × 44px (decisão 18): abaixo de 768px, a área se estende por dentro, sem mudar o desenho. A barra do Rich Text Editor, além disso, aumenta os botões para 44px abaixo de 640px.
-- Barra com mais Toggles do que cabe na largura: A decidir pela UX (quebrar a linha, rolar de lado ou levar os menos usados para um menu).
+- **Barra com mais Toggles do que cabe na largura:** os menos usados vão para um menu "Mais" no fim da barra (decidido em 17/12/2026).
 
 ## Acessibilidade
 
 - **O estado é anunciado:** o Toggle usa `aria-pressed`. O leitor de tela diz "Negrito, botão de alternância, pressionado".
 - **Só com ícone: nome acessível obrigatório** (`aria-label`) e **tooltip com o mesmo nome**, como o Button só com ícone (decisão 2). Hoje o código não obriga (ver "O que muda no código").
-- **Estado não só pela cor.** Hoje o pressionado se distingue só pelo fundo `--accent`, quase igual ao branco (ver "O que muda no código").
+- **Estado não só pela cor.** O pressionado tem a borda de 1px em `--primary`, com contraste de 3:1 ou mais. Hoje o código marca só pelo fundo `--accent`, quase igual ao branco (ver "O que muda no código").
 - Foco sempre visível.
 
 ## Faça / Não faça
@@ -136,10 +134,12 @@ Arquivo: `registry/cit/ui/toggle.tsx`. O componente `Toggle` é um botão nativo
 
 ## O que muda no código
 
-- **Pressionado com pouco contraste:** o fundo `--accent` claro (#f4f9ec) fica em cerca de 1,1:1 com o branco. Ligado e desligado quase não se distinguem, ainda mais no `default`, que não tem borda. A decidir pela UX: como marcar o pressionado com contraste de 3:1 (borda, anel, fundo mais escuro).
+- **Pressionado com pouco contraste:** o fundo `--accent` claro (#f4f9ec) fica em cerca de 1,1:1 com o branco. Ligado e desligado quase não se distinguem, ainda mais no `default`, que não tem borda. Pela decisão de 17/12, o pressionado ganha borda de 1px na cor `--primary` e texto `--accent-foreground` (3:1 ou mais): pôr no `toggleVariants`, nas duas variantes.
 - **Hover igual ao pressionado no `outline`:** o hover do `outline` usa o mesmo `--accent` do pressionado. Passar o ponteiro num Toggle desligado faz ele parecer ligado.
 - **Hover que clareia o texto no `default`:** o hover troca o texto para `--muted-foreground`, mais claro que o normal.
-- **Dois pressionados no DS:** o Button `active` tem fundo `--accent` **com anel interno**; o Toggle, só o fundo. A ficha do Button põe o `active` na barra de ferramentas; o Guia 2 põe o Toggle. A decidir pela UX: qual dos dois a barra usa, e alinhar o visual.
-- **Tooltip no só com ícone:** o Toggle não tem a prop `tooltip` do Button; o tooltip depende de quem monta (o Rich Text Editor monta; a vitrine do @cit, no exemplo de negrito e itálico, não). Dar ao Toggle o mesmo `tooltip` do Button, se a UX confirmar a regra da decisão 2 para o Toggle.
+- **Dois pressionados no DS:** o Button `active` tem fundo `--accent` **com anel interno**; o Toggle, só o fundo. Pela decisão de 17/12, a barra de ferramentas usa o Toggle, e o Button `active` ganha o mesmo visual do Toggle pressionado (borda de 1px em `--primary`, no lugar do anel interno). Trocar nos dois e na ficha do Button.
+- **Tooltip no só com ícone:** o Toggle não tem a prop `tooltip` do Button; o tooltip depende de quem monta (o Rich Text Editor monta; a vitrine do @cit, no exemplo de negrito e itálico, não). Dar ao Toggle o mesmo `tooltip` do Button. *Decidido em 17/12/2026: o Toggle só com ícone ganha a mesma opção de tooltip do Button.*
 - **Documentação de componentes:** o Toggle não tem entrada; o `.tsx` é a spec. A análise do @cit registrou que a documentação diz "sem tamanhos" e o código tem três.
+- **Tamanho `lg` sai:** pela decisão de 17/12, ficam só o `sm` e o padrão. Tirar o `lg` do `toggleVariants`.
+- **Barra que não cabe:** nada no código leva os Toggles menos usados para um menu. Pela decisão de 17/12, eles vão para um menu "Mais"; quem monta a barra faz, até o componente oferecer.
 - **Estilo `aria-invalid`:** o Toggle tem borda de erro, mas não é campo de formulário e não tem erro de validação. Avaliar tirar.

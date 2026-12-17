@@ -27,12 +27,12 @@ Os sete blocos. O identificador é o nome do bloco em qualquer stack.
 | Layout | `auth-layout` | Lateral livre e a coluna do formulário com a marca, o conteúdo e o rodapé. Tem também o topo de cada tela (título e texto de apoio) e a fila de botões |
 | Entrar | `sign-in-form` | Usuário, senha (com mostrar), Lembrar de mim, Esqueci a senha, Entrar |
 | Força da senha | `password-strength` | Barra de três níveis, o nível escrito e a lista de requisitos |
-| Esqueci a senha | `forgot-password` | E-mail, Voltar para entrar, Enviar link, e a confirmação neutra |
+| Esqueci a senha | `forgot-password` | E-mail, Voltar para entrar, Enviar link, e a confirmação neutra com Reenviar e Usar outro e-mail |
 | Nova senha | `new-password` | Nova senha com a força, confirmação, Cancelar, Salvar nova senha |
 | Segundo fator | `two-factor` | Código (OTP Input), Reenviar código, Usar outro método, Confirmar |
 | Sessão expirando | `session-timeout` | Dialog com a contagem, Sair e Continuar conectado; ao expirar, o Exception State |
 
-Lado da lateral: `start` (padrão) ou `end`.
+Lado da lateral: `start` (padrão, a imagem à esquerda) ou `end`.
 
 ## Especificação
 
@@ -54,14 +54,15 @@ Lado da lateral: `start` (padrão) ou `end`.
 
 | Regra | Valor |
 |---|---|
-| Lateral e formulário | meio a meio a partir de 768px; abaixo, a lateral some |
+| Lateral e formulário | meio a meio a partir de 1024px; abaixo, a lateral some (decidido em 17/12/2026) |
 | Coluna do formulário | até 400px, centralizada |
 | Margem lateral da coluna | 16px no celular, 32px a partir de 768px; 32px em cima e embaixo |
 | Altura da página | a tela inteira, no mínimo |
-| Espera do reenvio do código | 30s (padrão) |
-| Antecedência do aviso de sessão | 120s antes do fim (padrão) |
+| Espera do reenvio do código | 30s (padrão) (decidido em 17/12/2026) |
+| Antecedência do aviso de sessão | 120s (2 minutos) antes do fim (padrão) (decidido em 17/12/2026) |
 | Check de sucesso do botão | 700ms; 400ms com movimento reduzido |
-| Envio sozinho ao completar o código | desligado (padrão) |
+| Envio sozinho ao completar o código | ligado (padrão) (decidido em 17/12/2026) |
+| Segundo anúncio do aviso de sessão | aos 30s do fim (decidido em 17/12/2026) |
 | Requisitos padrão da senha | 8 caracteres, uma maiúscula, um número e um caractere especial (os do Password Input, ver [Validações BR](validacoes-br.md)) |
 
 **Nível da força**, pela conta dos requisitos atendidos:
@@ -100,7 +101,7 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Segmento aceso | Fraca `--destructive`, Média `--warning`, Forte `--success` (a cor pura no indicador, decisão 6) |
 | Nível escrito | `--foreground`, peso 500 |
 | Requisito atendido | `--success-ink` |
-| Requisito não atendido | `--muted-foreground` |
+| Requisito não atendido | `--muted-foreground` antes de enviar; `--destructive-ink` depois de tentar enviar (decidido em 17/12/2026) |
 
 ### Tipografia
 
@@ -111,8 +112,9 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 
 ## Layout
 
-- **Duas regiões:** a lateral livre e o formulário, meio a meio a partir de 768px. A lateral leva marca, imagem ou um texto do produto; o conteúdo é do produto. O lado `end` passa a lateral para o outro lado. Sem lateral, o formulário ocupa a página.
-- **No celular** (abaixo de 768px, decisão 9), a lateral some. A marca do produto vai em cima do formulário.
+- **Duas regiões:** a lateral livre e o formulário, meio a meio a partir de 1024px (decidido em 17/12/2026). A lateral leva marca, imagem ou um texto do produto; o conteúdo é do produto. O lado `end` passa a lateral para o outro lado. Sem lateral, o formulário ocupa a página.
+- **Lado:** a lateral fica à esquerda (`start`, padrão) (decidido em 17/12/2026).
+- **Abaixo de 1024px**, a lateral some e o formulário ocupa a página. A marca do produto vai em cima do formulário (decidido em 17/12/2026).
 - **Coluna do formulário:** até 400px, centralizada; a marca em cima, o formulário no meio da altura, o rodapé embaixo. Margem lateral de 16px no celular e 32px a partir de 768.
 - **Título:** um `h1` por tela, o do formulário. A lateral não tem título.
 
@@ -124,7 +126,7 @@ Textos padrão (todos trocáveis, ADR-0014):
 |---|---|---|---|
 | Entrar | Entrar | Use o seu usuário e a sua senha. | Esqueci a senha (link) · **Entrar** |
 | Esqueci a senha | Esqueci a senha | Informe o seu e-mail. Vamos enviar um link para você criar uma nova senha. | Voltar para entrar · **Enviar link** |
-| Confirmação | Confira o seu e-mail | Se existir uma conta com {e-mail}, enviamos um link para criar uma nova senha. Confira também a caixa de spam. | Voltar para entrar |
+| Confirmação | Confira o seu e-mail | Se existir uma conta com {e-mail}, enviamos um link para criar uma nova senha. Confira também a caixa de spam. | Voltar para entrar · Usar outro e-mail · Reenviar |
 | Nova senha | Criar nova senha | Escolha uma senha que você ainda não usou neste sistema. | Cancelar · **Salvar nova senha** |
 | Segundo fator | Confirme que é você | Digite o código que enviamos para {destino}. | Reenviar código (link) · Usar outro método · **Confirmar** |
 | Sessão expirando | Sua sessão vai expirar | Por segurança, você vai sair em {1:45} por falta de atividade. Quer continuar conectado? | Sair · **Continuar conectado** |
@@ -136,16 +138,18 @@ Textos padrão (todos trocáveis, ADR-0014):
 ## Segurança na interface
 
 - **Erro de credencial não diz qual campo errou:** "Usuário ou senha incorretos. Confira os dois e tente de novo." num Alert de erro no topo do formulário. Nenhum dos dois campos fica marcado com erro.
+- **Depois do erro de credencial**, a senha é apagada e o foco vai para o campo da senha; o usuário continua no campo (decidido em 17/12/2026).
+- **Aviso de Caps Lock:** o campo da senha avisa quando o Caps Lock está ligado (decidido em 17/12/2026).
 - **A confirmação do "Esqueci a senha" é neutra:** o mesmo texto com ou sem conta. O produto responde do mesmo jeito nos dois casos; só uma falha do serviço vira erro ("Não foi possível enviar agora").
-- **O código do segundo fator errado** fica no campo ("Código incorreto"), sem apagar o que foi digitado.
+- **O código do segundo fator errado** mostra "Código incorreto" embaixo do campo; o código é apagado e o foco vai para o primeiro dígito (decidido em 17/12/2026).
 - **`autocomplete` certo em todo campo**, para o gerenciador de senhas e o celular: `username` no usuário, `current-password` na senha de entrar, `new-password` na nova senha e na confirmação, `one-time-code` no código, `email` no e-mail do "Esqueci a senha". A nova senha leva o usuário num campo escondido (`autocomplete="username"`) para o gerenciador salvar a senha na conta certa.
 
 ## Força da senha
 
 - **Nunca só por cor.** O nível vem escrito ("Força da senha: Média") e cada requisito tem o ícone de cumprido (check) ou não (x), com "cumprido" e "não cumprido" para o leitor de tela.
-- **Níveis:** Fraca, Média e Forte, numa barra de três segmentos (`--destructive`, `--warning`, `--success`, a cor pura no indicador, decisão 6). Sem senha, a barra fica vazia e sem nível.
-- **A conta:** todos os requisitos atendidos, Forte; metade ou mais, Média; menos, Fraca. O produto pode passar outro nível quando a conta dele é outra.
-- **Requisitos:** os do Password Input (8 caracteres, maiúscula, número, especial), trocáveis pelo produto. Requisito atendido em `--success-ink`; não atendido em `--muted-foreground`.
+- **Níveis:** os quatro de hoje: sem senha, Fraca, Média e Forte, numa barra de três segmentos (`--destructive`, `--warning`, `--success`, a cor pura no indicador, decisão 6). Sem senha, a barra fica vazia e sem nível (decidido em 17/12/2026).
+- **A conta:** pelos requisitos: todos atendidos, Forte; metade ou mais, Média; menos, Fraca. Além dos requisitos, a conta confere a senha com uma lista de senhas comuns: senha que está na lista fica no nível Fraca, com a mensagem "Senha muito comum" (decidido em 17/12/2026). O produto pode passar outro nível quando a conta dele é outra.
+- **Requisitos:** os do Password Input (8 caracteres, maiúscula, número, especial), trocáveis pelo produto. Requisito atendido em `--success-ink`. Não atendido fica cinza (`--muted-foreground`) enquanto a pessoa digita e só fica vermelho (`--destructive-ink`) depois de ela tentar enviar (decidido em 17/12/2026).
 - Fica sempre à vista, embaixo do campo da nova senha e do erro dele.
 
 ## Estados
@@ -167,13 +171,16 @@ Textos padrão (todos trocáveis, ADR-0014):
 - **Validação** segue a decisão 14 e a ficha do Field: campo vazio aparece ao enviar; e-mail e confirmação, ao sair do campo e ao enviar; o erro some assim que o valor fica válido. Ao enviar com erro, o foco vai para o primeiro campo com erro.
 - **Enter** envia o formulário. O botão principal é o de envio do formulário (`type="submit"`).
 - **Esqueci a senha, Voltar, Cancelar, Usar outro método:** um destino (link) ou uma ação. Sem nenhum dos dois, o botão não aparece.
+- **Confirmação do "Esqueci a senha":** "Voltar para entrar" é a ação principal, à direita; "Reenviar" é secundário e manda o link de novo para o mesmo e-mail; "Usar outro e-mail" é um link que volta ao formulário (decidido em 17/12/2026).
 - **Reenviar código:** bloqueado durante a espera, mas continua no Tab. Ao reenviar, o código digitado é apagado e a espera recomeça. Falha no reenvio aparece embaixo do botão.
-- **Segundo fator:** envia pelo Confirmar. A tela pode ligar o envio sozinho quando a última casa é preenchida (padrão desligado).
-- **Sessão expirando:** o aviso abre sozinho; "Continuar conectado" pede a renovação à aplicação, e o produto informa o novo fim da sessão, que fecha o aviso. Fechar o aviso (X, Esc ou clique fora, como todo Dialog) só esconde o aviso: a contagem segue e, em zero, vem a tela de sessão expirada. O foco abre em "Continuar conectado". "Entrar de novo" vai para a tela de entrar (um destino ou uma ação).
+- **Segundo fator:** envia sozinho quando a última casa é preenchida, e também pelo Confirmar (decidido em 17/12/2026).
+- **Sessão expirando:** o aviso abre sozinho; "Continuar conectado" pede a renovação à aplicação, e o produto informa o novo fim da sessão, que fecha o aviso. Fechar o aviso (X, Esc ou clique fora, como todo Dialog) só esconde o aviso e não renova a sessão: só "Continuar conectado" renova. A contagem segue e, em zero, vem a tela de sessão expirada (decidido em 17/12/2026). O foco abre em "Continuar conectado" (decidido em 17/12/2026). "Entrar de novo" vai para a tela de entrar (um destino ou uma ação).
 
 ## Responsivo
 
-- **Abaixo de 768px:** a lateral some; os botões ocupam a largura toda, empilhados, com o principal em cima (ficha do Button); a partir de 768, em fila à direita, com o principal por último.
+- **Abaixo de 1024px:** a lateral some (decidido em 17/12/2026).
+- **Abaixo de 768px:** os botões ocupam a largura toda, empilhados, com o principal em cima (ficha do Button); a partir de 768, em fila à direita, com o principal por último.
+- **Botão Entrar na largura toda**, também no computador (decidido em 17/12/2026).
 - **Botões de 48px** (`lg`) nas telas de entrada, como manda a ficha do Button para a ação principal de tela de entrada. No aviso de sessão, o tamanho padrão do Dialog.
 - Toda ação tem área de toque de 44 × 44px no celular (decisão 18): os links "Esqueci a senha" e "Reenviar código" são Buttons Link e já a têm; o mostrar senha vem do Input.
 - Campos em 16px no celular, para o navegador não dar zoom.
@@ -184,7 +191,7 @@ Textos padrão (todos trocáveis, ADR-0014):
 - **Enviando:** o nome do botão continua o rótulo, com `aria-busy`; a região do Button anuncia só o início e o fim (Guia 8).
 - **Erro do envio** num Alert de erro (`role="alert"`): é anunciado ao aparecer, sem levar o foco.
 - **Força da senha:** o campo aponta para a lista pelo `aria-describedby`. Só a mudança de nível é anunciada, nunca cada tecla.
-- **Contagens nunca anunciadas a cada segundo.** No reenvio, a contagem fica fora do nome do botão ("Reenviar código"); a região viva anuncia só "Enviamos um código novo." e "Você já pode pedir outro código.". No aviso de sessão, o tempo está no texto do Dialog, que o leitor de tela lê uma vez, quando ele abre.
+- **Contagens nunca anunciadas a cada segundo.** No reenvio, a contagem fica fora do nome do botão ("Reenviar código"); a região viva anuncia só "Enviamos um código novo." e "Você já pode pedir outro código.". No aviso de sessão, o tempo está no texto do Dialog, que o leitor de tela lê quando ele abre; um segundo anúncio vem quando faltam 30 segundos (decidido em 17/12/2026).
 - **Sessão expirada:** o foco vai para o título do Exception State, que é anunciado.
 - Cor nunca é o único sinal.
 
@@ -229,12 +236,13 @@ Textos padrão (todos trocáveis, ADR-0014):
 
 - **Status `beta`:** validar com um produto real (ITSM) o fluxo inteiro, com a autenticação de verdade, antes de tornar `stable`.
 
-**A decidir pela UX** (o código segue o mínimo neutro descrito acima até a decisão):
-- **Lateral:** proporção (hoje meio a meio), lado padrão, e se some em 768 ou só em 1024.
-- **Botão Entrar:** largura total também no computador, como é comum em tela de entrada, ou à direita, como a regra geral do Button (hoje à direita).
-- **Erro de credencial:** apagar a senha e levar o foco a ela depois do erro (hoje mantém os dois campos e o foco onde estava).
-- **Aviso de Caps Lock ligado** no campo da senha (hoje não há).
-- **Força da senha:** a conta do nível (hoje pelos requisitos), lista de senhas comuns, quantos níveis, e se o requisito não atendido fica cinza ou vermelho antes de a pessoa enviar (hoje cinza; o painel do `PasswordInput` usa vermelho).
-- **Esqueci a senha:** "Reenviar" e "Usar outro e-mail" na confirmação (hoje só "Voltar para entrar").
-- **Segundo fator:** tempo de espera do reenvio (hoje 30s), envio sozinho ao completar (hoje desligado), apagar o código depois do erro (hoje mantém).
-- **Sessão expirando:** quanto antes avisar (hoje 2 minutos), se fechar o aviso conta como atividade e renova a sessão (hoje não renova), um segundo anúncio perto do fim (hoje só ao abrir), e o foco inicial em "Continuar conectado".
+Decisões da UX de 17/12/2026 que o código ainda não segue:
+- **Lateral do `AuthLayout`:** some abaixo de 768px (`md`). Passa a sumir abaixo de 1024px (`lg`), com o meio a meio a partir de 1024.
+- **Botão Entrar:** à direita no computador. Passa a ocupar a largura toda em todos os tamanhos.
+- **Erro de credencial:** o `SignInForm` mantém a senha e o foco onde estava. Passa a apagar a senha e levar o foco a ela.
+- **Aviso de Caps Lock:** não existe no campo da senha. Falta implementar.
+- **Lista de senhas comuns:** o `getPasswordStrength` conta só os requisitos. Falta conferir a senha com a lista de senhas comuns.
+- **Requisito não atendido:** o `PasswordStrength` não sabe se a pessoa já tentou enviar, e o painel do `PasswordInput` usa vermelho desde o início. Os dois passam a cinza antes do envio e vermelho só depois de tentar enviar.
+- **Confirmação do "Esqueci a senha":** só tem "Voltar para entrar". Faltam "Reenviar" e "Usar outro e-mail".
+- **Segundo fator:** o `submitOnComplete` passa a ter padrão `true`; depois do erro, o código passa a ser apagado e o foco vai para o primeiro dígito (hoje mantém).
+- **Sessão expirando:** só anuncia ao abrir. Falta o segundo anúncio aos 30 segundos do fim.

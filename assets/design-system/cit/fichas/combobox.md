@@ -255,11 +255,11 @@ O que o React já faz sozinho:
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Hover e borda diferentes do Select:** o foco já é o mesmo (decisão 18), mas o Combobox tem hover com fundo `--border` e borda `--border`; o Select não tem hover e usa borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo. *Espera decisão: a aparência comum de campo.*
-- **Abrir com as setas:** o Select abre com seta para baixo; o Combobox, só com clique, Enter e Espaço. Sugestão: abrir também com seta para baixo, como no padrão de combobox da WAI-ARIA. *Espera decisão: abrir com a seta para baixo.*
-- **Busca não olha a descrição:** a opção entra na busca só pelo `label`. Quem procura a Tatiana pelo e-mail não acha. Sugestão: incluir `description` como palavra-chave da busca. *Espera decisão: a busca olhar a descrição.*
+- **Hover e borda diferentes do Select:** o foco já é o mesmo (decisão 18), mas o Combobox tem hover com fundo `--border` e borda `--border`; o Select não tem hover e usa borda `--input`. No tema escuro, `--border` e `--input` são diferentes. Os dois deviam ter a mesma aparência de campo. *Decidido em 17/12/2026: mesma aparência do Select: sem fundo de hover no claro e, no escuro, `--input` a 50%. A borda já foi igualada na 1.5.3.*
+- **Abrir com as setas:** o Select abre com seta para baixo; o Combobox, só com clique, Enter e Espaço. Sugestão: abrir também com seta para baixo, como no padrão de combobox da WAI-ARIA. *Decidido em 17/12/2026: abre também com a seta para baixo, como o Select.*
+- **Busca não olha a descrição:** a opção entra na busca só pelo `label`. Quem procura a Tatiana pelo e-mail não acha. Sugestão: incluir `description` como palavra-chave da busca. *Decidido em 17/12/2026: a busca olha também a descrição (achar a pessoa pelo e-mail).*
 - **Opções de mesmo rótulo:** o item usa o `label` como valor interno do `cmdk`. Duas opções com o mesmo nome (o caso que a `description` resolve) podem ser marcadas e destacadas juntas. A verificar.
-- **Carregando com anel girando:** o Select carrega só com o texto "Carregando opções…", sem animação, porque o DS não tem animação em repetição além do Skeleton. O Combobox gira o anel (parado com movimento reduzido) e diz "Carregando...". *Espera decisão: alinhar os dois (com ou sem anel, e o mesmo texto padrão).*
+- **Carregando com anel girando:** o Select carrega só com o texto "Carregando opções…", sem animação, porque o DS não tem animação em repetição além do Skeleton. O Combobox gira o anel (parado com movimento reduzido) e diz "Carregando...". *Decidido em 17/12/2026: Select e Combobox iguais: anel girando (parado com movimento reduzido) e o texto "Carregando opções…".*
 - **Sem grupos nem opção desabilitada:** o Select tem `SelectGroup` e `SelectItem disabled`; o Combobox não tem. Quando um produto pedir, criar com a mesma forma.
 
 Diferenças entre a documentação antiga e o código:

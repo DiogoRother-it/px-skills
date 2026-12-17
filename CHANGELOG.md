@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.4 — 2026-12-17
+
+**Fichas sem nenhum ponto "A decidir pela UX".** Todas as decisões da UX de 17/12 entraram nas fichas e nos fundamentos do @cit: listagens e filtros (Multi-select para filtro de várias escolhas, "Limpar filtros" secundário, anúncio do "Nenhum resultado", busca com Input Group), campos (máscaras, Tag Input, Calendar, Signature Pad, Input "só letras"), navegação (Command com Ctrl/Cmd + K), Toggle com borda no pressionado, IA, carregamentos, tipografia, movimento e a regra geral da ordem do Tab. Onde a decisão ainda pede código, a ficha diz em "O que muda no código".
+
 ## 1.36.3 — 2026-12-17
 
 **Fichas em dia com o @cit 1.5.3.** Altura padrão de 40px em toda a família de campos (Combobox, Multi-select e datas com a borda dos campos), Badge de 24px, cabeçalho global de 56px, margem recomendada de 24px em telas largas (o PX pode mudar no produto), Card com conteúdo encostado na borda, Item dentro de lista e a cor de cada produto definida pela diretoria.

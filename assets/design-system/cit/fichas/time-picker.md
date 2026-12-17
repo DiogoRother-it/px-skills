@@ -65,7 +65,7 @@ As do [Input](input.md) com ícone:
 ### Regras mensuráveis
 
 - **Caracteres aceitos na digitação:** dígitos, ":" e "h" (também "H"), até 5 caracteres.
-- **Faixa:** de 00:00 a 23:59, sempre 24 horas.
+- **Faixa:** de 00:00 a 23:59, sempre 24 horas, em todos os idiomas, também no inglês (decidido em 17/12/2026).
 - **Saída:** "hh:mm", com dois dígitos em cada parte.
 
 ## Conteúdo
@@ -98,7 +98,7 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 
 - **Valor:** o que entra e sai do campo é "hh:mm"; campo vazio ou inválido é "sem valor".
 - **Envio nativo:** com nome no formulário, o formulário envia "hh:mm".
-- Sem lista de horários e sem passo (de 30 em 30 minutos, por exemplo): **A decidir pela UX**.
+- **Lista de horários:** o campo oferece uma lista de horários com passo de 30 minutos, como no Date Time Picker. Digitar continua valendo (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -145,6 +145,6 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 
 ## O que muda no código
 
-- **A decidir pela UX:** lista de horários e passo, como no Date Time Picker.
-- **A decidir pela UX:** formato de 12 horas (AM e PM) para o inglês. Hoje é sempre 24 horas.
+- **Lista de horários:** falta implementar a lista com passo de 30 minutos, como no Date Time Picker.
+- **24 horas em todos os idiomas** (mantém): o código já é sempre 24 horas; não entra formato de 12 horas (AM e PM) no inglês.
 - O Date Time Picker tem a própria leitura da hora; unificar com a leitura desta ficha (que aceita "930" e "9h30") é trabalho de código, sem mudança de regra.

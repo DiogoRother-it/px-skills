@@ -194,6 +194,6 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular. *Espera decisão: prop de orientação.*
-- **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`. *Espera decisão: o desenho do hover e do somente leitura.*
+- **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular. *Decidido em 17/12/2026: opção horizontal, que vira vertical abaixo de 768px.*
+- **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`. *Decidido em 17/12/2026: iguais ao Checkbox: borda em `--primary` no hover; no somente leitura, fundo `--muted`, sem hover, marcado em `--muted-foreground`.*
 - **Documentação antiga:** não cita orientação nem a regra do valor inicial além de "pré-selecionado ou nenhum, quando permitido". Esta ficha passa a ser a regra.

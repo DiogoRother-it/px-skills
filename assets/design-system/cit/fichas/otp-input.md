@@ -148,5 +148,5 @@ Numa coluna mais estreita que o campo, as casas encolhem por igual (o campo não
 
 ## O que muda no código
 
-- **O proxy `input-otp`** (shadcn oficial) continua no catálogo gerado, com o visual do shadcn. Com o OTP Input do @cit, ele pode sair ou virar atalho para este. *Espera decisão: o destino do proxy `input-otp`.*
+- **O proxy `input-otp`** (shadcn oficial) continua no catálogo gerado, com o visual do shadcn. Com o OTP Input do @cit, ele pode sair ou virar atalho para este. *Decidido em 17/12/2026: o `input-otp` vira atalho para o OTP Input do @cit.*
 - O `disabled-*` só existe na marca `centralit`, como no Input.

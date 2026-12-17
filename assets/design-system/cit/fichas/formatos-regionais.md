@@ -14,6 +14,7 @@
 
 - **O formato sai do idioma, nunca do texto da tela.** Trocar a tradução não troca separador, ordem da data nem símbolo: isso é comportamento, e vem do idioma (o `locale`, como o do Currency Input e do Date Picker).
 - **Idioma padrão: pt-BR.** Toda formatação recebe o idioma; o produto passa o idioma da pessoa.
+- **Idiomas garantidos pelo @cit:** pt-BR, en e es (decidido em 17/12/2026).
 - **A moeda é do dado, não do idioma.** Um valor em reais continua em reais em inglês ("R$1,234.50"); só a pontuação muda.
 - **Percentual:** o número é o que a pessoa lê. 12,5 quer dizer 12,5%.
 - **No servidor, sempre o valor neutro:** data em ISO (2026-12-16), hora em hh:mm, número com ponto decimal (1234.5). O formato regional é só para ler.
@@ -50,7 +51,8 @@ A prancha 09 da vitrine mostra a tabela ao vivo, pelo Intl do navegador.
 
 - Tudo passa pelo Intl do navegador ou do servidor: o mesmo resultado no front e no back.
 - O símbolo da moeda é separado do número por um espaço que não quebra a linha: "R$" e o número nunca ficam em linhas diferentes.
-- Data digitada (Masked input `data`) é sempre dd/mm/aaaa; a máscara de outros idiomas: **A decidir pela UX**.
+- **Campos digitados só no formato brasileiro, por enquanto:** a data digitada (Masked input `data`) é sempre dd/mm/aaaa e o telefone segue a máscara brasileira, em qualquer idioma (decidido em 17/12/2026).
+- **Hora digitada em 24 horas em todos os idiomas**, também em inglês. O relógio do idioma (2:30 PM) vale só para a hora exibida fora de campo (decidido em 17/12/2026).
 
 ## Acessibilidade
 
@@ -86,6 +88,4 @@ A prancha 09 da vitrine mostra a tabela ao vivo, pelo Intl do navegador.
 
 ## O que muda no código
 
-- **A decidir pela UX:** máscara de data digitada e telefone para outros idiomas (hoje só o brasileiro).
-- **A decidir pela UX:** hora de 12 horas (AM e PM) nos campos em inglês; hoje só a leitura da hora segue o idioma.
-- **A decidir pela UX:** quais idiomas o @cit garante além de pt-BR e en.
+- **Espanhol garantido (es):** a tabela de formatos desta ficha, a prancha 09 e os testes cobrem só pt-BR e en-US. Passam a cobrir também es (decidido em 17/12/2026).

@@ -67,7 +67,7 @@ Escondida da tela por padrão; visível, aparece como a **Table** `divided` `com
 - **Legenda da tabela obrigatória**, dizendo o que e o período ("Chamados abertos e resolvidos por dia, de 10 a 16 de dezembro").
 - Cada coluna tem tipo (`number`, `date`, `text`) e opções de formato do Intl. Números e datas formatados pelo idioma (Intl, padrão `pt-BR`; data curta por padrão). Colunas de número usam o alinhamento de valores da Table.
 - Célula sem valor: "Sem valor" (configurável).
-- **Legenda do gráfico:** o nome da série igual ao do gráfico.
+- **Legenda do gráfico:** o nome da série igual ao do gráfico. Fica abaixo do gráfico (decidido em 17/12/2026).
 
 ## Estados
 
@@ -75,7 +75,7 @@ Sem estados próprios: segue o gráfico (carregando, vazio, erro).
 
 ## Comportamento e teclado
 
-Na tela, a tabela segue a Table. O botão ou chave que mostra a tabela **fica a decidir pela UX** (na vitrine, um Switch "Mostrar tabela").
+Na tela, a tabela segue a Table. Todo gráfico tem um Switch "Mostrar tabela", que mostra e esconde a tabela (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -111,4 +111,3 @@ Na tela, a tabela segue a regra da Table (sem rolagem lateral; empilhar se não 
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** se a tabela aparece por um controle padrão do DS ("Mostrar tabela") em todo gráfico; a posição da legenda (acima ou abaixo do gráfico).

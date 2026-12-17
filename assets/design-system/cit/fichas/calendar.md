@@ -13,7 +13,7 @@ O Calendar é a peça de dentro dos seletores de data. Em formulário, quase sem
 | Um filtro lateral escolhe o dia para listar os chamados dele | O valor é um período (abertos entre duas datas) → **Date Range Picker** |
 | Você está montando um seletor de data novo, que ainda não existe no DS | O valor é data e hora (agendar o atendimento) → **Date Time Picker** |
 | | A data só é exibida e nunca editada → texto comum, formatado no idioma da tela |
-| | Cada dia precisa mostrar compromissos ou chamados dentro da célula → o Calendar não é agenda. Componente de agenda: **A decidir pela UX** |
+| | Cada dia precisa mostrar compromissos ou chamados dentro da célula → o Calendar não é agenda. Componente de agenda fica fora do DS até um produto pedir (decidido em 17/12/2026) |
 
 **Parecidos:** a família Date Picker (Date Picker, Date Range Picker, Date Time Picker).
 
@@ -37,16 +37,21 @@ O Calendar não tem variante visual. O que muda é o modo de seleção e o cabe�
 | Forma | Identificador | Quando usar |
 |---|---|---|
 | Um dia | `single` | O caso comum. É o que o Date Picker e o Date Time Picker usam |
-| Vários dias soltos | `multiple` | Quando usar: **A decidir pela UX**. Nenhum seletor do DS usa hoje |
+| Vários dias soltos | `multiple` | Fora do DS até um produto pedir (decidido em 17/12/2026). Nenhum seletor do DS usa hoje |
 | Período | `range` | Início e fim. É o que o Date Range Picker usa |
 | Dois meses lado a lado | dois meses | Período. Abaixo de 768px, os meses ficam um embaixo do outro |
-| Cabeçalho com listas de mês e ano | `dropdown` (ou `dropdown-months`, `dropdown-years`); o padrão é `label` | Proposta: data longe do mês atual, em que navegar mês a mês seria longo. **A decidir pela UX** |
-| Número da semana | número da semana | **A decidir pela UX** |
+| Cabeçalho com listas de mês e ano | `dropdown` (ou `dropdown-months`, `dropdown-years`); o padrão é `label` | Quando a data pode estar a mais de um ano do mês atual (nascimento, contrato), em que navegar mês a mês seria longo (decidido em 17/12/2026) |
+| Número da semana | número da semana | Não usar: o DS não mostra o número da semana (decidido em 17/12/2026) |
 | Sem os dias dos meses vizinhos | sem dias vizinhos | Só com dois meses, para o mesmo dia não aparecer duas vezes (documentação antiga). No resto, os dias vizinhos aparecem (padrão) |
 
 ## Tamanhos
 
-Um só na implementação de referência: célula de 32px (`--cell-size`), 44px abaixo de 768px (área de toque, decisão 18). A tela pode trocar o tamanho da célula a partir de 768px (abaixo, os 44px vencem); a vitrine do @cit usa 40px a partir de 768px. Um tamanho maior para o Calendar aberto na tela, como opção do componente: **A decidir pela UX**.
+| Tamanho | Identificador | Célula a partir de 768px | Abaixo de 768px | Quando usar |
+|---|---|---|---|---|
+| Padrão | `default` | 32px | 44px | Dentro dos seletores de data |
+| Grande | `lg` | 40px | 44px | Calendar aberto na tela, fora de campo |
+
+Abaixo de 768px, os dois ficam com a célula de 44px (área de toque, decisão 18). O `lg` é opção do componente, com 40px a partir de 768px (decidido em 17/12/2026); a implementação de referência ainda só tem o padrão (ver "O que muda no código").
 
 ## Especificação
 
@@ -58,12 +63,12 @@ Um só na implementação de referência: célula de 32px (`--cell-size`), 44px 
 | 2 | Título do mês: texto, ou listas de mês e ano | Sim |
 | 3 | Dias da semana | Sim |
 | 4 | Grade de dias, com um botão por dia | Sim |
-| 5 | Número da semana | Não |
+| 5 | Número da semana (não usar (decidido em 17/12/2026)) | Não |
 | 6 | Rodapé, anunciado ao leitor de tela | Não |
 
 ### Medidas
 
-O Calendar tem um tamanho só.
+Medidas do tamanho padrão. No `lg`, a célula do dia mede 40px a partir de 768px; o resto não muda.
 
 | Medida | Valor | Origem |
 |---|---|---|
@@ -82,7 +87,7 @@ O Calendar tem um tamanho só.
 |---|---|---|
 | Padrão | transparente | herda (`--foreground`) |
 | Hover | `--accent` | `--accent-foreground` |
-| Hoje | `--accent` | `--accent-foreground` |
+| Hoje | `--accent` | `--accent-foreground`, peso 600 e ponto embaixo do número (decidido em 17/12/2026) |
 | Selecionado (`single`, `multiple`) | `--primary` | `--primary-foreground` |
 | Início e fim do período | `--primary` | `--primary-foreground` |
 | Meio do período | `--accent`, sem raio | `--accent-foreground` |
@@ -94,7 +99,7 @@ Calendar: fundo `--background` solto; transparente dentro de Card e Popover. Dia
 
 ### Tipografia
 
-- Número do dia: `text-body` (14px, peso 400), entrelinha 1.
+- Número do dia: `text-body` (14px, peso 400), entrelinha 1. Hoje: peso 600 (decidido em 17/12/2026).
 - Título do mês: `text-label` (14px, peso 500).
 - Dias da semana e número da semana: 12,8px, peso 400. Nenhum estilo `text-*` igual (o mais perto é `text-body-sm`, 12px).
 
@@ -113,7 +118,7 @@ Estados de cada dia:
 |---|---|---|
 | Padrão | Número de 14px, fundo transparente | Sempre |
 | Hover | Fundo `--accent` | Ponteiro em cima |
-| Hoje | Fundo `--accent` no dia | A data de hoje |
+| Hoje | Fundo `--accent` no dia, número com peso 600 e ponto embaixo do número (decidido em 17/12/2026) | A data de hoje |
 | Selecionado | Fundo `--primary`, texto `--primary-foreground` | Dia escolhido (`single` e `multiple`) |
 | Início e fim do período | Fundo `--primary`, cantos arredondados só do lado de fora | `range` |
 | Meio do período | Fundo `--accent`, sem raio | Dias entre o início e o fim |
@@ -123,7 +128,7 @@ Estados de cada dia:
 
 Navegação: o botão anterior ou próximo sem mês para ir fica com o texto em `--disabled-text`, sem opacidade (decisão 18).
 
-**Hoje, hover e meio do período usam a mesma cor** (`--accent`). Ver "O que muda no código".
+**Hoje, hover e meio do período usam a mesma cor** (`--accent`). O que separa o hoje é o peso 600 e o ponto embaixo do número (decidido em 17/12/2026). Ver "O que muda no código".
 
 ## Comportamento
 
@@ -190,7 +195,8 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Hoje, hover e meio do período iguais:** os três usam `--accent`. Hoje precisa de uma marca própria (peso, ponto ou borda). Qual: **A decidir pela UX**.
+- **Hoje, hover e meio do período iguais:** os três usam `--accent`. Falta implementar a marca própria do hoje: número com peso 600 e ponto embaixo dele.
+- **Tamanho `lg`:** falta implementar a opção `lg`, com célula de 40px a partir de 768px (44px abaixo, como o padrão), para o Calendar aberto na tela.
 - **Leitor de tela em inglês:** os seletores passam o `ptBR` do `date-fns`, que não traz os rótulos do `react-day-picker`. "Today", "selected", "Go to the Next Month" e os nomes das listas saem em inglês. O pacote tem um `pt-BR` próprio, em `react-day-picker/locale`, com os rótulos; ou os rótulos entram por prop (ADR-0014).
 - **Calendar solto em inglês:** o Calendar não lê o `DateLocaleProvider`; só os seletores leem. Sem `locale` passado, a grade sai em inglês. A vitrine do @cit mostra isso (`preview-02/upcoming-payments.tsx`).
 - **Lista de meses fora do `locale`:** o `formatMonthDropdown` usa `toLocaleString("default")`, a língua do navegador, e não o `locale` passado.

@@ -22,7 +22,7 @@
 | Cabeçalho | `message-header` | Opcional: nome e hora |
 | Conteúdo | `message-content` | O Bubble, anexos e blocos de código |
 | Rodapé | `message-footer` | As ações da resposta |
-| Interrompida | `message-stopped` | A linha "Resposta interrompida.", depois do texto que chegou |
+| Interrompida | `message-stopped` | A linha "Resposta interrompida.", com a ação "Continuar", depois do texto que chegou |
 | Erro | `message-error` | O Bubble `destructive` com o aviso e o botão "Tentar novamente" |
 
 ## Alinhamento
@@ -41,7 +41,7 @@
 3. Avatar (opcional): redondo, alinhado à base da mensagem.
 4. Cabeçalho (opcional): nome e hora, acima do conteúdo.
 5. Conteúdo: o Bubble, anexos e blocos de código, empilhados.
-6. Linha "Resposta interrompida." (só no estado `stopped`), depois do Bubble.
+6. Linha "Resposta interrompida." com a ação "Continuar" (só no estado `stopped`), depois do Bubble.
 7. Rodapé: as ações da resposta, embaixo do conteúdo.
 
 **Medidas**
@@ -73,7 +73,7 @@
 |---|---|
 | Texto da mensagem | `text-body` (14/20px), no código `text-sm` |
 | Cabeçalho e rodapé | 12/16px, peso 500: `text-caption`, no código `text-xs font-medium` |
-| Linha "Resposta interrompida." | `text-body` (14/20px), no código `text-sm` |
+| Linha "Resposta interrompida." | `text-body` (14/20px), no código `text-sm`; fica em 14px, o tamanho do texto da mensagem (decidido em 17/12/2026) |
 
 ## Ações da resposta
 
@@ -90,8 +90,16 @@ Na mensagem da pessoa, só **Editar**, e só na última.
 |---|---|---|
 | Respondendo | `streaming` | O texto chega aos poucos; o rodapé ainda não aparece |
 | Respondida | `done` | Texto completo e o rodapé com as ações |
-| Parada pela pessoa | `stopped` | O texto até onde chegou e a linha "Resposta interrompida." em `muted-foreground` |
-| Erro | `error` | Bubble `destructive` com "Não foi possível responder." e o botão Secundário pequeno "Tentar novamente" |
+| Parada pela pessoa | `stopped` | O texto até onde chegou, a linha "Resposta interrompida." em `muted-foreground` com a ação "Continuar", e o rodapé, para copiar o que chegou |
+| Erro | `error` | Bubble `destructive` com "Não foi possível responder." e o botão Secundário pequeno "Tentar novamente"; sem rodapé |
+
+**Resposta interrompida e erro** (decidido em 17/12/2026):
+
+- A resposta interrompida tem ação própria: "Continuar", na linha "Resposta interrompida.".
+- O rodapé aparece na resposta interrompida (para copiar o que chegou). Na resposta com erro, não aparece.
+- O "Tentar novamente" fica dentro do balão de erro, embaixo do aviso, como botão Secundário pequeno.
+- Depois de "Tentar novamente", o foco vai para o campo de pergunta.
+- O balão de erro não mostra detalhe (código, motivo). O código do erro vai para o log.
 
 O estado vale para a mensagem da resposta da IA. A resposta nova nasce `streaming` e passa para `done`, `stopped` ou `error`; é essa troca que faz o anúncio (ver Acessibilidade). A pergunta da pessoa não tem estado e não anuncia nada.
 
@@ -123,15 +131,6 @@ O estado vale para a mensagem da resposta da IA. A resposta nova nasce `streamin
 | Ações só no rodapé, só ícone com Tooltip | Botões com texto embaixo de cada resposta |
 | Avatar só com várias pessoas | Avatar da IA em toda resposta |
 
-## A decidir pela UX
-
-- **Continuar ou gerar de novo na resposta interrompida:** a ficha não prevê ação própria. Hoje só a linha; o "Gerar de novo" do rodapé continua valendo se o produto mostrar o rodapé.
-- **Rodapé na resposta interrompida e no erro:** aparece ou não (copiar o que chegou, avaliar).
-- **Tamanho da linha "Resposta interrompida.":** hoje 14px, o do texto da mensagem.
-- **Lugar e variante do "Tentar novamente":** hoje dentro do balão de erro, embaixo do aviso, Secundário pequeno.
-- **Foco depois de "Tentar novamente":** o balão de erro sai e a resposta volta a chegar; para onde o foco vai.
-- **Detalhe do erro** (código, motivo): não previsto; o balão de erro não mostra.
-
 ## Implementação React (@cit)
 
 Arquivo: `registry/cit/ui/message.tsx`.
@@ -158,7 +157,7 @@ Arquivo: `registry/cit/ui/message.tsx`.
       </Bubble>
     )}
     {status === "stopped" && <MessageStopped />}
-    {status === "done" && <MessageFooter>{/* ações */}</MessageFooter>}
+    {(status === "done" || status === "stopped") && <MessageFooter>{/* ações */}</MessageFooter>}
   </MessageContent>
 </Message>
 ```
@@ -177,4 +176,6 @@ O que o React já faz sozinho: o `Message` com `status` cria a região `aria-liv
 
 ## O que muda no código
 
-Nada pendente. Os estados de erro e de resposta interrompida e o anúncio no fim vêm prontos (`MessageError`, `MessageStopped` e `status`).
+- Os estados de erro e de resposta interrompida e o anúncio no fim vêm prontos (`MessageError`, `MessageStopped` e `status`).
+- A linha "Resposta interrompida." ganha a ação "Continuar" (decidido em 17/12/2026). Hoje o `MessageStopped` só tem o texto.
+- Depois de "Tentar novamente", o foco vai para o campo de pergunta (decidido em 17/12/2026). Hoje o `MessageError` não move o foco.

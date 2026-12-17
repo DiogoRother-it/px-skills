@@ -80,7 +80,7 @@ Estados que valem para toda variante:
 | Estado | Fundo | Texto | Borda e contorno |
 |---|---|---|---|
 | Foco | o da variante | o da variante | contorno sólido de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`) |
-| Pressionado | `--accent` | `--accent-foreground` | anel interno de 1px em `--ring` a 40% |
+| Pressionado | `--accent` | `--accent-foreground` | borda de 1px em `--primary`, o mesmo visual do Toggle pressionado (decidido em 17/12/2026) |
 | Erro | o da variante | o da variante | borda de 1px em `--destructive` |
 | Desabilitado | ver tabela acima | ver tabela acima | sem sombra, sem opacidade |
 
@@ -108,7 +108,7 @@ Estados que valem para toda variante:
 | Padrão | Cor da variante | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
-| Pressionado | Fundo `--accent` e anel interno | Botão que liga e desliga, em barra de ferramentas (opção "ativo") |
+| Pressionado | Fundo `--accent`, texto `--accent-foreground` e borda de 1px em `--primary`, como o Toggle pressionado | Opção "ativo". Na barra de ferramentas, o botão que liga e desliga é o **Toggle**, não o Button (decidido em 17/12/2026) |
 | Carregando | Anel girando no lugar do ícone final (ou do ícone, se só com ícone); não aceita outro clique. No nível 2, o texto da fase no lugar do rótulo, com a largura do maior texto | Requisição ao servidor (ver "Carregamento") |
 | Sucesso | Check no lugar do ícone final (ou do ícone), desabilitado, por 700 ms (400 ms com movimento reduzido) | A requisição terminou bem (opção "sucesso") |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border` e texto `--disabled-text`, em toda variante com fundo (o Primário e o Perigo também ficam cinza); o Fantasma e o Link só com o texto. Sem opacidade (decisão 18). Sem hover nem clique, fora da ordem do Tab | A ação não existe neste momento e não precisa de explicação |
@@ -198,4 +198,4 @@ Arquivo: `registry/cit/ui/button.tsx`. Variante e tamanho pelas props `variant` 
 
 ## O que muda no código
 
-Nenhuma diferença entre esta ficha e o código atual.
+- **Pressionado (`active`):** hoje é fundo `--accent` com anel interno de 1px em `--ring` a 40%. Pela decisão de 17/12, ganha o mesmo visual do Toggle pressionado: borda de 1px em `--primary` no lugar do anel interno. Barras de ferramentas que usam o Button `active` passam a usar o Toggle.

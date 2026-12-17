@@ -133,6 +133,7 @@ Não mostre erro antes de a pessoa terminar de digitar e sair do campo. Depois q
 - **Clicar no rótulo** leva o cursor ao campo.
 - **Senha:** o botão de mostrar entra na ordem do Tab, depois do campo.
 - **Contador:** conta enquanto a pessoa digita e não deixa passar do limite.
+- **Só letras** (decidido em 17/12/2026): campo de nome ou de cidade pode ligar a opção "só letras", que não deixa dígitos entrarem enquanto a pessoa digita (letras com acento, espaço, hífen e apóstrofo entram). Texto livre, como descrição e endereço, aceita tudo. Campo só de números usa o Number Input ou o Masked Input, que já não deixam letras entrar.
 
 ## Responsivo
 
@@ -200,3 +201,4 @@ O que o React já faz sozinho:
 
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit` (o Tag input já trata isso com reserva).
 - A documentação antiga não cita prefixo, sufixo, senha, somente leitura nem CurrencyInput. Esta ficha passa a ser a regra.
+- **Só letras:** criar a opção no Input que bloqueia dígitos ao digitar (decidido em 17/12/2026).

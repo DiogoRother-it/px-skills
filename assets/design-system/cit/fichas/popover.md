@@ -151,6 +151,6 @@ Para conteúdo de forma fixa mais largo (calendário, paleta), a largura muda pe
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Raio:** o Popover usa 8px e os modais 12px (decisão 8). Confirmar se o Popover fica em 8px, igual a menus e listas. *Espera decisão: raio do Popover.*
+- **Raio:** o Popover usa 8px e os modais 12px (decisão 8). Confirmar se o Popover fica em 8px, igual a menus e listas. *Decidido em 17/12/2026: 8px, como menus e listas.*
 - **Largura:** o 288px é fixo (`w-72`), não um máximo. Avaliar largura que acompanha o conteúdo até 288px, como o Tooltip.
-- **Título:** usa peso 500, enquanto Dialog, Sheet e Alert Dialog usam 600. Alinhar ou registrar o motivo. *Espera decisão: peso do título do Popover.*
+- **Título:** usa peso 500, enquanto Dialog, Sheet e Alert Dialog usam 600. Alinhar ou registrar o motivo. *Decidido em 17/12/2026: peso 600, como Dialog e Sheet.*

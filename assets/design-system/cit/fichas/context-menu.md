@@ -91,7 +91,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 ## Conteúdo
 
 - **Os mesmos itens, na mesma ordem e com os mesmos rótulos do "…" da mesma linha.** A pessoa aprende um menu e reconhece o outro.
-- Pode mostrar menos itens que o "…", nunca mais. Se o botão direito mostra só parte das ações: **A decidir pela UX**.
+- Pode mostrar menos itens que o "…", nunca mais (decidido em 17/12/2026).
 - **Rótulo com verbo**, curto: "Atribuir a mim", "Duplicar", "Encerrar chamado".
 - Ícone de 16px à esquerda, em cinza; no perigo, na cor de erro. Ou todos os itens do grupo têm ícone, ou nenhum.
 - Ação que pede mais informação termina com reticências: "Mover para…".
@@ -108,7 +108,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 | Estado | Como fica | Quando |
 |---|---|---|
 | Fechado | Só a área, sem marca nenhuma de que tem menu | Padrão |
-| Aberto | Menu com sombra no ponteiro. Se a linha da tabela fica destacada enquanto ele está aberto, como no "…": **A decidir pela UX** | Botão direito ou pressão longa |
+| Aberto | Menu com sombra no ponteiro. A linha da tabela fica destacada enquanto ele está aberto, como no "…" (decidido em 17/12/2026) | Botão direito ou pressão longa |
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% (20% no escuro) | Ponteiro ou teclado |
 | Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
@@ -125,7 +125,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 - **Fecha** ao escolher um item, com Esc ou clicando fora.
 - **Ao escolher,** o retorno vem fora do menu: carregamento na linha e toast no fim (Guia 8). Perigo abre o **Alert Dialog**.
 - Um menu aberto por vez. Abrir o botão direito em outra linha fecha o anterior.
-- **Seleção em lote:** se o botão direito numa linha marcada age sobre todas as marcadas ou só sobre ela: **A decidir pela UX**.
+- **Seleção em lote:** o botão direito numa linha marcada age sobre todas as linhas marcadas, e o título do menu diz quantas são (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -179,4 +179,6 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **Rótulo fora de grupo:** o `ContextMenuLabel` solto derruba a tela ("MenuGroupContext is missing"), como o `DropdownMenuLabel`. Avaliar um aviso no desenvolvimento ou aceitar o rótulo solto.
 - **Mesmos itens nos dois menus:** depende de quem monta repetir os itens à mão. Vale uma lista de ações única que alimente o "…" e o botão direito da mesma linha.
 - **Item bloqueado** sem como mostrar o motivo, como no Dropdown Menu.
+- **Linha destacada com o menu aberto:** falta destacar a linha da tabela enquanto o menu do botão direito está aberto, como no "…".
+- **Menu numa linha marcada:** falta agir sobre todas as marcadas e mostrar no título do menu quantas são.
 - **Exemplo da vitrine:** "Copiar", "Recortar" e "Colar" numa área tracejada, sem o "…" equivalente. Trocar por uma linha de tabela do ITSM com as mesmas ações do "…".

@@ -231,4 +231,4 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 
 Diferenças entre esta ficha, o código e a documentação atual:
 - **Seleção de cards** não existe. Criar só se um produto pedir.
-- **Contraste do `ghost`:** fundo `muted` a 40% sobre o fundo da página pode não separar o bloco; conferir. *Espera decisão: a verificar.*
+- **Contraste do `ghost`:** fundo `muted` a 40% sobre o fundo da página pode não separar o bloco; conferir. *Decidido em 17/12/2026: o `ghost` usa o fundo `--muted` cheio, sem os 40%.*

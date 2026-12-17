@@ -32,6 +32,8 @@ Uma por formato. O identificador é o nome da predefinição em qualquer stack.
 
 **Máscara própria:** para um formato que não está nas predefinições, o produto entrega duas regras: **formatar** (o texto digitado, também pela metade, vira o texto da tela) e **normalizar** (o texto da tela vira o valor que sai). Opcionais: **exibir** (o texto da tela a partir do valor que entra; padrão: formatar), o teclado do celular e o preenchimento automático do navegador.
 
+**Formato de outros países:** fora por enquanto. Data e telefone saem só no formato brasileiro; o formato de outro país usa o Input ou uma máscara própria (decidido em 17/12/2026).
+
 **CNPJ alfanumérico.** A partir de julho de 2026 a Receita emite CNPJ com letras nas 12 primeiras posições; os 2 dígitos verificadores seguem numéricos. O `cnpj` e o `cpf-cnpj` aceitam os dois. Letra minúscula vira maiúscula.
 
 ## Tamanhos
@@ -90,7 +92,8 @@ As máscaras, os tamanhos e o valor limpo de cada predefinição estão na ficha
 ## Conteúdo
 
 - **Rótulo** com o nome do documento: "CPF", "CNPJ", "CEP", "Celular". "CPF ou CNPJ" quando aceita os dois.
-- **Placeholder** com o formato ("000.000.000-00") ou vazio. O componente não traz um padrão, exceto onde a tela passar; **A decidir pela UX** se as predefinições vêm com o exemplo.
+- **Placeholder** com o formato: cada predefinição já vem com o dela ("000.000.000-00" no CPF, "dd/mm/aaaa" na data). A tela pode trocar (decidido em 17/12/2026).
+- **CPF na leitura** aparece com parte oculta ("***.456.789-**"), por causa da LGPD. Dentro do campo, nunca: quem digita ou edita vê o número inteiro (decidido em 17/12/2026).
 - **Erro específico** pela validação do formato: "CPF inválido. Confira os 11 números.", "CEP inválido. Confira os 8 números.", "DDD inválido. Confira os 2 primeiros números." As mensagens padrão estão na ficha [Validações BR](validacoes-br.md) e todas são trocadas por parâmetro.
 - **Ajuda no CNPJ** quando o produto já recebe CNPJ alfanumérico: "Aceita letras nas 12 primeiras posições."
 
@@ -174,6 +177,5 @@ Validadores para o `onBlur`: `validarCpf`, `validarCnpj`, `validarCpfCnpj`, `val
 
 ## O que muda no código
 
-- **A decidir pela UX:** placeholder padrão em cada predefinição ("000.000.000-00", "dd/mm/aaaa").
-- **A decidir pela UX:** máscara de data e de telefone de outros países (hoje só o formato brasileiro; em outro idioma, use uma máscara própria).
-- **A decidir pela UX:** exibir o CPF com parte oculta na leitura (LGPD).
+- **Placeholder em cada predefinição:** falta implementar. Cada predefinição traz o formato como placeholder padrão ("000.000.000-00", "dd/mm/aaaa"), e a tela pode trocar.
+- **CPF com parte oculta na leitura:** falta implementar uma regra de exibição ("***.456.789-**") para o CPF fora do campo. O campo continua mostrando o número inteiro.

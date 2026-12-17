@@ -43,6 +43,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - Usar cores por papel semântico, não por aparência ("quero essa cor porque é bonita" não é critério)
 - Sempre usar tokens (`var(--token)`), nunca valores hexadecimais hardcoded
 - Garantir contraste mínimo WCAG AA entre texto e fundo
+- **Texto secundário** (`--muted-foreground`): `#63636b` no claro (5,95:1 sobre o fundo branco) e `#a1a1aa` no escuro (7,76:1 sobre o fundo `#09090b`). Os dois passam do piso de 4,5:1 da WCAG AA, então o texto secundário vale para qualquer texto, sem exceção (decidido em 17/12/2026)
 - Não usar cor como único indicador de estado — sempre combinar com texto ou ícone
 - Limitar número de cores competindo na mesma tela
 - **Disabled:** sempre com as cores de desabilitado, nunca com opacidade (ver acima)
@@ -68,7 +69,7 @@ Tokens do tema (decisão 21), tirados do que os componentes do @cit já usam: ne
 
 | Estilo | Classe | Tamanho / linha | Peso | Letras | Onde o código já usa |
 |---|---|---|---|---|---|
-| Display | `text-display` | 32 / 40px | 700 | 0 | Nenhum componente usa hoje (ver "A decidir pela UX") |
+| Display | `text-display` | 32 / 40px | 600 | 0 | Nenhum componente usa hoje |
 | Título 1 | `text-title-1` | 24 / 32px | 600 | 0 | Título da página (Page Header), tela de exceção, telas de acesso; valor do Metric Card e do Stat Group (com linha de 24px) |
 | Título 2 | `text-title-2` | 20 / 28px | 600 | 0 | Título do Empty de página |
 | Título 3 | `text-title-3` | 18 / 28px | 600 | 0 | Título do Dialog e do Alert Dialog |
@@ -80,7 +81,7 @@ Tokens do tema (decisão 21), tirados do que os componentes do @cit já usam: ne
 | Legenda | `text-caption` | 12 / 16px | 500 | 0 | Badge, título de grupo da sidebar, etiqueta |
 | Código | `font-mono text-code` | 12 / 16px | 400 | 0 | Número de versão, identificador, chave (Internal Control) |
 
-Cada estilo é um grupo de variáveis no `:root` do tema (`brands.css`): `--type-<estilo>-size`, `--type-<estilo>-line`, `--type-<estilo>-weight` e `--type-<estilo>-tracking` (por exemplo `--type-title-1-size: 1.5rem`). O `@theme` liga cada grupo a uma classe do Tailwind (`text-title-1`), que aplica as quatro medidas de uma vez. `leading-*`, `font-*` e `tracking-*` na mesma classe ainda ganham do estilo (o título do Page Header usa `tracking-tight`; o do Dialog, `leading-none`). O `text-code` não troca a família: use junto de `font-mono`.
+Cada estilo é um grupo de variáveis no `:root` do tema (`brands.css`): `--type-<estilo>-size`, `--type-<estilo>-line`, `--type-<estilo>-weight` e `--type-<estilo>-tracking` (por exemplo `--type-title-1-size: 1.5rem`). O `@theme` liga cada grupo a uma classe do Tailwind (`text-title-1`), que aplica as quatro medidas de uma vez. `leading-*`, `font-*` e `tracking-*` na mesma classe ainda ganham do estilo (o título do Dialog usa `leading-none`). O `text-code` não troca a família: use junto de `font-mono`.
 
 ```tsx
 <h1 className="text-title-1 text-foreground">Chamados</h1>
@@ -94,6 +95,7 @@ Os componentes do @cit hoje escrevem as classes do Tailwind com os mesmos valore
 - Nunca usar `text-transform: uppercase` — usar `font-weight` e `letter-spacing` para hierarquia
 - Nunca pular níveis de hierarquia (H1 → H4 sem H2 e H3)
 - Manter line-height adequado para legibilidade (mínimo 1.4 para body)
+- 12px não é texto corrido: Corpo pequeno, Legenda e Código ficam com linha de 16px, e o mínimo de 1,4 não vale para eles (decidido em 17/12/2026)
 - Limitar variações de peso na mesma tela (máx. 2–3 pesos distintos)
 - Em labels e eyebrows: title case (primeira letra de cada palavra em maiúscula), nunca caixa alta completa
 
@@ -101,13 +103,18 @@ Os componentes do @cit hoje escrevem as classes do Tailwind com os mesmos valore
 Precisa aumentar destaque? → Aumente peso antes de aumentar tamanho. Use cor com moderação.
 Precisa reduzir destaque? → Use tons neutros mais suaves. Prefira Caption para informações secundárias.
 
-### A decidir pela UX
-- **Display:** nenhum componente usa tamanho acima de 24px. O token ficou com o menor valor da faixa antiga (32px, peso 700) para existir sem mudar tela; falta decidir o tamanho e se o peso é 700 ou 600, como os títulos.
-- **Corpo pequeno e Legenda:** o código usa 12px com peso 400 e 500 e a mesma linha. Ficaram dois estilos, que só diferem no peso; falta decidir se continuam dois.
-- **Linha de 12px:** 16px dá 1,33, abaixo do mínimo de 1,4 desta seção para texto corrido. Falta decidir se o mínimo vale para 12px ou se a linha sobe para 18px (mudaria a tela).
-- **Pesos dos títulos:** a escala antiga dava 700 para Display e H1; todo título do código usa 600. Os tokens seguem o código.
-- **Letras dos títulos:** só o título do Page Header aperta as letras (`tracking-tight`); os outros títulos de 24px não. Os tokens ficaram sem ajuste (0).
-- **Lint de tipografia** (`scripts/check-tipografia.mjs`): aceita 12, 14, 16, 18, 20, 24, 32, 40 e 48px; a escala tem 12 a 32. Falta decidir se 40 e 48 saem.
+### Decisões da escala (17/12/2026)
+- **Display:** 32px com linha de 40px e peso 600, como os títulos. Nenhum componente usa hoje.
+- **Corpo pequeno e Legenda:** ficam os dois estilos, o Corpo pequeno com peso 400 e a Legenda com 500.
+- **Linha de 12px:** fica em 16px. 12px não é texto corrido, então o mínimo de 1,4 não vale para ele.
+- **Pesos dos títulos:** 600 em todos, do Display ao Título 4.
+- **Letras dos títulos:** sem ajuste (0) em todos os títulos. O título do Page Header também perde o `tracking-tight`.
+- **Lint de tipografia** (`scripts/check-tipografia.mjs`): 40 e 48px saem; o lint aceita só os tamanhos da escala, de 12 a 32px.
+
+### O que muda no código
+- `registry/cit/theme/brands.css`: `--type-display-weight` passa de 700 para 600.
+- Page Header: o título perde o `tracking-tight`.
+- `scripts/check-tipografia.mjs`: tirar 40 e 48px da lista de tamanhos aceitos.
 
 ---
 
@@ -253,9 +260,9 @@ Animações e transições que indicam mudanças de estado, orientam o usuário 
 A regra que as fichas já seguiam, agora nos fundamentos. Vale para todo componente e toda tela.
 
 1. **Duração e curva só pelos tokens do tema** (tabela abaixo). Nada de `duration-200`, `ease-out` ou `cubic-bezier(...)` escrito no componente.
-2. **Nada em repetição, a não ser carregamento:** o anel (`animate-spin` do Loading, do Button e dos campos), o esqueleto (`animate-pulse` do Skeleton) e a barra (Progress indeterminado). Nenhum pulso, tremor ou brilho que volta sozinho fora disso.
-3. **Entrada de tela discreta:** a tela ou o bloco novo aparece de uma vez ou com um esmaecer curto; o dado que chega entra no lugar do esqueleto sem animação de troca (ficha do Skeleton).
-4. **Com "reduzir movimento"** (o `prefers-reduced-motion` do sistema ou o "Reduzir movimento" do painel de acessibilidade, `data-a11y-motion="reduce"`): só o essencial, e parado. O anel e o esqueleto param; a barra fica cheia e parada (ficha do Page Progress); abrir e fechar acontece na hora; rolagem sem suavizar. A informação continua: o estado de carregando segue visível e anunciado.
+2. **Nada em repetição, a não ser carregamento:** o anel (`animate-spin` do Loading, do Button e dos campos), o esqueleto (`animate-pulse` do Skeleton), a barra (Progress indeterminado) e o brilho (`shimmer`) do Attachment e do Trace, que conta como carregamento. Nenhum pulso, tremor ou brilho que volta sozinho fora disso. A única exceção é o pulso do Tour (`--animate-tour-pulse`), que fica (decidido em 17/12/2026).
+3. **Entrada de tela discreta:** a tela ou o bloco novo entra só com esmaecer, na duração `--duration-base` (200ms), sem deslizar nem crescer (decidido em 17/12/2026); o dado que chega entra no lugar do esqueleto sem animação de troca (ficha do Skeleton).
+4. **Com "reduzir movimento"** (o `prefers-reduced-motion` do sistema ou o "Reduzir movimento" do painel de acessibilidade, `data-a11y-motion="reduce"`): só o essencial, e parado. O anel, o esqueleto e o brilho param; a barra fica cheia e parada (ficha do Page Progress); abrir e fechar acontece na hora; rolagem sem suavizar. A informação continua: o estado de carregando segue visível e anunciado.
 
 ### Tokens de movimento
 
@@ -270,7 +277,7 @@ A regra que as fichas já seguiam, agora nos fundamentos. Vale para todo compone
 | `--ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | `ease-exit` | Saída: os mesmos |
 | `--animate-progress-indeterminate` | 1,2s, em repetição | `animate-progress-indeterminate` | Barra do Progress sem andamento conhecido (carregamento) |
 | `--animate-tour-fade-in` | 0,35s, uma vez | `animate-tour-fade-in` | Entrada do balão do Tour |
-| `--animate-tour-pulse` | 2,2s, em repetição | `animate-tour-pulse` | Ponto que pulsa no alvo do Tour |
+| `--animate-tour-pulse` | 2,2s, em repetição | `animate-tour-pulse` | Ponto que pulsa no alvo do Tour (a exceção da regra 2) |
 
 Os `@keyframes` do Progress e do Tour ficam no tema (`brands.css`) e invertem o sentido em telas da direita para a esquerda (`--cit-dir`). O "reduzir movimento" do painel fica em `accessibility.css`: animações e transições terminam na hora.
 
@@ -278,15 +285,14 @@ Os `@keyframes` do Progress e do Tour ficam no tema (`brands.css`) e invertem o 
 
 O que o código ainda faz diferente da regra. Não muda nada agora: entra quando cada componente for mexido.
 - **Durações e curvas escritas à mão:** `duration-200` no Button, Bulk Actions Bar, Floating Action Button, Message Scroller, Navigation Menu, Sidebar, Table e Trace; `duration-100` no Item; `duration-300`, `duration-[0.35s]` e uma curva própria no Navigation Menu; `duration-400` no Message Scroller; `duration-500` e `ease-out` no Tour; `ease-linear` na Sidebar. O Page Progress anima pelo JavaScript, com tempos próprios (aparece depois de 150ms, cresce em 8s, termina em 200ms).
-- **Repetição fora de carregamento:** o pulso do Tour (`--animate-tour-pulse`, infinito).
-- **Brilho em repetição** (`shimmer`) no nome do arquivo do Attachment enquanto envia ou processa e no Trace: é carregamento, mas não é anel, esqueleto nem barra.
 - **Painel de acessibilidade:** pelo `accessibility.css`, toda animação e transição de CSS termina na hora, então o anel e o esqueleto ficam parados. O que roda pelo JavaScript segue só o sistema: o check de sucesso do Button (700ms, 400ms com o sistema reduzido) e a barra do Page Progress, que continua crescendo com o painel ligado (ficha do Accessibility Panel).
 
-### A decidir pela UX
-- O pulso do Tour fica (é a exceção da regra 2) ou sai?
-- O brilho do Attachment e do Trace conta como carregamento?
-- Os valores que hoje estão à mão viram qual token (por exemplo, 100ms e 400ms não têm token)?
-- O que é "discreta" na entrada de tela: só esmaecer, e com qual duração (`--duration-fast` ou `--duration-base`)?
+### Valores à mão viram token (17/12/2026)
+Valor de duração sem token vira o token mais próximo: 100ms passa a `--duration-fast` (150ms) e 400ms passa a `--duration-slow` (300ms).
+
+### O que muda no código
+- Item: `duration-100` vira `duration-(--duration-fast)`.
+- Message Scroller: `duration-400` vira `duration-(--duration-slow)`.
 
 ### Outros números do tema
 
@@ -319,7 +325,11 @@ Acessibilidade não é camada adicional — é aplicada em todos os componentes 
 ### Navegação por teclado
 - Toda interação deve ser possível via teclado
 - Elementos interativos devem ter estado de foco visível. Um padrão só (decisão 18): contorno sólido de 2px na cor `--ring`, afastado 2px do elemento (`outline`, não `box-shadow`, para não brigar com as sombras). No código, `focus-visible:focus-ring`. O foco não troca a borda do campo, e o erro é uma borda `destructive` sólida, sem halo
-- Ordem de navegação deve seguir hierarquia visual da interface
+- **Ordem do Tab** (decidido em 17/12/2026): o Tab passa por campos e ações na ordem em que aparecem na tela, de cima para baixo e da esquerda para a direita, e o Shift+Tab volta. Nenhum elemento sai dessa ordem: nada de ordem forçada (`tabindex` maior que 0), e elemento escondido ou desabilitado não recebe foco.
+- **O que entra no Tab:** só o que a pessoa usa (campo, botão, link, controle). Texto, rótulo, ícone decorativo e o contêiner do campo (Field, Card) não entram.
+- **Grupos andam pelas setas:** grupo de opções (Radio Group, Toggle Group), abas, barra de ferramentas, menu e lista de opções recebem o Tab uma vez só, e as setas andam por dentro. O Tab seguinte sai do grupo.
+- **Painel que abre por cima** (Dialog, Sheet, Alert Dialog, menu): o foco vai para dentro ao abrir, o Tab fica preso no painel enquanto ele está aberto, e o foco volta para quem abriu ao fechar.
+- **Primeiro da página:** o "Pular para o conteúdo" (ficha do Skip Link). Cada ficha diz o que o Tab faz dentro do componente.
 
 ### Área de toque e tamanho
 - Abaixo de 768px (celular), todo controle interativo tem área de toque de no mínimo 44 × 44px (decisão 18). A área cresce por dentro, sem mudar o desenho: checkbox, radio, switch, X de chip e item de paginação continuam do tamanho de sempre. No código, o utilitário `touch-target` do tema (um `::after` invisível, centrado, de 44px, só abaixo de 768px). Opção de lista e de menu, que ocupa a largura, ganha `min-h-11` na própria linha
@@ -436,20 +446,6 @@ Antes, no escuro, só a 1 mudava: as outras ficavam com a cor do claro, e a 5 (`
 - Para mapas de categoria fora de gráficos (ex: badge de papel de usuário), preferir os tokens semânticos (`primary`, `success`, `warning`, `destructive`) antes de criar mapeamento ad-hoc
 - Se o projeto precisar de mais de 5 séries, definir a extensão no `uikit-[projeto].html`, não aqui
 
-### A decidir pela UX
-- **Os tons do escuro:** o critério (reaproveitar os tons de status do escuro e derivar a 3) é a proposta mínima; os valores esperam a validação visual da UX.
-- **Distância entre séries:** a 1 e a 2 são dois verdes nos dois temas, e a 3 e a 4 ficam próximas no escuro (laranja e vermelho claros). A WCAG não mede isso; falta decidir se há regra de distância entre séries vizinhas ou se a legenda (`ChartLegend`) basta.
-
----
-
-## ⚠️ Exceção documentada — contraste de `muted-foreground`
-
-**Decisão pendente de UX.**
-
-`--muted-foreground: #6b7280` sobre `--background: #ffffff` resulta em **4,48:1** — marginalmente abaixo do piso WCAG AA (4,5:1) para texto normal.
-
-Enquanto não houver decisão, `muted-foreground` **não deve ser usado em texto informativo crítico** (valores, rótulos de campo, mensagens de erro). Usar `--foreground` (7,58:1) nesses contextos. `muted-foreground` permanece válido para metadados, placeholders e texto decorativo onde a não conformidade é aceitável visualmente.
-
-**Opções a decidir:**
-- (a) Escurecer para `#6b7280` → `#595f6b` (~4,6:1) — mudança sutil, fecha o gap
-- (b) Manter e documentar exceção explícita, restringindo uso a texto decorativo
+### Decisões da paleta (17/12/2026)
+- **Os tons do escuro:** aprovados como estão na tabela acima (os tons de status do escuro para a 2, a 4 e a 5, e a 3 derivada da 3 do claro).
+- **Distância entre séries:** não há regra de distância entre séries vizinhas. A legenda (`ChartLegend`) basta para separar as séries.

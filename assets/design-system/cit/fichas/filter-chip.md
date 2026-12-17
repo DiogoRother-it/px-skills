@@ -29,11 +29,11 @@ Nenhuma. É sempre a etiqueta `outline` do Badge.
 
 ### Medidas
 
-As do Badge. As geradas pelo script de medidas ainda estão **a gerar**.
+As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicável; o X ganha área de toque de 44px no celular (decidido em 17/12/2026). As geradas pelo script de medidas ainda estão **a gerar**.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Espaçamento interno | 4px em cima e embaixo; 8px à esquerda e 4px à direita, ao lado do X (como o Badge removível) | `py-1`, `ps-2`, `pe-1` |
+| Espaçamento interno | 3px em cima e embaixo, mais 1px de borda transparente (24px de altura, como o Badge); 8px à esquerda e 4px à direita, ao lado do X | `py-[3px]`, `border`, `ps-2`, `pe-1` |
 | Entre o texto e o X | 4px | `gap-1` |
 | Raio | redondo | `rounded-full` |
 | Borda | 1px | `border` |
@@ -74,6 +74,7 @@ As do Badge. As geradas pelo script de medidas ainda estão **a gerar**.
 ## Comportamento
 
 - O X remove o filtro (quem monta tira o filtro e a lista atualiza na hora).
+- Remover a ficha aplica na hora; não volta ao rascunho do painel nem pede "Aplicar" (decidido em 17/12/2026).
 - Anuncia "Filtro Status: Aberto removido", sem mover o foco. A tela pode desligar o anúncio.
 - Dentro da fila, o foco vai para o X da ficha seguinte, ou da anterior quando era a última.
 - A fila some quando não há ficha.
@@ -96,11 +97,6 @@ As do Badge. As geradas pelo script de medidas ainda estão **a gerar**.
 |---|---|
 | "Status: Aberto" | "Aberto" sozinho quando há mais de um filtro com valores parecidos |
 | Remover pelo X e atualizar a lista na hora | Pedir "Aplicar" depois de remover uma ficha |
-
-## A decidir pela UX
-
-- Remover a ficha aplica na hora (como está, coerente com "remoção individual" do padrão) ou volta ao rascunho do painel?
-- Tamanho da ficha: o do Badge (12px) ou maior, por ser clicável?
 
 ## Implementação React (@cit)
 

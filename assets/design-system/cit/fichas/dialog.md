@@ -133,7 +133,7 @@ O Dialog tem três partes, nesta ordem:
 
 **Abrir carregando** (o conteúdo vem do servidor):
 
-- O corpo mostra o Skeleton com a forma do conteúdo; **cabeçalho, X e rodapé ficam** na tela desde a abertura.
+- O corpo mostra o Skeleton com a forma do conteúdo (decidido em 17/12/2026); **cabeçalho, X e rodapé ficam** na tela desde a abertura.
 - O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
 - Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
@@ -223,9 +223,9 @@ Carregando: `<DialogBody loading={carregando}>`, com o esqueleto do formulário 
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Espera decisão: mover o foco para o primeiro campo quando a carga termina.*
-- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Espera decisão: o principal fica desabilitado enquanto o erro está na tela.*
-- **Rodapé:** o espaço entre botões é 16px; no Sheet é 8px. Alinhar. *Espera decisão: qual dos dois espaços vale para os rodapés.*
+- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Decidido em 17/12/2026: quando o conteúdo chega, o foco vai para o primeiro campo, se a pessoa não tiver movido o foco enquanto carregava.*
+- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Decidido em 17/12/2026: o principal fica desabilitado até o conteúdo carregar.*
+- **Rodapé:** o espaço entre botões é 16px; no Sheet é 8px. Alinhar. *Decidido em 17/12/2026: 8px entre os botões, no Dialog e no Sheet.*
 - **Sombra entre cabeçalho e corpo:** o Sheet tem `shadow-header-bottom` quando o corpo rola; o Dialog não. Avaliar a mesma sombra.
 - **`DialogMedia`:** existe no Dialog, mas o ícone é do Alert Dialog. Avaliar tirar.
 - **Responsive Dialog:**
@@ -233,4 +233,4 @@ Diferenças entre esta ficha e o código atual:
   - O status `beta` diz "comportamento de sheet no mobile a validar". Validar antes de tornar padrão.
 
 Diferenças entre a documentação antiga e o código ou as decisões:
-- Os fundamentos falam em 250 a 400ms para modal; o código usa `--duration-base` (200ms). *Espera decisão: a duração do modal (o token fica, muda qual).*
+- Os fundamentos falam em 250 a 400ms para modal; o código usa `--duration-base` (200ms). *Decidido em 17/12/2026: 200ms (`--duration-base`), como o código; os fundamentos deixam de falar em 250 a 400ms.*

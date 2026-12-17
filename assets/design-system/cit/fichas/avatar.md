@@ -81,11 +81,11 @@ Há duas formas prontas: o avatar de uma pessoa (foto ou iniciais, com status op
 
 O avatar não é interativo: não tem hover, foco nem desabilitado. Carregando a foto, ficam as iniciais. Avatar dentro de um link ou botão segue o estado de quem o envolve.
 
-**A decidir pela UX:** cor de fundo das iniciais por pessoa (hoje é uma cor só, `secondary`, para todos).
+As iniciais têm uma cor de fundo só, `secondary`, para todas as pessoas; não há cor por pessoa (decidido em 17/12/2026).
 
 ## Comportamento e teclado
 
-Sem teclado próprio. No grupo, o "+N" mostra os nomes que faltam no `title`; abrir a lista completa (Popover ou Tooltip) **fica a decidir pela UX**.
+Sem teclado próprio. No grupo, o "+N" mostra os nomes que faltam no `title`. Ao clicar no "+N", abre um Popover com os nomes que faltam (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -124,4 +124,4 @@ Os tamanhos não mudam com a tela. Avatar não é alvo de toque; quando estiver 
 ## O que muda no código
 
 - Deixa de ser proxy do `@shadcn/avatar`. Os nomes das peças são os mesmos, então quem já importava `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount` e `AvatarBadge` continua compilando; o visual muda (iniciais em `secondary`, peso 500, borda por cima da foto).
-- **A decidir pela UX:** cor por pessoa nas iniciais; lista dos nomes do "+N" ao clicar.
+- O "+N" do grupo abre um Popover com os nomes que faltam ao clicar (decidido em 17/12/2026). Hoje só tem o `title`.

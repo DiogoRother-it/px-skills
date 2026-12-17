@@ -26,7 +26,7 @@ Uma só, em texto de 12px.
 2. **Texto:** "Atualizando…", "Atualizado às 16:42" ou o erro.
 3. **Tentar novamente** (só no erro, quando a tela sabe tentar de novo): botão Link, tamanho `xs`.
 
-Fica numa linha, perto do título da área que atualiza ou na barra acima da lista.
+Fica numa linha, à direita do título da seção que atualiza (decidido em 17/12/2026).
 
 **Medidas**
 
@@ -59,7 +59,7 @@ Fica numa linha, perto do título da área que atualiza ou na barra acima da lis
 ## Conteúdo
 
 - **Atualizando:** "Atualizando…", com reticências.
-- **Atualizado:** "Atualizado às 16:42", hora e minuto no idioma da tela. O formato da hora pode ser trocado.
+- **Atualizado:** "Atualizado agora há pouco" até 1 minuto depois da atualização; depois disso, "Atualizado às 16:42", hora e minuto no idioma da tela (decidido em 17/12/2026). O formato da hora pode ser trocado.
 - **Erro:** "Não foi possível atualizar", e "Tentar novamente".
 - Todo texto pode ser trocado, em pt-BR por padrão.
 
@@ -69,7 +69,7 @@ Fica numa linha, perto do título da área que atualiza ou na barra acima da lis
 |---|---|---|
 | Sem informação | Nada | Antes da primeira atualização, sem a hora da última |
 | Atualizando | Anel pequeno e "Atualizando…", em `muted-foreground` | Enquanto recarrega |
-| Atualizado | "Atualizado às 16:42", em `muted-foreground` | Depois de atualizar, com a hora da última |
+| Atualizado | "Atualizado agora há pouco" até 1 minuto, depois "Atualizado às 16:42", em `muted-foreground` | Depois de atualizar, com a hora da última |
 | Erro | Ícone de alerta e "Não foi possível atualizar", em `destructive-ink`, e "Tentar novamente" | A atualização falhou. O conteúdo antigo continua na tela |
 | Movimento reduzido | O anel fica parado | Movimento reduzido ligado no sistema |
 
@@ -88,7 +88,7 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 
 ## Acessibilidade
 
-- **Por padrão, só o erro é anunciado** (como alerta, `role="alert"`), para uma tela que atualiza sozinha não falar sem parar. Com o anúncio ligado, a região `role="status"` (`aria-live="polite"`) também diz "Atualizando…" e "Atualizado às 16:42"; desligado, ela fica com `aria-live="off"`. *Espera decisão da UX: quando ligar o anúncio.*
+- **O início e o fim não são anunciados**, nem quando a pessoa pediu para atualizar, para a tela não falar sem parar (decidido em 17/12/2026). Só o erro é anunciado, como alerta (`role="alert"`).
 - **Status nunca só por cor:** o erro tem ícone e texto; o atualizando tem o anel e o texto.
 - O anel e o ícone ficam escondidos do leitor de tela; o texto diz tudo.
 
@@ -96,7 +96,7 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 
 | Faça | Não faça |
 |---|---|
-| "Atualizando…" pequeno ao lado do título, com a lista à vista | Trocar a lista por Skeleton a cada atualização |
+| "Atualizando…" pequeno à direita do título da seção, com a lista à vista | Trocar a lista por Skeleton a cada atualização |
 | "Atualizado às 16:42" depois | Toast "Lista atualizada" a cada atualização automática |
 | Erro com "Tentar novamente", com o conteúdo antigo na tela | Apagar a lista porque a atualização falhou |
 | Anel pequeno e cinza | Loading grande ou em tela inteira para atualizar |
@@ -125,6 +125,6 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Anúncio ao leitor de tela:** só o erro, por padrão. *Espera decisão da UX: anunciar o início e o fim quando a pessoa pediu para atualizar.*
-- **Data:** só a hora ("Atualizado às 16:42"), mesmo quando a última atualização foi em outro dia. *Espera decisão da UX: texto para outro dia ("Atualizado ontem às 16:42") e para "agora há pouco".*
-- **Posição** na tela (ao lado do título ou na barra acima da lista): *espera decisão da UX.*
+- **Anúncio ao leitor de tela:** o código tem a opção `announce`, que liga o anúncio do início e do fim. Como o início e o fim não são anunciados, a opção sai.
+- **"Agora há pouco":** o código mostra sempre a hora. Passa a mostrar "Atualizado agora há pouco" até 1 minuto depois da atualização.
+- **Data de outro dia:** só a hora ("Atualizado às 16:42"), mesmo quando a última atualização foi em outro dia. *Decidido em 17/12/2026: "Atualizado ontem às 16:42"; antes de ontem, "Atualizado em 12/12 às 16:42".*

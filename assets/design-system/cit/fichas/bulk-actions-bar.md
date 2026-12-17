@@ -11,11 +11,11 @@
 | Lista de cards, árvore ou tabela com seleção | Ação da página inteira → **Page Header** |
 | | Mostrar o andamento da ação em lote → **Batch Toast** |
 
-**Parecidos:** a barra de seleção da Table, que tem o mesmo desenho; esta é a versão para qualquer lista, com anúncio e foco. Guia 8 (Batch Toast para o andamento).
+**Parecidos:** a barra de seleção da Table, que tem o mesmo desenho. Um desenho só: a Table passa a usar esta barra no lugar da barra de seleção dela (decidido em 17/12/2026). Guia 8 (Batch Toast para o andamento).
 
 ## Variantes
 
-Nenhuma. Mesmo desenho da barra da Table.
+Mesmo desenho da barra da Table. Em lista dentro de um Sheet ou de um card, a barra é aceita presa ao pé do contêiner, sem flutuar (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -69,7 +69,8 @@ Nenhuma. Mesmo desenho da barra da Table.
 ## Comportamento
 
 - Liga direto na seleção da lista: recebe a quantidade selecionada e como limpar.
-- Quando aparece, anuncia "3 selecionados. Ações em lote disponíveis." sem mover o foco. As marcações seguintes o próprio checkbox anuncia.
+- Anuncia só quando aparece, com o texto "N selecionados. Ações em lote disponíveis." ("3 selecionados. Ações em lote disponíveis."), sem mover o foco. As mudanças de contagem seguintes não são anunciadas pela barra: a contagem fica visível nela, e cada marcação o próprio checkbox anuncia (decidido em 17/12/2026).
+- Esc com o foco na barra limpa a seleção, como o X (decidido em 17/12/2026).
 - O X limpa a seleção e a barra some; o foco vai para um elemento indicado pela tela (o checkbox "marcar todos"), não para o topo da página.
 - **Ordem do Tab:** a barra flutua, mas fica no código logo depois da lista, para o Tab do último checkbox chegar às ações.
 
@@ -90,14 +91,6 @@ Nenhuma. Mesmo desenho da barra da Table.
 |---|---|
 | Barra logo depois da lista no código | Barra no fim da página, longe da lista na ordem do Tab |
 | Foco depois de limpar no "marcar todos" | Deixar o foco sumir com a barra |
-
-## A decidir pela UX
-
-- A Table passa a usar esta barra no lugar da barra de seleção dela (mesmo desenho, com anúncio e foco)?
-- Esc limpa a seleção quando o foco está na barra?
-- Anunciar também cada mudança de contagem, ou só quando aparece (como está)?
-- Texto do anúncio ("Ações em lote disponíveis").
-- Barra dentro de um Sheet ou card (sem flutuar), para listas que não ocupam a página.
 
 ## Implementação React (@cit)
 
@@ -121,4 +114,7 @@ Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelec
 
 ## O que muda no código
 
-- Componente novo (decisão 20). A `TableSelectionBar` continua como está.
+- Componente novo (decisão 20).
+- A Table passa a usar esta barra no lugar da `TableSelectionBar`: falta trocar na Table e aposentar o desenho próprio dela.
+- Esc com o foco na barra: falta limpar a seleção (hoje só o X limpa).
+- Barra presa ao pé de um Sheet ou card, sem flutuar: falta a opção (hoje a barra é sempre fixa no rodapé da tela).

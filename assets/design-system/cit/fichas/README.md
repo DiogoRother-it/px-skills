@@ -20,7 +20,7 @@ Acima da seção 8 não entra código React: nem tag de componente, nem prop, ne
 
 - Qual usar entre componentes parecidos: [`guias-de-escolha.md`](../guias-de-escolha.md) (as fichas citam "Guia 2").
 - Decisões numeradas: [`decisoes-ux.md`](../decisoes-ux.md) (as fichas citam "decisão 4").
-- Pontos marcados **"A decidir pela UX"** ainda não são regra: quem decide é o PX. Até lá, siga o código e não invente.
+- Não há pontos em aberto nas fichas (todos decididos em 17/12/2026). Se surgir um ponto novo, ele entra marcado **"A decidir pela UX"**: ainda não é regra, quem decide é o PX, e até lá siga o código e não invente.
 - Componente novo só entra no catálogo com ficha.
 
 Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-components_v4.md`](../ds-components_v4.md).

@@ -133,7 +133,7 @@ O Sheet tem três partes, nesta ordem:
 
 **Abrir carregando** (o conteúdo vem do servidor):
 
-- O corpo mostra o Skeleton com a forma do conteúdo; **cabeçalho, X e rodapé ficam** na tela desde a abertura.
+- O corpo mostra o Skeleton com a forma do conteúdo (decidido em 17/12/2026); **cabeçalho, X e rodapé ficam** na tela desde a abertura.
 - O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
 - Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
@@ -217,10 +217,10 @@ Carregando: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (
 ## O que muda no código
 
 Diferenças entre esta ficha e o código ou a documentação atual:
-- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Espera decisão: mover o foco para o primeiro campo quando a carga termina.*
-- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Espera decisão: o principal fica desabilitado enquanto o erro está na tela.*
+- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Decidido em 17/12/2026: quando o conteúdo chega, o foco vai para o primeiro campo, se a pessoa não tiver movido o foco enquanto carregava.*
+- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Decidido em 17/12/2026: o principal fica desabilitado até o conteúdo carregar.*
 - **Largura no celular:** o código usa 640px (`sm`) como corte e 75% de largura abaixo dele. O DS diz que celular é abaixo de 768. Proposta: largura toda abaixo de 768.
-- **Lados:** o código tem `top`, `right`, `bottom` e `left`. O DS usa só a direita. Os outros ficam até a UX decidir.
+- **Lados:** o código tem `top`, `right`, `bottom` e `left`. O DS usa só a direita. *Decidido em 17/12/2026: os outros lados ficam fora do DS; o Sheet abre pela direita, e no celular o painel de baixo é o Responsive Dialog.*
 
 Das decisões da UX de 2026-11-26:
 - Tirar `top` e `bottom`; `left` só para a navegação no celular.

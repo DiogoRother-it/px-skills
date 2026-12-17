@@ -88,6 +88,9 @@ Rótulo em `text-body` (14/20px, peso 400; no código, `text-sm`). Escolhido na 
 | Escolhido (simples) | Fundo `accent`, texto `accent-foreground` em peso 500 | Item escolhido |
 | Marcado (múltipla) | Caixa no Primário com o check | Item marcado |
 | Aberto | Seta virada para baixo e filhos à vista | Item com filhos aberto |
+| Alguns (múltipla) | Caixa do pai no estado "alguns" | Parte dos filhos marcada |
+| Carregando filhos | Skeleton de uma linha dentro do nó, no lugar dos filhos | Filhos que vêm do servidor ao abrir |
+| Erro nos filhos | Mensagem de erro com "Tentar novamente" dentro do nó | Os filhos não carregaram |
 | Desabilitado | Texto `--disabled-text`, caixa em `--disabled-fill` (decisão 18), sem hover | Item marcado como desabilitado |
 
 ## Comportamento e teclado
@@ -106,7 +109,11 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
 | Ctrl+A ou Cmd+A | Na múltipla, marca todos os visíveis |
 
 - Clique na linha: escolhe (ou marca). Clique na seta: abre ou fecha, sem escolher.
-- Escolher **não** acompanha o foco: andar com as setas só move o foco; a escolha é por Enter, Espaço ou clique.
+- Escolher **não** acompanha o foco: andar com as setas só move o foco; a escolha é por Enter, Espaço ou clique (decidido em 17/12/2026).
+- Na múltipla, marcar o pai marca todos os filhos; com só parte dos filhos marcada, o pai fica no estado "alguns" (decidido em 17/12/2026).
+- Filhos que vêm do servidor ao abrir: o carregando e o erro ficam dentro do nó, como na Tree Table. Carregando é um Skeleton de uma linha; o erro tem "Tentar novamente" no próprio nó (decidido em 17/12/2026).
+- **Busca:** a árvore pode ter busca. A busca filtra os itens e abre os pais até cada item achado (decidido em 17/12/2026).
+- O estado aberto não fica guardado entre visitas (decidido em 17/12/2026).
 - A seta gira com animação; com movimento reduzido, não anima.
 
 ## Responsivo
@@ -127,14 +134,6 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
 | Árvore para escolher a categoria de três níveis | Árvore como menu de telas do produto |
 | Nome da árvore ("Categorias") | Árvore sem nome para o leitor de tela |
 | Item indisponível desabilitado, com o motivo por perto | Item indisponível escondido sem explicação |
-
-## A decidir pela UX
-
-- Na múltipla, marcar o pai marca os filhos (com o estado "alguns" no pai)? Hoje cada item é independente.
-- Na simples, a escolha acompanha o foco das setas? Hoje não acompanha.
-- Filhos que carregam do servidor ao abrir: o carregando e o erro dentro da árvore.
-- Árvore com busca (filtrar e abrir até o item achado).
-- Se o estado aberto fica guardado entre visitas.
 
 ## Implementação React (@cit)
 
@@ -165,5 +164,8 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- Componente novo (decisão 20). Faltam os pontos "A decidir pela UX" acima.
+- Componente novo (decisão 20).
+- Na múltipla, marcar o pai marca os filhos, com o estado "alguns" no pai (decidido em 17/12/2026). Hoje cada item é independente.
+- Filhos carregados do servidor ao abrir, com Skeleton de uma linha e erro com "Tentar novamente" dentro do nó (decidido em 17/12/2026). Hoje os filhos vêm todos nos dados.
+- Busca que filtra e abre até o item achado (decidido em 17/12/2026). Hoje só existe a busca por letra do teclado.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.

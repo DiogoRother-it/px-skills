@@ -11,7 +11,7 @@ O componente é só o campo. Quem assina, quando, e se a assinatura é obrigató
 |---|---|
 | A pessoa precisa deixar a assinatura dela, à mão, num registro: o solicitante assina o recebimento de um equipamento no atendimento presencial | Basta a pessoa concordar com um termo → **Checkbox** ("Li e aceito") |
 | A assinatura vai sair do produto como imagem (relatório de atendimento, PDF) | A aprovação é uma ação no sistema (aprovar a mudança, aprovar a requisição) → **Button**, com o registro de quem aprovou |
-| | É preciso assinatura com validade jurídica (certificado digital) → o Signature pad não serve. Fluxo próprio: **A decidir pela UX** |
+| | É preciso assinatura com validade jurídica (certificado digital) → o Signature pad não serve. Fica fora do DS: é fluxo de certificado digital do produto (decidido em 17/12/2026) |
 | | A pessoa precisa enviar um documento já assinado → **Upload** |
 | | A pessoa só digita o nome → **Input** |
 
@@ -19,7 +19,7 @@ O componente é só o campo. Quem assina, quando, e se a assinatura é obrigató
 
 ## Tamanhos
 
-Um só no código: altura de 160px, que serve a uma assinatura em linha. A largura é a da coluna. A altura aceita outro valor; alturas oficiais além da padrão: **A decidir pela UX**.
+Um só: altura de 160px, que serve a uma assinatura em linha. A largura é a da coluna. Não há outras alturas oficiais (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -81,9 +81,10 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Assinado | O traço fica; Limpar habilitado | Depois do primeiro traço |
 | Foco | Hoje não existe: o quadro não recebe foco | Ver "Acessibilidade" |
 | Erro | Hoje não existe no componente | Assinatura obrigatória e quadro vazio ao enviar |
-| Desabilitado | O código trata como somente leitura: mostra o traço, esconde a instrução e o Limpar, cursor comum. A borda não muda | Assinatura já gravada, ou campo que não se aplica |
+| Desabilitado | Quadro sem traço, com as cores de desabilitado dos campos (decisão 18) | Campo que não se aplica agora |
+| Somente leitura | Mostra o traço legível, esconde a instrução e o Limpar, cursor comum | Assinatura já gravada |
 
-**Desabilitado ou somente leitura?** No código, o desabilitado é as duas coisas. Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18). Separar os dois: **A decidir pela UX**.
+**Desabilitado e somente leitura são estados separados** (decidido em 17/12/2026). Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18).
 
 ## Comportamento
 
@@ -91,14 +92,14 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 - **O valor é uma imagem PNG**, com fundo transparente (texto `data:image/png;base64,…`). A tela recebe a imagem quando cada traço termina, e não a cada ponto. Limpar entrega valor vazio.
 - **Limpar** apaga o quadro todo, na hora, sem confirmação e sem desfazer. Desfazer só o último traço não existe.
 - **Mudar o tamanho da janela** redesenha a assinatura no novo tamanho.
-- **Teclado:** o quadro não tem alternativa por teclado. Tab passa direto pelo quadro e chega ao Limpar. Alternativa para quem não usa ponteiro: **A decidir pela UX**.
+- **Teclado:** o quadro em si não se usa pelo teclado; Tab passa direto por ele e chega ao Limpar. A alternativa para quem não usa ponteiro é um campo "Digite seu nome completo", e o nome digitado vale como assinatura (decidido em 17/12/2026).
 - **Tema escuro:** quem exibe a assinatura gravada no escuro inverte a cor na exibição (filtro de inversão), e não na gravação.
 
 ## Responsivo
 
 - No celular, o quadro ocupa a largura toda. Tocar e arrastar no quadro assina e não rola a página.
 - O Limpar tem 32px de altura, abaixo dos 44px de toque no celular.
-- Assinar com o celular deitado dá mais espaço. Pedir para girar: **A decidir pela UX**.
+- A tela não pede para girar o celular: o quadro usa a largura toda (decidido em 17/12/2026).
 
 ## Acessibilidade
 
@@ -151,7 +152,8 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 - **Assinatura distorcida ao mudar o tamanho:** o redesenho estica a imagem para a nova largura e altura, sem manter a proporção.
 - **Sem integração com o Field:** o componente só recebe `id`. Ignora `aria-invalid`, `aria-describedby` e `aria-required` que o `FieldControl` injeta: não mostra erro na borda nem liga a ajuda e o erro. E o `id` vai para o `<canvas>`, que tem `role="img"`: o rótulo aponta para uma imagem.
 - **Sem foco e sem teclado:** o quadro não recebe foco nem anuncia se está assinado. Mínimo: dizer no nome acessível se há assinatura ("Quadro de assinatura, assinado").
-- **Desabilitado e somente leitura juntos:** `disabled` documentado como "somente leitura". Depende da decisão da UX acima.
+- **Desabilitado e somente leitura juntos:** `disabled` documentado como "somente leitura". Falta separar os dois estados: somente leitura mostra o traço sem instrução nem Limpar; desabilitado usa as cores de desabilitado dos campos.
+- **Alternativa por teclado:** falta implementar o campo "Digite seu nome completo", em que o nome digitado vale como assinatura.
 - **Limpar:** variante `outline`, que passa a `secondary` (decisão 1). Tamanho `sm` sem área de toque de 44px no celular.
 - **Exemplo na vitrine:** a vitrine do @cit não tem exemplo do Signature pad. O script de medidas precisa de um.
 

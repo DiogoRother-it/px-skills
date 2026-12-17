@@ -79,11 +79,12 @@ Nenhuma. Itens de nível 2 (subseção) ficam recuados.
 - A seção atual é a última cujo topo passou da linha de leitura, uma distância ajustável abaixo do topo da área que rola (padrão 96px, a altura do cabeçalho global com folga). Antes da primeira seção, vale a primeira. No fim da rolagem, a última seção é a atual.
 - Funciona com a página rolando ou com um contêiner rolando.
 - Clique: rola até a seção e põe o foco nela, para o próximo Tab seguir dali. Rolagem suave; com movimento reduzido (do sistema ou do painel de acessibilidade), salto direto.
-- O endereço da página não muda no clique.
+- **O clique muda o endereço** da página para o da seção (`#id`), para a pessoa poder compartilhar o link da seção (decidido em 17/12/2026). Hoje o código não muda (ver "O que muda no código").
 
 ## Responsivo
 
-- O sumário é colocado por quem monta a página (coluna à direita, fixa ao rolar com `position: sticky`). Abaixo de 768px, o lugar dele: **A decidir pela UX**.
+- O sumário é colocado por quem monta a página, **sempre à direita** do conteúdo, numa coluna fixa ao rolar com `position: sticky` (decidido em 17/12/2026).
+- **Abaixo de 768px**, o sumário sai da coluna e vira um Collapsible "Nesta página" no topo do conteúdo (decidido em 17/12/2026).
 - Itens com 44px de altura abaixo de 768px.
 
 ## Acessibilidade
@@ -98,12 +99,6 @@ Nenhuma. Itens de nível 2 (subseção) ficam recuados.
 |---|---|
 | Rótulos iguais aos títulos das seções | Rótulos diferentes dos títulos |
 | Sumário numa página de cinco seções longas | Sumário numa página de duas seções |
-
-## A decidir pela UX
-
-- Onde fica no celular: some, vira um Collapsible "Nesta página" no topo, ou um botão que abre um menu.
-- Se o clique muda o endereço (para compartilhar o link da seção).
-- Se a página leva o sumário à esquerda ou à direita.
 
 ## Implementação React (@cit)
 
@@ -134,3 +129,5 @@ O que o React já faz sozinho:
 
 - Componente novo (decisão 20).
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas ainda está **a gerar**.
+- **Endereço no clique:** o código rola e leva o foco sem mudar o endereço. Pela decisão de 17/12, o clique põe o `#id` da seção no endereço.
+- **Celular:** o componente não tem a forma de celular. Pela decisão de 17/12, abaixo de 768px o sumário vira um Collapsible "Nesta página" no topo; o componente ainda não faz essa troca sozinho.

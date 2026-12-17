@@ -53,7 +53,7 @@ Não tem texto na tela.
 
 | O quê | Valor |
 |---|---|
-| Limiar antes de a barra aparecer | 150ms (*espera decisão da UX*) |
+| Limiar antes de a barra aparecer | 150ms (decidido em 17/12/2026) |
 | Crescimento | de 0 a 80% da largura em 8s, numa curva que desacelera (`cubic-bezier(0.1, 0.6, 0.2, 1)`), uma vez só |
 | Fim | completa a largura em 200ms e some (opacidade a zero) em mais 200ms, `ease-out` |
 | Esqueleto da página nova | depois de 300ms sem dados (é da página, não da barra) |
@@ -61,7 +61,7 @@ Não tem texto na tela.
 
 ## Conteúdo
 
-Nenhum texto na tela. Os dois anúncios do leitor de tela podem ser trocados e vêm em pt-BR por padrão: "Carregando página" e "Página carregada".
+Nenhum texto na tela. O leitor de tela ouve um anúncio só, no fim: "Carregado" (decidido em 17/12/2026). O texto pode ser trocado e vem em pt-BR por padrão.
 
 ## Estados
 
@@ -70,20 +70,20 @@ Nenhum texto na tela. Os dois anúncios do leitor de tela podem ser trocados e v
 | Parada | Nada na tela | Sem troca de página, ou troca mais rápida que o limiar |
 | Carregando | A barra entra e cresce devagar, desacelerando, sem nunca chegar ao fim | A troca passou do limiar (padrão 150ms) |
 | Terminando | A barra completa a largura e some | A página nova ficou pronta |
-| Movimento reduzido | A barra entra parada, na largura toda, mais fraca (`primary` a 60%), e some sem animação | Movimento reduzido ligado no sistema |
+| Movimento reduzido | Sem animação, só o estado: a barra entra parada, na largura toda, mais fraca (`primary` a 60%), e some sem animação | Movimento reduzido ligado no sistema ou no painel de acessibilidade |
 
 ## Comportamento
 
 Regra do PX para a troca de página:
-- **A barra só aparece se a troca passar de um limiar curto** (padrão 150ms), para não piscar em troca rápida. *O valor de 150ms espera decisão da UX.*
+- **A barra só aparece se a troca passar de um limiar curto** de 150ms, para não piscar em troca rápida (decidido em 17/12/2026).
 - **A página antiga não some antes da nova estar pronta.** A barra corre por cima dela.
 - **Se passar de 300ms e a página nova ainda não tiver dados, a página mostra o esqueleto dela.** O esqueleto é da página, não da barra: a área que carrega do Skeleton (já com 300ms), ou o estado de espera da rota no roteador, com 300ms.
 - A barra continua até a página nova estar pronta, e só então completa e some.
-- **Sem percentual:** a barra não mede o andamento. Ela cresce numa curva que desacelera e para perto de 80%, e só completa quando termina. Nunca chega ao fim antes do dado.
+- **Sem percentual:** a barra não mede o andamento. Ela cresce numa curva que desacelera e para perto de 80%, e só completa quando termina. Nunca chega ao fim antes do dado. Essa forma de crescer fica (decidido em 17/12/2026).
 - **Nenhuma animação em repetição:** a barra cresce uma vez e para; não desliza em volta.
 - É controlada por um sinal de "carregando" ligado no início da troca e desligado quando a página fica pronta, e funciona com qualquer roteador.
 
-Teclado: a barra não é interativa e não recebe foco. O foco fica onde estava até a página nova entrar.
+Teclado: a barra não é interativa e não recebe foco. O foco fica onde estava, antes e depois da troca: a página nova não puxa o foco (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -91,9 +91,9 @@ Igual em toda largura: a barra acompanha a largura do cabeçalho.
 
 ## Acessibilidade
 
-- **O leitor de tela ouve só "Carregando página" e o fim ("Página carregada").** Nada no meio. A troca rápida, que não mostra a barra, não anuncia nada.
+- **O leitor de tela ouve só o fim: "Carregado".** Nada no início nem no meio (decidido em 17/12/2026). A troca rápida, que não mostra a barra, não anuncia nada.
 - A barra fica escondida do leitor de tela (`aria-hidden`); quem fala é a região `role="status"`.
-- **Movimento reduzido:** a barra fica parada (ver Estados).
+- **Movimento reduzido:** sem animação, só o estado; a barra fica parada (ver Estados).
 - **Status nunca só por cor:** a barra é um sinal extra; quem não a vê ouve o anúncio, e a página nova traz o próprio esqueleto depois de 300ms.
 
 ## Faça / Não faça
@@ -133,8 +133,6 @@ const carregando = useRouterState({ select: (s) => s.isLoading })
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Limiar da barra:** 150ms no código. *Espera decisão: valor do limiar curto.*
-- **Forma do crescimento:** cresce até 80% e desacelera, em vez de uma barra indeterminada discreta. *Espera decisão: crescimento que para ou barra indeterminada; a UX decide se o crescimento conta como "progresso falso" (padrão Loading State).*
-- **Movimento reduzido:** barra parada na largura toda, a 60%. *Espera decisão: parada ou indeterminada discreta.*
-- **Anúncio do fim:** "Página carregada". *Espera decisão: texto do fim, ou anunciar o título da página nova.*
-- **Foco depois da troca:** o componente não move o foco. *Espera decisão: se o foco vai para o título da página nova.*
+- **Anúncio do início:** o código anuncia "Carregando página" ao começar. Passa a não anunciar o início.
+- **Anúncio do fim:** o padrão do `doneLabel` passa de "Página carregada" para "Carregado".
+- **Movimento reduzido pelo painel:** a barra anima pelo JavaScript e hoje só segue o "reduzir movimento" do sistema. Com o "Reduzir movimento" do painel de acessibilidade ligado (`data-a11y-motion="reduce"`), ela também tem de entrar parada, sem crescer.

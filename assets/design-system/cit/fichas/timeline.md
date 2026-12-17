@@ -77,7 +77,8 @@ Outras cores: trilho `border`; título `foreground`; data e descrição `muted-f
 - **Título:** o que aconteceu, no passado ("Chamado resolvido"). É ele que diz o evento, não a cor.
 - **Data e hora:** formatadas pelo idioma (Intl, padrão data curta e hora; idioma padrão `pt-BR`), no elemento `time` com o atributo `datetime` em ISO para máquina.
 - **Descrição:** uma linha de apoio (quem, por onde).
-- **Ordem:** **A decidir pela UX** (mais novo em cima ou mais antigo em cima). O componente mostra na ordem que recebe.
+- **Ordem:** mais novo em cima (decidido em 17/12/2026). O componente mostra na ordem que recebe: quem monta passa os eventos do mais novo para o mais antigo.
+- **Histórico longo:** mostra 20 eventos e um **Load More** que traz mais 20 de cada vez (decidido em 17/12/2026).
 
 ## Estados
 
@@ -121,4 +122,4 @@ Data e hora vão para baixo do título quando não cabem ao lado. O marcador e o
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** ordem padrão (mais novo ou mais antigo em cima); "Ver mais" em histórico longo (Load More ou recolher).
+- **Histórico longo:** falta ligar o Load More à Timeline, de 20 em 20 eventos.

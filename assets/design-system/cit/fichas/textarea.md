@@ -187,7 +187,7 @@ O que o React já faz sozinho:
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Contador perto do limite:** o contador já não fala a cada tecla e anuncia ao chegar ao limite. Falta anunciar ao se aproximar dele. *Espera decisão: a partir de quantos caracteres é "perto do limite".*
+- **Contador perto do limite:** o contador já não fala a cada tecla e anuncia ao chegar ao limite. Falta anunciar ao se aproximar dele. *Decidido em 17/12/2026: anunciar uma vez, ao chegar a 90% do limite.*
 - **Contador e ajuda:** o contador fica num bloco próprio, entre o campo e a ajuda. Proposta: ajuda ou erro à esquerda e contador à direita, na mesma linha.
 - **Sem teto de altura:** o `field-sizing-content` cresce sem limite. Definir uma altura máxima e rolar por dentro. Em navegador sem suporte a `field-sizing`, o campo fica em 200px e rola.
 - **Texto colado acima do limite:** o `maxLength` corta sem aviso.

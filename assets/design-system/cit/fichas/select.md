@@ -150,7 +150,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | Erro | Borda `destructive` sólida, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
 | Somente leitura | Fundo `--muted`; o foco continua visível. Mostra o valor e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
-| Carregando | "Carregando opções…" no lugar das opções, sem animação | As opções ainda não chegaram |
+| Carregando | O Loading (anel e "Carregando opções…") dentro da lista, no lugar das opções (decidido em 17/12/2026) | As opções ainda não chegaram |
 | Erro ao carregar | Mensagem em `destructive-ink` e o botão "Tentar novamente" no lugar das opções | As opções não vieram. O botão só aparece quando a tela sabe refazer a carga |
 
 Desabilitado ou somente leitura: a mesma regra do Input.
@@ -232,7 +232,7 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento. *Espera decisão: qual largura padrão os dois adotam.*
+- **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento. *Decidido em 17/12/2026: largura toda nos dois, como os outros campos.*
 - O Select não tem `onClear`, que o Combobox, o Multi-select e os seletores de data já têm.
-- **Select que carrega do servidor:** o `SelectContent` aceita `loading` e `error`, mas a regra da busca manda lista vinda do servidor para o Combobox. O caso que sobra é a lista curta e fixa que o produto busca ao abrir a tela. *Espera decisão: quando o Select pode carregar as opções do servidor.*
-- **Carregando sem anel:** o Select mostra só o texto, porque o DS não tem animação em repetição além do Skeleton; o Combobox mostra o anel girando e "Carregando...". *Espera decisão: alinhar os dois (com ou sem anel, e o mesmo texto padrão).*
+- **Select que carrega do servidor:** o `SelectContent` aceita `loading` e `error`, mas a regra da busca manda lista vinda do servidor para o Combobox. O caso que sobra é a lista curta e fixa que o produto busca ao abrir a tela. *Decidido em 17/12/2026: o Select carrega do servidor só a lista curta e fixa buscada ao abrir a tela; lista que depende de busca é Combobox.*
+- **Carregando sem anel:** o Select mostra só o texto. Passa a mostrar o Loading (com o anel) dentro da lista, como o Combobox. *Decidido em 17/12/2026: "Carregando opções…" nos dois, com o anel.*
