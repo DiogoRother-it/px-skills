@@ -100,7 +100,7 @@ A parte de carregamento em botão será detalhada com o documento de referência
 | Resultado de uma ação que a pessoa acabou de fazer (salvo, enviado, falhou) | Toast (componente `sonner`), some sozinho |
 | Condição que continua valendo na página ou seção (aviso, erro ao carregar, sem permissão) | Alert, fica até a condição mudar |
 | Conteúdo carregando, com forma conhecida (lista, card, tabela) | Skeleton |
-| Requisição disparada por um botão (salvar, enviar, aprovar) | Button com `loading`: o próprio botão mostra o carregamento e não aceita outro clique até a resposta. Quais requisições pedem isso: a mapear |
+| Requisição disparada por um botão (salvar, enviar, aprovar) | Button com `loading`: o próprio botão mostra o carregamento e não aceita outro clique até a resposta. Vale para toda ação que grava (salvar, enviar, excluir) (decidido em 17/12/2026) |
 | Espera curta numa área pequena | Loading |
 | Operação com andamento conhecido (envio de arquivo, importação) | Progress |
 
@@ -116,8 +116,8 @@ Não use Toast para erro que a pessoa precisa corrigir (use Alert ou a mensagem 
 | A pessoa pediu a próxima leva de uma lista longa | **Load More**: "Mostrando 20 de 134", Carregar mais, Tentar novamente e "Isso é tudo"; foco no primeiro item novo | Ficha do [Load More](fichas/load-more.md) |
 | A tela recarrega dados que já estão nela (sozinha ou a pedido) | **Refresh Status**: "Atualizando…" pequeno e "Atualizado às 16:42"; nada some e nada bloqueia | Ficha do [Refresh Status](fichas/refresh-status.md) |
 | Ação demorada sobre vários itens, que segue enquanto a pessoa trabalha | **Batch Toast**: "Fechando 48 chamados… 12 de 48", Cancelar se a ação permitir, e o resultado com sucesso, falha e "Ver falhas" | Ficha do [Batch Toast](fichas/batch-toast.md) |
-| Conteúdo de um Sheet ou Dialog que vem do servidor | Carregamento dentro da sobreposição | Fichas do [Sheet](fichas/sheet.md) e do [Dialog](fichas/dialog.md) |
-| Opções de um Select que vêm do servidor | Carregamento na lista do Select | Ficha do [Select](fichas/select.md) |
+| Conteúdo de um Sheet ou Dialog que vem do servidor | **Skeleton** no corpo do Sheet ou do Dialog (decidido em 17/12/2026) | Fichas do [Sheet](fichas/sheet.md) e do [Dialog](fichas/dialog.md) |
+| Opções de um Select que vêm do servidor | **Loading** dentro da lista do Select (decidido em 17/12/2026) | Ficha do [Select](fichas/select.md) |
 | Espera curta numa área pequena, sem forma para imitar | **Loading** | `ds-components_v4.md`, seção Loading |
 | Envio ou importação de um arquivo, com andamento conhecido | **Progress** | `ds-components_v4.md`, seção Progress |
 

@@ -12,7 +12,7 @@
 | O valor é em dinheiro e a pessoa digita com vírgula, como escreve | O valor em reais é digitado como numa calculadora (os dígitos entram da direita) → **Currency Input** (ficha do [Input](input.md)) |
 | O número precisa de unidade: "kg", "dias", "h" | |
 
-**Moeda: Currency Input ou Number input?** Os dois existem; qual é a regra: **A decidir pela UX**. Até lá, o Currency Input continua sendo o campo de reais da ficha do Input, e o Number input no formato `moeda` serve quando há mínimo, máximo, passo ou outra moeda.
+**Moeda: Currency Input ou Number input?** Valor em reais usa o Currency Input (ficha do Input). O Number input no formato `moeda` só entra quando há mínimo, máximo, passo ou outra moeda (decidido em 17/12/2026).
 
 ## Variantes
 
@@ -95,7 +95,7 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--d
 
 ## Validação
 
-- **O mínimo e o máximo não cortam o que a pessoa digitou.** Ao sair do campo, a tela valida o número com o mínimo, o máximo e o formato, e mostra o resultado no erro do Field. Cortar sozinho no limite ao sair: **A decidir pela UX**.
+- **O mínimo e o máximo não cortam o que a pessoa digitou.** Ao sair do campo, a tela valida o número com o mínimo, o máximo e o formato, e mostra o resultado no erro do Field. O campo não corta sozinho no limite ao sair (decidido em 17/12/2026).
 - As setas nunca passam do mínimo e do máximo.
 - O erro some assim que o valor fica válido (decisão 14).
 
@@ -111,7 +111,7 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--d
 
 - Texto de 16px abaixo de 768px; campo na largura toda no celular.
 - Teclado numérico com decimal (`inputmode="decimal"`), ou só numérico (`inputmode="numeric"`) quando as casas decimais máximas são 0.
-- Botões de mais e menos para o toque: não existem; **A decidir pela UX**.
+- **Botões de mais e menos:** opcionais, para quantidades pequenas, em que somar de um em um é mais rápido que digitar. Eles somam e tiram o passo e nunca passam do mínimo e do máximo, como as setas (decidido em 17/12/2026).
 
 ## Acessibilidade
 
@@ -153,6 +153,4 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--d
 
 ## O que muda no código
 
-- **A decidir pela UX:** moeda pelo Currency Input (calculadora) ou pelo Number input (digitação livre).
-- **A decidir pela UX:** cortar no mínimo e no máximo ao sair do campo, em vez de só mostrar o erro.
-- **A decidir pela UX:** botões de mais e menos visíveis (toque e uso sem teclado).
+- **Botões de mais e menos opcionais:** falta implementar. O campo ganha a opção de mostrar os dois botões, que somam e tiram o passo e respeitam o mínimo e o máximo.

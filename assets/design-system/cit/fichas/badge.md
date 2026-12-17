@@ -172,5 +172,5 @@ O Badge não tem desabilitado nem carregando.
 
 ## O que muda no código
 
-- O `removeLabel` padrão é "Remover", sem o nome do item. Sugestão: montar o nome com o rótulo, como o Tag input já faz. *Espera decisão: é sugestão da ficha, a UX não decidiu.*
+- O `removeLabel` padrão é "Remover", sem o nome do item. Sugestão: montar o nome com o rótulo, como o Tag input já faz. *Decidido em 17/12/2026: o rótulo do X é "Remover" mais o nome do item, como no Tag Input.*
 - `ghost` e `link` saem de vez quando os produtos deixarem de usar (hoje `@deprecated`).

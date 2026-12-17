@@ -234,9 +234,9 @@ O que o React já faz sozinho:
 ## O que muda no código
 
 Diferenças entre esta ficha e o código:
-- **Hover e borda** iguais aos do Combobox e diferentes do Select (o foco já é o mesmo nos três, decisão 18). Os três deviam ter a mesma aparência de campo. *Espera decisão: a aparência comum de campo.*
-- **"+N" sem ação:** já tem o texto para leitor de tela (`moreLabel`), mas não faz nada ao clicar. Sugestão: ao clicar, abrir a lista ou mostrar todas as etiquetas. *Espera decisão: o que o "+N" faz ao clicar.*
-- **Anúncio da remoção:** o foco já vai para a próxima etiqueta, ou para o campo, como o Tag input faz. Falta anunciar a remoção. *Espera decisão: o texto do anúncio.*
+- **Hover e borda** iguais aos do Combobox e diferentes do Select (o foco já é o mesmo nos três, decisão 18). Os três deviam ter a mesma aparência de campo. *Decidido em 17/12/2026: mesma aparência do Select: sem fundo de hover no claro e, no escuro, `--input` a 50%.*
+- **"+N" sem ação:** já tem o texto para leitor de tela (`moreLabel`), mas não faz nada ao clicar. Sugestão: ao clicar, abrir a lista ou mostrar todas as etiquetas. *Decidido em 17/12/2026: o clique no "+N" abre a lista.*
+- **Anúncio da remoção:** o foco já vai para a próxima etiqueta, ou para o campo, como o Tag input faz. Falta anunciar a remoção. *Decidido em 17/12/2026: anunciar "[rótulo] removido".*
 - **Etiquetas fora e dentro da caixa:** no Multi-select as etiquetas ficam embaixo do campo; no Tag input, dentro da caixa. A diferença é do código e ajuda a distinguir os dois; fica assim, a menos que a UX mude.
 
 Diferenças entre a documentação antiga e o código:

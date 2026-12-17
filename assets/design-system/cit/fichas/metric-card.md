@@ -54,8 +54,9 @@ As do Card (variante, acento, posição do acento e densidade), repassadas. Na g
 
 **Tipografia**
 
-- Rótulo: `text-label` (14px, peso 500).
+- Rótulo: `text-label` (14px, peso 500), em `muted-foreground`.
 - Valor: `text-title-1` em tamanho e peso (24px, peso 600), com linha igual ao tamanho e algarismos de mesma largura.
+- Rótulo de 14px em `muted-foreground` e valor de 24px são a regra do Metric Card (decidido em 17/12/2026).
 - Unidade, contexto e mensagem de erro: `text-body` (14px).
 
 ## Conteúdo
@@ -120,4 +121,3 @@ Grade da ficha do Card: 1 coluna abaixo de 640, 2 a partir de 640, 4 a partir de
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** rótulo do card em `muted-foreground` 14px (o código segue o desenho mais comum de painel; a ficha do Card só diz que o valor é o maior texto); o tamanho do valor (24px, o H4 da escala).

@@ -63,10 +63,11 @@ Colunas a partir de 1024px: 2, 3 ou 4; sem dizer, segue o número de células, a
 - **Valor** formatado pelo idioma (Intl, padrão `pt-BR`) quando é número.
 - **Tendência:** um Trend, com o que é bom certo para cada número. Contexto curto ("hoje", "desde ontem").
 - Todos os números do grupo com o mesmo período de comparação.
+- **Título:** o grupo não tem título próprio; usa o título da seção onde está (decidido em 17/12/2026).
 
 ## Estados
 
-Sem estados interativos. Carregando: Skeleton com a forma das células, dentro de uma região de carregamento (ficha do Skeleton). Erro: Alert acima ou no lugar do grupo. **A decidir pela UX:** estado de carga e de erro próprios do grupo.
+Sem estados interativos. Carregando: Skeleton com a forma das células, dentro de uma região de carregamento (ficha do Skeleton). Erro: Alert no lugar do grupo. A carga e o erro são do grupo inteiro: carregando, um Skeleton para o grupo todo; com erro, um Alert no lugar dele, e não célula por célula (decidido em 17/12/2026).
 
 ## Comportamento e teclado
 
@@ -106,4 +107,4 @@ Não recebe foco.
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** carga e erro do grupo inteiro; se o grupo leva título próprio ou usa o da seção.
+- Estado de carga e de erro do grupo inteiro (decidido em 17/12/2026): Skeleton do grupo todo enquanto carrega e Alert no lugar do grupo quando falha. Hoje o grupo não tem esses estados; quem usa monta à mão.

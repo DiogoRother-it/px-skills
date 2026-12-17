@@ -72,7 +72,7 @@ O rótulo segue o Button (`text-label`). O trecho não tem estilo próprio; no e
 - Primeira letra maiúscula, o resto minúsculo. Sem ponto final.
 - **Conteúdo:** texto, lista de detalhe, campos opcionais. Sem Collapsible dentro de Collapsible, sem Accordion dentro.
 - **Começa fechado.** O Guia 7 trata o trecho como opcional.
-- **Quanto do texto aparece antes do "Mostrar mais"** (número de linhas do corte): **A decidir pela UX**.
+- **O "Mostrar mais" corta o texto em 3 linhas:** fechado, aparecem as 3 primeiras linhas (decidido em 17/12/2026).
 
 ## Estados
 
@@ -92,8 +92,8 @@ O rótulo segue o Button (`text-label`). O trecho não tem estilo próprio; no e
 
 - **Teclado:** Tab chega ao gatilho; **Enter ou Espaço** abrem e fecham. O foco fica no gatilho.
 - **O conteúdo do trecho fechado sai da página** (padrão do código). Num texto que a pessoa pode procurar com Ctrl+F, ligar a busca do navegador no trecho fechado (o atributo HTML `hidden="until-found"`): a busca acha o texto e abre o trecho.
-- **Animação:** hoje o trecho abre de uma vez, sem deslizar. Se desliza como o Accordion: **A decidir pela UX**. Se deslizar, com movimento reduzido abre de uma vez.
-- **Aberto ou fechado não fica guardado** entre visitas no código. Se deve ficar: **A decidir pela UX**.
+- **Animação:** o trecho desliza ao abrir e fechar, como o Accordion; com movimento reduzido, abre de uma vez (decidido em 17/12/2026). Hoje o código abre de uma vez, sem deslizar.
+- **Aberto ou fechado não fica guardado** entre visitas: cada visita começa fechada (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -148,5 +148,6 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **Sem gatilho pronto:** cada tela monta o seu. Oferecer um `CollapsibleTrigger` já montado como Button `link` ou `ghost`, com a seta de 16px que gira, a troca de rótulo por estado e a seta escondida do leitor de tela.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Exemplo da vitrine:** usa o gatilho em Button `outline`, sem seta e com rótulo fixo ("Regras do kit"). Pela decisão 1, `outline` é sinônimo do `secondary` até sair. Trocar por `link` ou `ghost`, com seta e rótulo que muda.
-- **Animação:** o painel não tem classe de animação. O Base UI já expõe `--collapsible-panel-height` e os atributos `data-starting-style` e `data-ending-style`. Depende da decisão da UX acima.
+- **Animação:** o painel não tem classe de animação. O Base UI já expõe `--collapsible-panel-height` e os atributos `data-starting-style` e `data-ending-style`. Pela decisão de 17/12, o trecho desliza como o Accordion e abre de uma vez com movimento reduzido: pôr a animação.
 - **Abrir o trecho com erro ao enviar:** nada no código faz. Depende de quem monta o formulário.
+- **Corte do "Mostrar mais":** o código não tem corte de linhas. Pela decisão de 17/12, o texto fechado mostra 3 linhas; cada tela monta o corte até o componente oferecer.

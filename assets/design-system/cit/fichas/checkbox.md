@@ -195,7 +195,7 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Hover:** não há estilo de hover. A documentação antiga lista o estado. *Espera decisão: o tom da borda no hover.*
-- **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo. *Espera decisão: o desenho do somente leitura.*
-- **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`). *Espera decisão: embrulhar o `CheckboxGroup` no @cit.*
+- **Hover:** não há estilo de hover. A documentação antiga lista o estado. *Decidido em 17/12/2026: no hover, a borda fica em `--primary`.*
+- **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo. *Decidido em 17/12/2026: caixa com fundo `--muted`, sem hover; marcado em `--muted-foreground`.*
+- **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`). *Decidido em 17/12/2026: o @cit passa a ter o grupo pronto, com "Selecionar todos" e o indeterminado.*
 - **Documentação antiga:** diz "Hover" como estado existente e não cita grupo, somente leitura nem a regra do indeterminado. Esta ficha passa a ser a regra.

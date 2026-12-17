@@ -89,7 +89,7 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 - Linha de estado: ícone `--muted-foreground` (erro: `--destructive`), título `--foreground`, descrição `--muted-foreground`.
 - Faixa "selecionar todos": fundo `--muted`.
 - Barra de seleção: fundo `--background`, borda `--border`, sombra `--shadow-priority`. Ação em lote: texto `--foreground`, hover `--muted`.
-- Foco (cabeçalho ordenável, ação em lote): contorno sólido de 2px em `--ring`, afastado 2px.
+- Foco (cabeçalho ordenável, ação em lote): contorno sólido de 2px em `--ring`, afastado 2px. Na Table rolável, o foco de linha fica 2px para dentro, para o contêiner não cortar a borda, como na Tree Table (decidido em 17/12/2026).
 
 **Tipografia**
 
@@ -130,7 +130,7 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 
 - Checkbox na primeira coluna, e no cabeçalho um checkbox que marca todos, com o estado "alguns" (traço) quando a seleção é parcial.
 - "Marcar todos" vale para os itens **visíveis** (a página atual). Quando a ação em lote aceita todos os resultados, uma faixa acima da tabela oferece "Selecionar todos os N resultados" (decisão 13). Selecionados todos, a faixa diz isso e oferece "Limpar seleção".
-- Com um ou mais selecionados, aparece a **barra de seleção**, flutuando no rodapé da tela: contador ("3 selecionados"), as ações em lote e o X "Limpar seleção".
+- Com um ou mais selecionados, aparece a **barra de seleção**, flutuando no rodapé da tela: contador ("3 selecionados"), as ações em lote e o X "Limpar seleção". A barra é a [Bulk Actions Bar](bulk-actions-bar.md): um desenho só, com o anúncio e o foco dela (decidido em 17/12/2026).
 - Ações em lote: ícone em cima e rótulo embaixo. Excluir em lote abre Alert Dialog.
 - Só ponha seleção quando há ação em lote.
 
@@ -182,7 +182,7 @@ Regra da documentação antiga: **a tabela não rola de lado.** Se as colunas n�
 | Menu aberto | A linha fica com o fundo do hover enquanto o "…" está aberto | Dropdown Menu aberto na linha |
 | Selecionada | Fundo `muted` | Checkbox marcado |
 | Carregando | **Skeleton** no lugar do corpo, com o cabeçalho real e a mesma altura de linha dos dados | Primeira carga, troca de página ou filtro |
-| Vazio | Linha de estado, centralizada: ícone, título específico, descrição e ação | Ver os tipos abaixo |
+| Vazio | Linha de estado com o **Empty** `section`: ícone, título específico, descrição e ação (decidido em 17/12/2026) | Ver os tipos abaixo |
 | Erro | Linha de estado no tipo erro: ícone na cor de erro, o que houve e "Tentar novamente" | Os dados não carregaram |
 
 **Tipos de vazio** (padrão Estados Vazios):
@@ -283,6 +283,8 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Linha que expande** (decisão 13): ainda não existe no código. *Espera decisão: o desenho da linha que expande, com a regra nesta ficha.*
-- **Empilhar no celular** só funciona com `divided` e `data-label`; com `spaced` não há aviso. Vale travar no tipo ou avisar. *Espera decisão: travar no tipo (quebra quem já usa `spaced` com empilhar) ou só avisar.*
+- **Linha que expande** (decisão 13): ainda não existe no código. *Decidido em 17/12/2026: fica fora até um produto pedir; aí o PX desenha.*
+- **Empilhar no celular** só funciona com `divided` e `data-label`; com `spaced` não há aviso. Vale travar no tipo ou avisar. *Decidido em 17/12/2026: só avisar, sem travar no tipo.*
+- **Barra de seleção:** a `TableSelectionBar` dá lugar à `BulkActionsBar` (decidido em 17/12/2026). Falta trocar.
+- **Linha de estado:** a `TableStateRow` passa a usar o Empty `section` (decidido em 17/12/2026). Falta trocar o desenho próprio dela.
 - **Nome acessível** do checkbox na linha não inclui o registro; hoje depende de quem monta.

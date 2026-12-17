@@ -78,6 +78,8 @@ Não é interativo: sem hover, foco nem desabilitado. Sem valor de comparação,
 
 Sem teclado. A direção sai do sinal do valor; ela pode ser forçada quando o arredondamento escondeu a variação.
 
+**Limiar de estável:** o produto define abaixo de que variação o número conta como estável; o padrão é 0, ou seja, só o zero é estável (decidido em 17/12/2026).
+
 ## Responsivo
 
 Não muda com a tela. Quebra para a linha de baixo junto com o contexto quando não cabe.
@@ -111,4 +113,3 @@ Não muda com a tela. Quebra para a linha de baixo junto com o contexto quando n
 ## O que muda no código
 
 - Componente novo. O `CardMetricDelta` continua no `card` para quem já usa.
-- **A decidir pela UX:** limiar abaixo do qual a variação conta como estável (hoje só o zero).

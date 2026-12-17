@@ -35,21 +35,20 @@ O Command também é a peça de dentro do **Combobox** e do **Multi-select**. Qu
 
 | Variante | Identificador | Quando usar |
 |---|---|---|
-| Em diálogo | não definido (na implementação, um componente próprio) | Paleta de comandos que abre por cima da tela, com o fundo escurecido |
-| Embutido | não definido (na implementação, o componente base) | Dentro de outro componente: a busca do cabeçalho global, o Combobox, o Multi-select |
+| Em diálogo | não definido (na implementação, um componente próprio) | Paleta de comandos que abre por cima da tela, com o fundo escurecido. É também a busca do cabeçalho global, que abre com Ctrl/Cmd + K (decidido em 17/12/2026) |
+| Embutido | não definido (na implementação, o componente base) | Dentro de outro componente: a lista do Combobox e do Multi-select |
 
-**Qual atalho de teclado abre a paleta**, e se a paleta existe separada da busca do cabeçalho (que abre com "/"): **A decidir pela UX**. O código não tem atalho.
+**A paleta abre com Ctrl + K (Cmd + K no Mac)** e é a mesma busca do cabeçalho global, não uma paleta separada (decidido em 17/12/2026). O código não tem atalho (ver "O que muda no código").
 
 ## Tamanhos
 
-Duas densidades, sem nome no código:
+**Uma densidade só: a do diálogo** (decidido em 17/12/2026).
 
-| Densidade | Busca | Item | Ícone | Onde |
-|---|---|---|---|---|
-| Embutido | 40px | 36px | 16px | Embutido |
-| Em diálogo | 48px | 52px | 20px | Em diálogo |
+| Densidade | Busca | Item | Ícone |
+|---|---|---|---|
+| Em diálogo | 48px | 52px | 20px |
 
-Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código").
+A densidade única vale para a paleta. A lista do Combobox e do Multi-select segue a ficha deles, com a densidade embutida de hoje (busca de 40px, item de 36px, ícone de 16px) (decidido em 17/12/2026). Na tabela de medidas abaixo, a coluna "Embutido" mostra o código de hoje.
 
 ## Especificação
 
@@ -122,8 +121,8 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 - **Ícone** de 16px à esquerda, em cinza. Ou todos os itens do grupo têm ícone, ou nenhum.
 - **Atalho** só se funciona de verdade na tela. Escreva como a pessoa digita ("Ctrl+N"; no Mac, "⌘N").
 - **Sem resultado:** "Nada encontrado.", o mesmo texto do Combobox e do Multi-select.
-- **Texto longo no item:** hoje quebra linha. Se quebra ou corta com reticências e mostra o resto em tooltip: **A decidir pela UX**.
-- **Ordem sem busca** (o que aparece antes de a pessoa digitar: recentes, mais usados ou nada): **A decidir pela UX**.
+- **Texto longo no item corta com reticências** numa linha só, e o texto inteiro aparece no tooltip (decidido em 17/12/2026). Hoje o código quebra linha.
+- **Antes de a pessoa digitar**, a lista mostra os **recentes, até 5** (decidido em 17/12/2026).
 
 ## Estados
 
@@ -141,7 +140,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 ## Comportamento
 
 - **Digitar filtra** a lista na hora. Grupos sem item encontrado somem.
-- **A busca é difusa** por padrão no código: as letras do termo casam espalhadas pelo texto. No Combobox, a medição com 9 status de fluxo mostrou o problema: "teste" trouxe também "Aguardando Documentação Complementar do Solicitante". O Combobox e o Multi-select aceitam outra regra de busca. **Se o Command busca por trecho contínuo ou difuso: A decidir pela UX.**
+- **A busca é por trecho contínuo**, como no Combobox: o termo precisa aparecer inteiro e seguido no texto (decidido em 17/12/2026). Hoje o código busca de forma difusa (as letras do termo casam espalhadas pelo texto); no Combobox, a medição com 9 status de fluxo mostrou o problema: "teste" trouxe também "Aguardando Documentação Complementar do Solicitante".
 - **Teclado:** o foco começa na busca. Setas para cima e para baixo passam pelos itens, pulando os desabilitados; Enter executa o item em destaque. Esc fecha a paleta e o foco volta para onde estava.
 - **Ao executar, a paleta fecha.** O retorno vem fora dela: carregamento no lugar certo e toast no fim (Guia 8).
 - **Comando que pede confirmação** (excluir, encerrar) abre o **Alert Dialog**, que substitui a paleta. Um overlay por vez (Guia 3).
@@ -152,7 +151,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 - No celular, a paleta em diálogo ocupa a largura da tela menos 16px de cada lado (o mesmo do Dialog).
 - No celular, o teclado da tela cobre parte da lista: a lista rola por dentro e a busca fica fixa no topo.
 - Abaixo de 768px, cada item tem no mínimo 44px de altura, a área de toque da decisão 18. Vale também para as listas do Combobox e do Multi-select, que usam o Command.
-- Atalho no item no celular, onde em geral não há teclado físico: se aparece ou some, **A decidir pela UX**. Hoje o código mostra sempre.
+- **O atalho no item some no celular**, onde em geral não há teclado físico (decidido em 17/12/2026). Hoje o código mostra sempre.
 
 ## Acessibilidade
 
@@ -215,10 +214,12 @@ O que o React já faz sozinho:
 Diferenças entre esta ficha, o código e a documentação atual:
 - **Sem entrada na documentação:** o Command está na lista dos sem regra. A documentação antiga só o cita como peça de montar Select com busca, Combobox e Multi-select ("Popover + Command"). No código, esses já são componentes prontos. Esta ficha passa a ser a regra.
 - **Busca sem nome acessível:** dar ao `CommandInput` a mesma prop `searchLabel` do Combobox.
-- **Busca difusa:** o padrão do `cmdk`. Depende da decisão da UX acima; a regra deve ser a mesma no Command, no Combobox e no Multi-select.
-- **Duas densidades sem nome:** o `CommandDialog` aumenta a busca para 48px, os itens para 52px e os ícones para 20px por seletores internos. Depende da decisão da UX acima.
-- **Sem atalho de abertura** nem carregamento (a parte de carregamento do `cmdk` não é exportada).
-- **Atalho no celular:** o `CommandShortcut` aparece sempre. Depende da decisão da UX acima.
+- **Busca difusa:** o padrão do `cmdk`. Pela decisão de 17/12, a busca é por trecho contínuo, como no Combobox: trocar a regra de busca do Command.
+- **Duas densidades sem nome:** o `CommandDialog` aumenta a busca para 48px, os itens para 52px e os ícones para 20px por seletores internos. Pela decisão de 17/12, a paleta usa só a densidade do diálogo; a lista do Combobox e do Multi-select continua com a embutida.
+- **Sem atalho de abertura** nem carregamento (a parte de carregamento do `cmdk` não é exportada). Pela decisão de 17/12, a paleta abre com Ctrl + K (Cmd + K no Mac) e é a mesma busca do cabeçalho global: ligar o atalho na busca do cabeçalho.
+- **Atalho no celular:** o `CommandShortcut` aparece sempre. Pela decisão de 17/12, some abaixo de 768px: esconder o atalho no celular.
 - **Botão de fechar na paleta:** fica no canto, por cima da área da busca de 48px. Conferir se encosta na busca.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Exemplo da vitrine:** itens "Abrir datas" e "Abrir tour", busca "Buscar...". Trocar por um exemplo do ITSM, com grupos e placeholder que diz o que se procura.
+- **Texto longo no item:** hoje quebra linha. Pela decisão de 17/12, corta com reticências numa linha e mostra o texto inteiro no tooltip.
+- **Recentes sem busca:** o código não guarda nem mostra recentes. Pela decisão de 17/12, antes de digitar a lista mostra os recentes, até 5.

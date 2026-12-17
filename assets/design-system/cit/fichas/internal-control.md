@@ -112,7 +112,7 @@ As peças do DS (Dialog, Tabs, Accordion, Table, Button) têm as medidas das sua
 - **História:** código do backlog (CHM-04), fluxo ("Chamados") e título no formato de quem usa ("Reabrir chamado encerrado").
 - **Dependência de arquitetura:** o que falta e de quem depende ("Depende do serviço de SLA do backend").
 - **Vazio:** frase específica por aba ("Nenhuma versão registrada.", "Backlog de PX vazio.", "Sem dependências de arquitetura.").
-- **Cor do fluxo:** neutra por padrão. Cor por fluxo é do produto: A decidir pela UX se entra no DS.
+- **Cor do fluxo:** neutra no DS. Cor por fluxo fica no produto e não entra no DS (decidido em 17/12/2026).
 
 ## Estados
 
@@ -122,8 +122,8 @@ As peças do DS (Dialog, Tabs, Accordion, Table, Button) têm as medidas das sua
 | Aberto | Dialog grande, aba Atualizações escolhida, a versão mais recente aberta | Depois do clique no item do menu |
 | Aba vazia | Frase no centro de uma área tracejada | Sem versões, sem backlog de PX ou sem dependências |
 | Com muitos itens | A aba rola por dentro, até 60% da altura da tela | Lista maior que o painel |
-| Carregando | Não existe no código. A decidir pela UX (Skeleton no corpo, como no Dialog) | Dados vindos do servidor |
-| Erro ao carregar | Não existe no código. A decidir pela UX (Alert com "Tentar novamente", como no Dialog) | Dados não carregaram |
+| Carregando | Skeleton no corpo, como no Dialog (decidido em 17/12/2026). Não existe no código | Dados vindos do servidor |
+| Erro ao carregar | Alert com "Tentar novamente" no corpo, como no Dialog (decidido em 17/12/2026). Não existe no código | Dados não carregaram |
 
 ## Comportamento
 
@@ -137,8 +137,8 @@ As peças do DS (Dialog, Tabs, Accordion, Table, Button) têm as medidas das sua
 
 ## Responsivo
 
+- **O painel funciona no celular** como Responsive Dialog, com as tabelas empilhadas (ver ficha da Table) (decidido em 17/12/2026).
 - Hoje o painel é um Dialog comum: abaixo de 640px ocupa a largura toda menos 16px de cada lado, e as tabelas ficam espremidas. O título da versão some abaixo de 640px; ficam número, data e contagem.
-- **Se o painel precisa funcionar no celular:** A decidir pela UX. Se sim, ele passa a Responsive Dialog e as tabelas empilham (ver ficha da Table).
 
 ## Acessibilidade
 
@@ -195,6 +195,7 @@ Peças por parte: painel em `Dialog` com `DialogContent size="lg"`; cabeçalho e
 - **Sem `DialogBody`:** a rolagem fica em cada aba (60% da tela), e não no corpo do Dialog. Funciona, mas foge do padrão do Dialog.
 - **Título menor que o do Dialog** (16px em vez de 18px) e espaço reservado à mão para o X (`pe-8`).
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
-- **Sem carregando e sem erro:** dependem da decisão da UX acima.
+- **Sem carregando e sem erro:** pela decisão de 17/12, carregando é Skeleton no corpo e erro ao carregar é Alert com "Tentar novamente", como no Dialog. Pôr os dois estados.
+- **Celular:** o painel é um Dialog comum. Pela decisão de 17/12, ele passa a Responsive Dialog, com as tabelas empilhadas no celular.
 - **Contagem dos textos:** o status diz "`labels` com 18 textos"; o tipo tem 17 textos, a função da contagem de histórias e os 5 nomes de status. Conferir a conta.
 - **Catálogo:** a descrição no `registry.json` é "Componente Central IT.". Trocar pela frase "Para que serve" desta ficha (item 3.5).

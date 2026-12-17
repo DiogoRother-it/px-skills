@@ -50,7 +50,7 @@ Não tem texto.
 ## Conteúdo
 
 - Sem texto. Linha com texto no meio ("ou") é o separador com texto do Field (FieldSeparator).
-- **Espaço acima e abaixo** (ou dos lados, na vertical): o código não define. Qual é o padrão: **A decidir pela UX**.
+- **Espaço de 16px de cada lado da linha:** acima e abaixo na horizontal, à esquerda e à direita na vertical (decidido em 17/12/2026). Hoje o código não define o espaço.
 
 ## Estados
 
@@ -59,7 +59,7 @@ Nenhum. A linha não é interativa.
 ## Responsivo
 
 - A horizontal ocupa a largura do pai em qualquer tela.
-- Quando a linha de grupos quebra em várias no celular, o que acontece com a vertical: **A decidir pela UX**.
+- **Quando a linha de grupos quebra em várias** no celular, **a vertical some** (decidido em 17/12/2026).
 
 ## Acessibilidade
 
@@ -100,5 +100,6 @@ Nenhum. A linha não é interativa.
 
 - **Sem entrada na documentação:** o Separator está na lista dos sem regra. Esta ficha passa a ser a regra.
 - **Sempre anunciado:** o `Separator` do Base UI 1.8.0 sai sempre com `role="separator"`, sem a opção de linha decorativa que o Radix tinha (`decorative`). Linha só visual é anunciada à toa. Avaliar uma prop `decorative` que troque o papel por `none`.
-- **Sem espaço padrão:** cada tela põe a margem. Depende da decisão da UX acima.
+- **Sem espaço padrão:** cada tela põe a margem. Pela decisão de 17/12, o espaço é de 16px de cada lado da linha: pôr no componente.
 - **Exemplos da vitrine:** cards copiados do shadcn (consumo de energia, álbum, poupança). Trocar por um exemplo do ITSM.
+- **Vertical na quebra de linha:** o código não esconde a vertical quando a linha de grupos quebra. Pela decisão de 17/12, ela some nesse caso.

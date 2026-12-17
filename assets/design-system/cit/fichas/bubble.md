@@ -15,7 +15,9 @@ São só estas três (decisão 19). Sem variante, o balão é o Secundário.
 
 **Saíram do DS** (decisão 19): Primário (`default`), Suave (`muted`), Tingido (`tinted`) e Contorno (`outline`). Seguem aceitas no código, com o mesmo visual, até a versão 2.0.0, mas não use em tela nova. Um papel novo no chat (por exemplo, a mensagem de um agente diferente da resposta da IA) entra como variante nova, com regra, quando um produto tiver o caso real.
 
-O padrão do DS são três: `secondary` para a pessoa, `ghost` para a IA e `destructive` para erro. As outras quatro ficam no código até a UX decidir.
+O padrão do DS são três: `secondary` para a pessoa, `ghost` para a IA e `destructive` para erro. As outras quatro saem do código na versão 2.0.0 (decidido em 17/12/2026).
+
+**Reações no balão:** ficam fora do DS até um produto pedir (decidido em 17/12/2026).
 
 ## Especificação
 

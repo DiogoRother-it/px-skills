@@ -7,13 +7,15 @@
 
 | Use quando | Não use quando, e use |
 |---|---|
-| Milhares de itens que a pessoa rola, já carregados (itens de configuração, logs, opções de importação) | A lista vem do servidor por páginas → **Table** com paginação ou **Load More** |
-| Os itens têm a mesma altura (linha do **Item**, linha de lista) | Menos de algumas centenas de itens → lista comum |
-| | Os itens têm alturas diferentes → lista comum ou paginação (*a decidir*, ver abaixo) |
+| Mais de 200 itens que a pessoa percorre, já carregados (itens de configuração, logs, opções de importação) | A lista vem do servidor por páginas → **Table** com paginação ou **Load More** |
+| Itens da mesma altura (linha do **Item**, linha de lista) ou de alturas diferentes, com estimativa de altura | Até 200 itens → paginação |
+| | A pessoa busca na lista, em vez de percorrer → paginação, não lista virtual |
+
+Lista virtual no lugar da paginação só acima de 200 itens, numa lista que a pessoa percorre e não busca; abaixo disso, paginação (decidido em 17/12/2026).
 
 ## Variantes e tamanhos
 
-Uma só. Altura da área e de cada item em px.
+Uma só. Altura da área e de cada item em px. Itens de altura variável são aceitos, com uma estimativa de altura por item (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -57,7 +59,7 @@ Carregando: Skeleton de lista com a mesma altura de linha. Vazio: **Empty**. O f
 
 ## Comportamento e teclado
 
-- A área recebe foco pelo Tab e rola com as setas, Page Up e Page Down.
+- A área recebe foco pelo Tab. As setas andam entre os itens (decidido em 17/12/2026); Page Up e Page Down rolam a área.
 - A rolagem não passa para a página quando chega na ponta da lista.
 - Itens com foco próprio (botões, links) seguem o Tab; ao rolar para longe, o item focado sai da página.
 - A busca do navegador (Ctrl+F) só acha o que está desenhado.
@@ -75,7 +77,7 @@ A altura é do app (px ou CSS, como `60vh`). A largura acompanha o pai. A área 
 
 | Faça | Não faça |
 |---|---|
-| Altura fixa por item, igual à declarada | Item que muda de altura dentro da lista |
+| Altura por item igual à declarada, ou estimativa de altura na lista de altura variável | Item que muda de altura sem estimativa |
 | Paginação quando o dado vem do servidor | Baixar 50 mil registros para rolar |
 | `aria-label` com o nome da lista | Lista sem nome |
 
@@ -100,4 +102,5 @@ A altura é do app (px ou CSS, como `60vh`). A largura acompanha o pai. A área 
 ## O que muda no código
 
 - Componente novo, com janela própria e sem dependência: com altura fixa, a janela é uma conta de divisão. `@tanstack/react-virtual` entra quando um produto precisar de altura variável.
-- **A decidir pela UX:** altura variável; navegação por setas entre os itens (hoje a seta rola a área); quando usar lista virtual no lugar de paginação.
+- **Altura variável:** falta aceitar itens de alturas diferentes, com estimativa de altura (hoje só altura fixa).
+- **Setas entre os itens:** falta levar o foco de item em item pelas setas (hoje a seta rola a área).

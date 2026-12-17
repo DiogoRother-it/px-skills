@@ -49,7 +49,7 @@ Sem eixo, grade, rótulo ou tooltip. Série vazia: uma linha tracejada no meio d
 | Área | a mesma `--chart-N`, a 15% de opacidade |
 | Linha vazia | `--border` |
 
-Ordem das cores: a série principal é a `--chart-1`; as outras seguem `--chart-2` a `--chart-5`, sempre a mesma cor para a mesma série no produto.
+Ordem das cores: a série principal é a `--chart-1`; as outras seguem `--chart-2` a `--chart-5`, sempre a mesma cor para a mesma série no produto. Qual cor fica com cada tipo de série é o produto que define; o DS não fixa (decidido em 17/12/2026).
 
 **Tipografia**
 
@@ -71,7 +71,7 @@ Não recebe foco. A cor da série não muda com o hover.
 
 ## Responsivo
 
-Tamanho fixo em px. Para ocupar a largura do card, passe a largura do espaço; a linha não estica sozinha. **A decidir pela UX:** se a linha deve acompanhar a largura do card.
+A linha acompanha a largura do espaço onde está (o card, a célula); a altura fica fixa (decidido em 17/12/2026).
 
 ## Acessibilidade
 
@@ -102,4 +102,4 @@ Tamanho fixo em px. Para ocupar a largura do card, passe a largura do espaço; a
 ## O que muda no código
 
 - Componente novo, em SVG próprio: o `chart` do shadcn (recharts) pesa para uma linha sem eixo. O `chart` continua como proxy para gráficos com eixo.
-- **A decidir pela UX:** linha que acompanha a largura do espaço; cor fixa por tipo de série no produto.
+- A linha passa a acompanhar a largura do espaço (decidido em 17/12/2026). Hoje a largura é fixa em px (padrão 96) e não estica sozinha.

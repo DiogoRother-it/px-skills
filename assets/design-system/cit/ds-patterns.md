@@ -56,7 +56,7 @@ Existe coleção de itens da mesma entidade / usuário precisa visualizar dados 
 
 [ Área de busca e filtros ]
   Campo de busca principal
-  Filtros rápidos (chips ou toggles)
+  Filtros rápidos: Toggle ou Toggle Group; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group de seleção múltipla
   Acesso a filtros avançados (Sheet)
 
 [ Ações em massa ] (quando aplicável)
@@ -367,7 +367,7 @@ Representa a ausência de dados em uma área do sistema — seja por primeiro ac
 
 **Boas práticas**
 - Usar linguagem encorajadora para primeiro acesso
-- Para filtro sem resultado: mostrar o que foi buscado e oferecer "Limpar filtros"
+- Para filtro sem resultado: mostrar o que foi buscado e oferecer "Limpar filtros", sempre como botão secundário, e anunciar o "Nenhum resultado" ao leitor de tela sem tirar o foco do campo
 - Para erro: explicar o problema e oferecer "Tentar novamente"
 
 ---
@@ -487,7 +487,7 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 ```
 [ Barra de busca e filtros ]
   Campo de busca principal (à esquerda)
-  Filtros rápidos (chips ou dropdowns inline)
+  Filtros rápidos: Toggle ou Toggle Group; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group de seleção múltipla
   Acesso a filtros avançados (Sheet)
   Indicação de filtros ativos (chips com remoção individual)
   "Limpar filtros" (quando há filtros ativos)
@@ -609,9 +609,10 @@ Navegação manual pela lista seria ineficiente / entidades com atributos pesqui
 
 ```
 [ Campo de busca ]
-  Input dedicado, claramente identificável
+  Input Group, claramente identificável (o X de limpar é um botão dentro do campo)
   Ícone de lupa à esquerda
   Botão de limpar (X) quando há texto
+  Sem o X, só com a lupa, é o Input com ícone inicial
 
 [ Comportamento de pesquisa ]
   Automático (tempo real) — ou — Manual (botão buscar)

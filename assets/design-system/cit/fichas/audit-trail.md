@@ -62,6 +62,7 @@ Uma só.
 - **Campo:** o mesmo rótulo do formulário.
 - **Valores:** já formatados (datas e números pelo idioma, com Intl; listas pelo nome, não pelo código).
 - **Valor vazio:** "Não informado", sem riscado.
+- **Texto longo** (descrição): o antes e o depois aparecem em blocos, um embaixo do outro, sem marcar a diferença palavra por palavra (decidido em 17/12/2026).
 - **Resumo:** "alterou 1 campo" ou "alterou N campos"; uma frase própria troca o resumo (criação, exclusão, mudança sem campos).
 - **Textos configuráveis** (ADR-0014): o resumo, o valor vazio, o "de" e o "para" do leitor de tela e "Sistema".
 
@@ -71,7 +72,10 @@ Não é interativo. Carregando: Skeleton de lista com avatar. Sem alterações: 
 
 ## Comportamento e teclado
 
-Sem teclado próprio. **A decidir pela UX:** recolher as mudanças de entradas longas e mostrar texto longo (descrição) com diferença marcada.
+Sem teclado próprio.
+
+- **Entradas longas:** acima de 5 campos, a entrada mostra os 5 primeiros e recolhe o resto, com "Ver todos" para abrir (decidido em 17/12/2026).
+- **Filtro:** por pessoa e por campo (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -108,4 +112,6 @@ Abaixo de 640px, o nome do campo fica em cima e os valores embaixo. Valores long
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** diferença dentro de texto longo; recolher entradas com muitos campos; filtro por campo ou por pessoa.
+- Texto longo com antes e depois em blocos, sem diferença palavra por palavra (decidido em 17/12/2026). Hoje todo valor sai na mesma linha, riscado e com a seta.
+- Entrada com mais de 5 campos recolhe o resto, com "Ver todos" (decidido em 17/12/2026). Hoje mostra todos.
+- Filtro por pessoa e por campo (decidido em 17/12/2026). Hoje não existe.

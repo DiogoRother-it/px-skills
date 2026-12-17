@@ -39,7 +39,7 @@ Um tamanho de texto: 14px.
 |---|---|---|
 | Espaço entre rótulo e valor (`vertical`) | 4px | `gap-1` |
 | Espaço entre rótulo e valor (`horizontal`) | 16px | `gap-4` |
-| Largura no `horizontal` | rótulo 2 partes, valor 3 partes | grade `2fr` e `3fr` |
+| Largura no `horizontal` | rótulo 1/3, valor 2/3 (decidido em 17/12/2026; o código ainda usa 2 e 3 partes) | grade `1fr` e `2fr` |
 | Espaço entre os pares | 16px | `gap-y-4` |
 | Espaço entre as colunas | 24px | `gap-x-6` |
 | Com divisória | 16px acima e abaixo de cada par, linha de 1px embaixo, sem espaço extra entre os pares | `py-4`, `border-b` |
@@ -62,7 +62,7 @@ Um tamanho de texto: 14px.
 ## Conteúdo
 
 - **Rótulo** igual ao do formulário do mesmo campo, primeira letra maiúscula.
-- **Valor vazio:** "Não informado" (regra da Table para texto; o texto é configurável). Número vazio segue a regra da Table (traço com "Sem valor"), montado por quem usa.
+- **Valor vazio:** "Não informado" (regra da Table para texto; o texto é configurável). Número vazio segue a regra da Table: traço com "Sem valor", montado por quem usa (decidido em 17/12/2026).
 - **Datas e números** formatados pelo idioma (Intl) antes de entrar.
 - **Status** no valor usa Badge.
 - Ordem: a mesma do formulário do registro.
@@ -112,4 +112,4 @@ Sem teclado próprio; links e botões no valor seguem os deles.
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** proporção rótulo e valor no `horizontal`; se o valor vazio de número segue o traço da Table aqui também.
+- Proporção no `horizontal`: falta trocar a grade de 2 e 3 partes por 1/3 rótulo e 2/3 valor.

@@ -163,5 +163,5 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descriç�
 ## O que muda no código
 
 Diferenças entre esta ficha, o código atual e a documentação antiga:
-- A documentação antiga não diz quem pode ser fechado. Se a regra "só `info` e `success` fecham" for validada, o tipo pode impedir `onDismiss` em `warning` e `destructive`. *Espera decisão: validar a regra de quem fecha.*
-- A ação fica à direita do texto em qualquer largura. Levar para baixo do texto no celular, se validado. *Espera decisão: validar a ação embaixo do texto no celular.*
+- A documentação antiga não diz quem pode ser fechado. Se a regra "só `info` e `success` fecham" for validada, o tipo pode impedir `onDismiss` em `warning` e `destructive`. *Decidido em 17/12/2026: só o informativo e o de sucesso podem ser fechados.*
+- A ação fica à direita do texto em qualquer largura. Levar para baixo do texto no celular, se validado. *Decidido em 17/12/2026: abaixo de 768px, a ação vai para baixo do texto.*

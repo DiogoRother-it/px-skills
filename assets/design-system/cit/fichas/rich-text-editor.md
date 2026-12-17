@@ -25,14 +25,14 @@
 
 **Não use editor rico para comentário curto, nem a barra completa onde a curta basta.** Se ninguém vai precisar de negrito, lista ou link para entender o texto depois, é Textarea.
 
-**Resposta ao solicitante**, que vai por e-mail e é lida depois: Textarea ou barra curta? **A decidir pela UX** (D4 do `editor-rico-comparacao.md`; a recomendação é a barra curta para a resposta e Textarea para o comentário interno).
+**Resposta ao solicitante**, que vai por e-mail e é lida depois: Rich Text Editor, barra curta (decidido em 17/12/2026).
 
 ## Variantes
 
 | Forma | Quando usar |
 |---|---|
 | Barra curta (a única que existe) | Negrito, itálico, lista com marcadores, lista numerada e link. O caso comum |
-| Barra completa (não existe no código) | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra, imagem na barra curta e fontes e cores da completa: **A decidir pela UX** (D1, D2 e D3 do `editor-rico-comparacao.md`) |
+| Barra completa (não existe no código) | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra e a barra completa ficam para a comparação de editores (D1 a D3 do `editor-rico-comparacao.md`); até lá, só a barra curta (decidido em 17/12/2026) |
 | Com contador (máximo e/ou mínimo) | Mesmas regras do Textarea. O contador conta o texto, não o HTML |
 | Leitura | Exibir o texto gravado, em detalhe, lista ou card |
 | Texto puro | Busca, contagem, prévia numa lista, sem carregar o editor |
@@ -43,7 +43,7 @@
 
 ## Tamanhos
 
-Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto e sem teto. A tela pode mudar a altura. Uma altura compacta, como a do Textarea (decisão 15), só faz sentido onde o Guia 6 permite o editor; se entra: **A decidir pela UX**.
+Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto e sem teto. A tela pode mudar a altura. **Sem altura compacta:** o editor não tem uma altura menor, como a do Textarea (decisão 15) (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -117,7 +117,7 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Formato ativo | Botão da barra com fundo `--accent` | O cursor está num trecho com aquele formato |
 | Erro | Borda na cor `--destructive`, mensagem embaixo | `aria-invalid`, vindo do Field |
 | Desabilitado | Caixa com `--disabled-bg`, `--disabled-border` e `--disabled-text`; botões da barra com o texto em `--disabled-text`. Sem opacidade, no claro e no escuro (decisão 18) | O campo não se aplica agora |
-| Somente leitura | Não existe no editor. Texto gravado é exibido pela leitura (D5, recomendação A). Escrever como regra: **A decidir pela UX** | O texto existe e não pode mudar (descrição de chamado fechado) |
+| Somente leitura | Não existe no editor. O texto gravado é exibido como leitura, fora do editor (decidido em 17/12/2026) | O texto existe e não pode mudar (descrição de chamado fechado) |
 | Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao mínimo |
 | Limite do contador | Contador na cor de erro | O texto chegou ao máximo |
 
@@ -207,7 +207,7 @@ Faça `RichTextContent` para exibir HTML de outra pessoa; não use `dangerouslyS
 - **Link sem texto selecionado:** o Aplicar não faz nada. Endereço com protocolo recusado (`javascript:`) some sem aviso. O ITSM já insere o endereço como texto e avisa o recusado.
 - **Ordem dos botões da faixa do link:** Aplicar vem primeiro, à esquerda. Pela regra de filas de botões da UX, o principal vai por último, à direita: Cancelar, Remover link, Aplicar. Remover link usa `outline`, que passa a `secondary` (decisão 1).
 - **Sem teto de altura:** a área cresce sem limite. Definir uma altura máxima e rolar por dentro, como no Textarea.
-- **Altura por classe solta:** o `contentClassName` serve para mudar a altura, e o próprio comentário dá como exemplo uma "caixa de comentário", o que contradiz o Guia 6. Se houver altura compacta, ela entra como opção do componente.
+- **Altura por classe solta:** o `contentClassName` serve para mudar a altura, e o próprio comentário dá como exemplo uma "caixa de comentário", o que contradiz o Guia 6. Não há altura compacta (17/12/2026): tirar o exemplo do comentário e não usar o `contentClassName` para encolher o editor.
 - **Palavra longa:** endereço ou código colado sem espaço estoura a largura. O ITSM já quebra (`wrap-anywhere`).
 - **Realce com cor em hex:** o `#f59e0b` de reserva no realce é cor fora de token.
 - **Sem testes** no @cit. O ITSM tem quatro arquivos de teste do editor.
@@ -218,4 +218,7 @@ Diferenças entre a documentação e o código:
 - O Guia 6 cita a barra completa, que não existe no `main` do @cit. Ela depende das decisões D1 a D6 do `editor-rico-comparacao.md`, que ficaram para a reformulação do @cit.
 
 Pendentes de decisão da UX (do `editor-rico-comparacao.md`):
-- D1, os níveis de barra; D2, imagem na barra curta; D3, fonte, tamanho e cor na barra completa; D4, editor na resposta ao solicitante; D5, somente leitura; D6, como o ITSM usa o editor do @cit sem cópia própria.
+- D1, os níveis de barra; D2, imagem na barra curta; D3, fonte, tamanho e cor na barra completa: ficam para a comparação de editores; até lá, só a barra curta (17/12/2026).
+- D6, como o ITSM usa o editor do @cit sem cópia própria: fica para a comparação de editores, junto com D1 a D3 (17/12/2026).
+
+D4 (barra curta na resposta ao solicitante) e D5 (texto gravado exibido como leitura, fora do editor) foram decididos em 17/12/2026.

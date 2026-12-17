@@ -60,7 +60,7 @@ Uma só. O gatilho pode ser trocado por outro.
 - Nomes iguais aos cabeçalhos da tabela.
 - **Coluna travada** (`locked`): a que identifica o registro. Fica visível e no lugar, com o Checkbox desabilitado. As outras não passam por cima dela.
 - **A última coluna visível** não se esconde: a tabela nunca fica vazia.
-- **Textos configuráveis** (ADR-0014): o gatilho ("Colunas"), o título ("Colunas da tabela"), a linha de apoio, o nome completo e o curto (tooltip) de subir e de descer, o anúncio da nova posição e "Restaurar padrão".
+- **Textos configuráveis** (ADR-0014): o gatilho ("Colunas"), o título ("Colunas da tabela"), a linha de apoio, o nome completo e o curto (tooltip) de subir e de descer, o anúncio da nova posição e "Restaurar padrão". O rótulo padrão do botão de voltar é "Restaurar padrão" (decidido em 17/12/2026).
 
 ## Estados
 
@@ -77,7 +77,8 @@ Uma só. O gatilho pode ser trocado por outro.
 - Depois de mover, o foco segue a coluna; se o botão usado ficou desabilitado (chegou na ponta), vai para o outro botão da mesma coluna. O leitor de tela ouve "Prazo na posição 2 de 7".
 - A mudança vale na hora, sem "Aplicar".
 - Esc fecha e devolve o foco ao botão "Colunas" (Popover).
-- Arrastar para reordenar não existe: subir e descer servem ao teclado e ao toque.
+- No computador, arrastar reordena, como atalho; subir e descer continuam valendo e servem ao teclado e ao toque (decidido em 17/12/2026).
+- A escolha fica guardada por pessoa e por tela, no navegador. O produto pode levar a escolha para a conta da pessoa (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -114,4 +115,5 @@ const picker = useColumnPicker(COLUNAS)
 ## O que muda no código
 
 - Componente novo. A Table não tinha configuração de colunas; o estado fica no app (`useColumnPicker`), e a Table recebe só as colunas visíveis.
-- **A decidir pela UX:** guardar a escolha da pessoa (por usuário, por tela); arrastar como atalho no computador; o rótulo do "Restaurar padrão".
+- Guardar a escolha: falta gravar as colunas e a ordem por pessoa e por tela no navegador (hoje o estado se perde ao sair da tela), com espaço para o produto levar para a conta.
+- Arrastar para reordenar no computador: falta o atalho de arrastar, mantendo subir e descer.

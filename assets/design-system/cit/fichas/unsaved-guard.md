@@ -172,9 +172,9 @@ No Dialog, use `useUnsavedGuard(dirty, { surface: "dialog" })` e guarde o estado
 ## O que muda no código
 
 Diferenças entre esta ficha e o código atual:
-- **Quando é alteração:** o hook recebe só um `dirty` pronto. Quem monta decide o que é alteração, e é fácil marcar como alterado só por tocar no campo. Avaliar um utilitário que compara com o valor inicial. *Espera decisão: criar o utilitário que compara com o valor inicial.*
+- **Quando é alteração:** o hook recebe só um `dirty` pronto. Quem monta decide o que é alteração, e é fácil marcar como alterado só por tocar no campo. Avaliar um utilitário que compara com o valor inicial. *Decidido em 17/12/2026: criar o utilitário que compara com o valor inicial; tocar no campo não conta como alteração.*
 - **Foco ao voltar no Dialog:** com `surface: "dialog"`, o `DialogContent` desmonta enquanto o aviso está na tela; ao voltar, o foco vai para o começo do Dialog, e não ao ponto de onde a pessoa pediu para fechar.
-- **Sair da página:** o hook não cobre troca de rota nem fechar a aba do navegador. Avaliar o aviso nesses casos. *Espera decisão: avisar ao sair da página.*
+- **Sair da página:** o hook não cobre troca de rota nem fechar a aba do navegador. Avaliar o aviso nesses casos. *Decidido em 17/12/2026: avisar também na troca de rota e ao fechar a aba, só quando há alteração de fato (o valor é diferente do inicial). Sem alteração, nenhum aviso.*
 - **Várias abas:** o status `beta` diz "behavior em multi-tab não testado". Testar antes de tornar `stable`.
 - **`contentProps`:** está obsoleto e vazio. A vitrine do @cit já não espalha `{...guard.contentProps}`; o hook mantém a prop, marcada `@deprecated`, para não quebrar protótipos de fora que ainda fazem o spread.
 

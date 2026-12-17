@@ -224,5 +224,5 @@ Regra da UX (2026-12-16):
 
 ## O que muda no código
 
-- **Status `beta`:** validar com um produto real (ITSM) as seis telas e o fluxo de tentativas antes de tornar `stable`. *Espera decisão: validação do `beta`.*
+- **Status `beta`:** validar com um produto real (ITSM) as seis telas e o fluxo de tentativas antes de tornar `stable`. *Validação pendente com um produto real (ITSM), não é decisão da UX.*
 - **Ilustração por produto:** o slot `media` existe, mas nenhum produto tem ilustração ainda.

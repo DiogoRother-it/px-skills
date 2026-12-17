@@ -10,7 +10,7 @@
 | Conteúdo carregando com forma conhecida: lista, card, tabela, detalhe (Guia 8) | A requisição foi disparada por um botão (salvar, enviar, aprovar) → **Button** no estado carregando (Guia 8) |
 | Primeira carga de uma página, seção ou aba | Espera curta numa área pequena, sem forma para imitar → **Loading** (Guia 8) |
 | Troca de página ou de filtro numa lista | Operação com andamento conhecido (envio de arquivo, importação) → **Progress** (Guia 8) |
-| Conteúdo de um Sheet, card ou bloco que vem do servidor | O conteúdo já está na tela e só vai ser atualizado → deixe o que está, sem Skeleton (padrão Loading State) |
+| Conteúdo de um Sheet, Dialog, card ou bloco que vem do servidor (no Sheet e no Dialog, o Skeleton fica no corpo; decidido em 17/12/2026) | O conteúdo já está na tela e só vai ser atualizado → deixe o que está, sem Skeleton (padrão Loading State) |
 | | Tela inteira travada esperando → Skeleton só nas partes que carregam, nunca Loading em tela inteira (Guia 8) |
 
 **Parecidos:** Guia 8 (feedback). Padrão Loading State da documentação antiga.
@@ -103,7 +103,7 @@ Não tem texto.
 | Estado | Como fica |
 |---|---|
 | Pulsando | Bloco na cor `muted`, com a opacidade subindo e descendo |
-| Parado | Com movimento reduzido ligado no sistema, o bloco fica parado, sem pulsar |
+| Parado | Com movimento reduzido ligado (no sistema ou no painel de acessibilidade), o bloco fica parado, sem pulsar: sem animação, só o estado (decidido em 17/12/2026) |
 
 O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
@@ -166,5 +166,5 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe. *Espera decisão: é sugestão da ficha, a UX não decidiu o raio por forma.*
-- **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir. *Espera decisão: a verificar.*
+- **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe. *Decidido em 17/12/2026: 4px em barra de texto, redondo em avatar e 8px em bloco.*
+- **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir. *Decidido em 17/12/2026: sobre fundo cinza (card `ghost`, fundo `muted`), o Skeleton usa `--border` no lugar de `--muted`.*

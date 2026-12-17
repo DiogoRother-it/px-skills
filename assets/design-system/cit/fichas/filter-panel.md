@@ -17,8 +17,8 @@
 
 | Variante | Identificador | Quando usar |
 |---|---|---|
-| Sheet (padrão) | `sheet` | Toda listagem: os avançados ficam no Sheet (decisão 14) |
-| À vista | `inline` | Os filtros são o assunto da tela (relatório, busca avançada). A partir de 768px ficam num card na página; abaixo, viram o botão com o Sheet |
+| Sheet (padrão) | `sheet` | Toda listagem: os avançados ficam no Sheet (decisão 14). Obrigatório com mais de 3 filtros |
+| À vista | `inline` | Aceita no DS para listagens com até 3 filtros; com mais, use o Sheet (decidido em 17/12/2026). A partir de 768px ficam num card na página; abaixo, viram o botão com o Sheet |
 
 ## Especificação
 
@@ -93,12 +93,14 @@ As geradas pelo script de medidas ainda estão **a gerar**. Do código:
 ## Comportamento
 
 - **O painel não guarda valores.** Quem monta mantém o rascunho, copia os filtros valendo para ele ao abrir e copia de volta ao aplicar. Fechar sem aplicar descarta o rascunho.
-- "Aplicar" aplica e fecha. "Limpar" zera o rascunho e não fecha.
+- "Aplicar" aplica e fecha. "Limpar" só zera o rascunho e não fecha; os filtros só mudam no "Aplicar" (decidido em 17/12/2026).
+- Depois de "Limpar filtros" nas fichas, o grupo some e o foco vai para o botão "Filtros" que abre o painel (decidido em 17/12/2026).
 - Esc e o X fecham sem aplicar; o foco volta ao botão "Filtros".
 - Mudar filtro ou busca limpa a seleção da Table (ficha da Table).
 
 ## Responsivo
 
+- No celular, o painel é o Sheet pela direita, não um painel vindo de baixo (decidido em 17/12/2026).
 - Abaixo de 768px, o Sheet ocupa a largura toda e os botões do rodapé ficam empilhados, com "Aplicar" em cima (ficha do Sheet).
 - A faixa quebra em linhas: a busca ocupa a primeira, os filtros e o botão vêm embaixo.
 - A variante `inline` vira o botão com o Sheet abaixo de 768px.
@@ -117,13 +119,6 @@ As geradas pelo script de medidas ainda estão **a gerar**. Do código:
 | Filtros rápidos na faixa, avançados no painel | Todos os filtros no painel, inclusive os mais usados |
 | "Limpar" antes de "Aplicar", "Aplicar" à direita | "Aplicar" à esquerda |
 | Contagem de ativos no botão | Botão "Filtros" que não mostra que há filtro valendo |
-
-## A decidir pela UX
-
-- "Limpar" só zera o rascunho (como está) ou limpa e aplica na hora?
-- Depois de "Limpar filtros" nas fichas, para onde vai o foco (hoje: o grupo some e o foco não é levado a lugar nenhum).
-- A variante à vista (`inline`) é aceita no DS, ou toda listagem usa só o Sheet?
-- No celular, Sheet pela direita (como está, decisão 13) ou Responsive Dialog vindo de baixo?
 
 ## Implementação React (@cit)
 
@@ -145,3 +140,4 @@ As geradas pelo script de medidas ainda estão **a gerar**. Do código:
 ## O que muda no código
 
 - Componentes novos (decisão 20). Os padrões da documentação já citavam "Filter Bar", sem componente.
+- Foco depois de "Limpar filtros": hoje o grupo das fichas some e o foco não vai a lugar nenhum. Falta levar o foco ao botão "Filtros" do painel.

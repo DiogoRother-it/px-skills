@@ -25,7 +25,7 @@
 | Vários valores que a pessoa digita (e-mails, etiquetas) | **Tag input** |
 | Um valor livre, sem lista | Input |
 
-**Digita ou escolhe?** Se o valor existe numa lista que o sistema conhece (os agentes do grupo), é Multi-select, mesmo que a pessoa vá digitar para buscar. Tag input é para valor que só a pessoa sabe (o e-mail de alguém de fora). Tag input que sugere valores enquanto digita (etiquetas já usadas): não existe na implementação de referência; **A decidir pela UX**.
+**Digita ou escolhe?** Se o valor existe numa lista que o sistema conhece (os agentes do grupo), é Multi-select, mesmo que a pessoa vá digitar para buscar. Tag input é para valor que só a pessoa sabe (o e-mail de alguém de fora). O Tag input não sugere valores enquanto a pessoa digita: valor que vem de uma lista conhecida (etiquetas já usadas) é Multi-select (decidido em 17/12/2026).
 
 ## Variantes
 
@@ -44,7 +44,7 @@ O Tag input não tem variante visual. O que muda é o tipo do valor.
 | Pequeno | 32 | `sm` | Filtros acima de tabela e barras de ferramentas, ao lado de campos e botões `sm`. Uso denso no computador (decisão 18) |
 | Médio | 40 | `default` | Formulários. A mesma do Input |
 
-Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px de respiro em cima e embaixo (o chip mede 24px) e o campo de digitação mede 22px, para fechar em 32 com uma linha. Altura máxima e rolagem com muitos chips: não existe na implementação de referência; **A decidir pela UX**.
+Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px de respiro em cima e embaixo (o chip mede 24px) e o campo de digitação mede 22px, para fechar em 32 com uma linha. **Altura máxima:** a caixa cresce até 3 linhas de chips; daí em diante, a altura para e os chips rolam por dentro da caixa (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -73,7 +73,7 @@ Nos dois, a caixa cresce em linhas conforme os chips. No `sm`, a caixa tem 1px d
 | Raio da caixa | 8px | 8px | `rounded-md` = `--radius` |
 | Borda | 1px | 1px | `border` |
 | Sombra | `--sh-flat` | igual | `shadow-flat` |
-| Campo de digitação | 32px de altura, no mínimo 160px de largura, 4px nas laterais | 22px de altura, igual no resto | `h-8`, `h-[1.375rem]`, `min-w-40`, `px-1` |
+| Campo de digitação | 30px de altura (com os 4px de respiro e a borda, a caixa fecha em 40px), no mínimo 160px de largura, 4px nas laterais | 22px de altura, igual no resto | `h-7.5`, `h-[1.375rem]`, `min-w-40`, `px-1` |
 | Chip | 24px de altura; 8px à esquerda e 4px à direita, ao lado do X; cantos redondos, X de 14px (é o Badge removível) | igual | Badge: `ps-2 pe-1`, `rounded-full`, `size-3.5` |
 | Fonte do texto digitado | 16px abaixo de 768px, 14px a partir de 768px | igual | `text-base`, `md:text-sm` |
 | Dica, aviso e erro | 12px, 8px abaixo da caixa e entre si | igual | `text-xs`, `gap-2` |
@@ -109,7 +109,7 @@ Fora da marca `centralit`, os tokens de desabilitado e o `--destructive-ink` cae
 - **Dica fixa** ensina o gesto: "Enter ou vírgula para adicionar mais de um." (padrão). Troque se o espaço também separa: "Enter, vírgula ou espaço para adicionar mais de um."
 - **Erro específico**: "E-mail inválido. Confira o endereço que ficou no campo.", e não o padrão "Valor inválido."
 - **Chip** mostra o valor como foi digitado. Valor longo é cortado com reticências dentro do chip.
-- **Limite de quantidade** de chips e de tamanho de cada valor: não existe na implementação de referência; **A decidir pela UX**.
+- **Limite de quantidade** de chips e de tamanho de cada valor: quem define é o produto. O componente aceita o limite e mostra o contador (decidido em 17/12/2026).
 - **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo. Obrigatório quer dizer pelo menos um chip.
 
 ## Estados
@@ -122,13 +122,13 @@ Fora da marca `centralit`, os tokens de desabilitado e o `--destructive-ink` cae
 | Chip marcado | O contorno de foco (2px `--ring`, afastado 2px) no último chip | Primeiro Backspace com o campo vazio |
 | Erro | Borda `destructive`, também com o foco; o valor recusado fica no campo e a mensagem em `--destructive-ink` aparece embaixo | Um valor não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, sem sombra; chips em `--disabled-fill` com texto `--disabled-text`, sem X; dica em `--disabled-text`. Sem opacidade (decisão 18) | O campo não se aplica agora |
-| Somente leitura | Não existe na implementação de referência. Valores gravados exibidos como chips sem X, fora de campo: **A decidir pela UX** | Os e-mails em cópia de um chamado fechado |
+| Somente leitura | Valores gravados exibidos como chips sem X, fora de campo, sem caixa de digitação (decidido em 17/12/2026) | Os e-mails em cópia de um chamado fechado |
 
 ## Validação
 
 - **O valor recusado fica no campo**, com o erro embaixo. Apagar o que a pessoa digitou esconderia justamente o erro.
 - **O erro aparece ao confirmar o valor** (Enter, vírgula, ponto e vírgula ou sair do campo). É a regra da decisão 14: erro ao sair do campo.
-- **Valor repetido é ignorado** sem diferenciar maiúsculas, e o campo limpa. Nada se perde, porque o valor já está lá. Avisar a pessoa que era repetido: **A decidir pela UX**.
+- **Valor repetido é ignorado** sem diferenciar maiúsculas, e o campo limpa. Nada se perde, porque o valor já está lá. O campo avisa embaixo, no lugar da dica: "Já está na lista" (decidido em 17/12/2026).
 - Ao enviar, o obrigatório sem nenhum chip vira erro do Field, como em todo campo.
 
 ## Comportamento
@@ -213,8 +213,10 @@ O que o React já faz sozinho:
 - **Ajuda, dica e erro em dobro:** o componente tem dica e erro próprios, de 12px, e o `Field` tem ajuda e erro de 14px. Dentro de um `Field`, a pessoa pode ver dois erros e duas ajudas. Proposta: a dica e o erro do componente passam pelo `Field`, e o erro aparece no lugar da ajuda.
 - **O erro some cedo:** qualquer tecla esconde o erro, mesmo com o valor ainda inválido. A decisão 14 diz que ele some quando o valor fica válido.
 - **Nome padrão da lista** "Valores" não diz de qual campo. Ligar a lista ao rótulo do campo, ou exigir o nome.
-- **Repetido sem aviso:** depende da decisão da UX acima.
-- **Sem altura máxima** com muitos chips. Depende da decisão da UX acima.
+- **Repetido sem aviso:** falta implementar o aviso "Já está na lista" embaixo do campo quando o valor repetido é ignorado.
+- **Sem altura máxima** com muitos chips: falta implementar o limite de 3 linhas, com rolagem por dentro da caixa.
+- **Sem limite nem contador:** falta implementar o limite de quantidade de chips e de tamanho de cada valor, definido pelo produto, com o contador visível.
+- **Sem somente leitura:** falta implementar a exibição dos valores gravados como chips sem X, fora de campo.
 - **Exemplo na vitrine:** a vitrine do @cit não tem exemplo do Tag input. O script de medidas precisa de um.
 
 O que já segue as regras: erro em `--destructive-ink` (decisão 6), com reserva em `--destructive` fora da marca `centralit`; desabilitado com as cores de campo e reserva em `--border`, `--muted` e `--muted-foreground`; textos por prop (ADR-0014).

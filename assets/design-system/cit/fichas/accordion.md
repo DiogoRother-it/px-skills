@@ -175,4 +175,4 @@ O que o React já faz sozinho:
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Collapsible** sem visual: se a UX aprovar o gatilho padrão (Button `link` ou `ghost` com seta), oferecer um `CollapsibleTrigger` já montado. *Espera decisão: a UX aprovar o gatilho padrão do Collapsible.*
+- **Collapsible** sem visual: oferecer um `CollapsibleTrigger` já montado. *Decidido em 17/12/2026: oferecer o gatilho pronto do Collapsible: Button `link` com seta.*

@@ -24,7 +24,7 @@ Quem desenha uma tela de produto não usa o Navigation Menu diretamente. Usa o c
 | | Um link solto no conteúdo → **Link** (Guia 5) |
 | | Mostrar onde a pessoa está no meio do conteúdo → **Breadcrumb**, opcional e nunca na home |
 
-Outro uso fora do cabeçalho global (um portal sem o cabeçalho, por exemplo): **A decidir pela UX**.
+**Fora do cabeçalho global, não se usa.** O Navigation Menu só existe dentro do cabeçalho; um portal sem o cabeçalho também não monta o menu solto (decidido em 17/12/2026).
 
 **Parecidos:** Guia 5 (ir ou fazer). A ficha do **Cabeçalho global** é a regra da barra.
 
@@ -44,10 +44,10 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | 4 | **Domínio que abre telas**: um botão, com a seta para baixo à direita | Sim, quando o domínio tem telas |
 | 5 | **Seta** do domínio | Junto do domínio |
 | 6 | **Painel das telas** de cada domínio | Junto do domínio |
-| 7 | **Tela**: um link, com descrição opcional embaixo do nome | Sim |
+| 7 | **Tela**: um link, só com o nome, sem descrição embaixo | Sim |
 | 8 | **Painel flutuante**: a caixa que mostra o painel do domínio aberto, montada pelo próprio menu | Automático |
 
-**Domínio sem telas** é um link direto na fila, sem seta. Se o menu do produto aceita domínio sem telas: **A decidir pela UX** (a ficha do cabeçalho só fala de domínios com subitens).
+**Domínio sem telas** é aceito: vira um link direto na fila, sem seta e sem painel (decidido em 17/12/2026).
 
 ### Medidas
 
@@ -64,7 +64,6 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Painel flutuante, ao abrir e fechar | cresce de 90% e aparece | `scale-90`, `opacity-0` |
 | Painel das telas, espaço interno | 8px | `p-2` |
 | Tela, espaço interno | 8px | `p-2` |
-| Tela, espaço entre o nome e a descrição | 4px | `gap-1` |
 | Tela, raio | 4px | `rounded-sm` (`--radius` - 4px) |
 | Ícone na tela | 16px | `size-4` |
 
@@ -76,7 +75,6 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Domínio, hover | `--accent-foreground` | `--accent` | |
 | Domínio, foco | `--accent-foreground` | `--accent` | contorno de 2px em `--ring`, afastado 2px |
 | Domínio, aberto | `--accent-foreground` | `--accent` a 50% (no hover e no foco, `--accent`) | |
-| Domínio, desabilitado | `--disabled-text` | | |
 | Painel flutuante | `--popover-foreground` | `--popover` | borda `--border`, sombra `shadow` do Tailwind (ver "O que muda no código") |
 | Tela, hover e foco | `--accent-foreground` | `--accent` | |
 | Tela atual | `--accent-foreground` | `--accent` a 50% | |
@@ -95,8 +93,8 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 - **Telas só com texto, sem ícone.**
 - **Nome do domínio:** substantivo curto, do vocabulário do produto ("Atendimento", "Mudanças"). Primeira letra maiúscula, o resto minúsculo.
 - **Nome da tela:** o mesmo título que a tela mostra no topo ("Fila de chamados", "Base de conhecimento").
-- Descrição curta embaixo do nome da tela (a implementação aceita): **A decidir pela UX**.
-- Quantos domínios cabem na fila e quantas telas por domínio: **A decidir pela UX**.
+- **Sem descrição embaixo do nome da tela.** A tela mostra só o nome (decidido em 17/12/2026).
+- **Até 7 domínios na fila e até 12 telas por domínio** (decidido em 17/12/2026).
 
 ## Estados
 
@@ -105,13 +103,13 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Fechado | Domínio com a seta para baixo | Padrão |
 | Hover | Fundo `accent` no domínio ou na tela | Ponteiro em cima |
 | Foco | Fundo `accent` e contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
-| Aberto | Domínio com fundo `accent` a 50%, seta virada para cima, painel embaixo | Clique, teclado ou ponteiro (ver "Comportamento") |
+| Aberto | Domínio com fundo `accent` a 50%, seta virada para cima, painel embaixo | Clique ou teclado (ver "Comportamento") |
 | Atual | O domínio da tela atual marcado como ativo; a tela atual com `aria-current="page"` (ficha do cabeçalho global). O visual segue o arquivo de referência `topbar-padrao.html` | Sempre que a pessoa está numa tela do domínio |
-| Desabilitado | Texto em `--disabled-text` no domínio, sem opacidade (decisão 18) | **A decidir pela UX** se existe: a ficha do cabeçalho diz que, sem o dado, a parte não aparece |
+| Desabilitado | Não existe. Domínio ou tela a que a pessoa não tem acesso não aparece no menu (decidido em 17/12/2026) | Nunca |
 
 ## Comportamento
 
-- **Abrir pelo clique** (ficha do cabeçalho global). O código abre também **ao passar o ponteiro**, depois de 50ms (padrão do Base UI). Se o ponteiro abre: **A decidir pela UX**.
+- **Abre só pelo clique** (ficha do cabeçalho global). Passar o ponteiro não abre o painel (decidido em 17/12/2026). Hoje o código abre também ao passar o ponteiro (ver "O que muda no código").
 - **Teclado:** Tab passa pelos domínios. Enter, Espaço ou seta para baixo abrem o painel; Tab passa pelas telas; **Esc fecha e devolve o foco ao domínio** (RQ-08 e RQ-31).
 - **Um painel aberto por vez.** Abrir um domínio fecha o outro, e abrir qualquer painel do cabeçalho fecha os demais (ficha do cabeçalho global).
 - **Trocar de domínio com o painel aberto** move o painel para o novo domínio, sem fechar e abrir.
@@ -198,10 +196,13 @@ Diferenças entre esta ficha, o código e a documentação atual:
 - **`NavigationMenuIndicator` usa a parte errada:** monta a seta de indicação sobre o `NavigationMenu.Icon`, que no Base UI é o ícone do gatilho. Conferir se aparece; tirar ou trocar pela parte de seta.
 - **Altura do domínio:** 36px (`h-9`), fora da escala de 24, 32, 40 e 48 (decisão 3). Os botões do cabeçalho global têm 40px. Alinhar com o arquivo de referência.
 - **Sombra:** usa a `shadow` do Tailwind; os menus do @cit usam `shadow-priority` (correção 3.5, trocar as sombras do Tailwind).
-- **Abre ao passar o ponteiro:** padrão do Base UI. Depende da decisão da UX acima.
+- **Abre ao passar o ponteiro:** padrão do Base UI, depois de 50ms. Pela decisão de 17/12, o painel abre só pelo clique: desligar a abertura pelo ponteiro.
 - **Domínio sem ícone:** o gatilho não tem lugar para o ícone; cada tela monta o seu.
 - **Tela atual:** pinta o fundo `accent` a 50%. Seguir o arquivo de referência do cabeçalho, como no `NavbarLink`.
 - **Corte de 768px:** o painel muda de forma em `md` (768px). O cabeçalho usa 640, 1280 e 1440px.
 - **Movimento reduzido:** falta o `motion-reduce` na seta, no painel e no deslocamento entre domínios.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
 - **Exemplo da vitrine:** "Catálogo" e "Docs" soltos no card, fora de um cabeçalho. Trocar por um menu do produto do ITSM dentro do cabeçalho global.
+- **Descrição embaixo do nome da tela:** a implementação aceita. Pela decisão de 17/12, a tela mostra só o nome: tirar a descrição do `NavigationMenuLink` e dos exemplos.
+- **Desabilitado:** o código pinta o domínio desabilitado em `--disabled-text`. Pela decisão de 17/12, o estado não existe (sem acesso, não aparece): tirar o estilo.
+- **Limite de domínios e telas:** o código não limita. Pela decisão de 17/12, até 7 domínios e até 12 telas por domínio; conferir nos exemplos.

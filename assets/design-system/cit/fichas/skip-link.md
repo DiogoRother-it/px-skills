@@ -61,6 +61,7 @@ Nenhuma.
 
 - Primeiro Tab da página mostra o link; Enter leva o foco ao conteúdo principal. O alvo recebe `tabindex="-1"` se faltar, e o próximo Tab segue do conteúdo.
 - O salto é direto, sem rolagem animada.
+- **Um atalho só: "Pular para o conteúdo".** Não há outros atalhos ("Pular para a busca", "Pular para o menu do produto") (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -77,10 +78,6 @@ Nenhuma.
 |---|---|
 | Um Skip Link na casca, antes do cabeçalho | Um em cada página |
 | `<main id="conteudo">` na casca | Apontar para um id que não existe |
-
-## A decidir pela UX
-
-- Outros atalhos além do conteúdo ("Pular para a busca", "Pular para o menu do produto").
 
 ## Implementação React (@cit)
 

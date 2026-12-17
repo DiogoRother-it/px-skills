@@ -28,7 +28,7 @@ Em andamento:
 3. **Cancelar** (só quando a ação permite): botão Secundário `sm`, à direita.
 
 Resultado:
-1. **Ícone e título** do Toast: sucesso, aviso (parte falhou), erro (tudo falhou) ou informação (cancelado).
+1. **Ícone e título** do Toast: sucesso, aviso (parte falhou), erro (tudo falhou) ou ícone de X (cancelado).
 2. **Contagem:** "46 com sucesso e 2 com falha".
 3. **Ver falhas** (só com falha): botão Link `xs`.
 4. **Fechar** (só com falha): botão só com ícone, com tooltip.
@@ -86,12 +86,14 @@ Título e textos: os do Toast. "12 de 48" com algarismos de largura fixa (`tabul
 | Tudo certo | Toast de sucesso com a contagem; some sozinho no tempo do Toast | Fim sem falha |
 | Parte falhou | Toast de aviso com a contagem, "Ver falhas" e Fechar; fica até a pessoa fechar | Fim com sucesso e falha |
 | Tudo falhou | Toast de erro com a contagem, "Ver falhas" e Fechar; fica até a pessoa fechar | Fim sem nenhum sucesso |
-| Cancelado | Toast de informação com a contagem do que chegou a ser feito | Fim depois de cancelar |
+| Cancelado | Toast com ícone de X e a contagem do que chegou a ser feito (decidido em 17/12/2026) | Fim depois de cancelar |
 
 ## Comportamento
 
 - **Segue em segundo plano:** o aviso não bloqueia a tela; a pessoa continua trabalhando.
 - **Um aviso por ação**, atualizado no lugar: o andamento e o resultado usam o mesmo aviso.
+- **Um lote por vez:** só uma ação em lote roda de cada vez (decidido em 17/12/2026).
+- **Esconder o andamento:** a pessoa pode esconder o aviso em andamento; a ação segue, e o andamento volta a aparecer no sino das notificações (decidido em 17/12/2026).
 - **A barra só anda com o dado real** (o número que o servidor informou). Nunca progresso falso.
 - **Cancelar** pede a parada e mostra "Cancelando…" até quem chama informar o fim como cancelado, com o que chegou a ser feito.
 - **Ver falhas** fecha o aviso e abre a lista das falhas (num Sheet ou filtrando a tabela).
@@ -107,7 +109,7 @@ Segue o Toast: no topo à direita; no celular, na largura da tela.
 
 - **O leitor de tela ouve o título no início e o resultado no fim**, pela região de anúncio do Toast. O "12 de 48" e a barra ficam escondidos dele (`aria-hidden`), para ele não ler cada número.
 - **Status nunca só por cor:** o resultado tem ícone e texto com a contagem.
-- **Com falha, o aviso não some sozinho:** o link "Ver falhas" não pode desaparecer antes de a pessoa chegar a ele. Fechar é botão só com ícone, com tooltip.
+- **Com falha, o aviso não some sozinho:** fica até a pessoa fechar (decidido em 17/12/2026), porque o link "Ver falhas" não pode desaparecer antes de a pessoa chegar a ele. Fechar é botão só com ícone, com tooltip.
 
 ## Faça / Não faça
 
@@ -149,8 +151,7 @@ lote.finish({ succeeded: 46, failed: 2, onViewFailures: abrirFalhas })
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Fechar o andamento:** o aviso em andamento não tem Fechar (a ação segue sem ele). *Espera decisão da UX: se a pessoa pode esconder o andamento e onde ele volta a aparecer.*
-- **Resultado com falha sem tempo para sumir:** decisão do código, por acessibilidade. *Espera decisão da UX.*
-- **Ícone do cancelado:** informação. *Espera decisão da UX.*
-- **Vários lotes ao mesmo tempo:** cada um tem o seu aviso, empilhado pelo `sonner`. *Espera decisão da UX.*
+- **Esconder o andamento:** o aviso em andamento não tem como ser escondido. Passa a ter, e o andamento escondido volta a aparecer no sino das notificações.
+- **Ícone do cancelado:** o código usa o ícone de informação. Passa a usar o ícone de X.
+- **Vários lotes ao mesmo tempo:** cada um tem o seu aviso, empilhado pelo `sonner`. Passa a ser um lote por vez.
 - **Barra de contagem regressiva do Toast** descrita em `ds-components_v4.md`: o CSS dela não está no tema do @cit, então o resultado de sucesso some sem a barra.

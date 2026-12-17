@@ -7,12 +7,12 @@
 
 | Use quando | Não use quando, e use |
 |---|---|
-| Lista longa de itens ou cards (feed, histórico, resultados) que vem do servidor em levas | Tabela de registros → **Table** com a paginação dela (ficha da Table) |
-| A pessoa lê em sequência e não precisa pular para uma página certa | A pessoa precisa ir a uma página certa, ou voltar ao mesmo ponto depois → paginação |
+| Lista de leitura longa (feed, histórico) que vem do servidor em levas | Tabela de registros → **Table** com a paginação dela (ficha da Table) |
+| A pessoa lê em sequência e não precisa pular para uma página certa | Lista de trabalho, onde a pessoa age sobre os itens, ou precisa ir a uma página certa ou voltar ao mesmo ponto depois → paginação |
 | | Primeira carga da lista → **Skeleton** com a forma dos itens (Guia 8) |
 | | Recarregar a lista que já está na tela → **Refresh Status** (Guia 8) |
 
-**Parecidos:** Guia 8 (tabela "qual carregamento usar quando"). *Quando é Carregar mais e quando é paginação, fora da Table: espera decisão da UX.*
+**Parecidos:** Guia 8 (tabela "qual carregamento usar quando"). Fora da Table, Carregar mais é para listas de leitura (feed, histórico) e paginação é para listas de trabalho (decidido em 17/12/2026).
 
 ## Variantes e tamanhos
 
@@ -22,10 +22,10 @@ Uma só. O botão é o Button Secundário no tamanho padrão.
 
 **Anatomia**
 
-1. **Contagem:** "Mostrando 20 de 134". Some quando o total não é conhecido (lista por cursor).
-2. **Erro** (só quando a carga falha): ícone de alerta e a mensagem.
-3. **Botão:** Secundário, tamanho padrão, "Carregar mais" ou "Tentar novamente".
-4. **Fim da lista:** "Isso é tudo", no lugar do botão.
+1. **Erro** (só quando a carga falha): ícone de alerta e a mensagem.
+2. **Botão:** Secundário, tamanho padrão, "Carregar mais" ou "Tentar novamente".
+3. **Fim da lista:** "Isso é tudo", no lugar do botão.
+4. **Contagem:** "Mostrando 20 de 134", embaixo do botão (decidido em 17/12/2026). Some quando o total não é conhecido (lista por cursor).
 5. **Região de anúncio:** invisível, para o leitor de tela.
 
 Tudo centralizado, embaixo do último item.
@@ -56,7 +56,7 @@ Contagem, erro e fim: `text-body` (14px). Botão: a do Button (`text-label`).
 **Tempos e limites**
 
 - Sem atraso próprio: o carregando do botão aparece no clique.
-- Tamanho da leva: definido por quem usa (20 no exemplo; *espera decisão da UX*).
+- Tamanho da leva: 20 itens (decidido em 17/12/2026).
 
 ## Conteúdo
 
@@ -81,7 +81,7 @@ Contagem, erro e fim: `text-body` (14px). Botão: a do Button (`text-label`).
 - **O foco vai para o primeiro item novo** quando a leva chega. Se o item não é focável, ele passa a aceitar foco por script (`tabindex="-1"`). A lista que cresce por outro motivo não move o foco.
 - **Erro:** a contagem continua, e "Tentar novamente" é o mesmo botão, para o foco não se perder.
 - **Fim da lista:** o botão sai e fica "Isso é tudo".
-- Carga automática ao rolar até o fim (rolagem infinita) não faz parte deste componente. *Espera decisão da UX.*
+- **Sem rolagem infinita:** a lista não carrega sozinha ao chegar no fim; a próxima leva vem só pelo botão (decidido em 17/12/2026).
 
 Teclado: Tab chega ao botão; Enter e Espaço carregam. Depois da carga, o foco já está no primeiro item novo.
 
@@ -100,7 +100,7 @@ Igual em toda largura. O bloco fica centralizado embaixo da lista.
 
 | Faça | Não faça |
 |---|---|
-| "Mostrando 20 de 134" acima do botão | "Carregar mais" sem dizer quanto falta |
+| "Mostrando 20 de 134" embaixo do botão | "Carregar mais" sem dizer quanto falta |
 | Botão Secundário com o carregando do Button | Spinner solto embaixo da lista |
 | Manter os itens na tela enquanto carrega | Trocar a lista por Skeleton a cada leva |
 | Foco no primeiro item novo | Deixar o foco no botão que sumiu |
@@ -138,7 +138,6 @@ itens.map((item, i) => <li key={item.id} ref={foco.itemRef(i)}>…</li>)
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Carregar mais ou paginação** fora da Table: sem regra. *Espera decisão da UX.*
-- **Posição da contagem** (acima do botão) e **tamanho da leva** (20 no exemplo): *espera decisão da UX.*
-- **Rolagem infinita** (carregar ao chegar no fim): não existe. *Espera decisão da UX.*
+- **Posição da contagem:** o código põe a contagem acima do botão. Passa para embaixo do botão (e do "Isso é tudo").
+- **Tamanho da leva:** o componente não tem padrão; 20 está só no exemplo. A leva padrão passa a ser 20.
 - **Mensagem de erro** genérica por padrão: cada produto diz o motivo quando souber.

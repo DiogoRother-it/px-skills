@@ -127,7 +127,7 @@ A conversa inteira: as perguntas da pessoa, as respostas da IA e a rolagem.
 | Voltar ao fim | Só ícone (seta para baixo), Secundário, 32px, centralizado acima do campo |
 | Grupo, avatar, cabeçalho | Opcionais. Avatar só quando há mais de duas pessoas na conversa |
 
-**Balão** (decisão 19): só três variantes. `secondary` é o padrão e é a pergunta da pessoa; `ghost` é a resposta da IA, sem balão, na largura toda; `destructive` é o erro, pronto no balão de erro do Message. Primário, Suave, Tingido e Contorno saíram do DS: seguem aceitas no código até a 2.0.0, sem uso em tela nova. Papel novo no chat (a mensagem de um agente diferente da resposta da IA, por exemplo) entra como variante nova, com regra, quando houver caso real.
+**Balão** (decisão 19): só três variantes. `secondary` é o padrão e é a pergunta da pessoa; `ghost` é a resposta da IA, sem balão, na largura toda; `destructive` é o erro, pronto no balão de erro do Message. Primário, Suave, Tingido e Contorno saíram do DS: seguem aceitas no código até a 2.0.0, quando saem, sem uso em tela nova (decidido em 17/12/2026). Reações no balão ficam fora do DS até um produto pedir (decidido em 17/12/2026). Papel novo no chat (a mensagem de um agente diferente da resposta da IA, por exemplo) entra como variante nova, com regra, quando houver caso real.
 
 **Estados:** a conversa acompanha a resposta enquanto a pessoa está no fim; para de acompanhar quando ela sobe; o botão de voltar ao fim aparece quando ela não está no fim. As mensagens fora da tela não são desenhadas (`content-visibility`). Os estados de cada resposta estão em [Estados da resposta](#estados-da-resposta).
 
@@ -162,7 +162,7 @@ Uma resposta da IA com as ações no rodapé.
 
 Na mensagem da pessoa, só **Editar**, e só na última.
 
-**Estados:** o rodapé só aparece com a resposta `done` (ver [Estados da resposta](#estados-da-resposta)).
+**Estados:** o rodapé aparece com a resposta `done` e com a `stopped`, para copiar o que chegou; no `error`, não aparece (decidido em 17/12/2026). Ver [Estados da resposta](#estados-da-resposta).
 
 **Textos padrão:** "Copiar", "Copiado", "Resposta boa", "Resposta ruim", "Gerar de novo", "Editar".
 
@@ -183,12 +183,14 @@ Prontos no Message: o estado vai na resposta da IA, nasce `streaming` e passa pa
 |---|---|---|---|
 | Respondendo | `streaming` | O texto chega aos poucos; sem rodapé; `aria-busy` | Nada |
 | Respondida | `done` | Texto completo e o rodapé com as ações | A resposta, uma vez |
-| Interrompida | `stopped` | O texto até onde chegou e a linha "Resposta interrompida." em `muted-foreground` | O que chegou e "Resposta interrompida." |
-| Erro | `error` | Balão `destructive` com "Não foi possível responder." e o botão Secundário pequeno "Tentar novamente" | "Não foi possível responder." |
+| Interrompida | `stopped` | O texto até onde chegou, a linha "Resposta interrompida." (14px) em `muted-foreground` com a ação "Continuar", e o rodapé | O que chegou e "Resposta interrompida." |
+| Erro | `error` | Balão `destructive` com "Não foi possível responder." e o botão Secundário pequeno "Tentar novamente", dentro do balão; sem rodapé | "Não foi possível responder." |
 
 - **Só a troca de estado anuncia.** A mensagem que já abre `done` (o histórico) fica quieta. O texto sai da região depois de 7 s, para não ser lido de novo quando a pessoa percorre a conversa.
 - **Texto anunciado:** o produto pode trocar o texto anunciado quando o da tela não serve.
-- **Tentar novamente:** o botão só aparece se o produto oferecer a ação de tentar de novo. Se a ação demora, o botão fica carregando até ela terminar.
+- **Tentar novamente:** o botão só aparece se o produto oferecer a ação de tentar de novo. Se a ação demora, o botão fica carregando até ela terminar. Fica dentro do balão de erro, Secundário pequeno; depois dele, o foco vai para o campo de pergunta (decidido em 17/12/2026).
+- **Continuar:** a resposta interrompida tem ação própria, "Continuar", na linha "Resposta interrompida."; a linha fica em 14px (decidido em 17/12/2026).
+- **Detalhe do erro:** o balão de erro não mostra código nem motivo; o código vai para o log (decidido em 17/12/2026).
 - A pergunta da pessoa não leva estado.
 
 | Faça | Não faça |
@@ -220,7 +222,11 @@ O campo de pergunta.
 | Erro | Borda `destructive` |
 | Anexo enviando, pronto ou com erro | Os estados do Attachment: brilho no título enquanto envia ou processa; no erro, borda, ícone e motivo em `destructive` |
 
-**Teclado:** Enter envia; Shift + Enter quebra a linha.
+**Teclado:** Enter envia; Shift + Enter quebra a linha. A dica "Enter envia. Shift + Enter quebra a linha." não aparece embaixo do campo (decidido em 17/12/2026).
+
+**Texto digitado durante a resposta:** fica no campo e é enviado quando a resposta termina (decidido em 17/12/2026).
+
+**Anexos:** o limite de quantidade e de tamanho é o produto que define (decidido em 17/12/2026).
 
 **Textos padrão:** rótulo do campo "Pergunte à IA"; placeholder com o escopo, "Pergunte sobre {o produto}"; botões "Anexar arquivo", "Enviar" e "Parar a resposta" (os da prancha). No anexo: o nome do arquivo cortado com reticências, o tamanho ("2,4 MB") ou o motivo do erro ("Arquivo maior que 10 MB"), e **Remover** (só ícone, Fantasma, com Tooltip).
 
@@ -239,7 +245,7 @@ Perguntas prontas para a pessoa clicar.
 
 **Anatomia:** uma fila de **Button Secundário pequeno** (tamanho `sm`), um por sugestão, que não encolhe nem quebra linha e rola de lado quando não cabe, com a barra escondida e as bordas esmaecidas.
 
-**Comportamento:** o clique envia a sugestão como a pergunta da pessoa.
+**Comportamento:** até 4 sugestões, na conversa vazia. Elas somem depois do primeiro envio. O clique envia a sugestão direto, como a pergunta da pessoa (decidido em 17/12/2026).
 
 **Textos padrão:** a pergunta inteira, como a pessoa escreveria ("Quais chamados estão fora do prazo?", "Resuma a semana da fila de Acesso").
 
@@ -265,6 +271,8 @@ O raciocínio da IA, numa linha do Trace que abre e fecha.
 | Pensou | "Pensou por 4 s" (título "Pensou", descrição "por 4 s") | Cérebro | Não, fecha sozinho |
 
 - Abre sozinho enquanto pensa e fecha ao terminar, **a não ser que a pessoa tenha aberto ou fechado**.
+- Nas respostas antigas, o raciocínio continua disponível, recolhido (decidido em 17/12/2026).
+- Acima de 60 s, o tempo vai em minutos e segundos: "Pensou por 1 min 20 s" (decidido em 17/12/2026).
 
 **Acessibilidade:** a linha que abre é um botão com `aria-expanded`. Com "reduzir movimento", o brilho e o giro param; o ícone girando também para.
 
@@ -281,11 +289,11 @@ As fontes que a IA usou na resposta.
 
 **Anatomia:** uma linha do Trace com ícone (globo) e o título "Usou N fontes"; ao abrir, um link por fonte, com o título da fonte.
 
-**Estados:** começa fechado, a não ser que haja erro.
+**Estados:** começa fechado, a não ser que haja erro. Quando a IA não usou fonte, o bloco não aparece (decidido em 17/12/2026).
 
 **Textos padrão:** "Usou 3 fontes"; cada link com o título da fonte ("Base de conhecimento: troca de disco", "INC-2041 no ITSM").
 
-**Acessibilidade:** a linha é um botão com `aria-expanded`; os links abrem em outra aba.
+**Acessibilidade:** a linha é um botão com `aria-expanded`; os links abrem em outra aba e dizem isso no nome do link ("abre em outra aba") (decidido em 17/12/2026).
 
 **Responsivo:** o título corta com reticências quando não cabe.
 
@@ -299,7 +307,7 @@ O que o agente está fazendo, etapa por etapa.
 
 **Anatomia:** uma linha do Trace com o ícone da tarefa e o título; ao abrir, uma linha por etapa, cada uma com o próprio ícone, título e status.
 
-**Título:** no presente enquanto roda ("Isolando o servidor CITDFSRV124"), com brilho passando; no passado ao terminar.
+**Título:** no presente enquanto roda ("Isolando o servidor CITDFSRV124"), com brilho passando; no passado ao terminar. Quando termina com erro, o título diz em qual etapa parou (decidido em 17/12/2026).
 
 **Estados de cada etapa**
 
@@ -314,7 +322,7 @@ O que o agente está fazendo, etapa por etapa.
 
 **Textos padrão:** cada etapa diz o que o agente fez, no passado quando concluída ("Identificou o servidor afetado"), e o que vai fazer quando pendente ("Tirar o servidor da rede"); no erro, o que não deu certo ("Não conseguiu avisar a equipe de Rede").
 
-**Acessibilidade:** a linha da tarefa é um botão com `aria-expanded`; o status de cada etapa tem ícone e texto, nunca só cor. Com "reduzir movimento", o brilho para.
+**Acessibilidade:** a linha da tarefa é um botão com `aria-expanded`; o status de cada etapa tem ícone e texto, nunca só cor. O leitor de tela ouve o fim da tarefa, concluída ou com erro (decidido em 17/12/2026). Com "reduzir movimento", o brilho para.
 
 **Responsivo:** títulos cortam com reticências; o recuo das etapas usa propriedades lógicas (início e fim, não esquerda e direita), para telas da direita para a esquerda.
 
@@ -346,35 +354,17 @@ A pessoa aprova ou recusa uma ação do agente.
 
 - Depois da resposta, a linha vira o **registro** do que a pessoa decidiu, sem botões.
 - Ação irreversível e grave: a aprovação usa **Perigo** em vez de Primário.
+- Desfazer a decisão, prazo para responder, aprovar várias ações de uma vez e quem pode aprovar ficam com o produto; o DS não tem (decidido em 17/12/2026).
 
-**Acessibilidade:** os botões dizem a ação, então o nome acessível já diz o que vai acontecer ("Isolar servidor", nunca "OK"). O resultado do registro tem ícone e texto, nunca só cor.
+**Acessibilidade:** os botões dizem a ação, então o nome acessível já diz o que vai acontecer ("Isolar servidor", nunca "OK"). O resultado do registro tem ícone e texto, nunca só cor. Quando os botões dão lugar ao registro, o foco vai para o registro, e o leitor de tela anuncia o registro (decidido em 17/12/2026).
 
-**Responsivo:** na prancha, as ações ficam numa fila própria, na largura do item, alinhadas à direita; os botões têm a área de toque de 44px abaixo de 768px (Button).
+**Responsivo:** a partir de 768px, as ações ficam numa fila própria, na largura do item, alinhadas à direita. Abaixo de 768px, os botões empilham com o principal em cima, como no Button (decidido em 17/12/2026). Os botões têm a área de toque de 44px abaixo de 768px (Button).
 
 | Faça | Não faça |
 |---|---|
 | "Recusar" antes, "Isolar servidor" à direita | "Aprovar" à esquerda, ou os dois iguais |
 | Impacto na descrição | Pedir aprovação sem dizer o que muda |
 | "Você aprovou: isolar o servidor" depois da decisão | Fazer o pedido sumir sem registro |
-
-## A decidir pela UX
-
-O código segue o mínimo neutro descrito acima até a decisão. Os pontos que já estão nas fichas das peças:
-
-- **Resposta interrompida:** ação própria de continuar ou gerar de novo (hoje só a linha), se o rodapé aparece na resposta interrompida e no erro, e o tamanho da linha "Resposta interrompida." (hoje 14px). Ficha do Message.
-- **Erro da resposta:** lugar e variante do "Tentar novamente" (hoje dentro do balão, Secundário pequeno), para onde o foco vai depois dele, e se o detalhe do erro (código, motivo) aparece (hoje não). Ficha do Message.
-- **As quatro variantes que saíram do balão** (`default`, `muted`, `tinted`, `outline`): ficam no código até a 2.0.0. Ficha do Bubble.
-- **Reações no balão:** fora do DS até um produto pedir. Ficha do Bubble.
-
-Os pontos que só aparecem nesta ficha (a prancha não responde e nenhuma ficha diz):
-
-- **Suggestion:** quantas sugestões, onde ficam (acima do campo ou na conversa vazia), se somem depois do primeiro envio e se o clique envia direto ou só preenche o campo (hoje envia).
-- **Prompt Input:** mostrar ou não a dica "Enter envia. Shift + Enter quebra a linha." embaixo do campo (a prancha mostra); o que fazer com o texto digitado durante a resposta; limite de anexos e de tamanho.
-- **Reasoning:** se a pessoa pode ver o raciocínio de uma resposta antiga, e a unidade do tempo acima de 60 s.
-- **Sources:** o aviso de "abre em outra aba" para o leitor de tela, e o que mostrar quando a IA não usou fonte.
-- **Task:** o título quando a tarefa termina com erro numa etapa, e o anúncio ao leitor de tela da tarefa concluída ou com erro.
-- **Confirmation:** para onde o foco vai quando os botões dão lugar ao registro, o anúncio do registro ao leitor de tela, desfazer a decisão, prazo para responder, aprovar várias ações de uma vez e quem pode aprovar.
-- **Celular:** a ordem e a largura dos botões da Confirmation abaixo de 768px (a ficha do Button empilha os botões de rodapé com o primário em cima; a Confirmation hoje mantém a fila à direita).
 
 ## Implementação React (@cit)
 
@@ -394,6 +384,8 @@ Sem componente próprio. Os blocos são montados com as peças do @cit: `registr
 ## O que muda no código
 
 - **Status `beta`:** validar os blocos com um produto real (o X AI e o Hyper Agents) antes de tornar `stable`.
-- **Sem componente próprio:** os blocos são montagens das peças. Se a UX decidir que algum vira componente (por exemplo, a Confirmation com o registro pronto), ele entra no catálogo com item de registry e esta ficha passa a citá-lo.
-- **Prancha 05:** os botões só ícone do campo (Anexar, Enviar, Parar) têm `aria-label` sem Tooltip; a ficha do Button pede Tooltip em todo botão só ícone. O anexo de exemplo não tem o Remover. Os links das fontes não abrem em outra aba.
+- **Sem componente próprio:** os blocos são montagens das peças. Decidido em 17/12/2026: nenhum vira componente por enquanto. Se algum virar no futuro (por exemplo, a Confirmation com o registro pronto), ele entra no catálogo com item de registry e esta ficha passa a citá-lo.
+- **Prancha 05:** os botões só ícone do campo (Anexar, Enviar, Parar) têm `aria-label` sem Tooltip; a ficha do Button pede Tooltip em todo botão só ícone. O anexo de exemplo não tem o Remover. Os links das fontes não abrem em outra aba nem dizem "abre em outra aba" no nome.
+- **Decisões de 17/12/2026 que a prancha 05 ainda não segue:** tirar a dica "Enter envia. Shift + Enter quebra a linha." de baixo do campo; guardar o texto digitado durante a resposta e enviar quando ela termina (hoje o Enviar fica desabilitado e nada é enviado depois); anunciar o fim da Task, concluída ou com erro; na Confirmation, levar o foco ao registro e anunciar o registro; abaixo de 768px, empilhar os botões da Confirmation com o principal em cima (hoje a fila fica à direita).
+- **Message:** a ação "Continuar" na linha "Resposta interrompida." e o foco no campo de pergunta depois de "Tentar novamente" (ficha do Message).
 - **Medidas da prancha:** a gerar com o script de medidas da `px-handoff` sobre a prancha 05 da vitrine (geradas do código, nunca escritas à mão).

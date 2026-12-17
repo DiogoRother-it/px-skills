@@ -186,4 +186,4 @@ Confirmação com carregamento: `closeOnClick={false}` e `loading` no `AlertDial
 
 Diferenças entre esta ficha e o código atual:
 - **Ordem dos botões:** no código depende de quem monta pôr o Cancelar antes. Avaliar um rodapé pronto que já ponha Cancelar antes e a confirmação por último.
-- **Tamanho padrão no código:** o `size` padrão do código é o `default`; o padrão do DS para a confirmação simples é o `sm`. Trocar o padrão do código muda a largura de toda confirmação já montada. *Espera decisão: se o padrão do código passa a ser `sm`.*
+- **Tamanho padrão no código:** o `size` padrão do código é o `default`; o padrão do DS para a confirmação simples é o `sm`. Trocar o padrão do código muda a largura de toda confirmação já montada. *Decidido em 17/12/2026: o padrão do código passa a ser `sm`, com aviso no registro de mudanças, porque muda a largura das confirmações já montadas.*

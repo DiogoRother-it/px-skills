@@ -65,9 +65,11 @@ Folhas têm o espaço do botão vazio, para o texto alinhar.
 |---|---|
 | Fechado | Seta para a direita; filhos fora da tela |
 | Aberto | Seta para baixo; filhos logo abaixo, recuados |
-| Foco na linha | Contorno de 2px na cor `--ring`, por dentro da linha |
+| Foco na linha | Contorno de 2px na cor `--ring`, 2px para dentro da linha, para o contêiner rolável não cortar a borda (decidido em 17/12/2026; vale só aqui e na Table rolável) |
 | Hover | O da Table |
 | Carregando, vazio, erro | Os da Table (Skeleton de tabela e linha de estado) |
+| Filhos carregando | Skeleton de uma linha dentro do grupo |
+| Erro nos filhos | Erro na linha, com "Tentar novamente" |
 
 ## Comportamento e teclado
 
@@ -81,11 +83,15 @@ Uma linha só recebe Tab (as outras pelas setas), como manda o padrão de árvor
 | Home e End | Primeira e última linha visível |
 | Enter | Abre ou fecha o grupo |
 
-Teclas dentro de um botão ou campo da célula ficam com eles. Clique na seta abre e fecha e leva o foco à linha. Os grupos abertos no início podem ser escolhidos. Abrir não carrega nada por padrão; filhos que vêm do servidor **ficam a decidir pela UX** (carregando dentro da linha).
+Teclas dentro de um botão ou campo da célula ficam com eles. Clique na seta abre e fecha e leva o foco à linha. Os grupos abertos no início podem ser escolhidos. Abrir não carrega nada por padrão.
+
+- **Filhos que vêm do servidor:** enquanto carregam, aparece dentro do grupo um Skeleton de uma linha; se falham, a linha mostra o erro com "Tentar novamente" (decidido em 17/12/2026).
+- **Seleção com Checkbox:** marcar o pai marca os filhos; com só parte dos filhos marcada, o pai fica no estado "alguns" (decidido em 17/12/2026).
+- **"Abrir todos":** existe, como ação no cabeçalho da coluna da hierarquia, para árvores de até 500 linhas (decidido em 17/12/2026).
 
 ## Responsivo
 
-- Não empilha como a Table: a hierarquia se perde no cartão. Abaixo de 768px, priorize colunas (regra "sem rolagem horizontal" da Table) e use `compact`.
+- Não empilha como a Table: a hierarquia se perde no cartão. Abaixo de 768px, a tabela rola de lado, com a primeira coluna (a da hierarquia) fixa (decidido em 17/12/2026).
 - Botão de abrir de 24px com área de toque de 44px abaixo de 768px (decisão 18).
 
 ## Acessibilidade
@@ -126,5 +132,8 @@ Teclas dentro de um botão ou campo da célula ficam com eles. Clique na seta ab
 ## O que muda no código
 
 - Componente novo, sobre as peças da Table (sem duplicar).
-- **Foco por dentro da linha** (2px para dentro), e não afastado 2px como a decisão 18: por fora, o contêiner rolável da Table corta as bordas. *A decidir pela UX.*
-- **A decidir pela UX:** comportamento abaixo de 768px (hoje não empilha); filhos carregados do servidor; seleção com Checkbox em árvore (marcar o pai marca os filhos?); "abrir todos".
+- **Foco por dentro da linha** (2px para dentro), e não afastado 2px como a decisão 18: por fora, o contêiner rolável da Table corta as bordas. Confirmado em 17/12/2026, só na Tree Table e na Table rolável.
+- **Abaixo de 768px:** falta a rolagem de lado com a primeira coluna fixa.
+- **Filhos do servidor:** falta o carregamento dentro do grupo (Skeleton de uma linha) e o erro na linha com "Tentar novamente".
+- **Seleção em árvore:** falta o Checkbox em que marcar o pai marca os filhos, com o estado "alguns" no pai.
+- **"Abrir todos":** falta a ação no cabeçalho da coluna, limitada a árvores de até 500 linhas.

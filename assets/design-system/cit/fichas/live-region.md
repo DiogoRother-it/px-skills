@@ -17,7 +17,7 @@
 |---|---|
 | Região (Live Region) | Região que fica na tela e anuncia o próprio texto quando muda (a contagem). Escondida por padrão; pode ficar visível |
 | Anunciador (Announcer) | Uma função que anuncia de qualquer lugar, sem texto visível. Funciona sem depender do framework da tela |
-| Provedor do anunciador | Opcional, na raiz do app: monta as regiões do anunciador desde o início |
+| Provedor do anunciador | Na raiz do app: monta as regiões do anunciador desde o início. Vem por padrão na casca do app (`@cit/app`) (decidido em 17/12/2026) |
 
 ## Variantes
 
@@ -67,7 +67,7 @@ Nenhuma própria.
 ## Comportamento
 
 - A região precisa existir antes da mensagem: a região fica montada desde o início (vazia, se for o caso), porque a região que nasce já com o texto não é lida pela maioria dos leitores de tela. O anunciador limpa, espera 100ms e escreve, para a mesma mensagem ser lida de novo; depois de 7s, esvazia.
-- Sem provedor, o anunciador cria as duas regiões no fim do `body` na primeira chamada.
+- O provedor vem por padrão na casca do app (`@cit/app`) (decidido em 17/12/2026). Sem provedor (fora da casca), o anunciador cria as duas regiões no fim do `body` na primeira chamada.
 
 ## Acessibilidade
 
@@ -80,10 +80,6 @@ Nenhuma própria.
 |---|---|
 | "12 chamados" ao filtrar | Anunciar a lista inteira |
 | `assertive` só para erro | `assertive` para tudo |
-
-## A decidir pela UX
-
-- Pôr o provedor do anunciador na casca do app (`@cit/app`) por padrão.
 
 ## Implementação React (@cit)
 
@@ -101,3 +97,4 @@ Os tempos são as constantes `WRITE_DELAY` (100) e `CLEAR_AFTER` (7000). As regi
 ## O que muda no código
 
 - Componente novo (decisão 20). Button, Sheet e Message têm as próprias regiões; podem passar a usar esta.
+- **Provedor na casca:** a casca do app (`@cit/app`) ainda não monta o provedor do anunciador. Passa a montar por padrão.

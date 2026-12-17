@@ -180,7 +180,7 @@ async function mudar(ligado: boolean) {
 
 ## O que muda no código
 
-- **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala. *Espera decisão: a altura do trilho na escala.*
-- **Hover:** não há estilo. *Espera decisão: o tom do trilho no hover.*
-- **Anúncio do salvando:** o `loading` já mostra o anel, bloqueia e marca `aria-busy`. Falta a região `aria-live` do Guia 8, que anuncia o início e o fim. *Espera decisão: a região de anúncio do Button (Guia 8, "No código"), que o Switch reaproveita e que ainda não existe.*
+- **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala. *Decidido em 17/12/2026: trilho de 20px.*
+- **Hover:** não há estilo. *Decidido em 17/12/2026: no hover, o trilho fica um tom mais escuro, ligado e desligado.*
+- **Anúncio do salvando:** o `loading` já mostra o anel, bloqueia e marca `aria-busy`. Falta a região `aria-live` do Guia 8, que anuncia o início e o fim. *Decidido em 17/12/2026: criar a região de anúncio do Guia 8 no Button, e o Switch reaproveita.*
 - **Documentação de componentes:** lista "Hover" como estado, que o código não tem.

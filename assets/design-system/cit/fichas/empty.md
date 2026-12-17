@@ -11,7 +11,7 @@
 | A busca ou o filtro não achou nada | O dado não carregou por erro → **Alert** com "Tentar novamente", ou a linha de estado da **Table** no tipo erro (Guia 8) |
 | A pessoa não tem permissão para ver os itens desta área, mas a página abre | A página inteira é proibida (o produto barra a rota) → tela de exceção "Sem permissão", não um vazio |
 | Uma etapa do quadro ou um bloco do painel ficou sem itens | Um campo sem valor → "Não informado" ou o traço da regra da Table, nunca um vazio |
-| | Corpo de uma tabela vazia → a **linha de estado da Table**, que já segue a mesma regra |
+| | Corpo de uma tabela vazia → a **linha de estado da Table**, que usa o Empty `section` (decidido em 17/12/2026) |
 
 **Parecidos:** Guia 8 (feedback). Padrão Estados Vazios da documentação antiga. Ficha da Table (tipos de vazio e linha de estado) e do Card (estado vazio do card).
 
@@ -23,7 +23,7 @@ Três tipos, pela causa do vazio:
 |---|---|---|---|
 | Primeiro acesso | `first-use` (padrão) | Ainda não há nenhum item. Ação de criar, quando a pessoa pode criar | Caixa de entrada, em `muted` |
 | Sem resultado | `no-results` | A busca ou o filtro não achou nada. Diz o que foi buscado e oferece "Limpar filtros" | Lupa com X, em `muted` |
-| Sem permissão | `no-permission` | A pessoa não tem acesso aos itens desta área. Diz a quem pedir | Cadeado, no tom de atenção (`warning`), como a tela de exceção |
+| Sem permissão | `no-permission` | A pessoa não tem acesso aos itens desta área. Diz a quem pedir | Cadeado. Dentro de uma seção (`section`), neutro, em `muted`; ocupando a página (`page`), tom de atenção (`warning`), como a tela de exceção (decidido em 17/12/2026) |
 
 Erro ao carregar **não é um tipo de vazio** (padrão Estados Vazios: distinguir vazio de erro). Use Alert ou a linha de estado da Table.
 
@@ -34,7 +34,7 @@ Erro ao carregar **não é um tipo de vazio** (padrão Estados Vazios: distingui
 | Seção | `section` (padrão) | Dentro de card, tabela, Sheet, Dialog, aba ou bloco de painel | Círculo de 48px com ícone de 24, título de 16px |
 | Página | `page` | O conteúdo principal da página está vazio | Círculo de 64px com ícone de 32, título de 20px como h2, ocupa a altura livre |
 
-O ícone conversa com as telas de exceção (círculo de 96px com ícone de 48), em escala menor: o vazio é um estado do conteúdo, não da página.
+O ícone conversa com as telas de exceção (círculo de 96px com ícone de 48), em escala menor: o vazio é um estado do conteúdo, não da página. A escala de 48 e 64px (ícone de 24 e 32) está aprovada como está (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -64,8 +64,9 @@ O ícone conversa com as telas de exceção (círculo de 96px com ícone de 48),
 
 | Tipo | Fundo do círculo | Ícone | Título | Linha |
 |---|---|---|---|---|
-| `first-use` e `no-results` | `--muted` | `--muted-foreground` | `--foreground` | `--muted-foreground` |
-| `no-permission` | `--warning-bg` | `--warning` | `--foreground` | `--muted-foreground` |
+| `first-use`, `no-results` e `no-permission` | `--muted` | `--muted-foreground` | `--foreground` | `--muted-foreground` |
+
+O sem permissão dentro de uma seção é neutro; no tamanho `page` e na tela de exceção, usa o tom de atenção (`--warning-bg` e `--warning`) (decidido em 17/12/2026).
 
 Link dentro da linha: sublinhado, afastado 4px; no hover, cor `--primary`.
 
@@ -120,7 +121,7 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 ## Comportamento
 
 - **Só aparece depois que a carga termina.** Enquanto carrega, é Skeleton; se falhou, é erro.
-- **"Limpar filtros"** limpa a busca e os filtros e recarrega a lista. O foco vai para um lugar que continua na tela (a busca, por exemplo).
+- **"Limpar filtros"** é sempre botão secundário, também quando é a única ação (decisão da UX, 17/12/2026): é uma ação de recuperação, e o principal fica para a ação da página. Limpa a busca e os filtros e recarrega a lista. O foco vai para um lugar que continua na tela (a busca, por exemplo).
 - **Vazio que vira lista:** quando o primeiro item chega (a pessoa criou), o vazio sai de uma vez, sem animação.
 
 ## Responsivo
@@ -132,7 +133,8 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 
 - **O ícone fica escondido do leitor de tela** (`aria-hidden="true"`). Quem diz o que houve é o título.
 - **Título como título da página** no tamanho `page` (h2 por padrão, com outro nível quando a hierarquia pedir). No `section`, é texto comum, para não encher a lista de títulos; vira título quando o vazio for a seção inteira.
-- **Status nunca só por cor:** o tom de atenção do "sem permissão" acompanha o título que diz isso.
+- **"Nenhum resultado" é anunciado** (decisão da UX, 17/12/2026): quando a busca ou o filtro não acha nada, o leitor de tela ouve o título ("Nenhum resultado para \"rede\""), num anúncio educado, sem tirar o foco do campo. É mensagem de status (WCAG 4.1.3).
+- **Status nunca só por cor:** o "sem permissão" é dito pelo título; na tela de exceção, o tom de atenção acompanha o título.
 - Foco visível nos botões.
 
 ## Faça / Não faça
@@ -189,8 +191,6 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 ## O que muda no código
 
 Diferenças entre esta ficha, o código e a documentação atual:
-- **Table:** a `TableStateRow` tem o desenho próprio (ícone de 32px solto, sem círculo). Alinhar ao Empty `section`. *Espera decisão: a linha de estado da Table passa a usar o Empty.*
-- **Tamanhos do ícone** (48 e 64px, ícone de 24 e 32): proposta da ficha a partir das telas de exceção. *Espera decisão: a UX confirma a escala.*
-- **Botão "Limpar filtros" secundário:** a proposta é secundário, porque a ação principal da página fica no cabeçalho. *Espera decisão: secundário ou principal quando é a única ação.*
-- **Anúncio do sem resultado:** hoje o vazio não é anunciado ao leitor de tela. Na busca que filtra enquanto se digita, anunciar "Nenhum resultado" ajudaria. *Espera decisão: anunciar ou não.*
-- **Tom do sem permissão:** usa o tom de atenção da tela de exceção. *Espera decisão: atenção ou neutro dentro de uma seção.*
+- **Table:** a `TableStateRow` tem o desenho próprio (ícone de 32px solto, sem círculo). Decidido em 17/12/2026: a linha de estado da Table passa a usar o Empty `section`. Falta trocar no código.
+- **Tamanhos do ícone** (48 e 64px, ícone de 24 e 32): aprovados como estão em 17/12/2026. Nada muda.
+- **Tom do sem permissão:** o código usa o tom de atenção. Decidido em 17/12/2026: neutro dentro de uma seção, atenção só na tela de exceção. Falta trocar o tom padrão do `no-permission` no `section` para neutro.

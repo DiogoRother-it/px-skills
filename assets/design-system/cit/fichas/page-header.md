@@ -68,7 +68,8 @@ O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele
 ## Conteúdo
 
 - **Título:** o nome da página ou do registro ("Chamados", "Chamado 1042"). Primeira letra maiúscula.
-- **Descrição:** uma frase, opcional.
+- **Descrição:** uma frase, opcional, com **até 2 linhas** (decidido em 17/12/2026).
+- **Título em 24px** (`text-title-1`), como está (decidido em 17/12/2026).
 - **Ações:** verbo e objeto ("Novo chamado", "Exportar"). Uma só principal, no Primário. As outras, Secundário; Excluir em Perigo secundário (decisão 1). Ação que leva a outra página tem endereço e vira link (Guia 5).
 - **Ordem:** as secundárias primeiro, na ordem recebida; a principal sempre por último, à direita, seja qual for a posição dela na lista.
 
@@ -78,8 +79,9 @@ As ações seguem os estados do Button (desabilitado em cores, foco de 2px, deci
 
 ## Comportamento
 
-- Sem comportamento próprio: título e ações não fixam no topo ao rolar.
-- No celular, o botão "…" ("Mais ações") abre um Dropdown Menu com as secundárias; Excluir aparece como item `destructive`.
+- Sem comportamento próprio: **o cabeçalho não fixa no topo ao rolar**, nem em página longa (decidido em 17/12/2026).
+- **Sem botão "Voltar" no detalhe.** A volta para a listagem é só pelo breadcrumb (decidido em 17/12/2026).
+- No celular, **a principal fica à vista e só as secundárias vão para o "…"** ("Mais ações"), como está (decidido em 17/12/2026). O "…" abre um Dropdown Menu com as secundárias; Excluir aparece como item `destructive`.
 
 ## Responsivo
 
@@ -101,13 +103,6 @@ As ações seguem os estados do Button (desabilitado em cores, foco de 2px, deci
 | "Novo chamado" no Primário, por último | Duas ações no Primário |
 | Exportar e Arquivar no Secundário | Ações da página no cabeçalho global |
 | Breadcrumb na página interna | Breadcrumb na home |
-
-## A decidir pela UX
-
-- No celular, a principal fica à vista e só as secundárias vão para o "…" (como está), ou todas vão para o menu?
-- Tamanho do título (hoje 24px) e se a descrição tem limite de linhas.
-- Se o cabeçalho fixa no topo ao rolar em páginas longas.
-- Botão "Voltar" para a listagem no detalhe (o padrão Página de Detalhe cita "ação de voltar"): no cabeçalho ou só no breadcrumb?
 
 ## Implementação React (@cit)
 
@@ -144,3 +139,5 @@ O que o React já faz sozinho:
 
 - Componente novo (decisão 20). Os padrões da documentação já citavam "Page Header", sem componente.
 - As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
+- **Descrição sem limite de linhas:** o código não corta a descrição. Pela decisão de 17/12, ela tem até 2 linhas: limitar a 2 linhas.
+- **Padrão Página de Detalhe:** cita uma "ação de voltar". Pela decisão de 17/12, a volta é só pelo breadcrumb: tirar o botão "Voltar" do padrão e dos exemplos.

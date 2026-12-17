@@ -55,7 +55,7 @@ Uma só. O avatar é o `default` (32px).
 
 - **Frase:** nome de quem fez, a ação no passado e o alvo ("**Bruno Lima** resolveu o chamado **INC-1038**"). Nome e alvo em destaque; a ação em `muted-foreground`.
 - **Sem pessoa:** é o sistema ("Sistema"), com o ícone do sistema no marcador.
-- **Dias:** "Hoje" e "Ontem" em relação ao momento atual; os outros formatados pelo idioma (Intl, padrão "12 de dezembro de 2026"). Hora formatada pelo idioma (padrão hora e minuto).
+- **Dias:** "Hoje" e "Ontem" em relação ao momento atual; os outros formatados pelo idioma (Intl, padrão "12 de dezembro de 2026"). **Tempo de cada item:** relativo até 24 horas ("há 5 minutos"); depois disso, data e hora formatadas pelo idioma. A data completa aparece no tooltip do tempo (decidido em 17/12/2026).
 - **Ordem:** mais novo primeiro; o componente agrupa os dias consecutivos na ordem que recebe.
 - **Textos configuráveis** (ADR-0014): "Hoje", "Ontem" e "Sistema".
 
@@ -66,6 +66,8 @@ Não é interativo. Carregando: Skeleton de lista com avatar. Sem atividade: **E
 ## Comportamento e teclado
 
 Sem teclado próprio. Alvo que leva ao registro é link (Guia 5).
+
+**Filtro por tipo de atividade:** opcional, o produto decide se mostra (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -101,4 +103,5 @@ A hora desce para baixo da frase quando não cabe ao lado.
 ## O que muda no código
 
 - Componente novo.
-- **A decidir pela UX:** tempo relativo ("há 5 minutos") ou hora; filtro por tipo de atividade.
+- Tempo relativo até 24 horas ("há 5 minutos"), depois data e hora, com a data completa no tooltip (decidido em 17/12/2026). Hoje o item mostra só a hora.
+- Filtro opcional por tipo de atividade (decidido em 17/12/2026). Hoje não existe.

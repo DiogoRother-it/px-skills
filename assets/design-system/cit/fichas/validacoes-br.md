@@ -111,6 +111,7 @@ DDDs em uso (Anatel): 11 a 19; 21, 22, 24, 27, 28; 31 a 35, 37, 38; 41 a 49; 51,
 3. Qualquer das duas datas que não existe: "Data inválida. Use dd/mm/aaaa."
 4. Início depois do fim: "O início precisa ser antes do fim."
 5. Mesmo dia: aceito por padrão. Quando a tela pede dias diferentes, o mesmo dia é erro ("O início e o fim precisam ser em dias diferentes.").
+6. **Onde aparece o erro:** embaixo dos dois campos, o do início e o do fim (decidido em 17/12/2026).
 
 ### Hora
 
@@ -164,7 +165,7 @@ A validação devolve a mensagem da **primeira** regra não cumprida. Senha vazi
 1. Sem arquivo: passa, ou "Escolha um arquivo." quando é obrigatório.
 2. **Tipo:** a lista de aceitos segue o formato do atributo HTML `accept`, sem diferenciar maiúscula. Extensão (".pdf"): o nome do arquivo termina nela. Família ("image/*"): o tipo MIME do arquivo começa por "image/". Tipo MIME ("application/pdf"): igual ao do arquivo. Lista vazia aceita tudo.
 3. **Tipos na mensagem:** extensão sem o ponto e em maiúsculas (PDF); família pelo nome (imagem, áudio, vídeo, texto); tipo MIME pelo subtipo em maiúsculas. Sem repetir, separados por vírgula: "Use PDF, imagem."
-4. **Tamanho:** em bytes; erro quando passa do máximo (o máximo é aceito). Base 1024: 1 kB = 1.024 bytes, 1 MB = 1.048.576 bytes, 1 GB = 1.073.741.824 bytes.
+4. **Tamanho:** em bytes; erro quando passa do máximo (o máximo é aceito). Base 1024 (decidido em 17/12/2026): 1 kB = 1.024 bytes, 1 MB = 1.048.576 bytes, 1 GB = 1.073.741.824 bytes.
 5. **Tamanho na mensagem:** a maior unidade que cabe (GB, MB, kB ou byte), unidade curta, até 1 casa decimal, no idioma: 5.242.880 bytes é "5 MB"; 1.536 é "1,5 kB".
 6. Ordem: obrigatório, tipo, tamanho.
 
@@ -190,7 +191,7 @@ A validação devolve a mensagem da **primeira** regra não cumprida. Senha vazi
 | Arquivo | "Tipo de arquivo não aceito. Use PDF, imagem." · "O arquivo passa de 5 MB. Escolha um arquivo menor." |
 | Obrigatório | "Informe o CPF.", "Informe o CNPJ.", "Informe o CPF ou o CNPJ.", "Informe o CEP.", "Informe o telefone.", "Informe a data.", "Informe a hora.", "Informe o valor.", "Informe a senha.", "Escolha um arquivo." |
 
-Os textos são proposta do código, no tom das fichas ("diz o que corrigir"); **A decidir pela UX** a redação final.
+Estes textos são a redação aprovada pela UX (decidido em 17/12/2026). O produto pode trocá-los pela troca de mensagens da validação.
 
 ## Quando validar
 
@@ -208,7 +209,10 @@ O endereço a partir do CEP e a razão social a partir do CNPJ.
 - **Estados da busca:** `ocioso` (sem chave completa), `buscando`, `encontrado`, `nao-encontrado` e `erro`. Quando os dados chegam, a tela recebe um aviso, uma vez, para preencher os campos.
 - **A busca não tem texto.** A tela diz "Buscando o endereço…" e "CEP não encontrado. Preencha o endereço.", e os campos continuam editáveis: o preenchimento ajuda, não trava.
 
-**A decidir pela UX:** onde e como a tela mostra a busca (ajuda embaixo do CEP, carregando dentro do campo); se o que chega sobrescreve o que a pessoa já digitou nos campos do endereço; e o que fazer com o foco depois de preencher (ir para o número, por exemplo).
+**Como a tela mostra a busca do CEP** (decidido em 17/12/2026):
+- O carregando aparece dentro do campo do CEP.
+- O endereço que chega preenche só os campos vazios. O que a pessoa já digitou não é sobrescrito.
+- Depois de preencher, o foco vai para o campo Número.
 
 ## Acessibilidade
 
@@ -269,7 +273,5 @@ Os testes das regras estão em `scripts/validacoes-br.test.mjs`.
 
 ## O que muda no código
 
-- **A decidir pela UX:** a redação final das mensagens padrão.
-- **A decidir pela UX:** como a tela mostra o preenchimento assistido (ver a seção).
-- **A decidir pela UX:** tamanho de arquivo em base 1024 (como hoje, "5 MB" = 5.242.880 bytes) ou 1000.
-- **A decidir pela UX:** onde mora o erro do período: no início, no fim ou embaixo dos dois. A prancha 09 mostra no início.
+- **Busca do CEP na tela:** a prancha 09 mostra "Buscando o endereço…" como texto. Passa a mostrar o carregando dentro do campo do CEP, a preencher só os campos do endereço que estão vazios e a levar o foco ao campo Número depois de preencher (decidido em 17/12/2026).
+- **Erro do período:** a prancha 09 mostra o erro embaixo do início. Passa a mostrar embaixo dos dois campos (decidido em 17/12/2026).

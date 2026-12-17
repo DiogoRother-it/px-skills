@@ -146,5 +146,5 @@ Arquivo: `registry/cit/ui/tooltip.tsx`.
 ## O que muda no código
 
 Diferenças entre esta ficha, o código atual e a documentação antiga:
-- O atraso de 500 ms está no `delay` do `TooltipProvider`. Se validado, levar para um token de duração (item 3.5). *Espera decisão: validar o atraso de 500 ms como token.*
+- O atraso de 500 ms está no `delay` do `TooltipProvider`. Se validado, levar para um token de duração (item 3.5). *Decidido em 17/12/2026: o atraso de 500ms vira token de duração.*
 - Gatilho que não é focável (ícone solto) não abre pelo teclado. Avaliar um gatilho de ajuda (?) pronto, já focável e com área de toque de 44px.
