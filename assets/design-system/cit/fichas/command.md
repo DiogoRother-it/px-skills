@@ -76,7 +76,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 | Busca, altura | 40px | 48px | `h-10`, `h-12` |
 | Busca, espaço lateral | 16px | 16px | `px-4` |
 | Busca, borda embaixo | 1px | 1px | `border-b` |
-| Lupa | 16px, a 50% de opacidade | 20px | `size-4 opacity-50`, `h-5 w-5` |
+| Lupa | 16px, a 50% de opacidade | 20px | `size-4 opacity-50`, `size-5` |
 | Espaço entre a lupa e o texto | 8px | 8px | `gap-2` |
 | Lista, altura máxima | 300px, rola por dentro | 300px | `max-h-[300px]` |
 | Grupo, espaço interno | 4px | 8px nas laterais | `p-1`, `px-2` |
@@ -84,7 +84,7 @@ Se as duas densidades ficam: **A decidir pela UX** (ver "O que muda no código")
 | Item, espaço interno | 8px nos dois eixos | 8px nas laterais, 16px em cima e embaixo | `px-2 py-2`, `py-4` |
 | Item, altura | 36px; mínimo de 44px abaixo de 768px | 52px | `max-md:min-h-11` |
 | Item, raio | 4px | 4px | `rounded-sm` (`--radius` - 4px) |
-| Ícone do item | 16px | 20px | `size-4`, `h-5 w-5` |
+| Ícone do item | 16px | 20px | `size-4`, `size-5` |
 | Espaço entre ícone e texto | 8px | 8px | `gap-2` |
 | Separador | 1px | 1px | `h-px` |
 | Sem resultado, espaço vertical | 24px em cima e embaixo | 24px | `py-6` |

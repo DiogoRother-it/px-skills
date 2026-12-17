@@ -56,8 +56,8 @@ Um só. As abas não têm tamanho no código.
 
 | Parte | Medida | Origem |
 |---|---|---|
-| Fila, altura (horizontal) | 36px | `h-9` |
-| Fila, espaço interno | 4px | `p-1` |
+| Fila, altura (horizontal) | 36px; na variante linha, 44px abaixo de 768px (área de toque) | `h-9`, `max-md:h-11` |
+| Fila, espaço interno | 4px; na variante linha, 8px em cima e embaixo abaixo de 768px | `p-1`, `max-md:py-2` |
 | Fila `line`, espaço entre abas | 4px | `gap-1` |
 | Fila `line`, altura no celular (abaixo de 768px) | 44px por dentro, com 8px de espaço interno vertical devolvidos com margem negativa de 4px | `max-md:h-11`, `max-md:py-2`, `max-md:-my-1` |
 | Esmaecido na borda que rola | 24px | máscara de gradiente na fila |

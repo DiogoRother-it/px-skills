@@ -95,18 +95,18 @@
 | Pé da lista | 16px nas laterais, 8px em cima e embaixo, borda em cima | igual | `px-4 py-2`, `border-t` |
 | Rodapé | padding de 8px, borda em cima; botões `ghost` `sm` (32px), peso 400 | igual | `p-2`, `border-t` |
 | Etiquetas | 8px abaixo do campo, 8px entre elas (16px abaixo de 768px) | igual | `gap-2`, `max-md:gap-4` |
-| Etiqueta | 8px nas laterais, 4px em cima e embaixo, cantos redondos, X de 14px | igual | `px-2 py-1`, `rounded-full`, `size-3.5` |
+| Etiqueta | 24px de altura; 8px à esquerda e 4px à direita, ao lado do X; cantos redondos, X de 14px (é o Badge removível) | igual | Badge: `ps-2 pe-1`, `rounded-full`, `size-3.5` |
 
 ### Cores por estado
 
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
-| Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--border` |
-| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--border` |
+| Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--input` |
+| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--input` |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text`, também o placeholder | `--disabled-border`, sem sombra |
-| Somente leitura | `--muted`, também no hover | igual ao padrão | `--border` |
+| Somente leitura | `--muted`, também no hover | igual ao padrão | `--input` |
 | Lista aberta | `--popover` | `--popover-foreground` | `--border` |
 | Opção em foco | `--accent` | `--accent-foreground` | |
 | Descrição da opção, carregando, sem resultados, pé da lista | | `--muted-foreground` | |
@@ -138,7 +138,7 @@
 
 | Estado | Como fica | Quando |
 |---|---|---|
-| Padrão | Borda e placeholder em `--muted-foreground` | Sempre |
+| Padrão | Borda `--input` (a mesma do Input e do Select), placeholder em `--muted-foreground` | Sempre |
 | Hover | Fundo um tom acima | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com busca no topo e rodapé | Depois do clique, Enter ou Espaço |

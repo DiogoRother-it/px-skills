@@ -55,7 +55,7 @@ As peças do DS (Dialog, Tabs, Accordion, Table, Button) têm as medidas das sua
 
 | Parte | Medida | Origem |
 |---|---|---|
-| Painel, largura máxima | 768px | Dialog `lg` (`max-w-3xl`) |
+| Painel, largura máxima | 768px; abaixo de 640px, a largura da tela menos 32px | Dialog `lg` (`max-w-3xl`) |
 | Cabeçalho, espaço entre ícone, título, etiqueta e Exportar | 8px | `gap-2` |
 | Cabeçalho, espaço reservado para o X | 32px à direita | `pe-8` |
 | Ícone do título | 16px | tamanho 16 no ícone |

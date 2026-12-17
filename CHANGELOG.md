@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.3 — 2026-12-17
+
+**Fichas em dia com o @cit 1.5.3.** Altura padrão de 40px em toda a família de campos (Combobox, Multi-select e datas com a borda dos campos), Badge de 24px, cabeçalho global de 56px, margem recomendada de 24px em telas largas (o PX pode mudar no produto), Card com conteúdo encostado na borda, Item dentro de lista e a cor de cada produto definida pela diretoria.
+
 ## 1.36.2 — 2026-12-17
 
 **Fichas em dia com o @cit 1.5.2.** Navegação dos produtos no cabeçalho global (sem menu lateral), alinhamento de números na Table, Guia 8 e fichas do Field e do Cabeçalho global corrigidas.

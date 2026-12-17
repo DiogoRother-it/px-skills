@@ -46,6 +46,7 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - Não usar cor como único indicador de estado — sempre combinar com texto ou ícone
 - Limitar número de cores competindo na mesma tela
 - **Disabled:** sempre com as cores de desabilitado, nunca com opacidade (ver acima)
+- **Cor de cada produto:** definida pela diretoria (decidido em 14/12/2026). O PX e o dev não escolhem a cor de um produto; ela entra no tema pela marca, como as outras cores
 
 ### Hierarquia visual por cor
 - Alta ênfase → cores mais fortes (primary)
@@ -157,16 +158,15 @@ Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** 
 - Layouts complexos (dashboards, sistemas) costumam usar sidebar — não é obrigatória
 
 **Widescreen (+1440px)**
-- 12 colunas centralizadas | Margin: 280px | Gutter: 24px
+- 12 colunas | Margin: 24px (recomendado) | Gutter: 24px
 - Quando houver sidebar: fixa em 256px
-- Conteúdo centralizado para melhor legibilidade
+- O PX pode mudar a margem no produto dele, por exemplo para centralizar o conteúdo com largura máxima em telas largas (decisão do Diogo, 17/12/2026)
 
 **Margem lateral do corpo (16/12/2026):** 16px abaixo de 768px e 24px de 768px em diante, a mesma do cabeçalho global em cada largura, para a marca e o conteúdo começarem na mesma linha. É o que os produtos usam (o ITSM usa 24px na lista e nas barras). Substitui os 40px que este documento previa no desktop.
 
 ### Regras de uso
 - Sempre alinhar componentes às colunas do grid
 - Quando houver sidebar, mantê-la fixa em 256px; o conteúdo respeita essa área
-- Nunca esticar conteúdo até as bordas em widescreen
 - Não criar alinhamentos manuais fora das colunas
 
 ### Navegação dos produtos

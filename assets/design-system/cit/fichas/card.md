@@ -125,6 +125,7 @@ Uma densidade por grade.
 - **Status** dentro do card usa Badge, com texto na cor `-ink` (decisão 6).
 - **Métrica:** o valor é o maior texto do card. A variação tem seta e valor ("+12%"). A cor segue a direção (subir é bom); quando subir é ruim (taxa de erro, chamados atrasados), inverta o sentido da cor. A seta e o sinal dizem a direção; a cor só reforça.
 - **Imagem:** no topo, de ponta a ponta. Imagem sem texto importante dentro dela.
+- **Conteúdo encostado na borda:** gráfico, tabela, lista ou imagem que precisa da largura inteira do card vai no corpo sem o padding lateral (0 no lugar dos 24px), e o cabeçalho e o rodapé continuam com o padding. Só para esse conteúdo: texto e campos ficam sempre com o padding.
 - **Rodapé:** botões com a regra da fila: secundário antes, primário por último à direita. Um primário por card, no máximo.
 
 ## Card clicável ou card com ações

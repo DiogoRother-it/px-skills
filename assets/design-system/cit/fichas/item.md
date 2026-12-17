@@ -26,6 +26,8 @@
 
 Tamanhos: `default`, `sm` e `xs`.
 
+**Item dentro de lista com margem própria:** quando o item fica numa lista, num menu ou num card que já tem padding, ele perde o padding lateral (0 no lugar de 8px no `xs` e 16px no `sm`), para o texto alinhar com o resto do bloco. Numa lista de linhas, o item também perde a borda e o raio, e as linhas são separadas só por uma borda de 1px embaixo. Fora desses casos, use o item com as medidas da tabela abaixo.
+
 ## Especificação
 
 **Anatomia**

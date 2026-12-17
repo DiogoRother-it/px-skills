@@ -64,9 +64,9 @@ Um só. O Badge não tem tamanho no código.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Altura | Pelo conteúdo: 16px de linha mais 4px em cima e embaixo (24px), sem altura fixa | `py-1` e `text-xs` |
+| Altura | Pelo conteúdo: 16px de linha, 3px de padding e 1px de borda em cima e embaixo (24px), sem altura fixa | `py-[3px]`, `border` e `text-xs` |
 | Padding lateral | 8px (4px à direita no removível) | `px-2` (`pe-1`) |
-| Padding vertical | 4px | `py-1` |
+| Padding vertical | 3px, mais 1px de borda transparente | `py-[3px]`, `border` |
 | Espaço entre as partes | 4px | `gap-1` |
 | Raio | total (pílula) | `rounded-full` |
 | Borda | 1px, transparente (visível em `outline` e no erro) | `border border-transparent` |
