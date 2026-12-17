@@ -213,5 +213,3 @@ Diferenças entre esta ficha e o código atual:
 - **Asterisco a 8px do rótulo** (o `gap-2` do `Label`). Propor 4px.
 - **Rótulo em duas linhas:** o `Label` usa entrelinha 1, e as linhas ficam coladas. Se o rótulo puder quebrar, usar entrelinha normal.
 - O `disabled-*` e o `destructive-ink` só existem na marca `centralit`.
-
-Das decisões da UX de 2026-11-26:

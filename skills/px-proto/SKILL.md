@@ -139,7 +139,7 @@ Este mapeamento é **público** — mostre ao PX antes de codar.
 - Se não existe → `npx shadcn@latest add @cit/<componente>` antes de codar. **O prefixo `@cit/` é obrigatório.**
 - ⛔ **`npx shadcn add <componente>` sem o prefixo é proibido.** A forma sem prefixo resolve no shadcn **público** e **funciona** — entrega o default `new-york` em vez do componente da Central IT. Não dá erro, não dá aviso: o proto inteiro nasce sobre a base errada e a `anatomia-visual.md` do Passo 8b registra os valores vanilla como se fossem "default do DS — não customizar", instruindo o dev a preservar o que ele deve substituir. Foi exatamente esse o mecanismo do incidente do sandbox sem token.
 - **Se o `add` do registry falhar** (401/404) → ⛔ **pare**. É acesso, não é componente faltando. Volte ao `px-setup` Passo 2b. Nunca instale a versão pública como contorno, nunca implemente o componente à mão.
-- **Componente que não existe no registry** (53 itens em `public/r/`) → é decisão de design system, não de proto. Registre como Pergunta em aberto com dono; não invente primitiva.
+- **Componente que não existe no registry** (catálogo do `@cit`: `registry/cit/registry.json` e as fichas) → é decisão de design system, não de proto. Registre como Pergunta em aberto com dono; não invente primitiva.
 - `<table>` HTML nativo, `<span>` com classes manuais, `<button>` sem primitiva shadcn → **proibidos** quando existe equivalente no catálogo.
 
 Componentes que **sempre** existem no `@cit` e **nunca** devem ser reimplementados:

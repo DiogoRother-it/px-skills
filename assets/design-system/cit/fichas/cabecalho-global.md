@@ -4,7 +4,7 @@
 **Status:** `novo` · **Implementação de referência:** React (@cit), no fim da ficha (ainda não existe)
 
 **Referência oficial:** a página "Top bar padrão CITSmart X AI" (`topbar-padrao.html`, exemplo do Autonomous), decisão do Diogo em 15/12. Ela substitui o cabeçalho do styleguide do ecossistema como referência. **O que está no arquivo vale como está.** O arquivo é montado por JavaScript: para abrir, sirva por localhost.
-**Requisitos:** "Requisito de integração do ecossistema CITSmart X AI", RQ-01 a RQ-18 e RQ-28 a RQ-32. Onde o requisito e o arquivo divergem, vale o arquivo (ver "Divergências com o requisito").
+**Requisitos:** "Requisito de integração do ecossistema CITSmart X AI", RQ-01 a RQ-18 e RQ-28 a RQ-32. Onde o requisito e o arquivo divergem, vale o arquivo.
 
 ## Use quando / Não use quando
 

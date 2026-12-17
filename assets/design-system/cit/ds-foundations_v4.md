@@ -169,14 +169,11 @@ Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** 
 - Nunca esticar conteúdo até as bordas em widescreen
 - Não criar alinhamentos manuais fora das colunas
 
-### Navegação (casca definida por projeto)
-O tipo de casca de navegação é **escolha de cada projeto**, não uma regra do design system. Opções válidas:
-- **Sidebar** fixa (256px no desktop) — comum em sistemas/dashboards com muitas seções
-- **Navbar** no topo — comum em produtos com poucas seções
-- **Sidebar + navbar** combinadas
-- **Nenhuma das duas** — conteúdo em tela cheia
-
-No mobile, a navegação normalmente colapsa em **menu hambúrguer** ou **navegação inferior (bottom nav)** — o bottom nav aparece mais em apps do que em sites de fato responsivos.
+### Navegação dos produtos
+A navegação dos produtos da Central IT fica **no cabeçalho global** (ficha `cabecalho-global.md`), sem menu lateral (decidido em 14/12/2026). Os domínios do produto ficam no menu do cabeçalho, e cada domínio abre as telas dele.
+- A **Sidebar** continua no catálogo para casos específicos, mas não é a navegação de produto.
+- **Telas sem o cabeçalho:** só as que a ficha delas manda abrir em tela cheia, como as telas de acesso e as telas de exceção que acontecem antes de o cabeçalho carregar (sem conexão na abertura, manutenção e sessão expirada).
+- **Em telas menores**, o cabeçalho segue a ficha dele: de 640 a 1279px o menu do produto vai para um botão, e abaixo de 640px o menu abre em tela cheia, em acordeão.
 
 ---
 
