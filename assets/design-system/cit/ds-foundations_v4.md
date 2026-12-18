@@ -171,6 +171,8 @@ Quatro pontos de quebra, os do Tailwind (decisão 9 da UX, 2026-11-26): **640** 
 
 **Margem lateral do corpo (16/12/2026):** 16px abaixo de 768px e 24px de 768px em diante, a mesma do cabeçalho global em cada largura, para a marca e o conteúdo começarem na mesma linha. É o que os produtos usam (o ITSM usa 24px na lista e nas barras). Substitui os 40px que este documento previa no desktop.
 
+**Fundo da página (18/12/2026):** o token `--page`, cinza claro (#f4f4f5) no claro e #09090b no escuro, atrás do conteúdo. O cabeçalho global e os cards ficam brancos por cima. A estrutura da página está na ficha da [Casca de página](fichas/casca-de-pagina.md).
+
 ### Regras de uso
 - Sempre alinhar componentes às colunas do grid
 - Quando houver sidebar, mantê-la fixa em 256px; o conteúdo respeita essa área

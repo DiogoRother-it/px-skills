@@ -35,6 +35,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 
 | Bloco | Para que serve | Status |
 |---|---|---|
+| [Casca de página](casca-de-pagina.md) | a estrutura de toda tela de produto: cabeçalho global, barra de carregamento, o conteúdo com as margens do grid sobre o fundo `--page` e o lugar dos avisos, abaixo do cabeçalho. | `novo` |
 | [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, criar, notificações e conta, com a ajuda dentro da conta. | `novo` |
 | [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
 | [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |

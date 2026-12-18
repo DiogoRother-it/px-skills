@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "casca-de-pagina.schema.json",
+  "title": "Casca de página: o que o produto preenche",
+  "description": "Contrato dos espaços do bloco Casca de página (fichas/casca-de-pagina.md). Ordem das partes, fundo, espaço do topo, lugar dos avisos e grid são fixos. Espaço sem dado não aparece.",
+  "type": "object",
+  "required": [
+    "cabecalho",
+    "pagina"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "cabecalho": {
+      "$ref": "cabecalho-global.schema.json"
+    },
+    "breadcrumb": {
+      "type": "array",
+      "description": "Nunca na home. O último item é a tela atual, sem destino.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotulo"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rotulo": {
+            "type": "string"
+          },
+          "destino": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pagina": {
+      "type": "object",
+      "description": "Cabeçalho da página (ficha do Page Header).",
+      "required": [
+        "titulo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "titulo": {
+          "type": "string"
+        },
+        "descricao": {
+          "type": "string",
+          "maxLength": 65
+        },
+        "status": {
+          "type": "string"
+        },
+        "acoes": {
+          "type": "array",
+          "description": "Secundárias antes, a principal por último, à direita.",
+          "items": {
+            "type": "object",
+            "required": [
+              "rotulo",
+              "destino"
+            ],
+            "properties": {
+              "rotulo": {
+                "type": "string"
+              },
+              "icone": {
+                "type": "string"
+              },
+              "destino": {
+                "type": "string"
+              },
+              "principal": {
+                "type": "boolean",
+                "default": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "largura-maxima": {
+      "type": "integer",
+      "minimum": 640,
+      "description": "Em px. Ausente: sem limite."
+    },
+    "margem-lateral": {
+      "type": "integer",
+      "multipleOf": 8,
+      "minimum": 16,
+      "description": "Em px, para 768px ou mais. Ausente: 24px (16px abaixo de 768px)."
+    },
+    "excecao": {
+      "type": "object",
+      "description": "Exceção no lugar do conteúdo (ficha do Exception State).",
+      "required": [
+        "tipo"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "not-found",
+            "forbidden",
+            "server-error"
+          ]
+        }
+      }
+    }
+  }
+}

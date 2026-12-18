@@ -60,7 +60,7 @@ Um tamanho só, com largura fixa no desktop e a largura da tela no celular.
 | Título | 14px, altura de linha 20px, peso 500 | `text-body` com peso 500 |
 | Descrição | 14px, altura de linha 20px, peso 400 | `text-body` |
 | Barra de tempo | 2px de altura, na largura toda, colada no pé | `h-0.5` |
-| Distância da borda da tela | 24px no desktop | padrão da biblioteca |
+| Distância da borda da tela | 80px do topo (24px abaixo do cabeçalho) e 24px da direita no desktop; 72px do topo e 16px dos lados no celular | ficha da Casca de página |
 
 **Cores**
 
@@ -83,7 +83,7 @@ Um tamanho só, com largura fixa no desktop e a largura da tela no celular.
 
 ## Posição
 
-Canto de cima, à direita, a 24px das bordas no desktop. Vários Toasts empilham, o mais novo em cima; aparecem no máximo 3 de cada vez.
+Canto de cima, à direita, abaixo do cabeçalho global: 24px abaixo da barra (80px do topo) e 24px da borda direita no desktop, para não cobrir o sino e a conta (decidido em 18/12/2026, ficha da Casca de página). Vários Toasts empilham, o mais novo em cima; aparecem no máximo 3 de cada vez.
 
 ## Estados
 
@@ -107,7 +107,7 @@ Canto de cima, à direita, a 24px das bordas no desktop. Vários Toasts empilham
 
 ## Responsivo
 
-Abaixo de 600px, o Toast ocupa a largura da tela, com 16px de margem dos lados, no topo.
+Abaixo de 600px, o Toast ocupa a largura da tela, com 16px de margem dos lados, 16px abaixo do cabeçalho (72px do topo).
 
 ## Acessibilidade
 
@@ -127,6 +127,8 @@ Abaixo de 600px, o Toast ocupa a largura da tela, com 16px de margem dos lados, 
 | Alert para condição que continua valendo | Toast para "Integração fora do ar" |
 
 ## Implementação React (@cit)
+
+Posição: o Toaster do @cit já vem com `offset={{ top: 80, right: 24 }}` e `mobileOffset={{ top: 72, left: 16, right: 16 }}`, abaixo do cabeçalho global. Um app sem o cabeçalho pode trocar pelas props.
 
 **Arquivo:** `registry/cit/ui/sonner.tsx`, base Sonner (`npx shadcn add @cit/sonner`; quem pede `@cit/toast` recebe o mesmo). Monte `<Toaster />` uma vez na raiz do app e dispare com `toast.success("Título", { description, action })`, `toast.error(...)`, `toast.warning(...)`, `toast.info(...)` e `toast.loading(...)`.
 
