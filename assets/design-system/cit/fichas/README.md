@@ -4,6 +4,8 @@ A regra de cada componente do DS. Quando uma ficha e outro documento discordam, 
 
 **A ficha é o contrato do componente e vale para qualquer stack** (decisão 22). Ela diz como o componente é e se comporta, não como se programa. A IA do produto lê a ficha (pelo MCP do ARK ou por este repositório) e monta o componente no framework daquele produto. O código React do @cit é uma implementação de referência, descrita só no fim da ficha.
 
+**Blocos** (montagens prontas com espaços que o produto preenche, [`blocos.md`](../blocos.md)) têm ficha como os componentes, com uma seção a mais: "O que é fixo e o que o produto preenche", antes de "Faça / Não faça".
+
 Toda ficha tem as mesmas seções, nesta ordem:
 
 1. **Para que serve** e **status**.
@@ -27,6 +29,16 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 - **Regra em `ds-components_v4.md`** (sem ficha ainda): `breadcrumb`, `button-group`, `date-picker`, `date-range-picker` e `date-time-picker` (família Date Picker), `floating-action-button`, `link`, `loading`, `navbar`, `pagination`, `progress`, `sidebar`, `slider`, `split-button`, `stepper`, `tour` e `upload`.
 - **Seguem a ficha de outro:** `label` segue a do `field`; `password-input`, a do `input`.
 - **Sem regra:** os componentes que o @cit puxa direto do shadcn oficial (decisão 10: os úteis ganham ficha quando entrarem no visual do @cit; o `empty` já entrou).
+
+
+## Blocos
+
+| Bloco | Para que serve | Status |
+|---|---|---|
+| [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, ajuda, notificações e conta. | `novo` |
+| [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
+| [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |
+| [Telas de IA](telas-de-ia.md) | montar as telas de conversa com a IA com as peças da seção IA: Chat, Message, Prompt Input, Suggestion, Reasoning, Sources, Task e Confirmation, com os estados da resposta e as regras que valem para toda tela de IA. | `beta` |
 
 ## Ações
 
@@ -95,7 +107,6 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Table](table.md) | mostrar registros da mesma entidade em linhas e colunas, para comparar, ordenar, selecionar e agir sobre eles. | `beta` |
 | [Separator](separator.md) | uma linha fina que separa dois blocos de conteúdo, quando o espaço sozinho não basta. | `stable` |
 | [Item](item.md) | uma linha com ícone, texto e ações: a aprovação de uma ação do agente, um resultado ou um item de lista. | `beta` |
-| [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |
 
 ## Dados
 
@@ -120,7 +131,6 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 
 | Componente | Para que serve | Status |
 |---|---|---|
-| [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, ajuda, notificações e conta. | `novo` |
 | [Navigation Menu](navigation-menu.md) | a fila de domínios do menu do produto no cabeçalho global, em que cada domínio abre a lista das suas telas. | `stable` |
 | [Tabs](tabs.md) | trocar o conteúdo de uma área da página entre seções do mesmo assunto, sem sair da página (Dados, Histórico, Anexos). | `stable` |
 | [Accordion](accordion.md) | mostrar vários blocos do mesmo tipo, cada um com um cabeçalho, que a pessoa abre e fecha para ver o conteúdo sem sair da rolagem. | `stable` |
@@ -139,13 +149,6 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Message Scroller](message-scroller.md) | a rolagem da conversa: acompanha a resposta enquanto chega e para quando a pessoa sobe para reler. | `beta` |
 | [Attachment](attachment.md) | um arquivo anexado a uma mensagem ou a um campo, com o estado do envio. | `beta` |
 | [Trace](trace.md) | o que a IA fez para responder, em linhas que abrem e fecham: o raciocínio, as fontes e as tarefas do agente. | `beta` |
-| [Telas de IA](telas-de-ia.md) | montar as telas de conversa com a IA com as peças acima: Chat, Message, Prompt Input, Suggestion, Reasoning, Sources, Task e Confirmation, com os estados da resposta e as regras que valem para toda tela de IA. | `beta` |
-
-## Acesso
-
-| Componente | Para que serve | Status |
-|---|---|---|
-| [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
 
 ## Ferramentas internas
 

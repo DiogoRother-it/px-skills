@@ -176,6 +176,23 @@ Regra da UX (2026-12-16):
 - O ícone do topo é decorativo (`aria-hidden`): o título já diz o que houve. Cor nunca é o único sinal.
 - Contraste: título em `foreground`, texto em `muted-foreground`, aviso em `warning-ink` sobre `warning-bg`, quadro do fim em `destructive-bg`; todos com AA nos dois temas.
 
+## O que é fixo e o que o produto preenche
+
+Este é um bloco ([`blocos.md`](../blocos.md)).
+
+**Fixo:** os seis tipos, com o ícone, a cor e as ações de cada um; onde cada tipo aparece por padrão; a ordem das ações (secundária antes, a principal por último); as regras de várias tentativas; e as medidas e o visual.
+
+**O produto preenche:**
+- os textos, um a um ou o título e o texto de uma vez (os padrões estão em "Conteúdo");
+- a área que falta na tela sem permissão e o nome do produto na manutenção;
+- a previsão de volta da manutenção;
+- o protocolo, o código e o horário do erro do sistema, atualizados a cada falha;
+- os destinos das ações ("Voltar", "Ir para o início", "Pedir acesso", "Entrar de novo") e a tentativa;
+- os números das tentativas, se quiser trocar o padrão (3, 5s, 15s);
+- onde a tela aparece, se quiser trocar o padrão do tipo.
+
+**Quando falta um dado:** sem destino, "Pedir acesso" não aparece. Sem previsão, a manutenção mostra só a segunda linha. Sem tentativa definida, tentar recarrega a página.
+
 ## Faça / Não faça
 
 | Faça | Não faça |

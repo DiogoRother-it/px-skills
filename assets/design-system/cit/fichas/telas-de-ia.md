@@ -366,6 +366,23 @@ A pessoa aprova ou recusa uma ação do agente.
 | Impacto na descrição | Pedir aprovação sem dizer o que muda |
 | "Você aprovou: isolar o servidor" depois da decisão | Fazer o pedido sumir sem registro |
 
+## O que é fixo e o que o produto preenche
+
+Este é um bloco ([`blocos.md`](../blocos.md)).
+
+**Fixo:** os oito blocos com as peças de cada um, as regras de toda tela de IA (acima), os estados da resposta, a ordem dos botões, a rolagem e o visual.
+
+**O produto preenche:**
+- o texto da resposta e o status;
+- as fontes, as etapas do agente e a ação a aprovar, com a descrição do impacto;
+- as sugestões de pergunta;
+- os anexos aceitos;
+- os textos padrão, se quiser trocar.
+
+O que a IA responde, quais fontes usa, o que o agente pode fazer e o que precisa de aprovação são decisões do produto.
+
+**Quando falta um dado:** o bloco sem dado não aparece. Sem fontes, não há Sources; sem etapas, não há Task.
+
 ## Implementação React (@cit)
 
 Sem componente próprio. Os blocos são montados com as peças do @cit: `registry/cit/ui/message.tsx`, `bubble.tsx`, `message-scroller.tsx`, `input-group.tsx`, `attachment.tsx`, `item.tsx` e `trace.tsx`. A prancha 05 da vitrine é o exemplo montado.
