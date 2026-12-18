@@ -132,7 +132,7 @@ if (dsEscolhido) {
     const sDest = join(dsDest, sub.name)
     rmSync(sDest, { recursive: true, force: true })
     mkdirSync(sDest, { recursive: true })
-    for (const f of readdirSync(join(dsSrc, sub.name)).filter((x) => x.endsWith(".md"))) copyFileSync(join(dsSrc, sub.name, f), join(sDest, f))
+    for (const f of readdirSync(join(dsSrc, sub.name)).filter((x) => x.endsWith(".md") || x.endsWith(".schema.json"))) copyFileSync(join(dsSrc, sub.name, f), join(sDest, f))
   }
   const ref = origem.commit
     ? `${origem.repo.replace(/\.git$/, "")}, commit \`${origem.commit.slice(0, 7)}\` (${origem.data?.slice(0, 10)})`
@@ -230,6 +230,9 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.36.10": [
+    "Correcao: os contratos dos blocos (.schema.json) chegam ao projeto.",
+  ],
   "1.36.9": [
     "Casca de pagina (fundo --page, toasts abaixo do cabecalho) e contrato",
     "  dos espacos dos blocos em JSON Schema.",
