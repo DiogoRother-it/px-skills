@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.36.7": [
+    "Blocos do @cit: Cabecalho global (com o + e a Ajuda na conta), acesso,",
+    "  excecao e IA. O produto so preenche os espacos.",
+  ],
   "1.36.6": [
     "Regras de sombra: mapa de elevacao por tipo de elemento no @cit.",
   ],

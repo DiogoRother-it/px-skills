@@ -20,7 +20,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const PKG = join(dirname(fileURLToPath(import.meta.url)), "..")
-const ARQUIVOS = ["ds-foundations_v4.md", "ds-components_v4.md", "ds-patterns.md", "Engineering-directives_v4.md", "guias-de-escolha.md", "decisoes-ux.md"]
+const ARQUIVOS = ["ds-foundations_v4.md", "ds-components_v4.md", "ds-patterns.md", "Engineering-directives_v4.md", "guias-de-escolha.md", "decisoes-ux.md", "blocos.md"]
 // Pasta inteira, espelhada: ficha que sai da fonte sai daqui também.
 const PASTAS = ["fichas"]
 const mdsDe = (d) => (existsSync(d) ? readdirSync(d).filter((x) => x.endsWith(".md")).sort() : [])

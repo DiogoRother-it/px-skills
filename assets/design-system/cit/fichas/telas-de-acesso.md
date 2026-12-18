@@ -195,6 +195,21 @@ Textos padrão (todos trocáveis, ADR-0014):
 - **Sessão expirada:** o foco vai para o título do Exception State, que é anunciado.
 - Cor nunca é o único sinal.
 
+## O que é fixo e o que o produto preenche
+
+Este é um bloco ([`blocos.md`](../blocos.md)).
+
+**Fixo:** o layout (as duas regiões, a coluna do formulário e os cortes), o título como `h1`, a fila de botões, os rótulos e o `autocomplete` dos campos, os estados enviando, erro e sucesso, e o erro que não revela dados da conta.
+
+**O produto preenche:**
+- a lateral (marca, imagem ou texto) e o lado dela (`start` ou `end`);
+- a marca acima do formulário;
+- os textos de cada tela, se quiser trocar os padrões (estão em "Conteúdo");
+- o destino do código, já mascarado;
+- o que acontece ao enviar, ao reenviar e ao continuar conectado. As regras de autenticação são do produto.
+
+**Quando falta um dado:** sem lateral, o formulário ocupa a página.
+
 ## Faça / Não faça
 
 | Faça | Não faça |
