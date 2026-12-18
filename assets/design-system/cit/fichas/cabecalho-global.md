@@ -109,7 +109,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 | Busca | Abre com o chip do produto e "Buscar no {Produto}". O "/" abre a busca e troca o escopo. Outros produtos só entram quando a pessoa tira o chip (RQ-13 e RQ-14) |
 | Criar ("+") | Botão de ícone "+" com Tooltip "Criar". Abre um menu com os itens que o produto preenche, cada um com ícone e texto ("Novo chamado"). Com um item só, o clique já executa, sem abrir menu. Sem itens, o botão não aparece. Não leva ações da tela aberta (decidido em 18/12/2026) |
 | Notificações | Abas e contador. O clique leva à tela certa (RQ-15) |
-| Conta | Idioma (os 7 da casca; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada), Ajuda e Sair, que encerra a sessão no Keycloak (RQ-06). A Ajuda é um submenu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado'''+D+'''. O produto pode pôr itens próprios aqui |
+| Conta | Idioma (os 7 da casca; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada), Ajuda e Sair, que encerra a sessão no Keycloak (RQ-06). A Ajuda é um submenu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado (decidido em 18/12/2026). O produto pode pôr itens próprios aqui |
 
 ## Integrado ou individual
 
