@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.8 — 2026-12-18
+
+**Correção na ficha do Cabeçalho global (f01d5fd).** O item Conta tinha um resto de script no texto da Ajuda, e o índice das fichas ainda listava a Ajuda como botão da barra.
+
 ## 1.36.7 — 2026-12-18
 
 **Categoria Blocos do @cit (680f0f7).** Bloco é uma montagem pronta, igual em todo produto, em que o produto só preenche os espaços: Cabeçalho global, Telas de acesso, Telas de exceção e Telas de IA. Entra o `blocos.md`, e o px-proto passa a mandar usar o bloco pronto. O Cabeçalho global ganha o "+" de criar depois da Busca e a Ajuda dentro do menu da conta.

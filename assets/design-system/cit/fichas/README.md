@@ -35,7 +35,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 
 | Bloco | Para que serve | Status |
 |---|---|---|
-| [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, ajuda, notificações e conta. | `novo` |
+| [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, criar, notificações e conta, com a ajuda dentro da conta. | `novo` |
 | [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
 | [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `beta` |
 | [Telas de IA](telas-de-ia.md) | montar as telas de conversa com a IA com as peças da seção IA: Chat, Message, Prompt Input, Suggestion, Reasoning, Sources, Task e Confirmation, com os estados da resposta e as regras que valem para toda tela de IA. | `beta` |
