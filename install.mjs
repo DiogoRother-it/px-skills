@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.36.9": [
+    "Casca de pagina (fundo --page, toasts abaixo do cabecalho) e contrato",
+    "  dos espacos dos blocos em JSON Schema.",
+  ],
   "1.36.8": [
     "Correcao na ficha do Cabecalho global (texto da Conta e indice).",
   ],

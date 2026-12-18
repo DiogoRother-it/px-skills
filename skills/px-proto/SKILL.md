@@ -231,7 +231,7 @@ próxima sessão, e é ela que o `px-story` e o `px-handoff` vão citar.
 |---|---|---|
 | **Anatomia** — partes, props, o que já vem pronto | o `.tsx` em `src/components/ui/` | É a fonte mais completa e a mais atual. Sem entrada na doc, **o componente É a spec** |
 | **Comportamento e regra** — quando usar, qual variação, o proibido | `docs/design-system/fichas/<nome>.md` e o guia do grupo em `guias-de-escolha.md`; sem ficha, a seção do `ds-components_v4.md` | A ficha é a regra validada pela UX e vence o `ds-components_v4.md` |
-| **Bloco** (Cabeçalho global, Telas de acesso, Telas de exceção, Telas de IA) | `docs/design-system/blocos.md` e a ficha do bloco | Use o bloco pronto e preencha só os espaços da seção "O que é fixo e o que o produto preenche". Não monte uma versão própria |
+| **Bloco** (Cabeçalho global, Telas de acesso, Telas de exceção, Telas de IA) | `docs/design-system/blocos.md` e a ficha do bloco | Use o bloco pronto e preencha só os espaços da seção "O que é fixo e o que o produto preenche". Quando houver, os dados seguem o contrato em `docs/design-system/contratos/<bloco>.schema.json`. Não monte uma versão própria. Toda tela de produto usa a **Casca de página** |
 | **Decisão citada** ("decisão 4") | `docs/design-system/decisoes-ux.md` | Decisão substituída diz qual a substituiu |
 | **Valor de cor** | `src/index.css` | O CSS real prevalece sobre a doc para valor visual |
 | **Exemplo de composição** | `src/showcase/` | **Auditável, nunca verdade** — ver abaixo |

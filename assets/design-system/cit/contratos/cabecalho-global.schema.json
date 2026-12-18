@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cabecalho-global.schema.json",
+  "title": "Cabeçalho global: o que o produto preenche",
+  "description": "Contrato dos espaços do bloco Cabeçalho global (fichas/cabecalho-global.md). Ordem, medidas, visual e comportamento são fixos. Espaço sem dado não aparece.",
+  "type": "object",
+  "required": [
+    "produto"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "estado": {
+      "enum": [
+        "com-drawer",
+        "sem-drawer"
+      ],
+      "default": "com-drawer",
+      "description": "Com ou sem o menu de aplicativos (nove pontos). Sem drawer é exceção registrada no requisito."
+    },
+    "modo": {
+      "enum": [
+        "integrado",
+        "individual"
+      ],
+      "default": "integrado"
+    },
+    "produto": {
+      "type": "object",
+      "required": [
+        "nome",
+        "simbolo",
+        "destino"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "nome": {
+          "type": "string"
+        },
+        "simbolo": {
+          "type": "string",
+          "description": "Símbolo do produto na família Lâmina e ponto."
+        },
+        "destino": {
+          "type": "string",
+          "description": "Home do produto."
+        }
+      }
+    },
+    "menu": {
+      "type": "array",
+      "description": "Domínios do produto. Vazio ou ausente: o menu não aparece (a Início não tem).",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotulo",
+          "icone",
+          "telas"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "rotulo": {
+            "type": "string"
+          },
+          "icone": {
+            "type": "string"
+          },
+          "telas": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "rotulo",
+                "destino"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rotulo": {
+                  "type": "string"
+                },
+                "destino": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agentes": {
+      "type": "array",
+      "description": "Tarefas dos agentes. Vazio ou ausente: a pílula não aparece.",
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "fase"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "fase": {
+            "enum": [
+              "rodando",
+              "aguardando",
+              "concluida"
+            ]
+          },
+          "agentes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "texto",
+                "status"
+              ],
+              "properties": {
+                "texto": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "running",
+                    "pending",
+                    "error",
+                    "done"
+                  ],
+                  "description": "Os estados da linha do Trace (ficha do Trace); done é a concluída, que lá não tem identificador."
+                },
+                "motivo": {
+                  "type": "string",
+                  "description": "Obrigatório quando o status é error."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ia": {
+      "type": "object",
+      "description": "Pergunte à IA. Ausente: o botão não aparece.",
+      "additionalProperties": false,
+      "properties": {
+        "sugestoes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "busca": {
+      "type": "array",
+      "description": "Telas que a busca encontra no produto.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotulo",
+          "destino"
+        ],
+        "properties": {
+          "rotulo": {
+            "type": "string"
+          },
+          "icone": {
+            "type": "string",
+            "description": "Nome do ícone na biblioteca do DS (Lucide)."
+          },
+          "destino": {
+            "type": "string",
+            "description": "Endereço da tela ou identificador da ação."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "criar": {
+      "type": "array",
+      "description": "Itens do \"+\". Um item: o clique já executa. Vazio ou ausente: o \"+\" não aparece.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rotulo",
+          "destino"
+        ],
+        "properties": {
+          "rotulo": {
+            "type": "string"
+          },
+          "icone": {
+            "type": "string",
+            "description": "Nome do ícone na biblioteca do DS (Lucide)."
+          },
+          "destino": {
+            "type": "string",
+            "description": "Endereço da tela ou identificador da ação."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notificacoes": {
+      "type": "array",
+      "description": "Ausente: o sino não aparece.",
+      "items": {
+        "type": "object",
+        "required": [
+          "titulo",
+          "destino",
+          "data"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "titulo": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "destino": {
+            "type": "string"
+          },
+          "lida": {
+            "type": "boolean",
+            "default": false
+          },
+          "aba": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pessoa": {
+          "type": "object",
+          "required": [
+            "nome"
+          ],
+          "properties": {
+            "nome": {
+              "type": "string"
+            },
+            "foto": {
+              "type": "string"
+            }
+          }
+        },
+        "itens-proprios": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rotulo",
+              "destino"
+            ],
+            "properties": {
+              "rotulo": {
+                "type": "string"
+              },
+              "icone": {
+                "type": "string",
+                "description": "Nome do ícone na biblioteca do DS (Lucide)."
+              },
+              "destino": {
+                "type": "string",
+                "description": "Endereço da tela ou identificador da ação."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "ajuda": {
+      "type": "object",
+      "description": "Submenu Ajuda dentro da conta.",
+      "additionalProperties": false,
+      "properties": {
+        "central-de-ajuda": {
+          "type": "string",
+          "description": "Destino da Central de Ajuda do produto."
+        }
+      }
+    },
+    "crise": {
+      "type": "object",
+      "description": "Aviso de crise. Ausente: não aparece.",
+      "required": [
+        "desde",
+        "o-que-aconteceu",
+        "impacto"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "desde": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "o-que-aconteceu": {
+          "type": "string"
+        },
+        "impacto": {
+          "type": "string"
+        },
+        "o-que-os-agentes-fazem": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

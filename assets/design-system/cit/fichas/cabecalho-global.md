@@ -143,7 +143,24 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 
 **Fixo:** a ordem dos elementos, as larguras, as fases, o comportamento, os dois estados (com e sem drawer de aplicativos) e os dois modos (integrado e individual). O produto escolhe o estado e o modo, mas não monta a própria barra.
 
-**O produto preenche** só isto:
+**Contrato dos espaços:** [`contratos/cabecalho-global.schema.json`](../contratos/cabecalho-global.schema.json).
+
+| Espaço | O que leva | Obrigatório | Sem o dado |
+|---|---|---|---|
+| `produto` | Nome, símbolo e o destino da home | Sim | |
+| `estado` | `com-drawer` (padrão) ou `sem-drawer` | Não | Com drawer |
+| `modo` | `integrado` (padrão) ou `individual` | Não | Integrado |
+| `menu` | Domínios, cada um com rótulo, ícone e as telas (rótulo e destino) | Não | O menu não aparece (como na Início) |
+| `agentes` | Tarefas, com título, fase (`rodando`, `aguardando`, `concluida`), agentes e passos | Não | A pílula não aparece |
+| `ia` | As sugestões de pergunta | Não | O Pergunte à IA não aparece |
+| `busca` | As telas que a busca encontra | Não | A busca não aparece |
+| `criar` | Itens do "+", com rótulo, ícone e destino | Não | O "+" não aparece |
+| `notificacoes` | Título, texto, data, destino, lida e aba | Não | O sino não aparece |
+| `conta` | Nome e foto da pessoa e os itens próprios do produto | Não | Só os itens padrão (idioma, tema, Ajuda, Sair) |
+| `ajuda` | O destino da Central de Ajuda | Não | A Central de Ajuda não aparece no submenu |
+| `crise` | Desde quando, o que aconteceu, o impacto e o que os agentes fazem | Não | O aviso não aparece |
+
+Em resumo, o produto preenche só isto:
 - o símbolo e o nome do produto;
 - os domínios e as telas do menu;
 - as tarefas, os agentes, os passos e os textos de cada um;

@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.36.9 — 2026-12-18
+
+**Casca de página e contrato dos espaços (@cit b2ab483).** Bloco novo Casca de página: a estrutura de toda tela de produto, com o fundo `--page` (cinza claro), o conteúdo a 24px do cabeçalho e os avisos abaixo do cabeçalho. Os blocos passam a ter o contrato dos espaços em tabela e em JSON Schema (`docs/design-system/contratos/`), por enquanto na Casca de página e no Cabeçalho global. O px-proto manda seguir o contrato e usar a Casca em toda tela de produto.
+
 ## 1.36.8 — 2026-12-18
 
 **Correção na ficha do Cabeçalho global (f01d5fd).** O item Conta tinha um resto de script no texto da Ajuda, e o índice das fichas ainda listava a Ajuda como botão da barra.
