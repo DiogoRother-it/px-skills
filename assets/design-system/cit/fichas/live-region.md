@@ -1,7 +1,7 @@
 # Live Region e Announcer
 
 **Para que serve:** anunciar ao leitor de tela uma mudança na tela sem mover o foco: "12 resultados", "Filtro removido", "3 selecionados", "Rascunho salvo".
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -94,7 +94,8 @@ Arquivo: `registry/cit/ui/live-region.tsx`.
 
 Os tempos são as constantes `WRITE_DELAY` (100) e `CLEAR_AFTER` (7000). As regiões do anunciador têm `data-slot="announcer"`.
 
+Button, Sheet e Message montam as próprias regiões de anúncio, com o mesmo resultado; passar a usar esta é limpeza de código, sem mudança para quem usa.
+
 ## O que muda no código
 
-- Componente novo (decisão 20). Button, Sheet e Message têm as próprias regiões; podem passar a usar esta.
-- **Provedor na casca:** a casca do app (`@cit/app`) ainda não monta o provedor do anunciador. Passa a montar por padrão.
+Nada pendente.

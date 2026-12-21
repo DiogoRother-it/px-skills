@@ -1,7 +1,7 @@
 # Bulk Actions Bar
 
 **Para que serve:** oferecer ações para vários itens selecionados de uma lista ("3 selecionados", as ações e o X que limpa a seleção), avisando o leitor de tela quando aparece.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -94,7 +94,7 @@ Mesmo desenho da barra da Table. Em lista dentro de um Sheet ou de um card, a ba
 
 ## Implementação React (@cit)
 
-Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelection` de `registry/cit/ui/table.tsx`; a barra de seleção da Table é a `TableSelectionBar`, e as ações dela, `TableSelectionAction`.
+Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelection` de `registry/cit/ui/table.tsx`; a `TableSelectionBar` da Table está `@deprecated` e monta esta barra por dentro; as ações continuam no `TableSelectionAction`.
 
 | Conceito da ficha | Prop |
 |---|---|
@@ -105,6 +105,8 @@ Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelec
 | Anúncio ao aparecer | `appearAnnouncement`; `false` desliga. Sai pelo `useAnnouncer` da Live Region |
 | Nome da barra | `aria-label` (padrão "Ações da seleção") |
 | Ações | `children` |
+| Posição | `position`: `floating` (padrão, flutua no rodapé da tela) ou `inline` (presa ao pé do Sheet ou do card, sem sombra) |
+| Esc | com o foco na barra, limpa a seleção e leva o foco a `focusAfterClear`, como o X |
 
 ```tsx
 <BulkActionsBar selection={sel} focusAfterClear={marcarTodosRef}>
@@ -114,7 +116,4 @@ Arquivo: `registry/cit/ui/bulk-actions-bar.tsx`. A seleção vem do `useRowSelec
 
 ## O que muda no código
 
-- Componente novo (decisão 20).
-- A Table passa a usar esta barra no lugar da `TableSelectionBar`: falta trocar na Table e aposentar o desenho próprio dela.
-- Esc com o foco na barra: falta limpar a seleção (hoje só o X limpa).
-- Barra presa ao pé de um Sheet ou card, sem flutuar: falta a opção (hoje a barra é sempre fixa no rodapé da tela).
+Nada pendente.

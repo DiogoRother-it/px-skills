@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telas-de-ia.schema.json",
+  "title": "Telas de IA: o que o produto preenche",
+  "description": "Contrato dos espaços do bloco Telas de IA (fichas/telas-de-ia.md). Os oito blocos e suas peças, as regras de toda tela de IA, os estados da resposta, a ordem dos botões, a rolagem e o visual são fixos. O que a IA responde, que fontes usa, o que o agente pode fazer e o que precisa de aprovação são do produto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mensagens"
+  ],
+  "properties": {
+    "mensagens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "autor": {
+            "enum": [
+              "pessoa",
+              "ia"
+            ]
+          },
+          "texto": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "streaming",
+              "done",
+              "stopped",
+              "error"
+            ],
+            "description": "Só nas respostas da IA. Nasce streaming e passa para done, stopped ou error."
+          },
+          "fontes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "titulo": {
+                  "type": "string"
+                },
+                "destino": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "titulo"
+              ]
+            },
+            "description": "Sem fontes, não há Sources."
+          },
+          "raciocinio": {
+            "type": "string",
+            "description": "Reasoning. Sem o dado, não aparece."
+          },
+          "etapas": {
+            "type": "array",
+            "description": "Task. Sem etapas, não há Task.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "texto": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "running",
+                    "pending",
+                    "error",
+                    "done"
+                  ],
+                  "description": "Os estados da etapa (ficha do Trace); done é a concluída."
+                },
+                "motivo": {
+                  "type": "string",
+                  "description": "Obrigatório quando o status é error."
+                }
+              },
+              "required": [
+                "texto",
+                "status"
+              ]
+            }
+          },
+          "confirmacao": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "pergunta": {
+                "type": "string"
+              },
+              "impacto": {
+                "type": "string",
+                "description": "O que muda se aprovar."
+              },
+              "acao": {
+                "type": "string",
+                "description": "O nome da ação, no botão principal."
+              },
+              "grave": {
+                "type": "boolean",
+                "description": "A ação não pode ser desfeita: botão em Perigo."
+              }
+            },
+            "required": [
+              "pergunta",
+              "impacto",
+              "acao"
+            ],
+            "description": "Confirmation: a ação que o agente pede para aprovar."
+          }
+        },
+        "required": [
+          "autor",
+          "texto"
+        ]
+      }
+    },
+    "sugestoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Suggestion. Sem o dado, não aparece."
+    },
+    "anexos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tipos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tipos aceitos, como .pdf ou image/*."
+        },
+        "tamanho-maximo": {
+          "type": "integer",
+          "description": "Em bytes."
+        }
+      },
+      "description": "Prompt Input. Sem o dado, não aceita anexo."
+    },
+    "textos": {
+      "type": "object",
+      "description": "Troca os textos padrão, pelo nome do texto na ficha.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

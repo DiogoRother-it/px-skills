@@ -51,7 +51,7 @@ O Calendar não tem variante visual. O que muda é o modo de seleção e o cabe�
 | Padrão | `default` | 32px | 44px | Dentro dos seletores de data |
 | Grande | `lg` | 40px | 44px | Calendar aberto na tela, fora de campo |
 
-Abaixo de 768px, os dois ficam com a célula de 44px (área de toque, decisão 18). O `lg` é opção do componente, com 40px a partir de 768px (decidido em 17/12/2026); a implementação de referência ainda só tem o padrão (ver "O que muda no código").
+Abaixo de 768px, os dois ficam com a célula de 44px (área de toque, decisão 18). O `lg` é opção do componente, com 40px a partir de 768px (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -95,13 +95,13 @@ Medidas do tamanho padrão. No `lg`, a célula do dia mede 40px a partir de 768p
 | Foco | igual ao estado | contorno de 2px em `--ring`, afastado 2px |
 | Desabilitado | transparente | `--disabled-text` |
 
-Calendar: fundo `--background` solto; transparente dentro de Card e Popover. Dias da semana e número da semana em `--muted-foreground`. Botão de navegação sem mês para ir: texto em `--disabled-text`. Listas de mês e ano: borda `--input`, sombra `--sh-flat`, foco com o contorno de `--ring`.
+Calendar: fundo `--background` solto; transparente dentro de Card e Popover. Dias da semana e número da semana em `--muted-foreground`. Botão de navegação sem mês para ir: texto em `--disabled-text`. Listas de mês e ano: borda `--input`, sombra `--sh-flat`, foco com o contorno de `--ring`. **Erro e desabilitado iguais aos do Select** (decidido em 18/12/2026): no erro, borda `--destructive`; desabilitada, fundo `--disabled-bg`, borda `--disabled-border`, texto e seta `--disabled-text`, sem sombra e sem opacidade.
 
 ### Tipografia
 
 - Número do dia: `text-body` (14px, peso 400), entrelinha 1. Hoje: peso 600 (decidido em 17/12/2026).
 - Título do mês: `text-label` (14px, peso 500).
-- Dias da semana e número da semana: 12,8px, peso 400. Nenhum estilo `text-*` igual (o mais perto é `text-body-sm`, 12px).
+- Dias da semana e número da semana: 12px (`text-xs`), peso 400 (decidido em 18/12/2026), na escala.
 
 ## Conteúdo
 
@@ -128,7 +128,14 @@ Estados de cada dia:
 
 Navegação: o botão anterior ou próximo sem mês para ir fica com o texto em `--disabled-text`, sem opacidade (decisão 18).
 
-**Hoje, hover e meio do período usam a mesma cor** (`--accent`). O que separa o hoje é o peso 600 e o ponto embaixo do número (decidido em 17/12/2026). Ver "O que muda no código".
+Listas de mês e ano (decidido em 18/12/2026), com os estados do gatilho do Select:
+
+| Estado | Como fica | Quando |
+|---|---|---|
+| Erro | Borda `--destructive` sólida | O Calendar está num campo com erro |
+| Desabilitada | Fundo `--disabled-bg`, borda `--disabled-border`, texto e seta `--disabled-text`, sem sombra. Sem opacidade (decisão 18) | A navegação entre meses está travada |
+
+**Hoje, hover e meio do período usam a mesma cor** (`--accent`). O que separa o hoje é o peso 600 e o ponto embaixo do número (decidido em 17/12/2026).
 
 ## Comportamento
 
@@ -147,7 +154,7 @@ Navegação: o botão anterior ou próximo sem mês para ir fica com o texto em 
 
 - **Nome acessível** no Calendar solto (`aria-label`). Dentro dos seletores, quem nomeia é o campo.
 - **Cada dia tem nome completo** ("segunda-feira, 15 de dezembro de 2026"), e não só o número.
-- **Hoje e selecionado não só pela cor:** o nome do dia diz "hoje" e "selecionado". Hoje esses dois termos saem em inglês (ver "O que muda no código").
+- **Hoje e selecionado não só pela cor:** o nome do dia diz "hoje" e "selecionado", no idioma do Calendar.
 - Dia bloqueado continua no nome acessível, marcado como indisponível.
 - Foco sempre visível no dia.
 
@@ -173,14 +180,20 @@ Navegação: o botão anterior ou próximo sem mês para ir fica com o texto em 
 | Número da semana | `showWeekNumber` |
 | Dias vizinhos | `showOutsideDays` (padrão `true`) |
 | Datas bloqueadas | `disabled` no Calendar; `disabledDates` nos seletores |
-| Idioma | `locale` do `date-fns`. Os seletores leem o `DateLocaleProvider` da raiz (sem ele, `ptBR`); o Calendar solto não |
+| Idioma | `locale` do `date-fns`. Sem ele, o Calendar (solto ou nos seletores) lê o `DateLocaleProvider` da raiz e, sem provider, fica em pt-BR. Com um locale pt-BR sem rótulos (o `ptBR` do `date-fns`), os rótulos do leitor de tela vêm do `ptBR` de `react-day-picker/locale`; outro idioma passa um locale com `labels` ou a prop `labels` |
+| Tamanho | `size="default"` (padrão; célula de 32px) ou `"lg"` (40px); abaixo de 768px, 44px nos dois |
 | Estilo dos botões de navegação | `buttonVariant` (padrão `"ghost"`) |
+| Erro das listas de mês e ano | `aria-invalid` no Calendar: marca `data-invalid` na raiz, e as listas ganham `border-destructive` |
+| Listas de mês e ano desabilitadas | `disableNavigation` do `react-day-picker`, que marca `data-disabled="true"` na caixa da lista |
 | Partes | `button_previous`, `button_next`, `caption_label`, `dropdowns`, `weekdays`, `month_grid`, `week_number`, `footer` (as chaves de `classNames` do `react-day-picker`); cada dia é um `CalendarDayButton` |
 
 O que o React já faz sozinho:
 - O teclado da grade vem do `react-day-picker`.
 - O `CalendarDayButton` usa `buttonVariants({ variant: "ghost", size: "icon" })` direto, e não o `Button`: o dia é um número, e a regra de tooltip do botão só com ícone não se aplica. Leva o foco ao dia com `modifiers.focused`.
 - O tamanho da célula é a variável `--cell-size`, que a tela troca por classe a partir de 768px.
+- O hoje marca `data-today` no `CalendarDayButton`: número com peso 600 e um ponto de 4px na cor do texto, 4px acima da base da célula.
+- A lista de meses usa o mês abreviado do idioma do Calendar (`formatMonthDropdown` com o `dateLib` do `react-day-picker`).
+- Dias da semana e número da semana em `text-xs`.
 
 ```tsx
 <Calendar
@@ -195,15 +208,4 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Hoje, hover e meio do período iguais:** os três usam `--accent`. Falta implementar a marca própria do hoje: número com peso 600 e ponto embaixo dele.
-- **Tamanho `lg`:** falta implementar a opção `lg`, com célula de 40px a partir de 768px (44px abaixo, como o padrão), para o Calendar aberto na tela.
-- **Leitor de tela em inglês:** os seletores passam o `ptBR` do `date-fns`, que não traz os rótulos do `react-day-picker`. "Today", "selected", "Go to the Next Month" e os nomes das listas saem em inglês. O pacote tem um `pt-BR` próprio, em `react-day-picker/locale`, com os rótulos; ou os rótulos entram por prop (ADR-0014).
-- **Calendar solto em inglês:** o Calendar não lê o `DateLocaleProvider`; só os seletores leem. Sem `locale` passado, a grade sai em inglês. A vitrine do @cit mostra isso (`preview-02/upcoming-payments.tsx`).
-- **Lista de meses fora do `locale`:** o `formatMonthDropdown` usa `toLocaleString("default")`, a língua do navegador, e não o `locale` passado.
-- **Tamanho dos dias da semana:** `text-[0.8rem]` (12,8px), número solto, fora da escala. O mesmo no número da semana.
-- **Foco da lista de mês e ano:** usa `shadow-flat` e borda `--input`, como os campos, mas não há estado de erro nem de desabilitado para ela.
-- **Exemplo na vitrine:** o único uso é a demonstração `preview-02`, em inglês. O script de medidas precisa de um exemplo do Calendar em pt-BR.
-
-Diferenças entre a documentação e o código:
-- A documentação antiga não tem entrada do Calendar, só da família Date Picker. Esta ficha passa a ser a regra do Calendar.
-- A família Date Picker traz "Label (opcional)". A regra de campo é rótulo sempre visível (ficha do Field).
+Nada pendente.

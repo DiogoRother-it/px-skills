@@ -1,7 +1,7 @@
 # Column Picker
 
 **Para que serve:** deixar a pessoa escolher quais colunas aparecem numa tabela e em que ordem.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -103,7 +103,9 @@ Uma só. O gatilho pode ser trocado por outro.
 
 - **Arquivo:** `registry/cit/ui/column-picker.tsx`, com `ColumnPicker` e o hook `useColumnPicker`. Monta `Popover`, `Checkbox` e `Button`.
 - **Props do `ColumnPicker`:** `columns` (cada uma com `id`, `label`, `visible` e `locked`), `onColumnsChange`, `defaultColumns` (com ela, aparece o "Restaurar padrão"), `trigger` (troca o gatilho), `labels` (`trigger`, `title`, `description`, `moveUp`, `moveDown`, `moveUpShort`, `moveDownShort`, `moved`, `reset`) e `className` (no conteúdo do Popover).
-- **`useColumnPicker(defaultColumns)`** devolve `columns`, `setColumns`, `visible` (as visíveis, na ordem), `reset` e `pickerProps`. O estado fica no app, e a Table recebe só as colunas visíveis.
+- **`useColumnPicker(defaultColumns, { storageKey, storage })`** devolve `columns`, `setColumns`, `visible` (as visíveis, na ordem), `reset` e `pickerProps`. O estado fica no app, e a Table recebe só as colunas visíveis.
+- **Guardar a escolha:** com `storageKey` (uma chave por pessoa e por tela, como `colunas:${usuario.id}:fila-de-chamados`), a ordem e as colunas à vista ficam no `localStorage`. Para levar à conta da pessoa, passe `storage` com `load` e `save`. Coluna nova entra no fim; coluna que saiu do padrão some; a `locked` volta ao lugar e fica à vista.
+- **Arrastar:** cada linha que não é `locked` arrasta para reordenar (atalho do computador), com o mesmo anúncio de posição de subir e descer.
 - Exemplo:
 
 ```tsx
@@ -114,6 +116,4 @@ const picker = useColumnPicker(COLUNAS)
 
 ## O que muda no código
 
-- Componente novo. A Table não tinha configuração de colunas; o estado fica no app (`useColumnPicker`), e a Table recebe só as colunas visíveis.
-- Guardar a escolha: falta gravar as colunas e a ordem por pessoa e por tela no navegador (hoje o estado se perde ao sair da tela), com espaço para o produto levar para a conta.
-- Arrastar para reordenar no computador: falta o atalho de arrastar, mantendo subir e descer.
+Nada pendente.

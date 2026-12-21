@@ -3,6 +3,14 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.37.0 — 2026-12-21
+
+**O @cit 1.7.0 chega às skills.** As fichas, os guias e os contratos dos blocos vêm da versão 1.7.0 do @cit: 95 componentes `stable`, conferidos no teclado, na árvore de acessibilidade, nos dois temas e nas duas marcas.
+
+- Docs novos no projeto: `escrita-e-formatos.md` (tom, maiúsculas, gênero, datas, números e moeda) e `verificador.md` (o script que confere o código contra as regras do DS).
+- `px-proto`: duas fontes novas na tabela de onde vem cada resposta, o guia de escrita e o verificador antes do handoff.
+- Regras novas que mudam o protótipo: somente leitura sem borda e sem fundo, link no texto sempre sublinhado, formato Cartões da Table, Accordion com linhas da tabela, Cabeçalho global com "+", Acessibilidade e Ajuda no menu da conta, e o token `--primary-ink` para texto na cor da marca.
+
 ## 1.36.10 — 2026-12-18
 
 **Correção: o instalador passa a copiar os contratos dos blocos.** Na 1.36.9 a pasta `docs/design-system/contratos/` chegava vazia, porque o instalador só copiava `.md` das subpastas. Agora copia também os `.schema.json`.

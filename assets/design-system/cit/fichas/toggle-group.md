@@ -60,7 +60,7 @@ O tamanho vem do grupo e vale para todos os itens. **Sem o grande de 48px** (`lg
 | 1. Grupo (`role="group"`) | Sim |
 | 2. Itens, cada um com um valor próprio | Sim, de 2 a 5 |
 | 3. Nome do grupo: `aria-label` no grupo, ou rótulo visível ligado a ele | Sim (ver "Acessibilidade") |
-| 4. Ícone do item, 16px | Não. Sem rótulo, o ícone é obrigatório |
+| 4. Ícone do item, 16px | Não. Sem rótulo, o ícone é obrigatório, com tooltip (ver "Acessibilidade") |
 | 5. Rótulo do item | Não |
 
 **Medidas por tamanho** (do item)
@@ -70,22 +70,22 @@ O tamanho vem do grupo e vale para todos os itens. **Sem o grande de 48px** (`lg
 | `sm` | 32px (`h-8`) | nenhuma (`min-w-0`) | 16px (`px-4`) | 8px (`gap-2`) | 16px (`size-4`) | 14px peso 500 |
 | `default` | 40px (`h-10`) | nenhuma | 16px | 8px | 16px | 14px peso 500 |
 
-Sem largura mínima, o item só com ícone fica mais largo que alto.
+**Item só com ícone: quadrado** (decidido em 18/12/2026), como o Button só com ícone: 40 × 40px no `default` e 32 × 32px no `sm`, com o padding lateral de 8px (`px-2`) e a largura mínima igual à altura (`min-w-10`, `min-w-8`). Leva tooltip com o nome da opção.
 
 | Espaçamento | Cantos | Borda (`outline`) | Espaço entre itens |
 |---|---|---|---|
-| 0 (padrão, segmentado) | só o primeiro e o último, 8px (`rounded-md` = `--radius`); os do meio, retos | 1px em `--input`, sem dobrar entre os itens (o item seguinte não tem borda inicial) | 0 |
+| 0 (padrão, segmentado) | só o primeiro e o último, 8px (`rounded-md` = `--radius`); os do meio, retos | 1px em `--input`, sem dobrar entre os itens: cada item entra 1px por cima do anterior. O pressionado fica por cima dos vizinhos, com a borda `--primary` nos quatro lados, também no meio do grupo | 0 |
 
-O grupo ocupa só a largura dos itens, até a largura disponível, e os itens quebram para a linha de baixo quando não cabem. Área de toque abaixo de 768px: no mínimo 44 × 44px por item, por dentro.
+O grupo ocupa só a largura dos itens, até a largura disponível. **Os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026): abaixo de 768px, o grupo que não cabe vira Select (ver "Responsivo"). Área de toque abaixo de 768px: no mínimo 44 × 44px por item, por dentro.
 
 **Cores por variante e estado** (fundo / texto / borda): as mesmas do Toggle.
 
 | Identificador | Solto | Hover | Pressionado | Desabilitado | Pressionado e desabilitado |
 |---|---|---|---|---|---|
-| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
-| `outline` | transparente / herdado / `--input`; no segmentado, sem sombra | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` / `--disabled-border` | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+| `default` | transparente / herdado / sem borda | `--accent` / `--accent-foreground`, sem borda | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
+| `outline` | transparente / herdado / `--input`; no segmentado, sem sombra | `--accent` / `--accent-foreground` / `--input` (a borda não muda) | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` / `--disabled-border` | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 
-Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. Sem opacidade no desabilitado (decisão 18). No tema centralit, `--accent` é #f4f9ec no claro e #212f1e no escuro.
+Hover igual nas duas variantes, sem borda nova: a borda `--primary` é só do pressionado (decidido em 18/12/2026, ficha do Toggle). Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. Sem opacidade no desabilitado (decisão 18). No tema centralit, `--accent` é #f4f9ec no claro e #212f1e no escuro.
 
 **Tipografia:** `text-label` (14/20px, peso 500). O item não quebra linha.
 
@@ -95,7 +95,7 @@ Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. 
 - **Curtas:** uma ou duas palavras. O item não quebra linha.
 - **Quantidade: de 2 a 5 itens** (decidido em 17/12/2026).
 - **Filtro começa por "Todos"** quando há a opção de não filtrar.
-- **Só com ícone** quando o ícone é conhecido (lista, grade). Cada item leva nome acessível e tooltip (ver "Acessibilidade").
+- **Só com ícone** quando o ícone é conhecido (lista, grade). Cada item é um quadrado de 40px (32px no `sm`) e leva nome acessível e tooltip (ver "Acessibilidade").
 - Primeira letra maiúscula, o resto minúsculo. Sem ponto final.
 
 ## Estados
@@ -103,7 +103,7 @@ Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. 
 | Estado | Como fica | Quando |
 |---|---|---|
 | Item solto | Fundo transparente; no `outline`, borda `--input` | Opção não escolhida |
-| Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
+| Hover | Fundo `--accent` e texto `--accent-foreground`, nas duas variantes; a borda não muda (decidido em 18/12/2026) | Ponteiro em cima |
 | Pressionado | Fundo `--accent`, texto `--accent-foreground` e borda de 1px na cor `--primary` (3:1 ou mais), como no Toggle | Opção escolhida |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), por cima dos vizinhos | Navegando pelo teclado |
 | Desabilitado | Texto em `--disabled-text` no item ou no grupo inteiro; pressionado e desabilitado, fundo `--disabled-bg`. Sem opacidade (decisão 18) | A opção não se aplica agora |
@@ -111,7 +111,7 @@ Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. 
 ## Comportamento
 
 - **Teclado:** Tab entra no grupo uma vez só; as setas andam entre os itens, voltando ao primeiro depois do último; Espaço ou Enter pressiona. Tab de novo sai do grupo.
-- **Uma opção:** pressionar um item solta o outro. **Sempre há um item pressionado**: a lista sempre aparece de algum jeito, e o filtro sempre tem um valor ("Todos"). Clicar no item já pressionado não solta (ver "O que muda no código").
+- **Uma opção:** pressionar um item solta o outro. **Sempre há um item pressionado**: a lista sempre aparece de algum jeito, e o filtro sempre tem um valor ("Todos"). Clicar no item já pressionado não solta: o componente recusa a troca para o vazio.
 - **Efeito imediato.** A exibição troca na hora; o filtro aplica na hora (decisão 14).
 - **A escolha da exibição fica guardada** entre visitas, por tela, no navegador (decidido em 17/12/2026).
 - **Filtro que vai ao servidor:** a lista mostra o carregamento dela (Skeleton, Guia 8), o grupo não.
@@ -119,14 +119,15 @@ Foco: contorno sólido de 2px em `--ring`, afastado 2px, por cima dos vizinhos. 
 ## Responsivo
 
 - No celular, área de toque de no mínimo 44 × 44px em cada item (decisão 18), a mesma do Toggle, sem mudar o desenho.
-- **Grupo que não cabe na largura** (decisão da UX, 17/12/2026): abaixo de 768px, o grupo que não cabe vira **Select**, com as mesmas opções e o mesmo valor. Se couber, continua Toggle Group. Os itens nunca quebram para a linha de baixo.
+- **Grupo que não cabe na largura** (decisão da UX, 17/12/2026): abaixo de 768px, o grupo que não cabe vira **Select**, com as mesmas opções e o mesmo valor. Se couber, continua Toggle Group. **Os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026). A troca por Select é de quem monta a tela, que conhece as opções e o nome do campo; o componente só garante que os itens não quebram.
+- **Barra de ferramentas que não cabe** (vários Toggles num grupo com seleção múltipla, como a do Rich Text Editor): o grupo não traz um menu "Mais" pronto, por enquanto (decidido em 21/12/2026). Quem monta a tela leva os menos usados para um Dropdown Menu no fim da barra, até existir um componente de barra de ferramentas (ficha do Toggle).
 
 ## Acessibilidade
 
 - **Nome do grupo obrigatório:** `aria-label` ("Exibição", "Situação") ou rótulo visível ligado ao grupo.
 - **Cada item anuncia o estado** com `aria-pressed`: "Grade, botão de alternância, pressionado".
-- **Item só com ícone:** nome acessível e tooltip com o mesmo nome, como o Button só com ícone (decisão 2). O Rich Text Editor faz assim; o código do grupo não obriga.
-- **Estado não só pela cor.** O pressionado tem a borda de 1px em `--primary`, como no Toggle. Hoje o código marca só pelo fundo `--accent` (ver "O que muda no código").
+- **Item só com ícone:** nome acessível e tooltip com o mesmo nome, como o Button só com ícone (decisão 2; quadrado de 40px, decidido em 18/12/2026). O tooltip é obrigatório; o texto dele vira o nome acessível.
+- **Estado não só pela cor.** O pressionado tem a borda de 1px em `--primary`, como no Toggle.
 - Foco sempre visível, por cima da borda dos vizinhos.
 
 ## Faça / Não faça
@@ -146,28 +147,26 @@ Arquivo: `registry/cit/ui/toggle-group.tsx`, que usa o `toggleVariants` do `regi
 
 | Conceito da ficha | Na implementação |
 |---|---|
-| Grupo | `ToggleGroup` (`role="group"`), com `variant`, `size` e `spacing` (número; padrão 0) |
+| Grupo | `ToggleGroup` (`role="group"`), com `variant` e `size`. O `spacing` (número; padrão 0) continua aceito, marcado `@deprecated`: o grupo é sempre colado |
+| Sempre um pressionado | Na seleção única, o grupo recusa a troca para o vazio (`eventDetails.cancel()`); o `onValueChange` não recebe `[]` |
+| Guardar a exibição | `storageKey` (uma chave por tela, como `"chamados:exibicao"`): guarda a escolha no `localStorage` e a devolve na próxima visita, no modo não controlado |
 | Item e seu valor | `ToggleGroupItem` com `value` |
+| Tooltip do item | `tooltip` no `ToggleGroupItem`: envolve o item num `Tooltip`, como no Button e no Toggle. No item só com ícone (sem texto nos filhos), o texto do tooltip vira o `aria-label`, a menos que um explícito seja passado. O tipo não cobra o `tooltip`, porque o item não tem tamanho só de ícone |
+| Item só com ícone | Sem texto nos filhos, o item fica com o `px-2` e o `min-w-10` (ou `min-w-8`) do Toggle: quadrado. Marca `data-icon-only` |
 | Seleção múltipla | `multiple` no `ToggleGroup`; sem ele, seleção única |
 | Volta ao primeiro depois do último | `loopFocus` (Base UI) |
 | Grupo inteiro desabilitado | `disabled` no `ToggleGroup` |
 | Espaço entre itens | `gap` de `--spacing` vezes o `spacing` |
-| Quebra de linha | `flex-wrap` no grupo |
+| Borda que não dobra | no `outline` segmentado, cada item depois do primeiro leva `-ms-px`; o pressionado sobe com `z-[1]` e o foco com `z-10` |
+| De 2 a 5 itens | o `ToggleGroup` conta os itens ao montar e avisa no console, só no desenvolvimento, quando passa disso |
+| Realce com Tooltip | o pressionado também vale por `aria-pressed` e `aria-checked`, além do `data-pressed`: o item com `tooltip` é montado como gatilho do Tooltip e o realce não depende de qual atributo chega ao botão |
+| Sem quebra de linha | `flex-nowrap` no grupo. A troca por `Select` abaixo de 768px é de quem monta a tela |
 | Área de toque | `touch-target`, vindo do Toggle |
 
-O item troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`.
+O item com rótulo troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`; o só com ícone fica com os do Toggle.
+
+O tamanho `lg` (do Toggle) e o `spacing` estão marcados `@deprecated` e saem na próxima versão maior. A troca por `Select` abaixo de 768px fica com quem monta a tela (ver "Responsivo").
 
 ## O que muda no código
 
-- **Sempre um pressionado:** no modo de uma opção, clicar no item pressionado solta e o valor fica vazio. Hoje quem monta precisa ignorar o vazio (a vitrine do @cit faz isso nos seletores de prancha, marca e idioma). Levar para o componente, ou documentar como obrigatório.
-- **Sombra do grupo morta:** a classe `data-[spacing=default]:data-[variant=outline]:shadow-flat` nunca casa, porque `spacing` é número e o atributo sai "0". Os itens tiram a própria sombra quando colados. Resultado: o segmentado não tem sombra, e o Toggle solto `outline` tem.
-- **Item só com ícone fora do quadrado:** o item troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`. O Rich Text Editor desfaz isso à mão (`px-2`).
-- **Pressionado com pouco contraste e hover igual ao pressionado no `outline`:** os mesmos pontos da ficha do Toggle, porque as classes vêm do `toggleVariants`. A borda de 1px em `--primary` no pressionado (decisão de 17/12) vem junto quando o Toggle mudar.
-- **Pressionado que some com o Tooltip:** o código repete o realce em `aria-pressed` e `aria-checked` porque o Tooltip, montado sobre o item, pode sobrescrever o `data-pressed`. Funciona, mas é contorno; vale um teste na vitrine.
-- **Quebra de linha:** `flex-wrap` no grupo desmancha o segmentado em telas estreitas. Pela decisão de 17/12, abaixo de 768px o grupo que não cabe vira Select; o componente ainda não faz essa troca sozinho, e quem monta a tela precisa fazer.
-- **Documentação antiga:** trata o segmentado como variação do Button Group ("Segmentado, seleção única", "ou segmentado via ToggleGroup"). Pelo Guia 4, Button Group é para ações; escolher a exibição ou o filtro é Toggle Group, pelo Guia 2. Tirar o segmentado do Button Group.
-- **Exemplos da vitrine do @cit:** horários de agendamento com `multiple` e `spacing` (escolha de valor, que é Radio pelo Guia 1) e filtros de catálogo com `multiple`. Pela decisão de 17/12, o filtro de catálogo com várias escolhas pode ficar como está, e o recomendado é o Multi-select.
-- **Tamanho `lg` sai:** pela decisão de 17/12, ficam só o `sm` e o padrão. Sai junto com o `lg` do `toggleVariants` (ficha do Toggle).
-- **Forma separada sai:** pela decisão de 17/12, o grupo é sempre colado. Tirar o espaçamento maior que 0 (`spacing`) e trocar os horários de agendamento da vitrine do @cit por Radio.
-- **Quantidade:** o código aceita qualquer número de itens. Pela decisão de 17/12, de 2 a 5; conferir nos exemplos.
-- **Guardar a exibição:** o código não guarda a escolha. Pela decisão de 17/12, a escolha da exibição fica guardada por tela, no navegador.
+Nada pendente.

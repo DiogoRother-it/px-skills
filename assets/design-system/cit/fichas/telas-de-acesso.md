@@ -2,6 +2,7 @@
 
 **Para que serve:** montar as telas por onde a pessoa entra e se mantém no produto: entrar, esqueci a senha, nova senha, segundo fator e o aviso de sessão expirando, com a força da senha e o layout da página.
 **Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. O campo do código tem ficha própria ([`otp-input.md`](otp-input.md)).
+**Fica em `beta` até o piloto do login no ITSM:** as telas de acesso só viram `stable` depois de validadas num produto real, com a autenticação de verdade (decidido em 21/12/2026).
 
 **Por que uma ficha só.** Os sete são blocos do mesmo fluxo e dividem as mesmas regras: o layout, o título como `h1`, a fila de botões, o carregamento, o erro que não revela dados da conta, o `autocomplete` de cada campo e os textos trocáveis. Separados, cada ficha repetiria essas regras. O OTP Input fica fora porque é um campo, usado também fora do acesso (confirmar telefone ou e-mail), e segue a ficha do Input.
 
@@ -76,7 +77,7 @@ Lado da lateral: `start` (padrão, a imagem à esquerda) ou `end`.
 
 ### Medidas
 
-Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit (prancha 11) ainda estão **a gerar**.
+Medidas do código; bastam para a ficha, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 | Parte | Medida | Origem |
 |---|---|---|
@@ -139,7 +140,8 @@ Textos padrão (todos trocáveis, ADR-0014):
 
 - **Erro de credencial não diz qual campo errou:** "Usuário ou senha incorretos. Confira os dois e tente de novo." num Alert de erro no topo do formulário. Nenhum dos dois campos fica marcado com erro.
 - **Depois do erro de credencial**, a senha é apagada e o foco vai para o campo da senha; o usuário continua no campo (decidido em 17/12/2026).
-- **Aviso de Caps Lock:** o campo da senha avisa quando o Caps Lock está ligado (decidido em 17/12/2026).
+- **Aviso de Caps Lock:** o campo da senha avisa quando o Caps Lock está ligado (decidido em 17/12/2026), com o texto "Caps Lock ligado." (decidido em 21/12/2026).
+- **Reenviar o link** da confirmação do "Esqueci a senha" avisa "Enviamos o link de novo." (decidido em 21/12/2026).
 - **A confirmação do "Esqueci a senha" é neutra:** o mesmo texto com ou sem conta. O produto responde do mesmo jeito nos dois casos; só uma falha do serviço vira erro ("Não foi possível enviar agora").
 - **O código do segundo fator errado** mostra "Código incorreto" embaixo do campo; o código é apagado e o foco vai para o primeiro dígito (decidido em 17/12/2026).
 - **`autocomplete` certo em todo campo**, para o gerenciador de senhas e o celular: `username` no usuário, `current-password` na senha de entrar, `new-password` na nova senha e na confirmação, `one-time-code` no código, `email` no e-mail do "Esqueci a senha". A nova senha leva o usuário num campo escondido (`autocomplete="username"`) para o gerenciador salvar a senha na conta certa.
@@ -148,7 +150,8 @@ Textos padrão (todos trocáveis, ADR-0014):
 
 - **Nunca só por cor.** O nível vem escrito ("Força da senha: Média") e cada requisito tem o ícone de cumprido (check) ou não (x), com "cumprido" e "não cumprido" para o leitor de tela.
 - **Níveis:** os quatro de hoje: sem senha, Fraca, Média e Forte, numa barra de três segmentos (`--destructive`, `--warning`, `--success`, a cor pura no indicador, decisão 6). Sem senha, a barra fica vazia e sem nível (decidido em 17/12/2026).
-- **A conta:** pelos requisitos: todos atendidos, Forte; metade ou mais, Média; menos, Fraca. Além dos requisitos, a conta confere a senha com uma lista de senhas comuns: senha que está na lista fica no nível Fraca, com a mensagem "Senha muito comum" (decidido em 17/12/2026). O produto pode passar outro nível quando a conta dele é outra.
+- **A conta:** pelos requisitos: todos atendidos, Forte; metade ou mais, Média; menos, Fraca. Além dos requisitos, a conta confere a senha com uma lista de senhas comuns: senha que está na lista fica no nível Fraca, com a mensagem "Senha muito comum" (decidido em 17/12/2026). A lista padrão é curta, de propósito, com as senhas mais usadas e as que passam nos requisitos ("Senha@123"); o produto passa a dele, e o servidor continua sendo quem recusa (decidido em 21/12/2026). O produto pode passar outro nível quando a conta dele é outra.
+- **Senha comum bloqueia salvar a nova senha:** ao tentar salvar, a senha da lista não é aceita, o campo mostra o erro "Senha muito comum. Escolha outra." e o foco volta para ele (decidido em 21/12/2026).
 - **Requisitos:** os do Password Input (8 caracteres, maiúscula, número, especial), trocáveis pelo produto. Requisito atendido em `--success-ink`. Não atendido fica cinza (`--muted-foreground`) enquanto a pessoa digita e só fica vermelho (`--destructive-ink`) depois de ela tentar enviar (decidido em 17/12/2026).
 - Fica sempre à vista, embaixo do campo da nova senha e do erro dele.
 
@@ -171,7 +174,7 @@ Textos padrão (todos trocáveis, ADR-0014):
 - **Validação** segue a decisão 14 e a ficha do Field: campo vazio aparece ao enviar; e-mail e confirmação, ao sair do campo e ao enviar; o erro some assim que o valor fica válido. Ao enviar com erro, o foco vai para o primeiro campo com erro.
 - **Enter** envia o formulário. O botão principal é o de envio do formulário (`type="submit"`).
 - **Esqueci a senha, Voltar, Cancelar, Usar outro método:** um destino (link) ou uma ação. Sem nenhum dos dois, o botão não aparece.
-- **Confirmação do "Esqueci a senha":** "Voltar para entrar" é a ação principal, à direita; "Reenviar" é secundário e manda o link de novo para o mesmo e-mail; "Usar outro e-mail" é um link que volta ao formulário (decidido em 17/12/2026).
+- **Confirmação do "Esqueci a senha":** "Voltar para entrar" é a ação principal, à direita; "Reenviar" é secundário e manda o link de novo para o mesmo e-mail; "Usar outro e-mail" é um link que volta ao formulário (decidido em 17/12/2026). As três não cabem numa linha da coluna do formulário: a fila quebra dentro da coluna, na mesma ordem, com "Voltar para entrar" por último, à direita; abaixo de 768px, empilhadas, com a principal em cima (corrigido em 21/12/2026).
 - **Reenviar código:** bloqueado durante a espera, mas continua no Tab. Ao reenviar, o código digitado é apagado e a espera recomeça. Falha no reenvio aparece embaixo do botão.
 - **Segundo fator:** envia sozinho quando a última casa é preenchida, e também pelo Confirmar (decidido em 17/12/2026).
 - **Sessão expirando:** o aviso abre sozinho; "Continuar conectado" pede a renovação à aplicação, e o produto informa o novo fim da sessão, que fecha o aviso. Fechar o aviso (X, Esc ou clique fora, como todo Dialog) só esconde o aviso e não renova a sessão: só "Continuar conectado" renova. A contagem segue e, em zero, vem a tela de sessão expirada (decidido em 17/12/2026). O foco abre em "Continuar conectado" (decidido em 17/12/2026). "Entrar de novo" vai para a tela de entrar (um destino ou uma ação).
@@ -191,22 +194,29 @@ Textos padrão (todos trocáveis, ADR-0014):
 - **Enviando:** o nome do botão continua o rótulo, com `aria-busy`; a região do Button anuncia só o início e o fim (Guia 8).
 - **Erro do envio** num Alert de erro (`role="alert"`): é anunciado ao aparecer, sem levar o foco.
 - **Força da senha:** o campo aponta para a lista pelo `aria-describedby`. Só a mudança de nível é anunciada, nunca cada tecla.
-- **Contagens nunca anunciadas a cada segundo.** No reenvio, a contagem fica fora do nome do botão ("Reenviar código"); a região viva anuncia só "Enviamos um código novo." e "Você já pode pedir outro código.". No aviso de sessão, o tempo está no texto do Dialog, que o leitor de tela lê quando ele abre; um segundo anúncio vem quando faltam 30 segundos (decidido em 17/12/2026).
+- **Contagens nunca anunciadas a cada segundo.** No reenvio, a contagem fica fora do nome do botão ("Reenviar código"); a região viva anuncia só "Enviamos um código novo." e "Você já pode pedir outro código.". No aviso de sessão, o tempo está no texto do Dialog, que o leitor de tela lê quando ele abre; um segundo anúncio vem quando faltam 30 segundos (decidido em 17/12/2026): "Sua sessão vai expirar em 0:30." (decidido em 21/12/2026).
 - **Sessão expirada:** o foco vai para o título do Exception State, que é anunciado.
 - Cor nunca é o único sinal.
 
 ## O que é fixo e o que o produto preenche
 
-Este é um bloco ([`blocos.md`](../blocos.md)).
+Este é um bloco ([`blocos.md`](../blocos.md)). O contrato completo está em [`contratos/telas-de-acesso.schema.json`](../contratos/telas-de-acesso.schema.json).
 
 **Fixo:** o layout (as duas regiões, a coluna do formulário e os cortes), o título como `h1`, a fila de botões, os rótulos e o `autocomplete` dos campos, os estados enviando, erro e sucesso, e o erro que não revela dados da conta.
 
 **O produto preenche:**
-- a lateral (marca, imagem ou texto) e o lado dela (`start` ou `end`);
-- a marca acima do formulário;
-- os textos de cada tela, se quiser trocar os padrões (estão em "Conteúdo");
-- o destino do código, já mascarado;
-- o que acontece ao enviar, ao reenviar e ao continuar conectado. As regras de autenticação são do produto.
+
+| Espaço | O que leva | Obrigatório | Formato | Sem o dado |
+|---|---|---|---|---|
+| `tela` | Qual tela | Sim | um dos identificadores de Variantes | |
+| `lateral` | Marca, imagem ou texto, e o lado | Não | conteúdo livre; lado `start` ou `end` | O formulário ocupa a página |
+| `marca` | A marca acima do formulário | Não | o produto ou a Central IT | |
+| `textos` | Os textos da tela | Não | um a um, pelo nome em "Conteúdo" | Os textos de "Conteúdo" |
+| `destino-do-codigo` | Para onde o código foi (segundo fator) | Sim, no segundo fator | já mascarado | |
+| `acoes` | O que acontece ao enviar, reenviar, usar outro método, continuar conectado e sair | Enviar, sim | ação do produto | "Usar outro método" não aparece |
+| `sessao` | Quando o aviso de sessão expirando aparece | Não | segundos antes de expirar | 120s |
+
+As regras de autenticação são do produto.
 
 **Quando falta um dado:** sem lateral, o formulário ocupa a página.
 
@@ -230,16 +240,21 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 | Layout | `AuthLayout` | `aside` (a lateral), `asidePosition` (`"start"` ou `"end"`), `brand`, `footer` |
 | Topo de cada tela | `AuthHeader` | `title` (o `h1`, nível por `headingLevel`), `description` |
 | Fila de botões | `AuthActions` | secundário antes, principal por último |
-| Entrar | `SignInForm` | `onSubmit`, `onSuccess`, `loading`, `error`, `forgotPasswordHref` ou `onForgotPassword`, `labels` |
-| Força da senha | `PasswordStrength` | `value`, `requirements`, `strength`, `labels`; a conta é `getPasswordStrength(valor, requisitos)` |
-| Esqueci a senha | `ForgotPasswordForm` | `onSubmit`, `onBack` ou `backHref`, `labels` (inclui `sentTitle` e `sentDescription` da confirmação) |
-| Nova senha | `NewPasswordForm` | `onSubmit`, `onCancel` ou `cancelHref`, `username` (o campo escondido), `requirements`, `labels` |
-| Segundo fator | `TwoFactorForm` | `onSubmit`, `onResend`, `resendCooldown` (padrão 30), `submitOnComplete` (padrão `false`), `destination`, `onAnotherMethod` ou `anotherMethodHref`, `length` e `mode` (do `OtpInput`), `labels` |
-| Sessão expirando | `SessionTimeout` | `expiresAt`, `warningSeconds` (padrão 120), `onContinue`, `onSignOut`, `onExpire`, `signInHref` ou `onSignIn`, `labels` e `expiredLabels` |
+| Entrar | `SignInForm` | `onSubmit`, `onSuccess`, `loading`, `error`, `forgotPasswordHref` ou `onForgotPassword`, `labels` (com `capsLock`, o aviso do Caps Lock) |
+| Força da senha | `PasswordStrength` | `value`, `requirements`, `strength`, `submitted` (a pessoa já tentou enviar), `commonPasswords` (padrão `DEFAULT_COMMON_PASSWORDS`), `labels` (com `common`); a conta é `getPasswordStrength(valor, requisitos, senhasComuns)` |
+| Esqueci a senha | `ForgotPasswordForm` | `onSubmit`, `onBack` ou `backHref`, `onUseAnotherEmail` (com `sent` controlado), `labels` (inclui `sentTitle`, `sentDescription`, `resend`, `resent` e `useAnotherEmail` da confirmação) |
+| Nova senha | `NewPasswordForm` | `onSubmit`, `onCancel` ou `cancelHref`, `username` (o campo escondido), `requirements`, `commonPasswords` (padrão `DEFAULT_COMMON_PASSWORDS`), `labels` (com `commonPassword`, "Senha muito comum. Escolha outra.", o erro que bloqueia salvar, decidido em 21/12/2026) |
+| Segundo fator | `TwoFactorForm` | `onSubmit`, `onResend`, `resendCooldown` (padrão 30), `submitOnComplete` (padrão `true`), `destination`, `onAnotherMethod` ou `anotherMethodHref`, `length` e `mode` (do `OtpInput`), `labels` |
+| Sessão expirando | `SessionTimeout` | `expiresAt`, `warningSeconds` (padrão 120), `onContinue`, `onSignOut`, `onExpire`, `signInHref` ou `onSignIn`, `labels` (com `finalWarning`, o anúncio dos 30 segundos) e `expiredLabels` |
 
 - **Envio:** cada bloco chama `onSubmit` com os dados. Se `onSubmit` devolve uma promessa, o bloco mostra o carregando enquanto ela não termina, o check quando resolve (e chama `onSuccess`) e o Alert de erro quando rejeita.
 - **Destinos:** os botões secundários aceitam um destino (`…Href`) ou uma função (`on…`); sem nenhum, o botão não aparece.
 - **Textos:** todos por `labels`, com o padrão pt-BR de cada bloco.
+- **Layout:** o `AuthLayout` fica meio a meio a partir de `lg` (1024px); abaixo, a lateral some.
+- **Erro de credencial:** o `SignInForm` apaga a senha e foca o campo dela, no envio que falha e quando o `error` de fora aparece. O Entrar ocupa a largura toda (`w-full`).
+- **Caps Lock:** o campo da senha lê o `getModifierState("CapsLock")` no teclado e no clique e mostra `labels.capsLock` embaixo do campo, numa região `role="status"`; some ao sair do campo.
+- **Requisitos:** o `PasswordInput` também recebe `submitted`; sem ele, o requisito não atendido fica em `--muted-foreground`. O `NewPasswordForm` passa `submitted` ao `PasswordStrength` depois da primeira tentativa de enviar.
+- **Segundo fator:** o código errado (do envio ou do `error` de fora) é apagado e o foco volta ao campo, no primeiro dígito.
 
 ```tsx
 <AuthLayout aside={<Lateral />} brand={<Marca />}>
@@ -249,15 +264,4 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 
 ## O que muda no código
 
-- **Status `beta`:** validar com um produto real (ITSM) o fluxo inteiro, com a autenticação de verdade, antes de tornar `stable`.
-
-Decisões da UX de 17/12/2026 que o código ainda não segue:
-- **Lateral do `AuthLayout`:** some abaixo de 768px (`md`). Passa a sumir abaixo de 1024px (`lg`), com o meio a meio a partir de 1024.
-- **Botão Entrar:** à direita no computador. Passa a ocupar a largura toda em todos os tamanhos.
-- **Erro de credencial:** o `SignInForm` mantém a senha e o foco onde estava. Passa a apagar a senha e levar o foco a ela.
-- **Aviso de Caps Lock:** não existe no campo da senha. Falta implementar.
-- **Lista de senhas comuns:** o `getPasswordStrength` conta só os requisitos. Falta conferir a senha com a lista de senhas comuns.
-- **Requisito não atendido:** o `PasswordStrength` não sabe se a pessoa já tentou enviar, e o painel do `PasswordInput` usa vermelho desde o início. Os dois passam a cinza antes do envio e vermelho só depois de tentar enviar.
-- **Confirmação do "Esqueci a senha":** só tem "Voltar para entrar". Faltam "Reenviar" e "Usar outro e-mail".
-- **Segundo fator:** o `submitOnComplete` passa a ter padrão `true`; depois do erro, o código passa a ser apagado e o foco vai para o primeiro dígito (hoje mantém).
-- **Sessão expirando:** só anuncia ao abrir. Falta o segundo anúncio aos 30 segundos do fim.
+- **Status `beta` até o piloto do login no ITSM** (decidido em 21/12/2026): validar com um produto real o fluxo inteiro, com a autenticação de verdade, antes de tornar `stable`.

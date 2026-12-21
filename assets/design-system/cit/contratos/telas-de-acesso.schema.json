@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "telas-de-acesso.schema.json",
+  "title": "Telas de acesso: o que o produto preenche",
+  "description": "Contrato dos espaços do bloco Telas de acesso (fichas/telas-de-acesso.md). Layout, título como h1, fila de botões, rótulos e autocomplete dos campos, estados e o erro que não revela dados da conta são fixos. As regras de autenticação são do produto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tela"
+  ],
+  "properties": {
+    "tela": {
+      "enum": [
+        "sign-in-form",
+        "forgot-password",
+        "new-password",
+        "two-factor",
+        "session-timeout"
+      ]
+    },
+    "lateral": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "conteudo": {
+          "type": "string",
+          "description": "Marca, imagem ou texto; livre."
+        },
+        "lado": {
+          "enum": [
+            "start",
+            "end"
+          ],
+          "description": "Padrão start (a lateral à esquerda)."
+        }
+      },
+      "description": "Sem o dado, o formulário ocupa a página."
+    },
+    "marca": {
+      "type": "string",
+      "description": "A marca acima do formulário: o produto ou a Central IT."
+    },
+    "textos": {
+      "type": "object",
+      "description": "Troca os textos padrão da tela, um a um, pelo nome do texto na ficha. Sem o dado, vale o padrão.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "destino-do-codigo": {
+      "type": "string",
+      "description": "Segundo fator: para onde o código foi, já mascarado, como (11) 9****-5678."
+    },
+    "acoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enviar": {
+          "type": "string",
+          "description": "O que acontece ao enviar o formulário."
+        },
+        "reenviar": {
+          "type": "string",
+          "description": "Esqueci a senha e segundo fator."
+        },
+        "outro-metodo": {
+          "type": "string",
+          "description": "Segundo fator: \"Usar outro método\". Sem o dado, não aparece."
+        },
+        "continuar-conectado": {
+          "type": "string",
+          "description": "Sessão expirando."
+        },
+        "sair": {
+          "type": "string",
+          "description": "Sessão expirando."
+        }
+      },
+      "description": "Nome da ação no produto para cada botão. As regras de autenticação são do produto."
+    },
+    "sessao": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "aviso-antes": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Segundos antes de expirar em que o aviso aparece. Padrão 120."
+        }
+      },
+      "description": "Sessão expirando."
+    }
+  }
+}

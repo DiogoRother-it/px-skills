@@ -1,7 +1,7 @@
 # Record Cards
 
 **Para que serve:** listar registros em cartões que se adaptam ao celular, cada um com o título, o status, os campos e as ações: a alternativa à tabela em tela estreita.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -11,7 +11,7 @@
 | Cada registro tem poucos campos (até 4) e uma ou duas ações | Cada item tem mais contexto visual que dados (imagem, texto) → **Card** comum, padrão Listagem em cards |
 | | Fluxo por etapas → Kanban |
 
-**Parecidos:** a Table empilhada no celular já vira cartões. Use Record Cards quando a tela é só de cartões, em qualquer largura, ou quando o cartão precisa de título e ações próprias.
+**Parecidos:** a Table empilhada no celular já vira cartões. Use Record Cards quando a tela é só de cartões, em qualquer largura, ou quando o cartão precisa de título e ações próprias. Para a fila em cartões de largura cheia, com seleção em lote e a troca com a tabela, use o **formato Cartões da Table** (ficha da [Table](table.md), decidido em 20/12/2026).
 
 ## Variantes e tamanhos
 
@@ -79,7 +79,7 @@ Os do Card: hover e foco só no clicável inteiro; carregando com o Skeleton de 
 
 Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o cartão todo, e o "…" fica por cima dele. Com ações: o Tab passa pelos botões.
 
-- **Sem seleção em lote nos cartões.** Seleção e ação em lote são na Table (decidido em 17/12/2026).
+- **Sem seleção em lote nos Record Cards.** Seleção e ação em lote são na Table (decidido em 17/12/2026). Para uma fila em cartões com seleção em lote, use o **formato Cartões da Table** (decidido em 20/12/2026): cartões largos de três faixas, um por linha, que dividem com a Tabela a seleção, a barra de lote, a ordenação e a paginação. Record Cards são cartões pequenos em grade, de poucos campos, sem lote.
 - **Trocar entre tabela e cartões:** a pessoa pode trocar a vista com um Toggle Group, e a escolha fica guardada por tela (decidido em 17/12/2026).
 
 ## Responsivo
@@ -107,6 +107,7 @@ Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o c
 - **Arquivo:** `registry/cit/ui/record-cards.tsx`, com `RecordCards` (o `ul` em grade) e `RecordCard`. Monta `Card` e `DescriptionList`.
 - **Props do `RecordCard`:** `title`, `titleLevel` (padrão 3), `titleRender` (o título como `a` ou `button`; sem `actions`, o card fica `interactive`), `subtitle`, `status`, `fields` (`label` e `value`), `actions`, `menu` (botão `icon-sm` com Dropdown Menu), `accent` e `emptyLabel`.
 - Na Table, a forma empilhada é o `stackOnMobile`. Carregando: `CardSkeleton`.
+- **Trocar entre tabela e cartões:** `RecordViewToggle` (Toggle Group com "Tabela" e "Cartões"; `labels` com `group`, `table` e `cards`) ligado ao `useRecordView(storageKey, defaultView)`, que guarda a vista no navegador por tela (chave como `"chamados:vista"`; padrão `table`).
 - Exemplo:
 
 ```tsx
@@ -123,5 +124,4 @@ Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o c
 
 ## O que muda no código
 
-- Componente novo.
-- Trocar entre tabela e cartões: falta o Toggle Group de troca e guardar a escolha por tela.
+Nada pendente.

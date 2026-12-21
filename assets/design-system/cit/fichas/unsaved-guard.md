@@ -1,7 +1,7 @@
 # Unsaved Guard
 
 **Para que serve:** avisar a pessoa antes de fechar um Sheet ou um Dialog, ou de sair da página, quando ela mexeu e não salvou, para ela não perder o que digitou sem querer.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -21,7 +21,7 @@
 - **Avise em qualquer pedido de fechar:** X do canto, Esc, clique fora e Cancelar no rodapé. Todos passam pelo mesmo aviso.
 - **Não avise ao salvar.** Salvar com sucesso fecha direto, sem aviso. No erro de salvar, a superfície continua aberta, com o que foi digitado (Guia 8).
 - **Não avise na abertura.** Abrir nunca pede confirmação.
-- **Sair da página** com alterações (trocar de rota, voltar no navegador, fechar a aba) também avisa, com a mesma regra: só quando há alteração de fato (decidido em 17/12/2026). Vale para formulário de página inteira e para Sheet ou Dialog aberto. O código hoje só cobre fechar o Sheet e o Dialog (ver "O que muda no código").
+- **Sair da página** com alterações (trocar de rota, voltar no navegador, fechar a aba) também avisa, com a mesma regra: só quando há alteração de fato (decidido em 17/12/2026). Vale para formulário de página inteira e para Sheet ou Dialog aberto. A troca de rota abre o mesmo aviso: "Descartar" segue para a outra página, e "Continuar editando" fica onde está. Fechar a aba e recarregar usam o aviso do próprio navegador. Cada aba do navegador tem o próprio aviso: alteração numa aba não avisa nas outras.
 
 ## Variantes
 
@@ -44,7 +44,7 @@ Uma só, um Alert Dialog pequeno (`sm`), com ícone de alerta, título, texto e 
 
 ### Medidas
 
-As do Alert Dialog `sm` (ver a ficha do Alert Dialog). As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+As do Alert Dialog `sm` (ver a ficha do Alert Dialog). As medidas do código bastam, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 | Medida | Valor | Origem |
 |---|---|---|
@@ -144,11 +144,20 @@ O texto padrão já vem pronto, em pt-BR. **Use o padrão**; mude só quando o o
 
 **Arquivo:** `registry/cit/ui/unsaved-guard.tsx`, com o hook `useUnsavedGuard` e o aviso `UnsavedChangesDialog` (um `AlertDialog` `size="sm"`, ícone `TriangleAlert` em `AlertDialogMedia` com `bg-destructive/10 text-destructive`, `AlertDialogCancel` e `AlertDialogAction variant="destructive"`).
 
-**Hook:** `useUnsavedGuard(dirty, { surface })`, com `surface` `"sheet"` (padrão) ou `"dialog"`. Devolve `open`, `setOpen`, `onOpenChange`, `confirmOpen`, `setConfirmOpen` e `confirmDiscard`. O `onOpenChange` recusa o fechamento com `dirty` (chama `eventDetails.cancel()` do Base UI) e abre o aviso. Com `surface: "dialog"`, `open` fica `false` enquanto o aviso está aberto.
+**Alteração de fato:** `useIsDirty(valor, inicial?, isEqual?)` compara o valor atual com o inicial (o da primeira renderização, ou o `inicial` passado) e devolve o `dirty`. Tocar no campo, ou mudar e voltar ao que era, não conta. A comparação padrão é por valor (JSON).
+
+**Fechar a aba:** o `useUnsavedGuard` liga o aviso do navegador (`beforeunload`) enquanto a superfície está aberta com alteração; `warnOnPageLeave: false` desliga. Para formulário de página inteira, sem Sheet nem Dialog, use `surface: "page"` (o aviso vale enquanto há alteração, sem depender de `open`) ou só `useBeforeUnloadGuard(dirty)`. O hook não guarda nada fora da aba (nem `localStorage`, nem `BroadcastChannel`): cada aba avisa sozinha.
+
+**Troca de rota:** `guard.confirmLeave()` devolve uma promessa para o bloqueio de navegação do roteador. Sem alteração, `true` na hora; com alteração, abre o aviso e responde `true` com "Descartar" e `false` com "Continuar editando" ou Esc. No TanStack Router: `useBlocker({ shouldBlockFn: async () => !(await guard.confirmLeave()) })`.
+
+**Foco ao voltar no Dialog:** com `surface: "dialog"`, o hook guarda a posição do elemento com foco quando a pessoa pede para fechar e, no "Continuar editando", devolve o foco ao mesmo ponto do Dialog que volta.
+
+**Hook:** `useUnsavedGuard(dirty, { surface, warnOnPageLeave })`, com `surface` `"sheet"` (padrão), `"dialog"` ou `"page"`. Devolve `open`, `setOpen`, `onOpenChange`, `confirmOpen`, `setConfirmOpen`, `confirmDiscard` e `confirmLeave`; o `contentProps` sobra vazio e `@deprecated`, só para o spread antigo continuar compilando. O `onOpenChange` recusa o fechamento com `dirty` (chama `eventDetails.cancel()` do Base UI) e abre o aviso. Com `surface: "dialog"`, `open` fica `false` enquanto o aviso está aberto.
 
 **Aviso:** `UnsavedChangesDialog` com `open`, `onOpenChange`, `onDiscard` e os textos `title`, `description`, `cancelLabel` e `discardLabel`.
 
 ```tsx
+const dirty = useIsDirty(formulario, registro)
 const guard = useUnsavedGuard(dirty)
 <Button onClick={() => guard.setOpen(true)}>Editar</Button>
 <Sheet open={guard.open} onOpenChange={guard.onOpenChange}>
@@ -171,12 +180,4 @@ No Dialog, use `useUnsavedGuard(dirty, { surface: "dialog" })` e guarde o estado
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- **Quando é alteração:** o hook recebe só um `dirty` pronto. Quem monta decide o que é alteração, e é fácil marcar como alterado só por tocar no campo. Avaliar um utilitário que compara com o valor inicial. *Decidido em 17/12/2026: criar o utilitário que compara com o valor inicial; tocar no campo não conta como alteração.*
-- **Foco ao voltar no Dialog:** com `surface: "dialog"`, o `DialogContent` desmonta enquanto o aviso está na tela; ao voltar, o foco vai para o começo do Dialog, e não ao ponto de onde a pessoa pediu para fechar.
-- **Sair da página:** o hook não cobre troca de rota nem fechar a aba do navegador. Avaliar o aviso nesses casos. *Decidido em 17/12/2026: avisar também na troca de rota e ao fechar a aba, só quando há alteração de fato (o valor é diferente do inicial). Sem alteração, nenhum aviso.*
-- **Várias abas:** o status `beta` diz "behavior em multi-tab não testado". Testar antes de tornar `stable`.
-- **`contentProps`:** está obsoleto e vazio. A vitrine do @cit já não espalha `{...guard.contentProps}`; o hook mantém a prop, marcada `@deprecated`, para não quebrar protótipos de fora que ainda fazem o spread.
-
-Diferenças entre a documentação antiga e o código:
-- A documentação antiga não tem regra para o `unsaved-guard` (está na lista de componentes sem entrada). Só o Drawer diz "fechamento não deve perder dados sem aviso". Esta ficha passa a ser a regra, para Sheet e Dialog.
+Nada pendente.

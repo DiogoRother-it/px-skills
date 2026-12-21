@@ -42,7 +42,7 @@ O Badge tem três usos. Cada um tem a sua forma, e eles não se misturam.
 | Fantasma | `ghost` | **Sai do DS** (decisão 13). Obsoleto: ainda aceito até sair, não use |
 | Link | `link` | **Sai do DS**: navegar é papel do Link (Guia 5) (decisão 13). Obsoleto: ainda aceito até sair, não use |
 
-As quatro de status usam texto na cor `-ink` (decisão 6). A cor pura não serve para o texto: sobre a tinta de 15% ela não passa no contraste. O `destructive` também é tinta, e não fundo cheio. Não há variante neutra própria: o status neutro é o `secondary`.
+As quatro de status usam texto na cor `-ink` (decisão 6). A cor pura não serve para o texto: sobre a tinta de 15% ela não passa no contraste. No `success`, o fundo é o `--success-bg`, opaco, para o texto passar de 4.5:1 sobre o branco, o `--muted` e o `--page`, nas duas marcas e nos dois temas (corrigido em 21/12/2026). O `destructive` também é tinta, e não fundo cheio. Não há variante neutra própria: o status neutro é o `secondary`.
 
 **O que não é variante:** o ponto antes do rótulo e o X de remover à direita valem em qualquer variante.
 
@@ -64,9 +64,9 @@ Um só. O Badge não tem tamanho no código.
 
 | Medida | Valor | Origem |
 |---|---|---|
-| Altura | Pelo conteúdo: 16px de linha, 3px de padding e 1px de borda em cima e embaixo (24px), sem altura fixa | `py-[3px]`, `border` e `text-xs` |
+| Altura | 24px no mínimo, com o conteúdo centralizado (16px de linha e 1px de borda em cima e embaixo), sem altura fixa | `min-h-6`, `border` e `text-xs` |
 | Padding lateral | 8px (4px à direita no removível) | `px-2` (`pe-1`) |
-| Padding vertical | 3px, mais 1px de borda transparente | `py-[3px]`, `border` |
+| Padding vertical | nenhum: a altura mínima centraliza o conteúdo | `min-h-6`, `items-center` |
 | Espaço entre as partes | 4px | `gap-1` |
 | Raio | total (pílula) | `rounded-full` |
 | Borda | 1px, transparente (visível em `outline` e no erro) | `border border-transparent` |
@@ -81,13 +81,13 @@ Um só. O Badge não tem tamanho no código.
 |---|---|---|---|---|
 | `default` | `--primary` | `--primary-foreground` | transparente | `--primary` a 90% |
 | `secondary` | `--secondary` | `--secondary-foreground` | transparente | `--secondary` a 90% |
-| `success` | `--success` a 15% | `--success-ink` | transparente | `--success` a 25% |
+| `success` | `--success-bg` (opaco: a tinta a 15% dava 4.20:1 sobre o `--muted` no claro; corrigido em 21/12/2026) | `--success-ink` | transparente | `--success` a 25% |
 | `warning` | `--warning` a 15% | `--warning-ink` | transparente | `--warning` a 25% |
 | `info` | `--info` a 15% | `--info-ink` | transparente | `--info` a 25% |
 | `destructive` | `--destructive` a 15% | `--destructive-ink` | transparente | `--destructive` a 25% |
 | `outline` | sem fundo | `--foreground` | `--border` | fundo `--accent`, texto `--accent-foreground` |
 | `ghost` (obsoleto) | sem fundo | herdado | transparente | fundo `--accent`, texto `--accent-foreground` |
-| `link` (obsoleto) | sem fundo | `--primary` | transparente | sublinhado |
+| `link` (obsoleto) | sem fundo | `--primary-ink` | transparente | sublinhado |
 
 - **Foco** (Badge que é link, ou o X): contorno sólido de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`).
 - **Erro** (`aria-invalid`): borda `--destructive`.
@@ -130,7 +130,7 @@ O Badge não tem desabilitado nem carregando.
 
 ## Acessibilidade
 
-- **O X precisa de nome acessível que diga o quê:** "Remover Suporte N1", e não só "Remover", que é o padrão.
+- **O X precisa de nome acessível que diga o quê:** "Remover Suporte N1", e não só "Remover". Com texto no Badge, o padrão já monta o nome: "Remover" mais o texto.
 - **Contagem precisa de contexto:** "12" sozinho não diz nada ao leitor de tela. O rótulo ao lado, ou um texto só para leitor de tela, diz "12 pendentes".
 - O ponto é decorativo e fica escondido do leitor de tela (`aria-hidden="true"`). O texto é quem informa.
 
@@ -151,10 +151,10 @@ O Badge não tem desabilitado nem carregando.
 
 | Prop | Parte da regra |
 |---|---|
-| `variant` | as variantes acima; `default` é o padrão. `ghost` e `link` estão `@deprecated` |
+| `variant` | as variantes acima; `default` é o padrão. `ghost` e `link` estão `@deprecated` e saem do código quando os produtos deixarem de usar |
 | `dot` | o ponto antes do rótulo |
 | `onRemove` | quando passada, mostra o X e vira etiqueta removível. O clique chama `stopPropagation()` para não acionar o que está em volta |
-| `removeLabel` | o nome acessível do X (padrão "Remover") |
+| `removeLabel` | o nome acessível do X: texto fixo ou função que recebe o nome do item. Padrão: "Remover" mais o texto do Badge ("Remover Suporte N1"); só "Remover" quando o conteúdo não é texto |
 | `render` | troca o elemento (por exemplo, um link). Nesse modo o conteúdo passa cru, sem ponto nem X |
 
 - O Multi-select mostra os escolhidos como Badges com `variant="badges"`.
@@ -172,5 +172,4 @@ O Badge não tem desabilitado nem carregando.
 
 ## O que muda no código
 
-- O `removeLabel` padrão é "Remover", sem o nome do item. Sugestão: montar o nome com o rótulo, como o Tag input já faz. *Decidido em 17/12/2026: o rótulo do X é "Remover" mais o nome do item, como no Tag Input.*
-- `ghost` e `link` saem de vez quando os produtos deixarem de usar (hoje `@deprecated`).
+Nada pendente.

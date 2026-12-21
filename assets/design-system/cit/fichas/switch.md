@@ -54,7 +54,7 @@
 
 | Medida | `default` | `sm` | Origem |
 |---|---|---|---|
-| Trilho (altura × largura) | 18,4 × 32px | 14 × 24px | `h-[1.15rem] w-8`, `h-3.5 w-6` |
+| Trilho (altura × largura) | 20 × 32px | 14 × 24px | `h-5 w-8`, `h-3.5 w-6` |
 | Bolinha | 16px | 12px | `size-4`, `size-3` |
 | Anel de salvando | 12px | 10px | `size-3`, `size-2.5` |
 | Raio | total | total | `rounded-full` |
@@ -68,9 +68,10 @@
 
 | Estado | Trilho | Bolinha |
 |---|---|---|
-| Desligado | `--input` (no escuro, a 80%) | `--background` (no escuro, `--foreground`) |
+| Desligado | `--input`, cheio também no escuro (decidido em 20/12/2026: a 80%, ficava a 2,88:1 do card) | `--background` (no escuro, `--foreground`) |
 | Ligado | `--primary` | `--background` (no escuro, `--primary-foreground`) |
-| Hover | não definido no código | não definido no código |
+| Hover, ligado | `--primary-hover` | igual ao estado |
+| Hover, desligado | `--input-hover`, um tom acima do `--input` (no escuro, mais claro e a 80%, para a bolinha ficar a 3,42:1 do trilho) (decidido em 17/12/2026; no escuro clareia, decidido em 20/12/2026: escurecer deixava o trilho a 1,96:1 do card) | igual ao estado |
 | Foco | igual ao estado; contorno de 2px em `--ring`, afastado 2px | igual ao estado |
 | Desabilitado, ligado ou desligado | `--disabled-fill`, sem sombra | `--disabled-text` |
 | Salvando | igual ao estado; cursor de progresso | anel em `--primary` |
@@ -97,7 +98,7 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 |---|---|---|
 | Desligado | Trilho `--input`, bolinha `--background` à esquerda | Sempre |
 | Ligado | Trilho `--primary`, bolinha à direita | A configuração está ativa |
-| Hover | Trilho um tom acima (hoje não muda) | Ponteiro em cima |
+| Hover | Trilho um tom acima: ligado, `--primary-hover`; desligado, `--input-hover` (decidido em 17/12/2026). No escuro os dois clareiam, como o resto do tema escuro | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Desabilitado | Trilho em `--disabled-fill`, ligado ou desligado, bolinha em `--disabled-text` e rótulo em `--disabled-text`. Sem opacidade (decisão 18); a posição da bolinha diz o estado | A configuração não pode mudar agora (sem permissão, depende de outra) |
 | Salvando | A bolinha já está na nova posição, com um anel pequeno girando dentro dela; o Switch fica bloqueado e marcado como ocupado (`aria-busy`) (decisão da UX, 2026-11-26) | Entre o clique e a resposta do servidor |
@@ -109,7 +110,7 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 - **Teclado:** Tab chega ao Switch; Espaço liga e desliga.
 - **Clicar no rótulo também alterna.** A área de clique é a linha toda.
 - **O efeito é imediato.** Não há Salvar nem Cancelar. O que mudou vale na hora, para a pessoa e para quem for afetado.
-- **Quando grava no servidor, segue o Guia 8, como o botão** (decisão da UX, 2026-11-26): o Switch muda na hora, mostra o carregamento e fica bloqueado até a resposta, sem aceitar outro clique. O leitor de tela ouve o início e o fim, e o Switch fica marcado como ocupado.
+- **Quando grava no servidor, segue o Guia 8, como o botão** (decisão da UX, 2026-11-26): o Switch muda na hora, mostra o carregamento e fica bloqueado até a resposta, sem aceitar outro clique. O Switch fica marcado como ocupado, e uma região de anúncio ao lado dele lê **"Salvando"** no início e **"Salvo"** no fim, ou a mensagem do erro quando a gravação falha (decidido em 18/12/2026).
 - **Sucesso:** o Switch fica na nova posição e o toast de sucesso aparece, como no botão (Guia 8) (decisão da UX, 2026-11-26).
 - **Erro:** o Switch volta à posição anterior e um toast diz o que falhou (Guia 8). Quem monta controla o valor: muda na hora, liga o salvando durante a gravação e, no erro, volta o valor anterior.
 - **Nunca abre confirmação.** Se a mudança precisa de "Tem certeza?", não é Switch: é Button com Alert Dialog.
@@ -125,7 +126,8 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 - **Rótulo ligado ao Switch**, sempre (o `for` do rótulo com o mesmo `id`). O leitor de tela anuncia "Notificações por e-mail, chave, ligado".
 - **Switch sem rótulo visível** (linha de tabela): nome acessível obrigatório que identifica o registro ("Ativar grupo Suporte N1").
 - **Estado não só pela cor:** a posição da bolinha também muda.
-- Mudança que falhou e voltou: o toast de erro é anunciado.
+- **Gravação no servidor é anunciada** (decidido em 18/12/2026): "Salvando" ao começar e "Salvo" ao terminar, ou a mensagem do erro. A região de anúncio fica fora do Switch, para não entrar no nome dele.
+- Mudança que falhou e voltou: o toast de erro também é anunciado.
 - Foco sempre visível.
 
 ## Faça / Não faça
@@ -147,6 +149,7 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 | Valor | `checked`, `onCheckedChange` |
 | Tamanho | `size="sm"` ou `size="default"` (padrão) |
 | Salvando | `loading` |
+| Anúncio da gravação | `announce`: `start` (padrão "Salvando"), `end` (padrão "Salvo") e `error` (sem padrão; passe a mensagem junto com o fim do `loading` quando falhar). A região existe quando `loading` ou `announce` é passado; `false` desliga |
 | Desabilitado | `disabled` |
 | Rótulo | `FieldLabel`, numa linha `Field orientation="horizontal"` |
 | Ajuda | `FieldDescription` dentro de `FieldContent` |
@@ -154,33 +157,41 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 O que o React já faz sozinho:
 - Com `loading`, a troca é recusada no Base UI (`eventDetails.cancel()`), sem `disabled` (que pintaria de desabilitado) e sem `readOnly` (que seria anunciado como somente leitura); marca `aria-busy` e `data-loading`.
 - O `Root` do Base UI é um `<span>`: o desabilitado é `data-disabled`, e não `:disabled`.
+- Com `loading` passado, uma região `aria-live="polite"` (`data-slot="switch-announce"`, `sr-only`) fica ao lado do `Root`, como a do Button: lê o `start` quando o `loading` liga e, quando desliga, o `error` se houver, senão o `end`. O Switch passa a devolver dois elementos; quem o usa como `render` de outro componente não passa `loading` ou passa `announce={false}`.
 
 ```tsx
 async function mudar(ligado: boolean) {
   setLigado(ligado)
+  setErro(undefined)
   setSalvando(true)
   try {
     await salvarPreferencia(ligado)
     toast.success("Preferência salva.")
   } catch {
     setLigado(!ligado)
+    setErro("Não foi possível salvar a preferência.")
     toast.error("Não foi possível salvar a preferência.")
   } finally {
     setSalvando(false)
   }
 }
 
-<Field orientation="horizontal">
+<Field orientation="horizontal" fieldId="email">
   <FieldContent>
-    <FieldLabel htmlFor="email">Notificações por e-mail</FieldLabel>
+    <FieldLabel>Notificações por e-mail</FieldLabel>
+    <FieldDescription>Quando um chamado da sua fila mudar de situação.</FieldDescription>
   </FieldContent>
-  <Switch id="email" checked={ligado} loading={salvando} onCheckedChange={mudar} />
+  <FieldControl>
+    <Switch
+      checked={ligado}
+      loading={salvando}
+      announce={{ error: erro }}
+      onCheckedChange={mudar}
+    />
+  </FieldControl>
 </Field>
 ```
 
 ## O que muda no código
 
-- **Altura do padrão:** o trilho tem 18,4px (`h-[1.15rem]`), número solto, fora da escala. *Decidido em 17/12/2026: trilho de 20px.*
-- **Hover:** não há estilo. *Decidido em 17/12/2026: no hover, o trilho fica um tom mais escuro, ligado e desligado.*
-- **Anúncio do salvando:** o `loading` já mostra o anel, bloqueia e marca `aria-busy`. Falta a região `aria-live` do Guia 8, que anuncia o início e o fim. *Decidido em 17/12/2026: criar a região de anúncio do Guia 8 no Button, e o Switch reaproveita.*
-- **Documentação de componentes:** lista "Hover" como estado, que o código não tem.
+Nada pendente.

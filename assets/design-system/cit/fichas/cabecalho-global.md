@@ -1,7 +1,7 @@
 # Cabeçalho global
 
 **Para que serve:** a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, criar, notificações e conta, com a ajuda dentro da conta.
-**Status:** `novo` · **Implementação de referência:** React (@cit), no fim da ficha (ainda não existe)
+**Status:** `novo` · **Implementação de referência:** React (@cit), no fim da ficha
 
 **Referência oficial:** a página "Top bar padrão CITSmart X AI" (`topbar-padrao.html`, exemplo do Autonomous), decisão do Diogo em 15/12. Ela substitui o cabeçalho do styleguide do ecossistema como referência. **O que está no arquivo vale como está**, com duas mudanças decididas depois (18/12/2026): o botão "+" de criar entra depois da Busca, e a Ajuda sai da barra para dentro do menu da conta. O arquivo é montado por JavaScript: para abrir, sirva por localhost.
 **Requisitos:** "Requisito de integração do ecossistema CITSmart X AI", RQ-01 a RQ-18 e RQ-28 a RQ-32. Onde o requisito e o arquivo divergem, vale o arquivo.
@@ -29,7 +29,7 @@ O arquivo de referência mostra o estado sem drawer por causa de uma exceção. 
 
 ## Especificação
 
-A especificação sai desta ficha e do arquivo de referência, porque o componente ainda não existe no @cit. O que nenhum dos dois define fica como "não definido".
+A especificação sai desta ficha e do arquivo de referência. O que nenhum dos dois define fica como "não definido", e o componente do @cit usa os tokens do DS nesses pontos.
 
 ### Anatomia
 
@@ -45,7 +45,7 @@ Da esquerda para a direita, sempre nesta ordem:
 | 6 | Busca | Abre a busca com o chip do produto |
 | 7 | Criar ("+") | Menu com o que se cria no produto (Novo chamado, Nova tarefa). Sem itens, não aparece (decidido em 18/12/2026) |
 | 8 | Notificações | Sino com abas e contador |
-| 9 | Conta | Idioma, tema, Ajuda e Sair, mais os itens próprios do produto. A Ajuda é um submenu da conta, não um botão na barra (decidido em 18/12/2026) |
+| 9 | Conta | Idioma, tema, Acessibilidade (abre o painel de acessibilidade num Sheet pela direita, decidido em 18/12/2026), Ajuda e Sair, mais os itens próprios do produto. A Ajuda é um submenu da conta, não um botão na barra (decidido em 18/12/2026) |
 | 10 | Faixa | 2px no verde CITSmart embaixo da barra inteira |
 
 Nos dois estados oficiais:
@@ -87,6 +87,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 - **Domínios** no título, cada um com ícone. O clique abre os subitens do domínio.
 - **Subitens** (as telas) só com texto, sem ícone.
 - O domínio da tela atual fica marcado como ativo, com `aria-current="page"` na tela atual.
+- **Domínios que não cabem** na largura vão para um **"Mais"** no fim da fila, que abre cada domínio com as telas dele. Se a tela atual está num domínio do "Mais", o "Mais" fica marcado como ativo (decidido em 18/12/2026).
 
 ## Pílula e painel de agentes
 
@@ -97,6 +98,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 | Concluíram | As tarefas terminaram |
 | (Sem tarefa) | A pílula não aparece, nem desabilitada |
 
+- **Os painéis fazem parte do bloco** (decidido em 18/12/2026): o painel de agentes e o da IA vêm prontos no cabeçalho, e o produto decide se tem cada um. Sem tarefas de agentes, não há pílula nem painel; sem IA, não há o botão nem o painel.
 - O clique abre o painel de agentes, com **três camadas no mesmo corpo**: lista de tarefas → tarefa → agente. A pessoa entra e volta entre elas sem trocar de painel.
 - Na aprovação: **Recusar** antes e a **aprovação nomeada pela ação** por último, à direita (por exemplo, "Isolar servidor", nunca "Aprovar").
 - Em produto sem IA funcional, a pílula não existe (Derick, 02/12).
@@ -106,7 +108,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 | Ação | Regra |
 |---|---|
 | Pergunte à IA | Painel à direita. A conversa é a mesma em todas as abas, e cada resposta traz a fonte (RQ-16) |
-| Busca | Abre com o chip do produto e "Buscar no {Produto}". O "/" abre a busca e troca o escopo. Outros produtos só entram quando a pessoa tira o chip (RQ-13 e RQ-14) |
+| Busca | Abre com o chip do produto e "Buscar no {Produto}". O "/" (fora de campo de texto) e Ctrl/Cmd+K (em qualquer lugar) abrem a busca, que é a paleta da tela; o "/" troca o escopo. Outros produtos só entram quando a pessoa tira o chip (RQ-13 e RQ-14) |
 | Criar ("+") | Botão de ícone "+" com Tooltip "Criar". Abre um menu com os itens que o produto preenche, cada um com ícone e texto ("Novo chamado"). Com um item só, o clique já executa, sem abrir menu. Sem itens, o botão não aparece. Não leva ações da tela aberta (decidido em 18/12/2026) |
 | Notificações | Abas e contador. O clique leva à tela certa (RQ-15) |
 | Conta | Idioma (os 7 da casca; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada), Ajuda e Sair, que encerra a sessão no Keycloak (RQ-06). A Ajuda é um submenu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado (decidido em 18/12/2026). O produto pode pôr itens próprios aqui |
@@ -131,7 +133,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 | 1440px ou mais | Modo normal |
 | 1280 a 1439px | Modo compacto: a marca fica só com o símbolo |
 | 640 a 1279px | Os domínios vão para o botão de menu |
-| Abaixo de 640px | Menu em tela cheia, em acordeão, com a ajuda no pé |
+| Abaixo de 640px | Menu em tela cheia, em acordeão, com a ajuda no pé. Os nove pontos saem da barra e os aplicativos ficam no topo da gaveta do menu; a pílula fica só com o anel, a contagem ou o check (decidido em 18/12/2026) |
 
 - As larguras são iguais em todo produto.
 - Esc fecha o menu e devolve o foco ao botão (RQ-08 e RQ-31).
@@ -151,8 +153,8 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 | `estado` | `com-drawer` (padrão) ou `sem-drawer` | Não | Com drawer |
 | `modo` | `integrado` (padrão) ou `individual` | Não | Integrado |
 | `menu` | Domínios, cada um com rótulo, ícone e as telas (rótulo e destino) | Não | O menu não aparece (como na Início) |
-| `agentes` | Tarefas, com título, fase (`rodando`, `aguardando`, `concluida`), agentes e passos | Não | A pílula não aparece |
-| `ia` | As sugestões de pergunta | Não | O Pergunte à IA não aparece |
+| `agentes` | Tarefas, com título, fase (`rodando`, `aguardando`, `concluida`), progresso, agentes, passos e a aprovação | Não | A pílula e o painel de agentes não aparecem |
+| `ia` | A conversa do painel e as sugestões de pergunta | Não | O Pergunte à IA e o painel não aparecem |
 | `busca` | As telas que a busca encontra | Não | A busca não aparece |
 | `criar` | Itens do "+", com rótulo, ícone e destino | Não | O "+" não aparece |
 | `notificacoes` | Título, texto, data, destino, lida e aba | Não | O sino não aparece |
@@ -196,15 +198,33 @@ RQ-04, RQ-05 e RQ-08 foram atualizados em 15/12 para seguir o arquivo de referê
 
 ## Implementação React (@cit)
 
-**Ainda não existe.** Hoje há só o `Navbar` genérico (`registry/cit/ui/navbar.tsx`), que serve de base, com `NavbarLink` e `NavbarMobile`. O componente novo será montado sobre `Navbar`, `NavigationMenu`, `DropdownMenu`, `Sheet`, `Command`, `Tooltip` e `Skeleton`.
+`registry/cit/ui/global-header.tsx`, instalado com `npx shadcn add @cit/global-header`. Cada espaço do contrato é uma prop: `product`, `appsDrawer` (o `estado`; `true` é com drawer), `apps` (conteúdo do drawer, vem do ecossistema), `mode`, `menu`, `agents` (`tasks`, `onApprove`, `onReject`; o painel de três camadas vem pronto), `ai` (`content` é a conversa, mostrada no painel à direita), `search`, `create`, `notifications`, `account`, `languages`, `theme`, `help`, `onSignOut` e `crisis`. Prop ausente: a parte não aparece.
+
+```tsx
+<GlobalHeader
+  product={{ name: "ITSM", symbol: <Headset />, href: "/" }}
+  apps={[{ label: "Início", href: "/inicio" }, { label: "ITSM", href: "/", current: true }]}
+  menu={[{ label: "Tickets", icon: <FileText />, current: true, screens: [{ label: "Fila", href: "/fila", current: true }] }]}
+  ai={{ content: <ConversaDaIa /> }}
+  agents={{ tasks: tarefas, onApprove: aprovar, onReject: recusar }}
+  search={{ items: telasDaBusca }}
+  create={[{ label: "Novo ticket", icon: <Plus />, href: "/tickets/novo" }]}
+  notifications={{ items: notificacoes, tabs: [{ value: "minhas", label: "Minhas" }] }}
+  account={{ name: usuario.nome }}
+  theme={{ value: tema, onChange: setTema }}
+  help={{ helpCenterHref: "/ajuda" }}
+  onSignOut={sair}
+  progress={<PageProgress loading={carregando} />}
+  renderLink={(p) => <Link to={p.href} {...p} />}
+/>
+```
+
+- **Acessibilidade e atalho:** `accessibility` liga o item "Acessibilidade" no menu da conta, que abre o `AccessibilitySheet`; Ctrl/Cmd+K abre a busca, além do "/".
+- **O que já faz sozinho:** a ordem, os 56px, a faixa de 2px, 24px dos lados (16px abaixo de 768px), a sombra só depois de rolar, as larguras (marca só com o símbolo de 1280 a 1439px, domínios na gaveta abaixo de 1280px, gaveta em tela cheia com a ajuda no pé e os aplicativos no topo abaixo de 640px), o "/" que abre a busca, o chip do produto (sem × no modo `standalone`), o "+" que executa direto com um item só, os domínios que não cabem no "Mais", o painel de agentes (lista, tarefa e agente, com a aprovação e Esc devolvendo o foco à pílula), o painel da IA, o contador do sino e o aviso de crise com as bordas pulsando (paradas com movimento reduzido).
+- **Textos:** todos trocáveis por `labels`, com pt-BR por padrão (ADR-0014).
+- **Roteador:** `renderLink` troca o `<a>` pelo link do roteador do produto.
+- **Demonstração:** prancha 12 da vitrine, com dados do ITSM.
 
 ## O que muda no código
 
-- **Componente novo** no @cit, montado sobre `Navbar`, `Navigation Menu`, `Dropdown Menu`, `Sheet`, `Command`, `Tooltip` e `Skeleton`, com os dois estados (com drawer de aplicativos, o padrão, e sem drawer) e os dois modos (integrado e individual).
-- **`NavbarLink` ativo:** hoje pinta o fundo `accent`. Seguir o arquivo de referência.
-- **Cortes:** o `NavbarMobile` troca em 768px (`md`). A barra usa 640, 1280 e 1440px.
-- **Botões de ícone:** 40px.
-- **Criar ("+") e Ajuda na conta:** o componente novo já nasce com o "+" depois da Busca e com a Ajuda como submenu da conta.
-- **Pílula e painel de agentes:** componentes novos, com as três fases e as três camadas.
-- **Aviso de crise:** componente novo, com as bordas pulsando e o "Estou ciente".
-- **`sidebar`:** **continua no @cit** (Diogo, 15/12), mas não é a navegação de produto do CITSmart X AI, que fica na barra (decisão de 14/12). Tirar a Sidebar dos exemplos de navegação de produto do CITSmart X AI.
+Nada pendente na ficha. O componente `global-header` segue a ficha, com os painéis, o "Mais" e as larguras.

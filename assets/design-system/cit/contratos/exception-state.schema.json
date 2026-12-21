@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "exception-state.schema.json",
+  "title": "Telas de exceção: o que o produto preenche",
+  "description": "Contrato dos espaços do bloco Telas de exceção (fichas/exception-state.md). Os seis tipos, ícone, cor, ordem das ações, regras de tentativa e visual são fixos. Espaço sem dado usa o padrão da ficha ou não aparece.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tipo"
+  ],
+  "properties": {
+    "tipo": {
+      "enum": [
+        "not-found",
+        "forbidden",
+        "server-error",
+        "offline",
+        "maintenance",
+        "session-expired"
+      ]
+    },
+    "onde": {
+      "enum": [
+        "inline",
+        "fullscreen"
+      ],
+      "description": "Sem o dado, vale o padrão do tipo: inline para not-found, forbidden e server-error; fullscreen para os outros."
+    },
+    "textos": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "titulo": {
+          "type": "string"
+        },
+        "texto": {
+          "type": "string"
+        }
+      },
+      "description": "Troca o título e o texto padrão do tipo. Sem o dado, vale o padrão da ficha."
+    },
+    "area": {
+      "type": "string",
+      "description": "Sem permissão: a área que falta no perfil, para o texto padrão."
+    },
+    "produto": {
+      "type": "string",
+      "description": "Manutenção: o nome do produto, para o título padrão."
+    },
+    "previsao": {
+      "type": "string",
+      "description": "Manutenção: data e hora em ISO 8601 (vira o horário, e o dia se não for hoje) ou um texto, que aparece como veio. Sem o dado, só a segunda linha."
+    },
+    "suporte": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "protocolo": {
+          "type": "string"
+        },
+        "codigo": {
+          "type": "string",
+          "description": "Código técnico, como 500."
+        },
+        "horario": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        }
+      },
+      "description": "Erro do sistema: atualizado a cada falha. O protocolo mostrado é sempre o da última tentativa."
+    },
+    "acoes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voltar": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "destino": {
+              "type": "string",
+              "description": "Endereço ou nome da ação no produto."
+            }
+          },
+          "description": "Sem o dado, volta no histórico do navegador."
+        },
+        "inicio": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "destino": {
+              "type": "string",
+              "description": "Endereço ou nome da ação no produto."
+            }
+          },
+          "description": "\"Voltar ao início\" e \"Ir para o início\". Sem o dado, vai para /."
+        },
+        "pedir-acesso": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "destino": {
+              "type": "string",
+              "description": "Endereço ou nome da ação no produto."
+            }
+          },
+          "description": "Sem permissão. Sem o dado, o botão não aparece."
+        },
+        "entrar-de-novo": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "destino": {
+              "type": "string",
+              "description": "Endereço ou nome da ação no produto."
+            }
+          },
+          "description": "Sessão expirada. Sem o dado, recarrega a página."
+        },
+        "tentar": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "destino": {
+              "type": "string",
+              "description": "Endereço ou nome da ação no produto."
+            }
+          },
+          "description": "Erro do sistema, sem conexão e manutenção. Sem o dado, tentar recarrega a página."
+        }
+      }
+    },
+    "tentativas": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maximo": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Padrão 3. Só no erro do sistema."
+        },
+        "esperas": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "description": "Segundos de espera entre falhas; a última se repete. Padrão [5, 15]."
+        }
+      },
+      "description": "Troca os números padrão (3 tentativas, 5s e 15s)."
+    }
+  }
+}

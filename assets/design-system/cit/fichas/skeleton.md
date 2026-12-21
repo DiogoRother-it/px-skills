@@ -30,8 +30,8 @@ Uma só: um bloco cinza que pulsa. As formas são **composições** de vários b
 | Composição | Como montar | Pronta na implementação |
 |---|---|---|
 | Texto | Uma barra por linha, na altura da linha de texto. A última linha mais curta, perto de 60% | Sim: número de linhas (padrão 3) |
-| Título | Uma barra mais alta e mais curta que a do texto | Montar com o bloco |
-| Avatar ou ícone | Bloco redondo ou quadrado, no tamanho do avatar | Montar com o bloco |
+| Título | Uma barra mais alta e mais curta que a do texto | Montar com o bloco na forma barra de texto |
+| Avatar ou ícone | Bloco redondo, no tamanho do avatar | Montar com o bloco na forma redonda |
 | Card | O card de verdade (borda, espaço interno) com barras no lugar do título, do valor e do texto | Sim: aceita a variante e a densidade do Card; liga a barra do valor (métrica), o bloco da capa e o número de linhas do corpo (padrão 2) |
 | Lista | Um item de Skeleton por linha, com a mesma altura da linha real | Sim: número de linhas (padrão 5), avatar opcional e a altura da linha real |
 | Formulário | Rótulo e campo de 40px por campo, com o espaço do grupo de campos | Sim: número de campos (padrão 4), uma ou duas colunas, e os rótulos (desligue quando eles já estão na tela). É o padrão do corpo do Sheet e do Dialog que carregam |
@@ -56,7 +56,9 @@ O Skeleton não tem tamanho: cada bloco tem a medida da parte que ele substitui.
 | Medida | Valor | Origem |
 |---|---|---|
 | Altura e largura | as da parte que ele substitui | |
-| Raio | 8px | `rounded-md` (`--radius`) |
+| Raio do bloco (imagem, campo, cartão) | 8px | `rounded-md` (`--radius`) |
+| Raio da barra de texto | 4px | `rounded-sm` |
+| Raio do avatar ou ícone | redondo | `rounded-full` |
 
 **Medidas das composições prontas**
 
@@ -75,6 +77,7 @@ O Skeleton não tem tamanho: cada bloco tem a medida da parte que ele substitui.
 |---|---|
 | Pulsando | `--muted`, com a opacidade subindo e descendo |
 | Parado (movimento reduzido) | `--muted`, sem animação |
+| Sobre fundo cinza (card `ghost`, fundo `muted`) | `--border` no lugar de `--muted`, para não sumir |
 
 **Tipografia**
 
@@ -145,6 +148,7 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 | Componente | Props |
 |---|---|
 | `SkeletonRegion` | `loading`, `fallback` (o esqueleto), `delay` (padrão 300), `loadingLabel` (padrão "Carregando"), `announce` (padrão `true`; `announce={false}` nas regiões de dentro) |
+| `Skeleton` | `shape` (`block`, `text` ou `circle`; padrão `block`) |
 | `SkeletonText` | `lines` (padrão 3) |
 | `CardSkeleton` | `variant` e `density` do Card, `metric`, `media`, `lines` (padrão 2) |
 | `ListSkeleton` | `rows` (padrão 5), `avatar`, `rowClassName` (altura da linha real) |
@@ -152,7 +156,8 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 | `DetailSkeleton` | `fields` (padrão 6), `columns` (padrão 2), `header` (padrão `true`) |
 | `TableSkeleton` | linhas (padrão 5) e `rowClassName` (ficha da Table) |
 
-- O bloco é `animate-pulse rounded-md bg-muted motion-reduce:animate-none`, com `aria-hidden`.
+- O bloco é `animate-pulse bg-muted motion-reduce:animate-none`, com `aria-hidden`. A prop `shape` dá o raio: `block` (padrão, `rounded-md`, 8px), `text` (`rounded-sm`, 4px) ou `circle` (`rounded-full`). Os prontos já usam `text` nas barras e `circle` no avatar.
+- Dentro de `.bg-muted` ou de um Card `ghost`, o bloco passa a `bg-border` sozinho.
 - O `SkeletonRegion` põe `aria-busy` enquanto carrega e mantém sempre a região `role="status"` (`sr-only`), para o leitor de tela já a conhecer quando o texto entra. O `fallback` só aparece depois do `delay`; antes, a área fica vazia.
 - Para atualizar algo que já está na tela, não ligue `loading`.
 - O botão carregando é o Button com `loading`.
@@ -165,6 +170,4 @@ O Skeleton não tem hover, foco nem desabilitado: ele não é interativo.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Raio:** o bloco usa 8px sempre. Barras de texto ficariam melhores com 4px e avatar redondo; hoje quem monta ajusta pela classe. *Decidido em 17/12/2026: 4px em barra de texto, redondo em avatar e 8px em bloco.*
-- **Contraste:** o `muted` sobre fundos já cinza (card `ghost`, fundo `muted`) quase some; conferir. *Decidido em 17/12/2026: sobre fundo cinza (card `ghost`, fundo `muted`), o Skeleton usa `--border` no lugar de `--muted`.*
+Nada pendente.

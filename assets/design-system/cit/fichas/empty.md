@@ -1,7 +1,7 @@
 # Empty
 
 **Para que serve:** dizer por que uma área não tem o que mostrar e oferecer o próximo passo: lista sem nada ainda, busca ou filtro sem resultado, ou sem permissão para ver os itens.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -68,7 +68,7 @@ O ícone conversa com as telas de exceção (círculo de 96px com ícone de 48),
 
 O sem permissão dentro de uma seção é neutro; no tamanho `page` e na tela de exceção, usa o tom de atenção (`--warning-bg` e `--warning`) (decidido em 17/12/2026).
 
-Link dentro da linha: sublinhado, afastado 4px; no hover, cor `--primary`.
+Link dentro da linha: sublinhado, afastado 4px; no hover, cor `--primary-ink` (decidido em 21/12/2026).
 
 **Tipografia**
 
@@ -174,10 +174,10 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 | Título sem permissão | `noPermissionTitle` |
 | Linha sem permissão | `noPermissionDescription` |
 
-- O `EmptyMedia` tem `variant` (`default`, sem moldura, ou `icon`, no círculo) e `tone` (`neutral` ou `warning`).
+- O `EmptyMedia` tem `variant` (`default`, sem moldura, ou `icon`, no círculo) e `tone` (`neutral` ou `warning`). No `EmptyState`, o `no-permission` usa `warning` só no `page`; no `section`, é `neutral`.
 - O `EmptyTitle` aceita `level`; sem ele, é um `div`.
 - O `EmptyActions` empilha com `flex-col-reverse` abaixo de 768px, para o principal ficar em cima.
-- Na Table, a linha de estado é a `TableStateRow` (`variant="error"` para o erro).
+- Na Table, a linha de estado é a `TableStateRow` (`variant="error"` para o erro), que monta o `Empty` `section` dentro da célula.
 
 ```tsx
 <EmptyState
@@ -190,7 +190,4 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Table:** a `TableStateRow` tem o desenho próprio (ícone de 32px solto, sem círculo). Decidido em 17/12/2026: a linha de estado da Table passa a usar o Empty `section`. Falta trocar no código.
-- **Tamanhos do ícone** (48 e 64px, ícone de 24 e 32): aprovados como estão em 17/12/2026. Nada muda.
-- **Tom do sem permissão:** o código usa o tom de atenção. Decidido em 17/12/2026: neutro dentro de uma seção, atenção só na tela de exceção. Falta trocar o tom padrão do `no-permission` no `section` para neutro.
+Nada pendente.

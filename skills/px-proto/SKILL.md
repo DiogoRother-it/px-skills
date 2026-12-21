@@ -232,6 +232,8 @@ próxima sessão, e é ela que o `px-story` e o `px-handoff` vão citar.
 | **Anatomia** — partes, props, o que já vem pronto | o `.tsx` em `src/components/ui/` | É a fonte mais completa e a mais atual. Sem entrada na doc, **o componente É a spec** |
 | **Comportamento e regra** — quando usar, qual variação, o proibido | `docs/design-system/fichas/<nome>.md` e o guia do grupo em `guias-de-escolha.md`; sem ficha, a seção do `ds-components_v4.md` | A ficha é a regra validada pela UX e vence o `ds-components_v4.md` |
 | **Bloco** (Cabeçalho global, Telas de acesso, Telas de exceção, Telas de IA) | `docs/design-system/blocos.md` e a ficha do bloco | Use o bloco pronto e preencha só os espaços da seção "O que é fixo e o que o produto preenche". Quando houver, os dados seguem o contrato em `docs/design-system/contratos/<bloco>.schema.json`. Não monte uma versão própria. Toda tela de produto usa a **Casca de página** |
+| **Texto da tela e formatos** (tom, maiúsculas, data, número, moeda) | `docs/design-system/escrita-e-formatos.md` | Vale para todo texto do protótipo: "você", maiúscula só na primeira palavra, data 18/12/2026, moeda R$ 1.200,00 |
+| **Conferência antes de entregar** | `docs/design-system/verificador.md` | Com o @cit instalado no produto (`npx shadcn add @cit/check`), rode o verificador e corrija os achados antes do handoff |
 | **Decisão citada** ("decisão 4") | `docs/design-system/decisoes-ux.md` | Decisão substituída diz qual a substituiu |
 | **Valor de cor** | `src/index.css` | O CSS real prevalece sobre a doc para valor visual |
 | **Exemplo de composição** | `src/showcase/` | **Auditável, nunca verdade** — ver abaixo |

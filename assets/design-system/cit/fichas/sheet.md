@@ -31,7 +31,7 @@ O Sheet não tem variante de cor. O que varia é o lado de onde ele entra.
 
 ## Tamanhos
 
-Largura, nos lados `right` e `left`, a partir de 640px de tela. Abaixo disso, o Sheet ocupa 75% da tela em qualquer tamanho.
+Largura, nos lados `right` e `left`, a partir de 640px de tela. **Abaixo de 640px, o Sheet ocupa a largura toda** em qualquer tamanho (decidido em 18/12/2026). Vale para os dois lados, inclusive o menu de navegação pela esquerda (decidido em 20/12/2026).
 
 | Tamanho | Largura máxima | Identificador | Quando usar |
 |---|---|---|---|
@@ -66,7 +66,7 @@ A documentação antiga fala em Pequeno, Médio, Grande e Full. **Full não exis
 | `xl` | 672px | 1921px | `sm:max-w-2xl` |
 | `2xl` | 60% da tela | nunca (60% passa de 35%) | `sm:max-w-[60vw]` |
 
-Largura base: 75% da tela (`w-3/4`), que vale sozinha abaixo de 640px. Piso: 35% da tela a partir de 640px (`sm:min-w-[35vw]`), ligado por padrão. A largura fica em no mínimo 35% e no máximo o menor entre 75% e o teto do tamanho; o piso vence. Altura: a tela toda.
+Largura base: 75% da tela (`w-3/4`). Abaixo de 640px, a largura toda nos dois lados (`max-sm:w-full`). Piso: 35% da tela a partir de 640px (`sm:min-w-[35vw]`), ligado por padrão. A largura fica em no mínimo 35% e no máximo o menor entre 75% e o teto do tamanho; o piso vence. Altura: a tela toda.
 
 | Parte | Medida | Origem no código |
 |---|---|---|
@@ -87,7 +87,7 @@ Largura base: 75% da tela (`w-3/4`), que vale sozinha abaixo de 640px. Piso: 35%
 | Descrição | não se aplica | `--muted-foreground` | não se aplica |
 | X | as do Button `secondary` | idem | idem |
 
-**Tipografia:** título em peso 600, tamanho não definido no código (herda da página); descrição em `text-body` (14/20px, peso 400).
+**Tipografia:** título em 16/24px, peso 600: o código não dá tamanho ao título, que herda o da página (1rem, com a altura de linha 1,5 da base do Tailwind) (decidido em 21/12/2026); descrição em `text-body` (14/20px, peso 400).
 
 **Movimento e camada:** camada `--z-overlay`. O painel entra deslizando 40px a partir do seu lado, em `--duration-slower` (500ms) com `--ease-enter`, e sai em `--duration-slow` (300ms) com `--ease-exit`. O fundo esmaece em `--duration-base` (200ms).
 
@@ -126,7 +126,7 @@ O Sheet tem três partes, nesta ordem:
 | Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (corpo em carregamento) |
 | Vazio | Estado vazio no corpo, com título específico e a ação, se houver | O item não tem o que mostrar |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
-| Erro ao salvar | O Sheet **continua aberto**, o botão volta ao rótulo, mensagem no campo ou Alert no topo do corpo (Guia 8) | O servidor recusou |
+| Erro ao salvar | O Sheet **continua aberto**; o primário volta ao rótulo e **continua habilitado**; a mensagem aparece no campo e no topo do corpo (Alert), e a pessoa corrige e tenta de novo (decidido em 18/12/2026; Guia 8) | O servidor recusou |
 | Com alterações não salvas | Ao pedir para fechar, abre o aviso de descarte (ver "Comportamento") | A pessoa mexeu e não salvou |
 
 ## Carregamento
@@ -134,7 +134,7 @@ O Sheet tem três partes, nesta ordem:
 **Abrir carregando** (o conteúdo vem do servidor):
 
 - O corpo mostra o Skeleton com a forma do conteúdo (decidido em 17/12/2026); **cabeçalho, X e rodapé ficam** na tela desde a abertura.
-- O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
+- O botão principal fica **desabilitado até carregar**, também quando a carga falha: ele só habilita com o conteúdo na tela (decidido em 17/12/2026). Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
 - Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
 - O esqueleto padrão tem a forma de um formulário; para ver o detalhe de um registro, use o esqueleto de detalhe.
@@ -144,7 +144,7 @@ O Sheet tem três partes, nesta ordem:
 - O botão mostra o anel e não aceita outro clique. Os outros botões que gravam ou excluem ficam bloqueados.
 - **Cancelar e o X continuam ativos.**
 - No sucesso: check no botão, toast, e o Sheet fecha.
-- No erro: o botão volta ao rótulo e o Sheet fica aberto, com a mensagem.
+- **No erro: o primário continua habilitado** (decidido em 18/12/2026). O botão volta ao rótulo e o Sheet fica aberto. A mensagem aparece **no campo** que causou o erro e **no topo do corpo** (Alert), e a pessoa corrige e tenta de novo pelo mesmo botão. Erro que não é de um campo (sem conexão, servidor fora) fica só no topo. Nunca desabilite o primário depois do erro.
 - Com reenvio ou etapas automáticas, a faixa de status no rodapé (concept C) é o padrão de rodapé de Sheet.
 
 ## Comportamento
@@ -164,7 +164,7 @@ O Sheet tem três partes, nesta ordem:
 
 ## Responsivo
 
-- Abaixo de 640px o Sheet ocupa 75% da largura. No celular (abaixo de 768), o Sheet ocupa a **largura toda**.
+- **Abaixo de 640px o Sheet ocupa a largura toda** (decidido em 18/12/2026). De 640px em diante, vale o tamanho escolhido, com o piso de 35%.
 - Rodapé no celular: botões na largura toda, empilhados, com o primário **em cima** (regra do Button).
 - Tabela dentro do Sheet empilha pela largura do painel, não da tela (ver ficha da Table).
 - Área de toque do X: 32px no código; no celular, dentro de uma área de 44px.
@@ -174,7 +174,8 @@ O Sheet tem três partes, nesta ordem:
 - **Título obrigatório.** É o nome do painel para o leitor de tela. Se o desenho não quer título visível, ele existe só para o leitor de tela.
 - O X tem tooltip e nome acessível ("Fechar"). Não tire o X, mesmo com Cancelar no rodapé.
 - Foco preso no painel enquanto aberto, e devolvido ao gatilho ao fechar.
-- Esc sempre fecha (ou abre o aviso de descarte).
+- Esc sempre fecha (ou abre o aviso de descarte), também com o foco no X do canto e o tooltip dele aberto: um Esc só fecha o painel (corrigido em 21/12/2026).
+- O Tab do último controle volta direto ao primeiro (e o Shift+Tab do primeiro, ao último), sem passar por nada fora do painel; o painel é `aria-modal="true"`, e o leitor de tela não sai dele enquanto está aberto (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -194,7 +195,7 @@ Arquivo: `registry/cit/ui/sheet.tsx` (o aviso de descarte em `registry/cit/ui/un
 
 | Peça da ficha | Componente e props |
 |---|---|
-| Painel, lado e tamanho | `SheetContent` com `side` (padrão `right`), `size` (padrão `default`) e `floor` (piso, padrão `true`) |
+| Painel, lado e tamanho | `SheetContent` com `side` (padrão `right`; `left` só para a navegação no celular; `top` e `bottom` marcados `@deprecated`, saem na próxima versão maior), `size` (padrão `default`) e `floor` (piso, padrão `true`) |
 | X do canto | `showCloseButton` (padrão `true`) e `closeLabel` (padrão "Fechar") no `SheetContent` |
 | Cabeçalho | `SheetHeader`, com `SheetTitle` e `SheetDescription` |
 | Corpo | `SheetBody`; carregando com `loading`, esqueleto em `fallback` (padrão `FormSkeleton`; `DetailSkeleton` para detalhe) e `loadingLabel` |
@@ -202,7 +203,7 @@ Arquivo: `registry/cit/ui/sheet.tsx` (o aviso de descarte em `registry/cit/ui/un
 | Gatilho com aviso de descarte | um `Button` com `guard.setOpen(true)` (do `useUnsavedGuard`), no lugar do `SheetTrigger` |
 | Tabela no Sheet | `stackOnNarrow` da Table |
 
-Carregando: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
+Carregando: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal fica desabilitado até o conteúdo chegar, também quando a carga falha (decidido em 17/12/2026): `<Button disabled={!carregou}>`, com `carregou` ligado só quando os dados chegam. O `loading` do corpo desliga também na falha, para o Alert entrar, e por isso não serve de estado do principal. Erro ao salvar: o `disabled` do principal não muda (ele continua habilitado), a mensagem vai no `FieldError` do campo e num `Alert` no topo do `SheetBody` (decidido em 18/12/2026). Quando a carga termina, o `SheetBody` leva o foco ao primeiro campo do corpo, se a pessoa não apertou Tab nem clicou enquanto carregava.
 
 ```tsx
 <SheetBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
@@ -210,17 +211,10 @@ Carregando: `<SheetBody loading={carregando}>`, com o esqueleto do formulário (
 </SheetBody>
 <SheetFooter>
   <Button variant="secondary">Cancelar</Button>
-  <Button disabled={carregando}>Salvar</Button>
+  <Button disabled={!carregou}>Salvar</Button>
 </SheetFooter>
 ```
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código ou a documentação atual:
-- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Decidido em 17/12/2026: quando o conteúdo chega, o foco vai para o primeiro campo, se a pessoa não tiver movido o foco enquanto carregava.*
-- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Decidido em 17/12/2026: o principal fica desabilitado até o conteúdo carregar.*
-- **Largura no celular:** o código usa 640px (`sm`) como corte e 75% de largura abaixo dele. O DS diz que celular é abaixo de 768. Proposta: largura toda abaixo de 768.
-- **Lados:** o código tem `top`, `right`, `bottom` e `left`. O DS usa só a direita. *Decidido em 17/12/2026: os outros lados ficam fora do DS; o Sheet abre pela direita, e no celular o painel de baixo é o Responsive Dialog.*
-
-Das decisões da UX de 2026-11-26:
-- Tirar `top` e `bottom`; `left` só para a navegação no celular.
+Nada pendente.

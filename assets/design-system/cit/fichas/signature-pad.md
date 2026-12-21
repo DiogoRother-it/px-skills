@@ -1,7 +1,7 @@
 # Signature pad
 
 **Para que serve:** capturar uma assinatura feita à mão, com o mouse, a caneta ou o dedo, e guardar como imagem.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 O componente é só o campo. Quem assina, quando, e se a assinatura é obrigatória são regras do produto, e moram na tela que usa.
 
@@ -28,13 +28,15 @@ Um só: altura de 160px, que serve a uma assinatura em linha. A largura é a da 
 1. **Rótulo**: fora do componente, no Field. Obrigatório, sempre visível.
 2. **Quadro**: a área de desenho (`<canvas>`), com borda.
 3. **Instrução**: no meio do quadro vazio. Obrigatória; some no primeiro traço.
-4. **Limpar**: Button `outline`, tamanho `sm`, embaixo à direita. Obrigatório enquanto o campo é editável.
-5. **Ajuda**: opcional, no Field. Para dizer o que a assinatura confirma.
-6. **Erro**: só com erro. Hoje o componente não recebe (ver "O que muda no código").
+4. **Limpar**: Button `secondary`, tamanho `sm`, embaixo à direita. Obrigatório enquanto o campo é editável.
+5. **Digitar o nome**: Button `secondary`, tamanho `sm`, à esquerda do Limpar. Troca o quadro pelo campo de nome completo; no campo de nome, o mesmo botão diz "Desenhar a assinatura" e volta ao quadro (decidido em 18/12/2026).
+6. **Campo de nome completo**: um Input no lugar do quadro, só depois de "Digitar o nome". O nome digitado é a assinatura (decidido em 18/12/2026). O produto pode desligar o nome digitado onde a assinatura precisa ser desenhada; aí o botão "Digitar o nome" não aparece (decidido em 20/12/2026).
+7. **Ajuda**: opcional, no Field. Para dizer o que a assinatura confirma.
+8. **Erro**: só com erro, no Field. O quadro (ou o campo de nome) fica com a borda de erro.
 
 ### Medidas
 
-Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+Medidas do código; bastam para a ficha, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 | Parte | Medida | Origem |
 |---|---|---|
@@ -44,17 +46,19 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Traço | 2px, pontas redondas | espessura fixa do desenho |
 | Resolução do desenho | a densidade da tela (pixels por ponto do aparelho) | |
 | Entre o quadro e o Limpar | 8px | `gap-2` |
-| Limpar | 32px de altura | Button `sm` |
+| Limpar e Digitar o nome | 32px de altura, 8px entre os dois | Button `sm`, `gap-2` |
+| Campo de nome completo | 40px de altura, largura toda | o do Input |
 
 ### Cores
 
 | Parte | Cor |
 |---|---|
-| Borda do quadro | `--border` |
-| Fundo do quadro | transparente |
-| Traço | preto (`#000000`), em qualquer tema |
+| Borda do quadro | `--input`, como os campos; com erro, `--destructive`; desabilitado, `--disabled-border` |
+| Fundo do quadro | `--background` (no escuro, `--input` a 30%), como os campos; somente leitura, `--muted`; desabilitado, `--disabled-bg` |
+| Traço | preto (`#000000`) na imagem, em qualquer tema; no tema escuro, a tela exibe o quadro invertido, e o traço aparece claro sobre o fundo escuro do campo, enquanto a imagem gravada continua preta (decidido em 18/12/2026) |
 | Instrução | `--muted-foreground` |
-| Limpar | as do Button `outline` |
+| Limpar e Digitar o nome | as do Button `secondary` |
+| Campo de nome completo | as do Input |
 
 ### Tipografia
 
@@ -66,23 +70,25 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 - **Rótulo** diz quem assina, como substantivo: "Assinatura do solicitante". Sem dois-pontos.
 - **Instrução no quadro:** "Assine no quadro" (padrão). Troque só para o idioma.
 - **Ajuda** diz o que a assinatura confirma, quando não é óbvio: "Confirma o recebimento do notebook do chamado 4521." Uma frase.
-- **Botão:** "Limpar". Verbo no infinitivo, sem ícone.
+- **Botões:** "Limpar" e "Digitar o nome"; no campo de nome, "Desenhar a assinatura" no lugar de "Digitar o nome". Verbo no infinitivo, sem ícone. Trocáveis para o idioma.
+- **Nome acessível do campo de nome:** "Nome completo" (padrão), trocável para o idioma.
 - **Nome acessível do quadro:** "Quadro de assinatura" (padrão), trocável para o idioma.
 - **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo. Se a assinatura é obrigatória é regra do produto.
 - **Erro específico:** "Assine no quadro para confirmar o recebimento.", e não "Campo obrigatório".
-- **O traço é sempre preto**, mesmo no tema escuro, porque a imagem sai do produto e é vista em fundo branco. Não há escolha de cor nem de espessura.
+- **O traço gravado é sempre preto**, mesmo no tema escuro, porque a imagem sai do produto e é vista em fundo branco. Na tela escura, o traço aparece claro (decidido em 18/12/2026). Não há escolha de cor nem de espessura.
 
 ## Estados
 
 | Estado | Como fica | Quando |
 |---|---|---|
-| Vazio | Borda `--border`, fundo transparente, instrução no meio, Limpar desabilitado | Antes do primeiro traço |
+| Vazio | Borda `--input`, fundo de campo, instrução no meio, Limpar desabilitado | Antes do primeiro traço |
 | Assinando | Cursor em cruz, traço preto de 2px | Mouse, caneta ou dedo no quadro |
 | Assinado | O traço fica; Limpar habilitado | Depois do primeiro traço |
-| Foco | Hoje não existe: o quadro não recebe foco | Ver "Acessibilidade" |
-| Erro | Hoje não existe no componente | Assinatura obrigatória e quadro vazio ao enviar |
+| Foco | O quadro não recebe foco; o campo de nome recebe, como o Input | Ver "Acessibilidade" |
+| Erro | Borda `--destructive`; a mensagem é a do Field | Assinatura obrigatória e quadro vazio ao enviar |
 | Desabilitado | Quadro sem traço, com as cores de desabilitado dos campos (decisão 18) | Campo que não se aplica agora |
 | Somente leitura | Mostra o traço legível, esconde a instrução e o Limpar, cursor comum | Assinatura já gravada |
+| Nome digitado | Campo de nome completo no lugar do quadro; o botão vira "Desenhar a assinatura". Somente leitura e desabilitado seguem o Input | Depois de "Digitar o nome", ou quando o valor gravado é um nome |
 
 **Desabilitado e somente leitura são estados separados** (decidido em 17/12/2026). Assinatura já gravada é somente leitura: o traço precisa continuar legível. Um quadro que não se aplica agora, sem traço, é desabilitado e, como campo, usa as cores de desabilitado (decisão 18).
 
@@ -90,23 +96,29 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 
 - **Assinar:** pressionar e arrastar no quadro. O traço continua se a mão sair do quadro no meio.
 - **O valor é uma imagem PNG**, com fundo transparente (texto `data:image/png;base64,…`). A tela recebe a imagem quando cada traço termina, e não a cada ponto. Limpar entrega valor vazio.
+- **No campo de nome, o valor é o nome digitado** (decidido em 18/12/2026), entregue a cada tecla, junto com o tipo do valor (desenho ou nome). Um valor gravado que não é imagem abre no campo de nome.
 - **Limpar** apaga o quadro todo, na hora, sem confirmação e sem desfazer. Desfazer só o último traço não existe.
+- **Depois de limpar o quadro, o foco fica no Limpar**, agora desabilitado, até a pessoa sair dele; aí ele volta a ficar fora do Tab, como todo botão desabilitado (corrigido em 21/12/2026: o foco caía na página).
 - **Mudar o tamanho da janela** redesenha a assinatura no novo tamanho.
-- **Teclado:** o quadro em si não se usa pelo teclado; Tab passa direto por ele e chega ao Limpar. A alternativa para quem não usa ponteiro é um campo "Digite seu nome completo", e o nome digitado vale como assinatura (decidido em 17/12/2026).
+- **Teclado:** o quadro em si não se usa pelo teclado; Tab passa direto por ele e chega ao "Digitar o nome" e ao Limpar. "Digitar o nome" troca o quadro por um campo de nome completo, e o foco vai para ele; o nome digitado é a assinatura (decidido em 18/12/2026). "Desenhar a assinatura" volta ao quadro, e o foco fica no botão.
+- **Trocar de modo limpa o valor:** assinatura desenhada e nome digitado não convivem. Quem troca de modo depois de assinar começa de novo no outro.
+- **Limpar no campo de nome** apaga o nome e devolve o foco ao campo.
+- **Só desenho:** onde a regra do produto exige assinatura desenhada, o produto desliga o "Digitar o nome". Por padrão ele aparece.
 - **Tema escuro:** quem exibe a assinatura gravada no escuro inverte a cor na exibição (filtro de inversão), e não na gravação.
 
 ## Responsivo
 
 - No celular, o quadro ocupa a largura toda. Tocar e arrastar no quadro assina e não rola a página.
-- O Limpar tem 32px de altura, abaixo dos 44px de toque no celular.
+- O Limpar tem 32px de altura e, abaixo de 768px, a área de toque de 44 × 44px do Button, sem mudar o desenho (decisão 18).
 - A tela não pede para girar o celular: o quadro usa a largura toda (decidido em 17/12/2026).
 
 ## Acessibilidade
 
 - **Rótulo ligado ao campo**, pelo Field. O quadro tem nome acessível próprio ("Quadro de assinatura", em `aria-label`).
-- **O quadro é anunciado como imagem** (`role="img"`). Quem usa leitor de tela não sabe se já há assinatura nem consegue assinar. Ver "O que muda no código".
-- **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`, que hoje o componente não recebe.
-- O Limpar tem nome em texto, sem depender de ícone.
+- **O quadro é anunciado como imagem** (`role="img"`), e o nome diz se já há assinatura ("Quadro de assinatura, assinado"). Quem usa leitor de tela assina pelo "Digitar o nome" (decidido em 18/12/2026).
+- **O campo de nome** tem nome acessível próprio ("Nome completo") e recebe a ajuda, o erro e o obrigatório do Field.
+- **O asterisco é escondido do leitor de tela**; quem informa o obrigatório é o `aria-required`, que vai no campo de nome. O quadro não o leva: o ARIA não prevê obrigatório numa imagem nem num grupo.
+- O Limpar e o "Digitar o nome" têm nome em texto, sem depender de ícone.
 
 ## Faça / Não faça
 
@@ -125,37 +137,43 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Parte | No código |
 |---|---|
 | Rótulo | `FieldLabel`, fora do componente |
-| Quadro | `<canvas>` com `role="img"` e `aria-label={labels.canvasLabel}` |
+| Campo | um grupo (`role="group"`) com o `id`, ligado ao rótulo do Field (`<id>-label`) por `aria-labelledby`; dentro, a caixa com borda e fundo de campo |
+| Quadro | `<canvas>` transparente com `role="img"`, `aria-label` de `labels.canvasLabel` (vazio) ou `labels.canvasSignedLabel` (assinado), `aria-describedby` e `aria-invalid` do Field; no escuro, `dark:invert` |
 | Instrução | `labels.placeholder` |
-| Limpar | `Button` `variant="outline"` `size="sm"`, texto `labels.clear` |
+| Limpar | `Button` `variant="secondary"` `size="sm"`, texto `labels.clear` |
+| Digitar o nome | `Button` `variant="secondary"` `size="sm"` antes do Limpar, texto `labels.typeName`; no campo de nome, `labels.drawSignature`. Some com `allowTypedName={false}` |
+| Campo de nome completo | `Input` com `lettersOnly`, `autoComplete="name"`, `aria-label` de `labels.typedNameLabel`, e o `aria-describedby`, `aria-invalid` e `aria-required` do Field |
 | Ajuda | `FieldDescription` |
 
-**Props:** `value` e `onChange(base64)` (o PNG em `data:image/png;base64,…`; `onChange` dispara no fim do traço, e com `""` ao limpar), `disabled` (hoje também somente leitura), `height` (padrão 160), `labels` (`placeholder`, `clear`, `canvasLabel`; padrão em `DEFAULT_SIGNATURE_PAD_LABELS`), `className`, `id`.
+**Props:** `value` e `onChange(value, { type })`, `disabled` (o campo não se aplica: cores de desabilitado, sem traço novo), `readOnly` (assinatura gravada: o traço, ou o nome, sem instrução nem botões), `height` (padrão 160), `allowTypedName` (padrão `true`), `labels` (`placeholder`, `clear`, `canvasLabel`, `canvasSignedLabel`, `typeName`, `drawSignature`, `typedNameLabel`; padrão em `DEFAULT_SIGNATURE_PAD_LABELS`), `className`, `id`, `aria-invalid`, `aria-required`, `aria-describedby`, `aria-labelledby`.
+
+**O valor e o tipo (decidido em 18/12/2026, API aditiva):**
+- `onChange(value, { type })`, com `type` em `SignaturePadValueType` (`"drawing"` ou `"typed"`). O segundo argumento é novo; quem lê só o primeiro continua funcionando.
+- `type: "drawing"`: `value` é o PNG em `data:image/png;base64,…`, no fim de cada traço, e `""` ao limpar.
+- `type: "typed"`: `value` é o nome digitado, a cada tecla, e `""` ao limpar.
+- Trocar de modo, com valor preenchido, dispara `onChange("", { type })` do modo novo.
+- No `value`, o que começa com `data:image/` abre no quadro; qualquer outro texto não vazio abre no campo de nome. Quem grava a assinatura guarda o tipo junto, ou o deduz pelo prefixo.
 
 - O traço usa `lineWidth = 2`, `strokeStyle = "#000000"` e pontas redondas; o bitmap é criado na escala de `devicePixelRatio`.
-- No tema escuro, a tela exibe a assinatura gravada com a classe `invert`.
+- No tema escuro, a tela exibe a assinatura gravada com a classe `invert`; o próprio quadro também (`dark:invert`), e a imagem gravada continua preta.
+- O clique sem arrastar desenha um ponto do diâmetro do traço.
+- O estado "vazio" acompanha o `value`: o valor que chega depois esconde a instrução e habilita o Limpar; limpar o valor por fora volta a instrução. Um valor não vazio também decide o modo (quadro ou nome).
+- Ao voltar do campo de nome, o `<canvas>` é montado de novo e o bitmap é recriado no tamanho da caixa.
+- No `resize`, a imagem é redesenhada mantendo a proporção, a partir do canto.
 
 ```tsx
-<Field label="Assinatura do solicitante" description="Confirma o recebimento do notebook do chamado 4521." required>
+<Field required>
+  <FieldLabel>Assinatura do solicitante</FieldLabel>
   <FieldControl>
-    <SignaturePad value={assinatura} onChange={setAssinatura} />
+    <SignaturePad
+      value={assinatura.valor}
+      onChange={(valor, { type }) => setAssinatura({ valor, tipo: type })}
+    />
   </FieldControl>
+  <FieldDescription>Confirma o recebimento do notebook do chamado 4521.</FieldDescription>
 </Field>
 ```
 
 ## O que muda no código
 
-- **Assinatura invisível no tema escuro:** o traço é preto e o fundo do quadro é transparente. No escuro, a pessoa assina preto sobre fundo escuro e não vê o que faz. O quadro precisa de fundo claro na tela, sem mudar a imagem gravada.
-- **Borda e fundo de campo:** usa `border` sem cor, que cai em `--border`. Os campos usam `--input` (`#71717a`, 3:1 pela decisão 17) e fundo `--background`. Passar ao padrão de campo.
-- **Clique sem arrastar vira assinatura vazia:** apertar e soltar sem mover manda uma imagem PNG em branco para a tela. O valor deixa de ser vazio, e o obrigatório passa sem assinatura. E não desenha um ponto.
-- **Valor que chega depois:** o estado "vazio" só é lido na montagem. Se o valor chega depois (assinatura carregada do servidor), a instrução fica por cima do traço e o Limpar fica desabilitado. O contrário também: limpar o valor por fora não volta a instrução.
-- **Assinatura distorcida ao mudar o tamanho:** o redesenho estica a imagem para a nova largura e altura, sem manter a proporção.
-- **Sem integração com o Field:** o componente só recebe `id`. Ignora `aria-invalid`, `aria-describedby` e `aria-required` que o `FieldControl` injeta: não mostra erro na borda nem liga a ajuda e o erro. E o `id` vai para o `<canvas>`, que tem `role="img"`: o rótulo aponta para uma imagem.
-- **Sem foco e sem teclado:** o quadro não recebe foco nem anuncia se está assinado. Mínimo: dizer no nome acessível se há assinatura ("Quadro de assinatura, assinado").
-- **Desabilitado e somente leitura juntos:** `disabled` documentado como "somente leitura". Falta separar os dois estados: somente leitura mostra o traço sem instrução nem Limpar; desabilitado usa as cores de desabilitado dos campos.
-- **Alternativa por teclado:** falta implementar o campo "Digite seu nome completo", em que o nome digitado vale como assinatura.
-- **Limpar:** variante `outline`, que passa a `secondary` (decisão 1). Tamanho `sm` sem área de toque de 44px no celular.
-- **Exemplo na vitrine:** a vitrine do @cit não tem exemplo do Signature pad. O script de medidas precisa de um.
-
-Diferenças entre a documentação e o código:
-- A documentação de componentes não tem entrada do Signature pad; só o `component-status.md` o lista, como `beta`. Esta ficha passa a ser a regra.
+Nada pendente.

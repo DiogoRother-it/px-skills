@@ -1,7 +1,7 @@
 # Page Header
 
 **Para que serve:** identificar a página e concentrar as ações principais dela: título, descrição, breadcrumb opcional, status e as ações, com a principal por último à direita.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -44,6 +44,7 @@ O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele
 | Espaço entre o título e a descrição | 8px | `gap-2` |
 | Espaço entre o título e o status | 8px | `gap-2` |
 | Descrição, largura máxima | 65 caracteres | `max-w-prose` |
+| Descrição, linhas | até 2; o resto é cortado com reticências na tela (o leitor de tela lê tudo) | `line-clamp-2` |
 | Espaço entre as ações | 8px | `gap-2` |
 | Botões das ações | 40px, o tamanho padrão do Button | ficha do Button |
 | Botão "…" | o tamanho só com ícone do Button | ficha do Button |
@@ -134,10 +135,8 @@ O que o React já faz sozinho:
 - Põe a principal por último, seja qual for a posição dela em `actions`.
 - Abaixo de 768px, esconde as secundárias e mostra o "…", que abre um `DropdownMenu` com elas; `destructive-secondary` vira item `destructive`.
 - Ação com `href` vira link; desabilitada, perde o endereço e ganha `aria-disabled`.
+- Corta a descrição em 2 linhas (`line-clamp-2`).
 
 ## O que muda no código
 
-- Componente novo (decisão 20). Os padrões da documentação já citavam "Page Header", sem componente.
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
-- **Descrição sem limite de linhas:** o código não corta a descrição. Pela decisão de 17/12, ela tem até 2 linhas: limitar a 2 linhas.
-- **Exemplos com botão "Voltar" no detalhe:** tirar dos exemplos da vitrine, se houver. O padrão Página de Detalhe já diz que a volta é só pelo breadcrumb.
+Nada pendente.

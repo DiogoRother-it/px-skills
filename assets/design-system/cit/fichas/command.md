@@ -35,10 +35,10 @@ O Command também é a peça de dentro do **Combobox** e do **Multi-select**. Qu
 
 | Variante | Identificador | Quando usar |
 |---|---|---|
-| Em diálogo | não definido (na implementação, um componente próprio) | Paleta de comandos que abre por cima da tela, com o fundo escurecido. É também a busca do cabeçalho global, que abre com Ctrl/Cmd + K (decidido em 17/12/2026) |
-| Embutido | não definido (na implementação, o componente base) | Dentro de outro componente: a lista do Combobox e do Multi-select |
+| Em diálogo | `command-dialog`: o nome do componente no código serve de identificador (decidido em 21/12/2026) | Paleta de comandos que abre por cima da tela, com o fundo escurecido. É também a busca do cabeçalho global, que abre com Ctrl/Cmd + K (decidido em 17/12/2026) |
+| Embutido | `command`: o componente base serve de identificador (decidido em 21/12/2026) | Dentro de outro componente: a lista do Combobox e do Multi-select |
 
-**A paleta abre com Ctrl + K (Cmd + K no Mac)** e é a mesma busca do cabeçalho global, não uma paleta separada (decidido em 17/12/2026). O código não tem atalho (ver "O que muda no código").
+**A paleta abre com Ctrl + K (Cmd + K no Mac)** e é a mesma busca do cabeçalho global, não uma paleta separada (decidido em 17/12/2026). O atalho vale numa paleta só por tela: a do cabeçalho global.
 
 ## Tamanhos
 
@@ -87,7 +87,7 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 | Espaço entre ícone e texto | 8px | 8px | `gap-2` |
 | Separador | 1px | 1px | `h-px` |
 | Sem resultado, espaço vertical | 24px em cima e embaixo | 24px | `py-6` |
-| Botão de fechar | | visível por padrão, no canto | Dialog |
+| Botão de fechar | | visível por padrão, no meio da faixa de 48px da busca, a 8px da borda; a busca termina 8px antes dele | `top-2`, `end-2`, `pe-12` na busca |
 
 ### Cores por estado
 
@@ -96,10 +96,11 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 | Conjunto | `--popover-foreground` | `--popover` |
 | Busca, placeholder | `--muted-foreground` | transparente |
 | Busca, desabilitada | `--disabled-text` | transparente |
+| Busca, com foco | contorno de 2px em `--ring`, por dentro da faixa da busca (corrigido em 21/12/2026) | transparente |
 | Borda embaixo da busca e separador | | `--border` |
 | Título do grupo | `--muted-foreground` | |
 | Item | `--foreground`; ícone em `--muted-foreground` | transparente |
-| Item em destaque | `--accent-foreground` | `--accent` |
+| Item em destaque | `--accent-foreground` | `--accent`; pelo teclado, também o contorno de 2px em `--ring`, por dentro do item (corrigido em 20/12/2026) |
 | Item desabilitado | `--disabled-text`, sem opacidade | transparente |
 | Atalho | `--muted-foreground` | |
 
@@ -121,7 +122,7 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 - **Ícone** de 16px à esquerda, em cinza. Ou todos os itens do grupo têm ícone, ou nenhum.
 - **Atalho** só se funciona de verdade na tela. Escreva como a pessoa digita ("Ctrl+N"; no Mac, "⌘N").
 - **Sem resultado:** "Nada encontrado.", o mesmo texto do Combobox e do Multi-select.
-- **Texto longo no item corta com reticências** numa linha só, e o texto inteiro aparece no tooltip (decidido em 17/12/2026). Hoje o código quebra linha.
+- **Texto longo no item corta com reticências** numa linha só, e o texto inteiro aparece no tooltip ao passar o ponteiro (decidido em 17/12/2026). O leitor de tela lê o texto inteiro.
 - **Antes de a pessoa digitar**, a lista mostra os **recentes, até 5** (decidido em 17/12/2026).
 
 ## Estados
@@ -130,18 +131,19 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 |---|---|---|
 | Fechado | Nada na tela (em diálogo) | Padrão |
 | Aberto | Busca com o cursor, lista embaixo | Depois do atalho ou do clique que abre |
-| Item em destaque | Fundo `accent` | O primeiro item da lista, setas do teclado ou ponteiro em cima |
-| Item desabilitado | Texto em `--disabled-text`, sem opacidade (decisão 18) | O comando existe, mas não vale agora |
+| Item em destaque | Fundo `accent`; pelo teclado, também o contorno de 2px em `--ring`, por dentro do item, porque o fundo sozinho não chega a 3:1 (corrigido em 20/12/2026) | O primeiro item da lista, setas do teclado ou ponteiro em cima |
+| Item desabilitado | Texto em `--disabled-text`, sem opacidade (decisão 18) | O comando existe, mas não vale agora, e o motivo é óbvio |
+| Item bloqueado | Texto e ícone em `--disabled-text`, também em destaque (com o fundo `accent` e o contorno do destaque); um Tooltip mostra o motivo; não executa (decidido em 21/12/2026) | O comando existe, não vale agora, e o motivo não é óbvio |
 | Sem resultado | "Nada encontrado." no lugar da lista | A busca não achou nada |
-| Carregando | Skeleton com a forma dos itens (Guia 8). Hoje não há a parte no código | Resultados vindos do servidor |
+| Carregando | Skeleton com a forma dos itens, três linhas (Guia 8); o leitor de tela ouve "Carregando resultados" | Resultados vindos do servidor |
 
-**Desabilitado ou sumir?** Como no Dropdown Menu: se o comando nunca vale nesta tela, ele não aparece. Se vale às vezes, aparece desabilitado.
+**Desabilitado ou sumir?** Como no Dropdown Menu: se o comando nunca vale nesta tela, ele não aparece. Se vale às vezes, aparece desabilitado; quando o motivo não é óbvio, aparece **bloqueado**, com o motivo num Tooltip, como o Button bloqueado (decidido em 21/12/2026). O motivo é curto, no máximo 2 linhas: "Disponível só para administradores".
 
 ## Comportamento
 
 - **Digitar filtra** a lista na hora. Grupos sem item encontrado somem.
-- **A busca é por trecho contínuo**, como no Combobox: o termo precisa aparecer inteiro e seguido no texto (decidido em 17/12/2026). Hoje o código busca de forma difusa (as letras do termo casam espalhadas pelo texto); no Combobox, a medição com 9 status de fluxo mostrou o problema: "teste" trouxe também "Aguardando Documentação Complementar do Solicitante".
-- **Teclado:** o foco começa na busca. Setas para cima e para baixo passam pelos itens, pulando os desabilitados; Enter executa o item em destaque. Esc fecha a paleta e o foco volta para onde estava.
+- **A busca é por trecho contínuo**, como no Combobox: o termo precisa aparecer inteiro e seguido no texto, sem diferença de maiúsculas nem de acento (decidido em 17/12/2026). A busca difusa do `cmdk` saiu: no Combobox, a medição com 9 status de fluxo mostrou o problema ("teste" trazia também "Aguardando Documentação Complementar do Solicitante").
+- **Teclado:** o foco começa na busca. Setas para cima e para baixo passam pelos itens, pulando os desabilitados; Enter executa o item em destaque. **O item bloqueado não é pulado** (decidido em 21/12/2026): destacado pelas setas, mostra o Tooltip com o motivo na hora; com o ponteiro em cima, depois do atraso do Tooltip (500ms). Enter e clique nele não fazem nada e a paleta continua aberta. Esc fecha a paleta e o foco volta para onde estava.
 - **Ao executar, a paleta fecha.** O retorno vem fora dela: carregamento no lugar certo e toast no fim (Guia 8).
 - **Comando que pede confirmação** (excluir, encerrar) abre o **Alert Dialog**, que substitui a paleta. Um overlay por vez (Guia 3).
 - **O ponteiro também destaca** o item; o clique executa.
@@ -151,16 +153,17 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 - No celular, a paleta em diálogo ocupa a largura da tela menos 16px de cada lado (o mesmo do Dialog).
 - No celular, o teclado da tela cobre parte da lista: a lista rola por dentro e a busca fica fixa no topo.
 - Abaixo de 768px, cada item tem no mínimo 44px de altura, a área de toque da decisão 18. Vale também para as listas do Combobox e do Multi-select, que usam o Command.
-- **O atalho no item some no celular**, onde em geral não há teclado físico (decidido em 17/12/2026). Hoje o código mostra sempre.
+- **O atalho no item some no celular** (abaixo de 768px), onde em geral não há teclado físico (decidido em 17/12/2026).
 
 ## Acessibilidade
 
 - **A paleta em diálogo tem nome:** título e descrição só para o leitor de tela (padrão "Paleta de comandos"). Troque pelo nome do que ela busca no produto.
-- **A busca precisa de nome acessível.** O placeholder não nomeia o campo. Hoje a implementação não tem como dar esse nome; o Combobox ganhou um nome para a busca pelo mesmo motivo.
+- **A busca precisa de nome acessível.** O placeholder não nomeia o campo. O campo de busca tem nome próprio (padrão "Buscar na lista"), como o do Combobox: use o mesmo verbo do placeholder ("Buscar chamado").
 - O leitor de tela anuncia o item em destaque enquanto a pessoa anda com as setas.
-- Item desabilitado não depende só da cor; quando o motivo não é óbvio, o código hoje não tem como dizer.
-- "Nada encontrado." precisa ser anunciado, para quem não vê a lista ficar vazia.
-- Foco sempre visível na busca.
+- Item desabilitado não depende só da cor. **Item bloqueado:** anunciado como indisponível (`aria-disabled="true"`), com o motivo como descrição (`aria-describedby`), lida quando as setas chegam nele, sem depender do Tooltip aberto (decidido em 21/12/2026).
+- "Nada encontrado." é anunciado, para quem não vê a lista ficar vazia: uma vez por busca vazia, e não a cada letra a mais (corrigido em 21/12/2026: antes não era lido). O texto fica logo depois da lista, fora dela, para a lista ter só opções e grupos (corrigido em 21/12/2026).
+- **A lista tem nome** em pt-BR (padrão "Opções"; troque pelo que ela mostra, como "Comandos"). Antes o leitor de tela ouvia "Suggestions" (corrigido em 21/12/2026).
+- Foco sempre visível na busca: o contorno de 2px em `--ring` por dentro da faixa (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -179,14 +182,16 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 
 | Parte | Componente | Props |
 |---|---|---|
-| Conjunto embutido | `Command` | `filter` (regra de busca), `shouldFilter` |
-| Conjunto em diálogo | `CommandDialog` | `title` (padrão "Paleta de comandos"), `description`, `showCloseButton` (padrão `true`), `open`, `onOpenChange` |
-| Busca | `CommandInput` | `placeholder` |
-| Lista | `CommandList` | |
-| Sem resultado | `CommandEmpty` | |
+| Conjunto embutido | `Command` | `filter` (regra de busca; padrão: trecho contínuo, `filtroPorTrecho`, que olha o `value` e as `keywords` do item), `shouldFilter`, `label` (vence o `searchLabel`) |
+| Conjunto em diálogo | `CommandDialog` | `title` (padrão "Paleta de comandos"), `description`, `showCloseButton` (padrão `true`), `open`, `onOpenChange`, `openShortcut` (abre com Ctrl + K ou Cmd + K; ligue só na busca do cabeçalho global), `handle` |
+| Busca | `CommandInput` | `placeholder`, `searchLabel` (nome acessível; padrão "Buscar na lista") |
+| Lista | `CommandList` | `label` (nome da lista; padrão "Opções", no lugar do "Suggestions" do `cmdk`) |
+| Sem resultado | `CommandEmpty` | o texto (filho). É um `div` próprio com `role="status"`, montado com a lista e preenchido só quando ela esvazia, porque o `Command.Empty` do `cmdk` força `role="presentation"` (corrigido em 21/12/2026). Dentro da `CommandList`, vai por portal para um irmão logo depois do `listbox` (corrigido em 21/12/2026) |
 | Grupo | `CommandGroup` | `heading` (título) |
-| Item | `CommandItem` | `value`, `onSelect`, `disabled` |
-| Atalho | `CommandShortcut` | |
+| Item | `CommandItem` | `value`, `keywords`, `onSelect`, `disabled`, `blockedReason` (texto do motivo do item bloqueado, decidido em 21/12/2026), `checked` (a opção escolhida, que vai para o `aria-selected`; o destaque fica no `aria-activedescendant`, corrigido em 21/12/2026). O texto solto (string ou número) entra numa linha só, cortado com reticências, com o texto inteiro num `Tooltip` quando corta |
+| Carregando | `CommandLoading` | `label` (anúncio, padrão "Carregando resultados"), `rows` (padrão 3), `progress`. Monte só enquanto carrega |
+| Recentes | `CommandRecentGroup` e `useCommandRecents` | o grupo (`heading`, padrão "Recentes") só aparece com a busca vazia. O `useCommandRecents(storageKey)` devolve `recents` (até 5, do mais novo ao mais velho, guardados no navegador) e `addRecent(value)`, para chamar no `onSelect`. Dê aos itens recentes um `value` próprio ("recente:4821") |
+| Atalho | `CommandShortcut` | some abaixo de 768px |
 | Separador | `CommandSeparator` | |
 
 ```tsx
@@ -206,20 +211,10 @@ A densidade única vale para a paleta. A lista do Combobox e do Multi-select seg
 
 O que o React já faz sozinho:
 - O `cmdk` filtra enquanto a pessoa digita, esconde grupos vazios, anda com as setas pulando os desabilitados e marca o item em destaque (`data-selected`).
+- O item com `blockedReason` não roda o `onSelect`, é montado com `asChild` para levar `aria-disabled="true"`, `data-blocked` e o `aria-describedby` do motivo, e abre um `Tooltip` controlado quando fica destacado pelo teclado (na hora) ou com o ponteiro em cima (500ms). Como o `cmdk` pula todo item com `aria-disabled="true"`, o `Command` tira o atributo dos itens bloqueados durante a tecla e o devolve logo depois, para as setas, o Home e o End pararem neles. O texto cortado do item bloqueado não abre o seu `Tooltip`, para não abrir dois.
 - O `CommandDialog` põe título e descrição dentro do Dialog, escondidos da tela, que é de onde vem o nome acessível do diálogo.
 - A densidade em diálogo vem de seletores internos do `CommandDialog` sobre a busca, os itens e os ícones.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Sem entrada na documentação:** o Command está na lista dos sem regra. A documentação antiga só o cita como peça de montar Select com busca, Combobox e Multi-select ("Popover + Command"). No código, esses já são componentes prontos. Esta ficha passa a ser a regra.
-- **Busca sem nome acessível:** dar ao `CommandInput` a mesma prop `searchLabel` do Combobox.
-- **Busca difusa:** o padrão do `cmdk`. Pela decisão de 17/12, a busca é por trecho contínuo, como no Combobox: trocar a regra de busca do Command.
-- **Duas densidades sem nome:** o `CommandDialog` aumenta a busca para 48px, os itens para 52px e os ícones para 20px por seletores internos. Pela decisão de 17/12, a paleta usa só a densidade do diálogo; a lista do Combobox e do Multi-select continua com a embutida.
-- **Sem atalho de abertura** nem carregamento (a parte de carregamento do `cmdk` não é exportada). Pela decisão de 17/12, a paleta abre com Ctrl + K (Cmd + K no Mac) e é a mesma busca do cabeçalho global: ligar o atalho na busca do cabeçalho.
-- **Atalho no celular:** o `CommandShortcut` aparece sempre. Pela decisão de 17/12, some abaixo de 768px: esconder o atalho no celular.
-- **Botão de fechar na paleta:** fica no canto, por cima da área da busca de 48px. Conferir se encosta na busca.
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
-- **Exemplo da vitrine:** itens "Abrir datas" e "Abrir tour", busca "Buscar...". Trocar por um exemplo do ITSM, com grupos e placeholder que diz o que se procura.
-- **Texto longo no item:** hoje quebra linha. Pela decisão de 17/12, corta com reticências numa linha e mostra o texto inteiro no tooltip.
-- **Recentes sem busca:** o código não guarda nem mostra recentes. Pela decisão de 17/12, antes de digitar a lista mostra os recentes, até 5.
+Nada pendente.

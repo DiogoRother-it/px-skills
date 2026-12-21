@@ -1,7 +1,7 @@
 # Chart Table
 
 **Para que serve:** dar a um gráfico a alternativa em texto: a tabela com os mesmos dados, para o leitor de tela (ou para quem prefere ler números), e a legenda em texto de cada série.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -86,7 +86,7 @@ Na tela, a tabela segue a regra da Table (sem rolagem lateral; empilhar se não 
 - O gráfico desenhado fica escondido do leitor de tela (`aria-hidden`) quando a tabela está junto, para não ler duas vezes.
 - Cabeçalhos com `scope="col"` e, na primeira coluna, `scope="row"`.
 - A amostra de cor da legenda é decorativa (`aria-hidden`); o nome da série informa. A legenda é uma lista (`ul`).
-- Escondida da tela, a tabela continua na ordem de leitura, logo depois do gráfico.
+- Escondida da tela, a tabela continua na ordem de leitura, logo depois do gráfico, e não é parada de Tab: o contêiner dela não rola, então o navegador não o torna focável (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -110,4 +110,4 @@ Na tela, a tabela segue a regra da Table (sem rolagem lateral; empilhar se não 
 
 ## O que muda no código
 
-- Componente novo.
+Nada pendente.

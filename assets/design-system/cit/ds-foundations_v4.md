@@ -54,6 +54,34 @@ Sistema de tokens visuais que comunicam identidade, hierarquia, estados e feedba
 - Média ênfase → neutros mais escuros
 - Baixa ênfase → neutros claros
 
+### Hover do controle desligado
+`--input-hover` é um tom acima do `--input`, para o hover do trilho desligado do Switch (decidido em 17/12/2026). No claro, `#52525b` (7,73:1 sobre o branco). No escuro clareia, como o `--primary-hover`: `#a1a1aa`, que a 80% sobre o fundo dá 5,29:1, com a bolinha a 3,42:1 sobre o trilho. O trilho desligado, sem hover, é o `--input` cheio no escuro: 3,8:1 sobre o card (decidido em 20/12/2026).
+
+### Texto na cor da marca
+`--primary-ink` é o texto na cor da marca: link, Botão Link, página atual do Breadcrumb, identificador clicável do Table Cards, ação do Toast, link de suporte do Exception State, links do Rich Text Editor (decidido em 21/12/2026). Ele garante 4,5:1 sobre `--background`, `--card`, `--page`, `--muted` e `--accent`, no claro e no escuro, nas duas marcas. Ícone e borda seguem no `--primary`, que só precisa de 3:1. Sem marca, o `--primary-ink` é o próprio `--primary` do tema.
+
+| Marca e tema | Valor | `--background` | `--card` | `--page` | `--muted` | `--accent` |
+|---|---|---|---|---|---|---|
+| centralit, claro | `#2e7d0d` (o próprio `--primary`) | 5,18:1 | 5,18:1 | 4,71:1 | 4,71:1 | 4,84:1 |
+| centralit, escuro | `#78a853` (o `--primary` dava 4,45:1 sobre o `--accent`) | 7,13:1 | 6,59:1 | 7,13:1 | 5,34:1 | 5,05:1 |
+| run2biz, claro | `oklch(0.53 0.13 245.792)` (o `--primary` dava 4,13:1 sobre o `--page`) | 5,21:1 | 5,21:1 | 4,74:1 | 4,74:1 | 4,78:1 |
+| run2biz, escuro | `oklch(0.68 0.12 245.8)` (o próprio `--primary`) | 6,99:1 | 6,46:1 | 6,99:1 | 5,24:1 | 5,28:1 |
+
+Medido no navegador, com a cor composta sobre o fundo real. Também passa sobre o `--popover` (5,18:1, 5,95:1, 5,21:1 e 5,84:1) e sobre o `--destructive-bg` (4,73:1, 5,63:1, 4,77:1 e 5,53:1).
+
+### Marca run2biz
+A run2biz tem todos os tokens que o `centralit` define, para não depender do tema do shadcn. Os neutros (zinco), o raio, o `--input` e os gráficos 2 a 5 são os do `centralit`; o que é cor de marca sai do azul da primária. Status, desabilitado e sombras vêm da base do tema. Contraste dos pares novos:
+
+| Par | Claro | Escuro |
+|---|---|---|
+| `--accent-foreground` sobre `--accent` (e o mesmo par da barra lateral) | 7,05:1 | 10,52:1 |
+| `--foreground` sobre `--background` | 19,90:1 | 18,10:1 |
+| `--muted-foreground` sobre `--background` e sobre `--muted` | 5,95:1 e 5,42:1 | 7,76:1 e 5,81:1 |
+| `--secondary-foreground` sobre `--secondary` | 18,10:1 | 13,55:1 |
+| `--input` sobre `--background` | 4,83:1 | 4,12:1 |
+| `--border-brand` sobre `--background` | 3,61:1 | 3,34:1 |
+| `--chart-1` sobre `--background` e sobre `--card` | 4,54:1 | 6,97:1 e 6,44:1 |
+
 > **Tokens reais de cor vivem no `uikit-[projeto].html`.** Este arquivo define os papéis; o UIKit define os valores.
 
 ---
@@ -294,6 +322,7 @@ A regra que as fichas já seguiam, agora nos fundamentos. Vale para todo compone
 | `--duration-base` | 200ms | `duration-(--duration-base)` | Abrir e fechar Dialog e Alert Dialog; fundo do Sheet; abrir e fechar o Accordion e girar a seta dele |
 | `--duration-slow` | 300ms | `duration-(--duration-slow)` | Sheet fechando |
 | `--duration-slower` | 500ms | `duration-(--duration-slower)` | Sheet abrindo |
+| `--delay-tooltip` | 500ms | lido pelo Tooltip | Atraso para o Tooltip abrir no mouse (decidido em 17/12/2026) |
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | `ease-standard` | Mudança de estado no lugar: Accordion |
 | `--ease-enter` | `cubic-bezier(0, 0, 0.2, 1)` | `ease-enter` | Entrada: Dialog, Alert Dialog, Sheet, Dropdown Menu, Popover, Tooltip |
 | `--ease-exit` | `cubic-bezier(0.4, 0, 1, 1)` | `ease-exit` | Saída: os mesmos |

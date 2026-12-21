@@ -48,7 +48,7 @@ Um tamanho só: a largura acompanha o texto até o máximo de 288px (uns 48 cara
 | Parte | Medida | Origem no código |
 |---|---|---|
 | Balão | largura do texto, até 288px; padding de 16px nas laterais e 8px em cima e embaixo; raio 8px; sem borda | `w-fit max-w-72`, `px-4 py-2`, `rounded-md` (`--radius`) |
-| Seta | quadrado de 10px girado 45°, raio 2px | `size-2.5 rotate-45 rounded-[2px]` |
+| Seta | quadrado de 10px girado 45°, raio 2px | `size-2.5 rotate-45 rounded-xs` |
 | Distância do gatilho | 0 (a seta encosta no gatilho); em cima e centralizado por padrão | posição `top`, alinhamento `center`, distância 0 |
 
 **Cores**
@@ -62,7 +62,7 @@ O balão não tem estados de cor: ou está aberto, ou não existe.
 
 **Tipografia:** `text-body-sm` (12/16px, peso 400).
 
-**Tempos:** atraso de 500ms para abrir no mouse; na hora com teclado e toque. Abre com esmaecimento, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída. Camada `--z-overlay`.
+**Tempos:** atraso de 500ms para abrir no mouse, no token `--delay-tooltip` (decidido em 17/12/2026); na hora com teclado e toque. Abre com esmaecimento, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída. Camada `--z-overlay`.
 
 ## Conteúdo
 
@@ -92,7 +92,7 @@ O balão não tem estados de cor: ou está aberto, ou não existe.
 
 ## Comportamento
 
-- **Atraso de 500 ms** no mouse, para não abrir quando o ponteiro só passa a caminho de um clique. O tempo é um só para a tela inteira e só muda com motivo.
+- **Atraso de 500 ms** no mouse (`--delay-tooltip`), para não abrir quando o ponteiro só passa a caminho de um clique. O tempo é um só para a tela inteira e só muda com motivo.
 - **Teclado:** abre quando o gatilho recebe foco pelo Tab e fecha ao sair dele ou com Esc. O tooltip nunca recebe foco.
 - **Toque no celular e no tablet:** um toque no gatilho abre, outro toque no gatilho fecha, e um toque fora fecha. A opção "abrir pelo toque" decide quando o toque abre:
 
@@ -136,15 +136,14 @@ Arquivo: `registry/cit/ui/tooltip.tsx`.
 
 | Conceito da ficha | Componente e props |
 |---|---|
-| Atraso da tela | `delay` do `TooltipProvider` (padrão 500) |
+| Atraso da tela | `delay` do `TooltipProvider`; sem ele, o provider lê `--delay-tooltip` do tema ao montar (500 quando o token não existe) |
 | Gatilho | `TooltipTrigger` |
 | Balão | `TooltipContent`, com `side` (padrão `top`), `align` (padrão `center`), `sideOffset` (padrão 0) e `alignOffset` |
 | Abrir pelo toque | `openOnTouch` no `Tooltip`: omitido é o automático (abre quando o gatilho não é uma ação), `true` sempre, `false` nunca |
 | Desativado | `disabled` no `Tooltip` |
 | Botão só com ícone ou bloqueado | a prop `tooltip` do `Button` (com `blocked` no bloqueado), que monta o tooltip e o `aria-label` |
+| Ponto de ajuda (?) | `TooltipHelp`, com o texto da ajuda nos filhos: botão focável de 16px com área de toque de 44px abaixo de 768px, `label` (nome acessível, padrão "Ajuda") e `side`. O texto da ajuda também vira a descrição do botão (`aria-describedby`), e o toque abre o balão |
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código atual e a documentação antiga:
-- O atraso de 500 ms está no `delay` do `TooltipProvider`. Se validado, levar para um token de duração (item 3.5). *Decidido em 17/12/2026: o atraso de 500ms vira token de duração.*
-- Gatilho que não é focável (ícone solto) não abre pelo teclado. Avaliar um gatilho de ajuda (?) pronto, já focável e com área de toque de 44px.
+Nada pendente.

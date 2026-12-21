@@ -57,10 +57,10 @@
 | `sm` | 32px (`h-8`) | 16px (`px-4`) | 8px (`gap-2`) | 8px | 16px (`size-4`) | 14px peso 500 (`text-sm`) |
 | `default` | 40px (`h-10`) | 16px (`px-4`), padding vertical 8px (`py-2`) | 8px | 8px | 16px | 14px peso 500 |
 | `lg` | 48px (`h-12`) | 24px (`px-6`); 16px (`px-4`) quando há ícone | 8px | 8px | 16px | 14px peso 500 |
-| `icon-xs` | 24 × 24px (`size-6`) | não definido no código (ícone centrado) | não se aplica | 8px | 12px | não se aplica |
-| `icon-sm` | 32 × 32px (`size-8`) | não definido no código (ícone centrado) | não se aplica | 8px | 16px | não se aplica |
-| `icon` | 40 × 40px (`size-10`) | não definido no código (ícone centrado) | não se aplica | 8px | 16px | não se aplica |
-| `icon-lg` | 48 × 48px (`size-12`) | não definido no código (ícone centrado) | não se aplica | 8px | 16px | não se aplica |
+| `icon-xs` | 24 × 24px (`size-6`) | 0 (sem padding: o ícone fica centrado, com 6px de cada lado) (decidido em 21/12/2026) | não se aplica | 8px | 12px | não se aplica |
+| `icon-sm` | 32 × 32px (`size-8`) | 0 (sem padding: o ícone fica centrado, com 8px de cada lado) (decidido em 21/12/2026) | não se aplica | 8px | 16px | não se aplica |
+| `icon` | 40 × 40px (`size-10`) | 0 (sem padding: o ícone fica centrado, com 12px de cada lado) (decidido em 21/12/2026) | não se aplica | 8px | 16px | não se aplica |
+| `icon-lg` | 48 × 48px (`size-12`) | 0 (sem padding: o ícone fica centrado, com 16px de cada lado) (decidido em 21/12/2026) | não se aplica | 8px | 16px | não se aplica |
 
 O raio vem do `--radius` do tema (0.5rem, 8px). A borda, quando a variante tem, é de 1px. Área de toque abaixo de 768px: no mínimo 44 × 44px (`min-h-11`, `min-w-11`).
 
@@ -73,7 +73,7 @@ O raio vem do `--radius` do tema (0.5rem, 8px). A borda, quando a variante tem, 
 | `destructive-secondary` | `--background` / `--destructive-ink` (sem ele, `--destructive` misturado a 25% de `--foreground`) / `--destructive` a 40%; sombra `--shadow-flat`. No escuro, fundo `--input` a 30% e borda `--destructive` a 60% | fundo `--destructive` a 10% (a 20% no escuro) | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 | `secondary` | `--background` / `--foreground` / `--border`; sombra `--shadow-flat` | fundo `--border` (`--muted` no escuro) | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 | `ghost` | transparente / herdado / sem borda | `--accent` / `--accent-foreground` (`--accent` a 50% no escuro) | transparente / `--disabled-text` |
-| `link` | transparente / `--primary` / sem borda | sublinhado, afastado 4px | transparente / `--disabled-text`, sem sublinhado |
+| `link` | transparente / `--primary-ink` / sem borda | sublinhado, afastado 4px | transparente / `--disabled-text`, sem sublinhado |
 
 Estados que valem para toda variante:
 
@@ -109,8 +109,8 @@ Estados que valem para toda variante:
 | Hover | Fundo um tom acima | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Pressionado | Fundo `--accent`, texto `--accent-foreground` e borda de 1px em `--primary`, como o Toggle pressionado | Opção "ativo". Na barra de ferramentas, o botão que liga e desliga é o **Toggle**, não o Button (decidido em 17/12/2026) |
-| Carregando | Anel girando no lugar do ícone final (ou do ícone, se só com ícone); não aceita outro clique. No nível 2, o texto da fase no lugar do rótulo, com a largura do maior texto | Requisição ao servidor (ver "Carregamento") |
-| Sucesso | Check no lugar do ícone final (ou do ícone), desabilitado, por 700 ms (400 ms com movimento reduzido) | A requisição terminou bem (opção "sucesso") |
+| Carregando | Anel girando no lugar do ícone final (ou do ícone, se só com ícone); não aceita outro clique. No nível 2, o texto da fase no lugar do rótulo, com a largura do maior texto. **O foco fica no botão** (corrigido em 21/12/2026) | Requisição ao servidor (ver "Carregamento") |
+| Sucesso | Check no lugar do ícone final (ou do ícone), desabilitado, por 700 ms (400 ms com movimento reduzido). O foco continua no botão | A requisição terminou bem (opção "sucesso") |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border` e texto `--disabled-text`, em toda variante com fundo (o Primário e o Perigo também ficam cinza); o Fantasma e o Link só com o texto. Sem opacidade (decisão 18). Sem hover nem clique, fora da ordem do Tab | A ação não existe neste momento e não precisa de explicação |
 | Bloqueado | Igual ao desabilitado, mas alcança foco e ponteiro, e o tooltip diz o motivo | A ação existe, mas falta algo ("Falta: ação") |
 | Erro | Borda `destructive` sólida | O botão faz parte de um campo com erro |
@@ -141,14 +141,16 @@ Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, 
 ## Responsivo
 
 - No celular, botões de rodapé podem ocupar a largura toda, empilhados, com o primário **em cima**.
-- Área de toque de no mínimo 44 × 44px abaixo de 768px (decisão 18), por dentro e sem mudar o desenho: o denso (24), o pequeno (32) e o médio (40) ficam dentro de uma área invisível maior, centrada no botão. Vem no botão; quem usa só o visual do botão em células vizinhas (o dia do Calendar, a Pagination) não ganha a área, porque ali uma área invadiria a outra.
+- Área de toque de no mínimo 44 × 44px abaixo de 768px (decisão 18), por dentro e sem mudar o desenho: o denso (24), o pequeno (32) e o médio (40) ficam dentro de uma área invisível maior, centrada no botão. Vem no botão; quem usa só o visual do botão em células vizinhas (o dia do Calendar) não ganha a área, porque ali uma área invadiria a outra. A Pagination põe a área no próprio link.
 
 ## Acessibilidade
 
 - **Só com ícone: tooltip obrigatório**, e é dele que sai o nome acessível. Um `aria-label` explícito vence o tooltip quando o nome precisa ser mais longo ("Mais ações do chamado 123").
 - **Bloqueado: tooltip obrigatório** (é o motivo) e nome acessível obrigatório, mesmo com rótulo.
 - Abre em outra aba: avisar o leitor de tela ("abre em nova aba"), além do ícone. A opção "externo" faz isso com um texto só para leitor de tela (padrão "abre em nova aba", que pode ser trocado); no só com ícone, o aviso entra no fim do nome acessível.
+- **Botão que leva a outro endereço continua link** (corrigido em 21/12/2026). Com a aparência de botão e o destino num link (o externo, por exemplo), o leitor de tela anuncia "link", e não "botão": abre com Enter, como qualquer link, e o Espaço rola a página.
 - **Carregando:** o nome do botão continua o rótulo ("Salvar"), mesmo com o texto da fase na tela, e o botão fica com `aria-busy` durante o envio.
+- **O foco não sai do botão no envio** (corrigido em 21/12/2026). Carregando e sucesso deixam o botão indisponível (`aria-disabled`) sem tirá-lo da ordem do Tab: quem salvou pelo teclado continua no botão, e no Button Group e no Split Button também. Só o desabilitado sai da ordem do Tab.
 - **Anúncio do envio:** uma região `aria-live="polite"` ao lado do botão, e não dentro (para não entrar no nome dele), anuncia só o início ("Salvando") e o fim ("Salvo" ou o erro). As fases do meio só quando mudam o que a pessoa deve fazer ("Tentando novamente em 3s"). Textos do anúncio: início (padrão: o texto da fase sem as reticências, ou "Carregando"), fim (padrão: "Concluído"), erro (a mensagem do erro, sem padrão) e fase (a fase do meio que deve ser lida). A região existe quando o anúncio ou a lista de fases é passado desde a montagem, e pode ser desligada.
 - Foco sempre visível. Nunca tire o contorno de foco.
 
@@ -181,7 +183,9 @@ Arquivo: `registry/cit/ui/button.tsx`. Variante e tamanho pelas props `variant` 
 
 - `outline` e `tertiary` ainda são aceitos como sinônimos `@deprecated` de `secondary` e `link`, com o mesmo visual, até sair.
 - O `type="button"` já vem por padrão.
-- A área de toque de 44px é um `::after` no componente `Button`, e não no `buttonVariants`: quem usa só o `buttonVariants` (o dia do Calendar, a Pagination) não ganha a área.
+- Com `render={<a href="…" />}`, o `<a>` fica sem `role` (corrigido em 21/12/2026): o Base UI punha `role="button"` em todo alvo de `render` com `nativeButton={false}`, e o link era anunciado como botão. O Espaço também não ativa o link. Um `role` passado por quem usa vence.
+- Com `render`, o `startIcon`, o `endIcon` e a seta do `external` aparecem como no botão comum (corrigido em 21/12/2026): antes só o rótulo era desenhado, e o link do "Abrir no portal" ficava sem a seta.
+- A área de toque de 44px é um `::after` no componente `Button`, e não no `buttonVariants`: quem usa só o `buttonVariants` (o dia do Calendar) não ganha a área; a Pagination põe o `touch-target` no próprio link.
 
 ```tsx
 <Button
@@ -198,4 +202,4 @@ Arquivo: `registry/cit/ui/button.tsx`. Variante e tamanho pelas props `variant` 
 
 ## O que muda no código
 
-- **Pressionado (`active`):** hoje é fundo `--accent` com anel interno de 1px em `--ring` a 40%. Pela decisão de 17/12, ganha o mesmo visual do Toggle pressionado: borda de 1px em `--primary` no lugar do anel interno. Barras de ferramentas que usam o Button `active` passam a usar o Toggle.
+Nada pendente.

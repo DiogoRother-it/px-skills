@@ -1,7 +1,7 @@
 # Description List
 
 **Para que serve:** mostrar os pares de rótulo e valor de um registro (dados do solicitante, resumo do chamado, detalhe do contrato), em uma ou duas colunas.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -39,7 +39,7 @@ Um tamanho de texto: 14px.
 |---|---|---|
 | Espaço entre rótulo e valor (`vertical`) | 4px | `gap-1` |
 | Espaço entre rótulo e valor (`horizontal`) | 16px | `gap-4` |
-| Largura no `horizontal` | rótulo 1/3, valor 2/3 (decidido em 17/12/2026; o código ainda usa 2 e 3 partes) | grade `1fr` e `2fr` |
+| Largura no `horizontal` | rótulo 1/3, valor 2/3 (decidido em 17/12/2026) | grade `1fr` e `2fr` |
 | Espaço entre os pares | 16px | `gap-y-4` |
 | Espaço entre as colunas | 24px | `gap-x-6` |
 | Com divisória | 16px acima e abaixo de cada par, linha de 1px embaixo, sem espaço extra entre os pares | `py-4`, `border-b` |
@@ -111,5 +111,4 @@ Sem teclado próprio; links e botões no valor seguem os deles.
 
 ## O que muda no código
 
-- Componente novo.
-- Proporção no `horizontal`: falta trocar a grade de 2 e 3 partes por 1/3 rótulo e 2/3 valor.
+Nada pendente.

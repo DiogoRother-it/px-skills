@@ -1,7 +1,7 @@
 # Table
 
 **Para que serve:** mostrar registros da mesma entidade em linhas e colunas, para comparar, ordenar, selecionar e agir sobre eles.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -23,7 +23,9 @@
 
 O rodapé de paginação acompanha a variante da tabela: a paginação da tabela com a mesma variante.
 
-**Zebra e Expansão: criar as duas** (decisão 13). Zebra (linhas alternadas) é uma opção da Table (`striped`), nas duas variantes: linhas pares com fundo `muted` a 30%, com o hover e a seleção por cima. Use em tabela larga, em que o olho perde a linha. Expansão (linha que abre o detalhe embaixo) será um recurso da Table, com regra própria nesta ficha quando for desenhada. Data Grid (edição na célula, colunas configuráveis) fica fora até um produto pedir.
+**Formatos:** Tabela (o padrão desta ficha) e Cartões, sobre os mesmos dados, com a mesma seleção, ordenação, paginação e estados. A tela troca de formato por um seletor ao lado do título (ver "Formato Cartões", decidido em 20/12/2026).
+
+**Zebra e Expansão: criar as duas** (decisão 13). Zebra (linhas alternadas) é uma opção da Table (`striped`), nas duas variantes: linhas pares com fundo `muted` a 30%, com o hover e a seleção por cima. Use em tabela larga, em que o olho perde a linha. Expansão (linha que abre o detalhe embaixo) fica fora até um produto pedir; aí o PX desenha a regra nesta ficha (decidido em 17/12/2026). Até lá, o detalhe do registro abre no Sheet. Data Grid (edição na célula, colunas configuráveis) fica fora até um produto pedir.
 
 ## Tamanhos
 
@@ -78,8 +80,8 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 | Fundo da linha | sem fundo | `--card` em cada célula |
 | Borda | linha `--border` embaixo do cabeçalho e de cada linha (a última sem) | `--border` em volta de cada linha |
 | Hover na linha | `--muted` a 50% | `--muted` a 50% nas células |
-| Menu aberto na linha | `--muted` a 50% | `--muted` a 50% |
-| Selecionada | `--muted` | `--muted` |
+| Menu aberto na linha (o "…" ou o botão direito) | `--muted` a 50% | `--muted` a 50% nas células (corrigido em 21/12/2026) |
+| Selecionada | `--muted` | `--muted` nas células, por cima do hover e da zebra (corrigido em 21/12/2026) |
 | Zebra (linhas pares) | `--muted` a 30% | `--muted` a 30% nas células |
 | Cabeçalho fixo | `--background` | `--background` |
 | Rodapé de totais | `--muted` a 50%, borda `--border` em cima | igual |
@@ -237,6 +239,145 @@ Título nunca genérico ("Sem dados").
 | "Nenhum resultado para \"rede\"" com "Limpar filtros" | "Sem dados" |
 | Empilhar no celular, com rótulo em cada valor | Encolher a tabela até a fonte ficar ilegível |
 
+## Formato Cartões
+
+A Table tem dois formatos sobre os mesmos dados: **Tabela** (linhas e colunas, o resto desta ficha) e **Cartões**, em que cada registro é um cartão de largura cheia com três faixas (decidido em 20/12/2026). Nasceu da Listagem de tickets do ITSM. Não é o [Record Cards](record-cards.md): aquele é a grade de cartões para tela estreita, sem seleção em lote.
+
+### Use quando / Não use quando
+
+| Use quando | Não use quando, e use |
+|---|---|
+| A pessoa trabalha a fila registro a registro e cada um tem contexto que não cabe numa linha (o caminho "Serviço › Atividade", um resumo, indicadores) | A pessoa compara muitos registros coluna a coluna → formato **Tabela** |
+| A mesma tela precisa dos dois jeitos de ler, e a pessoa escolhe | Poucos campos e uma ou duas ações, em grade, sem seleção → **Record Cards** |
+| A fila tem estados que pedem ação (vencido, a vencer) e eles precisam saltar aos olhos | Fluxo por etapas → **Kanban** |
+
+### O que os dois formatos dividem
+
+Os dois formatos são a mesma Table, e a troca de formato não perde nada (decidido em 20/12/2026):
+
+- **Seleção:** o mesmo conjunto de marcados. No formato Cartões, cada cartão tem o checkbox no começo da faixa 1, e o "marcar todos da página" fica numa linha acima da lista, à esquerda, porque não há cabeçalho.
+- **Barra de seleção:** a mesma [Bulk Actions Bar](bulk-actions-bar.md), com as mesmas ações em lote.
+- **Ordenação:** o mesmo campo e a mesma direção. No formato Cartões, sem cabeçalho de coluna, a ordem é escolhida no "Ordenar por", um botão secundário `sm` com menu, na mesma linha do "marcar todos", à direita.
+- **Paginação:** a mesma paginação da tabela, variante `spaced`, logo abaixo.
+- **Estados:** carregando, vazio, sem resultado e erro, com os mesmos textos (ver "Estados" abaixo).
+
+### O seletor de formato
+
+- Fica ao lado do título da página, à direita dele: um **Toggle Group** com dois itens só com ícone, Tabela (ícone de tabela) e Cartões (ícone de cartões empilhados), cada um com tooltip ("Tabela", "Cartões"). Nome do grupo para o leitor de tela: "Formato da lista".
+- A ordem dos itens é fixa, Tabela e depois Cartões, seja qual for o formato inicial.
+- **O produto escolhe com qual formato a tela abre.** Depois, vale a escolha da pessoa, guardada no navegador por tela (uma chave por tela, como "chamados:formato") (decidido em 20/12/2026).
+- No celular o seletor continua, e a pessoa escolhe o formato; a Tabela rola de lado (decidido em 20/12/2026).
+- Acima dos cartões, numa linha: "Marcar todos" à esquerda e "Ordenar por" à direita. O seletor mostra sempre Tabela e depois Cartões. O menu do botão direito no cartão é do produto (confirmado em 20/12/2026).
+
+### Especificação do cartão
+
+**Anatomia**
+
+1. Lista: os cartões empilhados, um por linha.
+2. Cartão: superfície clicável, com a borda lateral de 4px.
+3. Faixa 1, identificação: seleção, ícone de prioridade (opcional), identificador como link, contexto em níveis ("Serviço › Atividade"), meta opcional com ícones pequenos e divisores finos e, na ponta direita, o status (ponto e rótulo).
+4. Faixa 2, campos: colunas de largura fixa, iguais em todos os cartões da página, cada campo com rótulo pequeno sobre o valor; uma coluna flexível fica com a sobra; no fim, a coluna fixa das ações.
+5. Ações: o primário só com ícone (o CTA, "Ver"), e depois o "…" com o menu.
+6. Faixa 3, rodapé (opcional): uma linha com um texto cortado à esquerda e indicadores pequenos à direita.
+
+**Medidas**
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Largura do cartão | a da lista inteira | |
+| Espaço entre cartões | 8px | `gap-2` |
+| Borda | 1px; a lateral esquerda sempre 4px | `border`, `border-l-4` |
+| Raio | 8px | `rounded-md` |
+| Faixa 1 | 32px de altura, 16px nas laterais, 8px entre os itens | `h-8`, `px-4`, `gap-x-2` |
+| Divisor da faixa 1 | 1px de largura, 16px de altura | `w-px`, `h-4` |
+| Ícones da faixa 1 (prioridade, meta, seta do contexto) | 16px, 8px do texto | `size-4`, `gap-2` |
+| Ponto do status | 8px, redondo, 8px do rótulo | `size-2`, `gap-2` |
+| Faixa 2 a partir de 1024px | 56px de altura, 16px nas laterais, 16px entre colunas | `h-14`, `px-4`, `gap-x-4` |
+| Colunas da faixa 2 | larguras fixas em múltiplos de 8px, a mesma lista para todos os cartões da página; a coluna flexível perto do fim; a das ações por último, com largura fixa | molde de colunas da lista |
+| Coluna das ações | botões de 32px (`icon-sm`), 8px entre eles; largura fixa que cabe o maior conjunto de botões da página | Button |
+| Faixa 3 | 40px de altura mínima, 16px nas laterais, 16px entre o texto e os indicadores, linha de 1px em cima | `min-h-10`, `px-4`, `gap-4`, `border-t` |
+
+Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px para as ações (três botões de 32px e dois espaços de 8px). A largura das ações é fixa de propósito: com largura automática, o cartão com um botão a mais desalinhava todas as colunas.
+
+**Cores por parte e estado**
+
+| Parte e estado | Token |
+|---|---|
+| Fundo do cartão | `--card` |
+| Borda (e a lateral, quando não há estado) | `--border` |
+| Sombra | `--shadow-card` |
+| Hover | borda `--primary` a 60% e sombra `--shadow-priority` (a lateral de estado mantém a cor) |
+| Foco | contorno de 2px em `--ring`, afastado 2px |
+| Selecionado | fundo `--muted`, como a linha selecionada da Tabela (decidido em 20/12/2026) |
+| Lateral `destructive` (vencido) | `--destructive` |
+| Lateral `warning` (a vencer) | `--warning` |
+| Identificador | `--primary-ink`, sublinhado (decidido em 21/12/2026) |
+| Contexto: níveis de cima e seta | `--muted-foreground` |
+| Contexto: último nível | `--foreground` |
+| Meta e divisor | `--muted-foreground` e `--border` |
+| Rótulo do status | `--foreground` |
+| Ponto do status | `--muted-foreground` (neutro), `--info`, `--success`, `--warning` ou `--destructive` |
+| Rótulo do campo | `--muted-foreground` |
+| Valor do campo | `--foreground`; campo vazio em `--muted-foreground` |
+| Fundo da faixa 3 | `--muted` a 50% |
+| Lista | sobre o fundo `--page` da tela |
+
+**Tipografia**
+
+- Faixa 1: 12px (`text-caption`). Identificador: 14px peso 600, algarismos de mesma largura. Último nível do contexto: peso 600. Rótulo do status: peso 500.
+- Faixa 2: rótulo 12px; valor 12px peso 500. O campo que identifica a pessoa ou o objeto (o solicitante, por exemplo): valor 14px peso 600. Como no ITSM (decidido em 20/12/2026).
+- Faixa 3: 12px, uma linha só.
+
+### Conteúdo do cartão
+
+- **Status:** no formato Cartões, ponto de 8px na cor do status e o rótulo escrito por extenso, na ponta direita da faixa 1. No formato Tabela, o status continua no **Badge** (decidido em 20/12/2026).
+- **Borda lateral de estado:** opcional, 4px, só para estado que pede ação: `destructive` (vencido) e `warning` (a vencer). Sem estado, a lateral fica na cor da borda (decidido em 20/12/2026). **Nunca é o sinal único:** o estado também aparece escrito no cartão (o texto do prazo, por exemplo, "Venceu há 2 h").
+- **Campos:** os mesmos em todos os cartões da página e na mesma ordem, para a mesma informação cair sempre no mesmo lugar. Rótulo curto. Valor de uma linha, cortado com reticências, com o texto inteiro no tooltip. Sem valor: "Não informado".
+- **Ações:** um primário só por cartão, só com ícone e tooltip, antes do "…". O "…" leva o mesmo menu da linha do formato Tabela.
+- **Rodapé:** um texto de uma linha (um resumo ou a descrição) e indicadores pequenos (anexos, vínculos) com nome para o leitor de tela. Se o rodapé aparece, e se os indicadores ficam nele ou na ponta direita da primeira faixa, é escolha do PX para o produto (decidido em 20/12/2026). Sem texto nem indicador, o rodapé não aparece.
+- O que é do produto (o significado do prazo, do resumo, dos indicadores) entra nos espaços: o DS fixa a forma, não o negócio.
+
+### Estados do formato Cartões
+
+| Estado | Como fica |
+|---|---|
+| Carregando | Cartões de esqueleto com a altura dos reais (faixa 1 de 32px e faixa 2 de 56px), 5 por padrão, escondidos do leitor de tela; o "marcar todos", o "Ordenar por" e a paginação continuam na tela |
+| Vazio, sem resultado e sem permissão | O **Empty** `section` numa caixa com a borda, o raio e a sombra do cartão, com os mesmos textos e ações do formato Tabela |
+| Erro | O mesmo, com o ícone em `--destructive` e "Tentar novamente" |
+
+### Comportamento do cartão
+
+- **O cartão inteiro é clicável** e abre o detalhe. Ele recebe foco pelo Tab, e o Enter abre.
+- Os controles de dentro (seleção, identificador, botões, "…") são alcançados pelo Tab, cada um na sua vez, e o clique ou o Enter neles faz só a ação deles: não abre o cartão.
+- Quem arrasta o mouse para selecionar um texto do cartão não abre o detalhe.
+- O botão direito no cartão pode abrir o mesmo menu do "…" (Context Menu), como atalho; nunca é o único caminho.
+
+### Responsivo do cartão
+
+- **A partir de 1024px:** a faixa 2 usa o molde de colunas fixas.
+- **De 640 a 1023px:** a faixa 2 vira uma grade de 4 colunas iguais; a coluna flexível ocupa 3 e divide a linha com as ações.
+- **Abaixo de 640px:** a ponta direita da faixa 1 (meta e status) desce para uma linha própria, para o status nunca ser cortado, e os divisores soltos somem; a faixa 2 vira uma grade de 2 colunas, com a coluna flexível e as ações em linhas próprias.
+
+### Acessibilidade do cartão
+
+- A lista é uma lista (`ul` e `li`, com `role="list"`), com nome ("Chamados").
+- O cartão é um `article` focável, com nome acessível que diz o registro e o que importa dele: "Chamado 18458, Wi-Fi sem acesso, Em atendimento, prazo: venceu há 2 h".
+- O checkbox de seleção tem nome que identifica o registro ("Selecionar chamado 18458").
+- O status não é só cor: o rótulo vem escrito. A borda lateral não é só cor: o estado vem escrito.
+- Ícone de prioridade e item de meta com nome para o leitor de tela ("Prioridade alta", "Recebido em"); o divisor e a seta do contexto ficam escondidos dele.
+- Botões só com ícone com tooltip, e o nome acessível diz o registro ("Ver chamado 18458").
+
+### Faça / Não faça no formato Cartões
+
+| Faça | Não faça |
+|---|---|
+| O mesmo molde de colunas em todos os cartões da página | Colunas que mudam de largura de um cartão para o outro |
+| Borda lateral vermelha e "Venceu há 2 h" escrito | Só a borda vermelha |
+| Ponto e rótulo "Em atendimento" na ponta direita | Badge no formato Cartões, ou só o ponto |
+| Um primário só por cartão, antes do "…" | Três botões primários no cartão |
+| Manter a seleção e a ordem ao trocar de formato | Limpar a seleção ao trocar de Tabela para Cartões |
+| Rodapé de uma linha, cortado | Rodapé que quebra em várias linhas e muda a altura do cartão |
+
 ## Implementação React (@cit)
 
 **Arquivo:** `registry/cit/ui/table.tsx`. O rodapé de paginação é o `TablePagination`, em `registry/cit/ui/pagination.tsx`.
@@ -258,7 +399,10 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
 | `variant="error"` (`TableStateRow`) | a linha de estado de erro |
 | `itemLabel` (`TablePagination`) | o que é contado ("tickets"); padrão "resultados" |
 
-- Seleção: o `useRowSelection` mantém a seleção entre páginas e limpa quando muda o `resetKey` (passe nele a busca e os filtros); o `allResults` liga a faixa `TableSelectAllBanner`.
+- Seleção: o `useRowSelection` mantém a seleção entre páginas e limpa quando muda o `resetKey` (passe nele a busca e os filtros); o `allResults` liga a faixa `TableSelectAllBanner`. O checkbox da linha usa `sel.rowCheckboxProps(id, "Chamado 123")`, que dá o estado e o nome acessível com o registro ("Selecionar Chamado 123"; o texto troca pela opção `selectRowLabel`).
+- Barra de ações em lote: a `BulkActionsBar` (ficha própria). A `TableSelectionBar` está `@deprecated`: aceita as mesmas props e monta a `BulkActionsBar` por dentro, até a próxima versão maior.
+- Linha de estado: a `TableStateRow` monta o Empty `section` dentro da célula (ícone em círculo de 48px; no erro, o ícone em `--destructive`).
+- Com `stackOnMobile` ou `stackOnNarrow` e a variante `spaced`, a Table avisa no console do desenvolvimento (não trava no tipo).
 - Botão de linha: `<Button variant="ghost" size="icon-xs" tooltip="Editar" aria-label="Editar chamado 123">`.
 - O empilhamento usa o `@utility table-stack`, que vem no `css` do item do registry.
 
@@ -280,11 +424,76 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
 <TablePagination variant="divided" itemLabel="tickets" … />
 ```
 
+### Formato Cartões
+
+**Arquivo:** `registry/cit/ui/table-cards.tsx`. Usa os mesmos hooks da Table (`useRowSelection`, `useTableSort`, `useTablePagination`), a `BulkActionsBar` e o `TablePagination`.
+
+| Parte | O que é |
+|---|---|
+| `useTableFormat(storageKey, defaultFormat, { cardsOnNarrow })` | o formato (`"table"` ou `"cards"`), guardado no navegador pela chave; `defaultFormat` é o formato com que a tela abre; abaixo de 640px devolve `"cards"` (desligue com `cardsOnNarrow: false`) |
+| `TableFormatToggle` | o seletor ao lado do título (`value`, `onValueChange`, `labels` com `group`, `table` e `cards`); some abaixo de 640px |
+| `TableCards` | a lista (`ul`); `columns` é o molde da faixa 2 (lista de larguras ou a string do grid), que vira a variável `--table-card-columns` |
+| `TableCard` | o cartão (`li` com o `article`); `onOpen` liga o clique e o Enter; `aria-label` obrigatório com `onOpen`; `tone`: `default`, `warning`, `destructive`; `selected` |
+| `TableCardHeader` | a faixa 1 |
+| `TableCardLink` | o identificador: `a` com `href`, ou `button` |
+| `TableCardPath` | o contexto em níveis (`items`) |
+| `TableCardSeparator` | o divisor fino |
+| `TableCardMeta` | ícone e valor, com `label` no tooltip e no leitor de tela |
+| `TableCardEnd` | a ponta direita da faixa 1 |
+| `TableCardStatus` | ponto e rótulo; `tone`: `neutral`, `info`, `success`, `warning`, `destructive` |
+| `TableCardFields` e `TableCardField` | a faixa 2 e o campo (`label`, `primary`, `fill` para a coluna flexível, `emptyLabel`) |
+| `TableCardActions` | a coluna das ações |
+| `TableCardFooter` | a faixa 3 (`icon`, `text` e os indicadores como filhos) |
+| `TableCardsSkeleton` | carregando (`rows`, `footer`) |
+| `TableCardsState` | vazio e erro (`icon`, `title`, `description`, `action`, `variant`) |
+| `TableCardsSort` | o "Ordenar por" (`options`, `value` e `onValueChange` ligados a `sort.state` e `sort.setSort`, `labels`) |
+
+- Cliques e Enter que nascem num controle de dentro do cartão (link, botão, checkbox, item de menu, mesmo num portal) não chamam o `onOpen`; não precisa de `stopPropagation`.
+- O `TableCard` não traz o Context Menu pronto (confirmado em 20/12/2026): o produto que quiser o atalho do botão direito envolve o cartão no `ContextMenu`, com o mesmo menu do "…".
+- O `useTableSort` ganhou o `setSort`, para o "Ordenar por" mudar o mesmo estado do cabeçalho da Tabela.
+- Exemplo completo na vitrine, prancha 14.
+
+```tsx
+const [formato, setFormato] = useTableFormat("chamados:formato", "cards")
+const sort = useTableSort(chamados)
+const pg = useTablePagination(sort.sorted)
+const sel = useRowSelection(pg.pageItems, (c) => c.id)
+
+<h1>Chamados</h1>
+<TableFormatToggle value={formato} onValueChange={setFormato} />
+{formato === "cards" ? (
+  <TableCards columns={["152px", "160px", "144px", "minmax(0,1fr)", "72px"]} aria-label="Chamados">
+    {pg.pageItems.map((c) => (
+      <TableCard key={c.id} aria-label={`Chamado ${c.numero}, ${c.situacao}`}
+        tone={c.vencido ? "destructive" : "default"} selected={sel.isSelected(c.id)}
+        onOpen={() => abrir(c)}>
+        <TableCardHeader>
+          <Checkbox {...sel.rowCheckboxProps(c.id, `chamado ${c.numero}`)} />
+          <TableCardLink onClick={() => abrir(c)}>{c.numero}</TableCardLink>
+          <TableCardSeparator />
+          <TableCardPath items={[c.servico, c.atividade]} />
+          <TableCardEnd>
+            <TableCardStatus tone="info">{c.situacao}</TableCardStatus>
+          </TableCardEnd>
+        </TableCardHeader>
+        <TableCardFields>
+          <TableCardField label="Solicitante" primary>{c.solicitante}</TableCardField>
+          <TableCardField label="Responsável">{c.responsavel}</TableCardField>
+          <TableCardField label="Prazo">{c.prazo}</TableCardField>
+          <TableCardField label="Unidade" fill>{c.unidade}</TableCardField>
+          <TableCardActions>
+            <Button size="icon-sm" tooltip="Ver" aria-label={`Ver chamado ${c.numero}`}><Eye /></Button>
+          </TableCardActions>
+        </TableCardFields>
+        <TableCardFooter icon={<FileText />} text={c.descricao} />
+      </TableCard>
+    ))}
+  </TableCards>
+) : (
+  <Table variant="spaced">…</Table>
+)}
+```
+
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Linha que expande** (decisão 13): ainda não existe no código. *Decidido em 17/12/2026: fica fora até um produto pedir; aí o PX desenha.*
-- **Empilhar no celular** só funciona com `divided` e `data-label`; com `spaced` não há aviso. Vale travar no tipo ou avisar. *Decidido em 17/12/2026: só avisar, sem travar no tipo.*
-- **Barra de seleção:** a `TableSelectionBar` dá lugar à `BulkActionsBar` (decidido em 17/12/2026). Falta trocar.
-- **Linha de estado:** a `TableStateRow` passa a usar o Empty `section` (decidido em 17/12/2026). Falta trocar o desenho próprio dela.
-- **Nome acessível** do checkbox na linha não inclui o registro; hoje depende de quem monta.
+Nada pendente.

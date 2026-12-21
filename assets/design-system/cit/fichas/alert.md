@@ -115,6 +115,7 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descriç�
 
 ## Acessibilidade
 
+- **Depois de Fechar:** o foco vai para o primeiro elemento focável logo depois de onde o aviso estava; sem nenhum, para o título da seção antes dele (decidido em 20/12/2026).
 - **O leitor de tela anuncia conforme a gravidade.** `warning` e erro usam `role="alert"`, que interrompe a fala. `info` e `success` usam `role="status"`, que espera a fala terminar. O papel pode ser trocado por quem usa o Alert.
 - Um Alert que já está na página quando ela carrega não precisa interromper: nesse caso, até o erro pode usar `role="status"`.
 - **Cor nunca é o único sinal:** o ícone vem sempre junto.
@@ -141,8 +142,8 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descriç�
 |---|---|
 | `variant` | `info` (padrão), `success`, `warning`, `destructive`; `error` é sinônimo `@deprecated` de `destructive` |
 | `icon` | troca o ícone da variante. O tipo não aceita `icon={null}` nem `false`, e um valor vazio (`null`, `false`, `""`) cai no ícone da variante |
-| `action` | a ação, renderizada à direita do conteúdo |
-| `onDismiss` | quando passada, mostra o botão de fechar |
+| `action` | a ação: à direita do conteúdo a partir de 768px, embaixo do texto abaixo disso |
+| `onDismiss` | quando passada, mostra o botão de fechar; só no `info` e no `success` (em `warning` e `destructive` é ignorada) |
 | `dismissLabel` | o tooltip e o nome acessível do fechar (padrão "Fechar") |
 | `role` | troca o `role` que vem da variante |
 
@@ -162,6 +163,4 @@ O Alert tem cinco partes, nesta ordem: ícone (obrigatório), título, descriç�
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código atual e a documentação antiga:
-- A documentação antiga não diz quem pode ser fechado. Se a regra "só `info` e `success` fecham" for validada, o tipo pode impedir `onDismiss` em `warning` e `destructive`. *Decidido em 17/12/2026: só o informativo e o de sucesso podem ser fechados.*
-- A ação fica à direita do texto em qualquer largura. Levar para baixo do texto no celular, se validado. *Decidido em 17/12/2026: abaixo de 768px, a ação vai para baixo do texto.*
+Nada pendente.

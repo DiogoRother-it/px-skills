@@ -68,9 +68,9 @@ Abaixo de 640px, todos os tamanhos ocupam a largura toda menos 16px de cada lado
 | Parte | Medida | Origem no código |
 |---|---|---|
 | Painel | padding de 24px; 16px entre cabeçalho, corpo e rodapé; borda de 1px; raio 12px (decisão 8) | `p-6`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
-| Cabeçalho | 8px entre título e descrição; centralizado abaixo de 640px, alinhado ao início a partir dele | `gap-2`, `text-center sm:text-start` |
+| Cabeçalho | 8px entre título e descrição; centralizado abaixo de 640px, alinhado ao início a partir dele; quando o corpo rola, sombra embaixo, de borda a borda do painel, como no Sheet | `gap-2`, `text-center sm:text-start`, `shadow-header-bottom` |
 | Corpo | vai de borda a borda do painel, com os mesmos 24px por dentro, para a barra de rolagem ficar na borda | `-mx-6 px-6` |
-| Rodapé | 16px entre os botões; empilhados abaixo de 768px, com o primário em cima; em fila à direita a partir de 768px | `gap-4`, `flex-col-reverse md:flex-row md:justify-end` |
+| Rodapé | 8px entre os botões, como no Sheet; empilhados abaixo de 768px, com o primário em cima; em fila à direita a partir de 768px | `gap-2`, `flex-col-reverse md:flex-row md:justify-end` |
 | X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
 | Mídia (não use) | círculo de 48px, ícone de 24px | `size-12`, `size-6` |
 
@@ -126,7 +126,7 @@ O Dialog tem três partes, nesta ordem:
 | Aberto | Painel centralizado, fundo da tela escurecido, página atrás sem rolagem | Depois do clique no gatilho |
 | Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (corpo em carregamento) |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
-| Erro ao salvar | O Dialog **continua aberto**, o botão volta ao rótulo, mensagem no campo ou Alert no topo do corpo (Guia 8) | O servidor recusou |
+| Erro ao salvar | O Dialog **continua aberto**; o primário volta ao rótulo e **continua habilitado**; a mensagem aparece no campo e no topo do corpo (Alert), e a pessoa corrige e tenta de novo (decidido em 18/12/2026; Guia 8) | O servidor recusou |
 | Com alterações não salvas | Ao pedir para fechar, aparece o aviso de descarte (ver "Comportamento") | A pessoa mexeu e não salvou |
 
 ## Carregamento
@@ -134,7 +134,7 @@ O Dialog tem três partes, nesta ordem:
 **Abrir carregando** (o conteúdo vem do servidor):
 
 - O corpo mostra o Skeleton com a forma do conteúdo (decidido em 17/12/2026); **cabeçalho, X e rodapé ficam** na tela desde a abertura.
-- O botão principal fica **desabilitado até carregar**. Cancelar e o X continuam ativos.
+- O botão principal fica **desabilitado até carregar**, também quando a carga falha: ele só habilita com o conteúdo na tela (decidido em 17/12/2026). Cancelar e o X continuam ativos.
 - Até 300ms, o corpo fica vazio; passou disso, entra o Skeleton (padrão Loading State). O leitor de tela ouve "Carregando" uma vez.
 - Se a carga falha, o Skeleton dá lugar ao Alert com "Tentar novamente" (o corpo sai do carregamento e mostra o Alert).
 - O esqueleto padrão tem a forma de um formulário; para ver o detalhe de um registro, use o esqueleto de detalhe.
@@ -144,7 +144,7 @@ O Dialog tem três partes, nesta ordem:
 - O botão mostra o anel e não aceita outro clique. Os outros botões que gravam ficam bloqueados.
 - **Cancelar e o X continuam ativos.**
 - No sucesso: check no botão, toast, e o Dialog fecha.
-- No erro: o botão volta ao rótulo e o Dialog fica aberto, com a mensagem.
+- **No erro: o primário continua habilitado** (decidido em 18/12/2026). O botão volta ao rótulo e o Dialog fica aberto. A mensagem aparece **no campo** que causou o erro e **no topo do corpo** (Alert), e a pessoa corrige e tenta de novo pelo mesmo botão. Erro que não é de um campo (sem conexão, servidor fora) fica só no topo. Nunca desabilite o primário depois do erro.
 
 ## Comportamento
 
@@ -176,7 +176,8 @@ O Dialog tem três partes, nesta ordem:
 - **Título obrigatório.** É o nome do Dialog para o leitor de tela. A descrição, quando existe, é a descrição dele.
 - O X tem tooltip e nome acessível ("Fechar"). Não tire o X, mesmo com Cancelar no rodapé.
 - Foco preso no Dialog enquanto aberto, e devolvido ao gatilho ao fechar.
-- Esc sempre fecha (ou abre o aviso de descarte).
+- Esc sempre fecha (ou abre o aviso de descarte), também com o foco no X do canto e o tooltip dele aberto: um Esc só fecha o painel (corrigido em 21/12/2026).
+- O Tab do último controle volta direto ao primeiro (e o Shift+Tab do primeiro, ao último), sem passar por nada fora do painel; o painel é `aria-modal="true"`, e o leitor de tela não sai dele enquanto está aberto (corrigido em 21/12/2026).
 - Foco sempre visível em todos os controles, inclusive no X.
 
 ## Faça / Não faça
@@ -201,14 +202,16 @@ Arquivo: `registry/cit/ui/dialog.tsx` (a forma para celular em `registry/cit/ui/
 | Painel e tamanho | `DialogContent` com `size` (`default`, `sm`, `lg`, `fullscreen`) |
 | X do painel | `showCloseButton` no `DialogContent` (padrão `true`); rótulo em `closeLabel` (padrão "Fechar") |
 | Fechar do rodapé | `showCloseButton` no `DialogFooter` (padrão `false`), com `closeLabel` |
-| Mídia | `DialogMedia` |
+| Mídia | `DialogMedia`, `@deprecated` (o ícone em círculo é do Alert Dialog); sai na próxima versão maior |
 | Cabeçalho | `DialogHeader`, com `DialogTitle` e `DialogDescription` |
 | Corpo | `DialogBody`; carregando com `loading`, esqueleto em `fallback` (padrão `FormSkeleton`; `DetailSkeleton` para detalhe) e `loadingLabel` |
 | Rodapé | `DialogFooter` |
 | Aviso de descarte | `useUnsavedGuard(dirty, { surface: "dialog" })`, com o estado do formulário fora do `DialogContent` (ele desmonta durante a troca) |
 | Responsive Dialog | as mesmas partes com o prefixo `ResponsiveDialog` (`ResponsiveDialogContent`, `ResponsiveDialogBody`, `ResponsiveDialogFooter`...) |
 
-Carregando: `<DialogBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal recebe o mesmo estado: `<Button disabled={carregando}>`.
+Carregando: `<DialogBody loading={carregando}>`, com o esqueleto do formulário (`FormSkeleton`) por padrão; outra forma vai em `fallback` (`DetailSkeleton` para ver o detalhe de um registro). O principal fica desabilitado até o conteúdo chegar, também quando a carga falha (decidido em 17/12/2026): `<Button disabled={!carregou}>`, com `carregou` ligado só quando os dados chegam. O `loading` do corpo desliga também na falha, para o Alert entrar, e por isso não serve de estado do principal. Erro ao salvar: o `disabled` do principal não muda (ele continua habilitado), a mensagem vai no `FieldError` do campo e num `Alert` no topo do `DialogBody` (decidido em 18/12/2026). Quando a carga termina, o `DialogBody` leva o foco ao primeiro campo do corpo, se a pessoa não apertou Tab nem clicou enquanto carregava.
+
+Sombra: o `DialogBody` marca `data-scrolled` quando já rolou, e o `DialogHeader` ganha a `shadow-header-bottom` de borda a borda do painel.
 
 ```tsx
 <DialogBody loading={carregando} fallback={<FormSkeleton fields={3} />}>
@@ -216,21 +219,10 @@ Carregando: `<DialogBody loading={carregando}>`, com o esqueleto do formulário 
 </DialogBody>
 <DialogFooter>
   <Button variant="secondary">Cancelar</Button>
-  <Button disabled={carregando}>Salvar</Button>
+  <Button disabled={!carregou}>Salvar</Button>
 </DialogFooter>
 ```
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- **Carregando o conteúdo:** ao abrir carregando, o foco vai para o Cancelar do rodapé, o primeiro botão que dá para usar, porque o corpo ainda não tem campo; quando o conteúdo chega, o foco não vai para o primeiro campo. *Decidido em 17/12/2026: quando o conteúdo chega, o foco vai para o primeiro campo, se a pessoa não tiver movido o foco enquanto carregava.*
-- **Principal no erro ao carregar:** o código não liga nada sozinho; quem monta decide se o principal continua desabilitado. *Decidido em 17/12/2026: o principal fica desabilitado até o conteúdo carregar.*
-- **Rodapé:** o espaço entre botões é 16px; no Sheet é 8px. Alinhar. *Decidido em 17/12/2026: 8px entre os botões, no Dialog e no Sheet.*
-- **Sombra entre cabeçalho e corpo:** o Sheet tem `shadow-header-bottom` quando o corpo rola; o Dialog não. Avaliar a mesma sombra.
-- **`DialogMedia`:** existe no Dialog, mas o ícone é do Alert Dialog. Avaliar tirar.
-- **Responsive Dialog:**
-  - Usa o Sheet `bottom`, que saiu do DS como lado de uso direto. Fica só como implementação interna do Responsive Dialog.
-  - O status `beta` diz "comportamento de sheet no mobile a validar". Validar antes de tornar padrão.
-
-Diferenças entre a documentação antiga e o código ou as decisões:
-- Os fundamentos falam em 250 a 400ms para modal; o código usa `--duration-base` (200ms). *Decidido em 17/12/2026: 200ms (`--duration-base`), como o código; os fundamentos deixam de falar em 250 a 400ms.*
+Nada pendente.

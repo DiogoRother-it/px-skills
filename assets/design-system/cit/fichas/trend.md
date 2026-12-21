@@ -1,7 +1,7 @@
 # Trend
 
 **Para que serve:** mostrar, ao lado de um número, a direção e o tamanho de uma variação (alta, queda ou estável), dizendo se subir é bom ou ruim.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -47,7 +47,7 @@ A cor reforça a leitura de bom ou ruim.
 |---|---|---|
 | Seta | 16px | ícone de 16 |
 | Espaço entre seta e valor | 4px | `gap-1` |
-| Altura, raio e preenchimento | não definido no código (o Trend é texto em linha) | |
+| Altura, raio e preenchimento | não se aplicam: o Trend é texto em linha | |
 
 **Cores**
 
@@ -100,7 +100,7 @@ Não muda com a tela. Quebra para a linha de baixo junto com o contexto quando n
 
 ## Implementação React (@cit)
 
-- **Arquivo:** `registry/cit/ui/trend.tsx`. Usa o desenho do `CardMetricDelta` do `card`.
+- **Arquivo:** `registry/cit/ui/trend.tsx`. Usa o desenho do `CardMetricDelta` do `card`, que continua lá para quem já usa.
 - **Props:** `value` (a variação; em `percent`, a fração), `format` (`percent`, `number`, `points`), `formatOptions` (opções do `Intl.NumberFormat`), `locale` (padrão `pt-BR`), `goodDirection` (`up`, `down`, `none`), `direction` (força a direção), `pointsSuffix` (padrão "p.p.") e `labels` (`up`, `down`, `neutral`).
 - Também exporta `formatTrend` e `DEFAULT_TREND_LABELS`.
 - Exemplo:
@@ -112,4 +112,4 @@ Não muda com a tela. Quebra para a linha de baixo junto com o contexto quando n
 
 ## O que muda no código
 
-- Componente novo. O `CardMetricDelta` continua no `card` para quem já usa.
+Nada pendente.

@@ -1,7 +1,7 @@
 # Masked input
 
 **Para que serve:** receber um valor brasileiro de formato fixo (CPF, CNPJ, CEP, telefone, data, hora), com a máscara aparecendo enquanto a pessoa digita e o valor limpo saindo do campo.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. As máscaras e as validações são as da ficha [Validações BR](validacoes-br.md).
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. As máscaras e as validações são as da ficha [Validações BR](validacoes-br.md).
 
 ## Use quando / Não use quando
 
@@ -78,7 +78,7 @@ As do Input:
 | Foco | `--background` | `--input`, com contorno de 2px `--ring` afastado 2px | `--foreground` |
 | Erro | `--background` | `--destructive` | `--foreground` |
 | Desabilitado | `--disabled-bg` | `--disabled-border` | `--disabled-text`, sem opacidade |
-| Somente leitura | `--muted` | `--input` | `--foreground` |
+| Somente leitura | nenhum | nenhuma, sem sombra | `--foreground`; vazio ("Não informado") em `--muted-foreground` (decidido em 20/12/2026) |
 
 ### Tipografia
 
@@ -99,7 +99,7 @@ As máscaras, os tamanhos e o valor limpo de cada predefinição estão na ficha
 
 ## Estados
 
-Os do Input: padrão, foco (2px `--ring` afastado 2px), erro (borda `--destructive`), desabilitado (`--disabled-*`, sem opacidade) e somente leitura (fundo `--muted`, valor formatado legível e copiável).
+Os do Input: padrão, foco (2px `--ring` afastado 2px), erro (borda `--destructive`), desabilitado (`--disabled-*`, sem opacidade) e somente leitura (decidido em 20/12/2026: sem caixa, o valor formatado em texto, 14px em `--foreground`, 4px abaixo do rótulo, selecionável e copiável; valor longo quebra a linha, nunca rola (decidido em 20/12/2026); vazio, "Não informado" em `--muted-foreground`; medidas na ficha do Input).
 
 ## Validação
 
@@ -158,6 +158,8 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro (borda `--destructi
 - `size`: `"default"` ou `"sm"`, do `Input`. Herda também `disabled`, `readOnly`, ícones e afixos do `Input`.
 - `name`: cria o `<input type="hidden">` com o valor limpo.
 - `inputMode` e `autoComplete` trocam os da predefinição.
+- `placeholder`: troca o da predefinição. Padrões: "000.000.000-00" (CPF), "00.000.000/0000-00" (CNPJ), "00000-000" (CEP), "(00) 00000-0000" (telefone), "dd/mm/aaaa" (data) e "hh:mm" (hora). O CPF ou CNPJ não tem placeholder padrão: o formato depende do que se digita. Na máscara própria, o campo `placeholder` da máscara.
+- `ocultarCpf(cpf)`: o CPF com parte oculta ("***.456.789-**") para exibir fora do campo, na leitura. Recebe o CPF formatado ou só com dígitos.
 
 ```tsx
 <Field error={erro}>
@@ -178,5 +180,4 @@ Validadores para o `onBlur`: `validarCpf`, `validarCnpj`, `validarCpfCnpj`, `val
 
 ## O que muda no código
 
-- **Placeholder em cada predefinição:** falta implementar. Cada predefinição traz o formato como placeholder padrão ("000.000.000-00", "dd/mm/aaaa"), e a tela pode trocar.
-- **CPF com parte oculta na leitura:** falta implementar uma regra de exibição ("***.456.789-**") para o CPF fora do campo. O campo continua mostrando o número inteiro.
+Nada pendente.

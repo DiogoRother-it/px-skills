@@ -1,7 +1,7 @@
 # Validações BR
 
 **Para que serve:** validar e formatar os dados brasileiros de um formulário (CPF, CNPJ, CEP, telefone, datas, números, moeda, senha e arquivo) com as mesmas regras e as mesmas mensagens em qualquer tela, em qualquer stack.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -142,6 +142,18 @@ DDDs em uso (Anatel): 11 a 19; 21, 22, 24, 27, 28; 31 a 35, 37, 38; 41 a 49; 51,
 - Separador de milhar ligado por padrão. A moeda padrão é BRL, e a moeda é do dado, não do idioma.
 - **Percentual:** o número é o que a pessoa lê. 12,5 quer dizer 12,5% (e não 0,125).
 - Valor que não é número vira texto vazio.
+- **Abreviado**, para indicador (card de número, eixo e rótulo de gráfico): a partir de 1.000, com as palavras do idioma (em pt-BR, mil, mi e bi) e uma casa decimal no máximo, sem o ",0". Abaixo de 1.000, e no percentual, o número sai completo. Quando abrevia, o número completo fica no Tooltip; em tabela e campo, o número é sempre completo ([Escrita e formatos](../escrita-e-formatos.md), seção 8).
+
+| Valor | Abreviado | Completo |
+|---|---|---|
+| 1.234 | 1,2 mil | 1.234 |
+| 1.000 | 1 mil | 1.000 |
+| 1.950 | 2 mil | 1.950 |
+| 3.400.000 | 3,4 mi | 3.400.000 |
+| 2.100.000.000 | 2,1 bi | 2.100.000.000 |
+| R$ 1.250.000,00 | R$ 1,3 mi | R$ 1.250.000,00 |
+| 999 | 999 | 999 |
+
 - **Arredondamento:** meio para cima, sem erro de ponto flutuante (1,005 com 2 casas dá 1,01).
 
 **Validação:** vazio; não é número ("Valor inválido. Use só números."); não é inteiro quando a tela pede inteiro; abaixo do mínimo; acima do máximo. O mínimo e o máximo são incluídos, e a mensagem os cita no formato do campo ("O valor precisa ser até R$ 100.000,00.").
@@ -236,9 +248,9 @@ O endereço a partir do CEP e a razão social a partir do CNPJ.
 |---|---|
 | `documentos.ts` | CPF, CNPJ (numérico e alfanumérico), CPF ou CNPJ, CEP e telefone: `formatarX`, `normalizarX`, `xValido`, `validarX`; `somenteDigitos`, `somenteAlfanumericos`, `aplicarMascara`, `tipoCpfCnpj`, `DDDS_VALIDOS`, `PADRAO_CPF`, `PADRAO_CNPJ`, `PADRAO_CEP`, `PADRAO_TELEFONE_FIXO`, `PADRAO_TELEFONE_CELULAR` |
 | `datas.ts` | `lerData` (dd/mm/aaaa ou ISO), `dataValida`, `validarData` (mínima, máxima, idade mínima e máxima), `calcularIdade`, `validarPeriodo`, `lerHora` ("930" e "9:30"), `horaValida`, `validarHora`, `formatarDataDigitada`, `formatarHoraDigitada`, `formatarData`, `formatarHora`, `dataParaIso`, `dataParaTexto` |
-| `numeros.ts` | `formatarNumero`, `formatarMoeda` (BRL padrão), `formatarPercentual`, `lerNumero`, `validarNumero` (mínimo, máximo, inteiro), `separadores`, `simboloMoeda`, `arredondar`, `limitar` |
+| `numeros.ts` | `formatarNumero` e `formatarMoeda` (BRL padrão), as duas com `abreviar: true` para o abreviado (notação compacta do `Intl.NumberFormat`, `casasMaximas` padrão 1), `formatarPercentual`, `lerNumero`, `validarNumero` (mínimo, máximo, inteiro), `separadores`, `simboloMoeda`, `arredondar`, `limitar` |
 | `regras.ts` | `validarSenha` e `conferirSenha` (as regras do PasswordInput), `validarArquivo` (tipo e tamanho), `tipoDeArquivoAceito`, `formatarTamanho`, `KB`, `MB`, `GB` |
-| `preenchimento.ts` | `buscarCep`, `buscarCnpj`, `cepParaBusca`, `cnpjParaBusca` e os tipos `FornecedorCep`, `FornecedorCnpj`, `Endereco` e `Empresa` |
+| `preenchimento.ts` | `buscarCep`, `buscarCnpj`, `cepParaBusca`, `cnpjParaBusca`, `preencherVazios` (junta o que chegou só nos campos vazios) e os tipos `FornecedorCep`, `FornecedorCnpj`, `Endereco` e `Empresa` |
 
 **Como as funções respondem:**
 
@@ -273,5 +285,4 @@ Os testes das regras estão em `scripts/validacoes-br.test.mjs`.
 
 ## O que muda no código
 
-- **Busca do CEP na tela:** a prancha 09 mostra "Buscando o endereço…" como texto. Passa a mostrar o carregando dentro do campo do CEP, a preencher só os campos do endereço que estão vazios e a levar o foco ao campo Número depois de preencher (decidido em 17/12/2026).
-- **Erro do período:** a prancha 09 mostra o erro embaixo do início. Passa a mostrar embaixo dos dois campos (decidido em 17/12/2026).
+Nada pendente.

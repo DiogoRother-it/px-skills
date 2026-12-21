@@ -70,10 +70,10 @@ O `outline` tem borda de 1px. Área de toque abaixo de 768px: no mínimo 44 × 4
 
 | Identificador | Solto | Hover | Pressionado | Desabilitado | Pressionado e desabilitado |
 |---|---|---|---|---|---|
-| `default` | transparente / herdado / sem borda | `--muted` / `--muted-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
-| `outline` | transparente / herdado / `--input`; sombra `--shadow-flat` | `--accent` / `--accent-foreground` | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` / `--disabled-border`, sem sombra | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
+| `default` | transparente / herdado / sem borda | `--accent` / `--accent-foreground`, sem borda | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` | `--disabled-bg` / `--disabled-text` |
+| `outline` | transparente / herdado / `--input`; sombra `--shadow-flat` | `--accent` / `--accent-foreground` / `--input` (a borda não muda) | `--accent` / `--accent-foreground` / borda de 1px `--primary` | transparente / `--disabled-text` / `--disabled-border`, sem sombra | `--disabled-bg` / `--disabled-text` / `--disabled-border` |
 
-**Pressionado com contraste de 3:1 ou mais:** borda de 1px na cor `--primary` e texto `--accent-foreground`, nas duas variantes (decidido em 17/12/2026). Foco, nas duas variantes: contorno sólido de 2px em `--ring`, afastado 2px. Erro (`aria-invalid`): borda `--destructive`. Sem opacidade no desabilitado (decisão 18).
+**Pressionado com contraste de 3:1 ou mais:** borda de 1px na cor `--primary` e texto `--accent-foreground`, nas duas variantes (decidido em 17/12/2026). **Hover igual nas duas variantes** (decidido em 18/12/2026): fundo `--accent` e texto `--accent-foreground`, sem borda nova. A borda em `--primary` é só do pressionado, e é ela que separa o hover do ligado. Foco, nas duas variantes: contorno sólido de 2px em `--ring`, afastado 2px. **Sem estado de erro** (decidido em 18/12/2026): o Toggle não é campo de formulário e não tem erro de validação, então o atributo de inválido não muda nada nele. Sem opacidade no desabilitado (decisão 18).
 
 Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212f1e no escuro.
 
@@ -92,10 +92,12 @@ Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212
 | Estado | Como fica | Quando |
 |---|---|---|
 | Solto | Fundo transparente (`default`) ou com borda `--input` (`outline`) | Desligado |
-| Hover | Fundo `--muted` (`default`) ou `--accent` (`outline`) | Ponteiro em cima |
+| Hover | Fundo `--accent` e texto `--accent-foreground`, nas duas variantes; a borda não muda (decidido em 18/12/2026) | Ponteiro em cima |
 | Pressionado | Fundo `--accent`, texto `--accent-foreground` e borda de 1px na cor `--primary` (3:1 ou mais) | Ligado |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Desabilitado | Texto em `--disabled-text`; pressionado e desabilitado, fundo `--disabled-bg`; no `outline`, borda `--disabled-border`. Sem opacidade (decisão 18), sem clique | O formato ou filtro não se aplica agora (editor desabilitado, nada selecionado) |
+
+**Sem estado de erro** (decidido em 18/12/2026): o Toggle não valida nada. Opção que precisa de erro é campo de formulário: Checkbox ou Radio.
 
 **Desabilitado sem explicação** só quando o motivo é óbvio. Se a pessoa vai se perguntar por que não pode clicar, o tooltip diz o motivo, como no Button bloqueado.
 
@@ -109,13 +111,13 @@ Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212
 ## Responsivo
 
 - No celular, a área de toque é de no mínimo 44 × 44px (decisão 18): abaixo de 768px, a área se estende por dentro, sem mudar o desenho. A barra do Rich Text Editor, além disso, aumenta os botões para 44px abaixo de 640px.
-- **Barra com mais Toggles do que cabe na largura:** os menos usados vão para um menu "Mais" no fim da barra (decidido em 17/12/2026).
+- **Barra com mais Toggles do que cabe na largura:** os menos usados vão para um menu "Mais" no fim da barra (decidido em 17/12/2026). **O componente não traz esse menu pronto, por enquanto** (decidido em 21/12/2026): quem monta a tela escolhe quais Toggles saem da barra e monta o "Mais" com um Dropdown Menu, até existir um componente de barra de ferramentas.
 
 ## Acessibilidade
 
 - **O estado é anunciado:** o Toggle usa `aria-pressed`. O leitor de tela diz "Negrito, botão de alternância, pressionado".
-- **Só com ícone: nome acessível obrigatório** (`aria-label`) e **tooltip com o mesmo nome**, como o Button só com ícone (decisão 2). Hoje o código não obriga (ver "O que muda no código").
-- **Estado não só pela cor.** O pressionado tem a borda de 1px em `--primary`, com contraste de 3:1 ou mais. Hoje o código marca só pelo fundo `--accent`, quase igual ao branco (ver "O que muda no código").
+- **Só com ícone: nome acessível obrigatório** (`aria-label`) e **tooltip com o mesmo nome**, como o Button só com ícone (decisão 2). A prop `tooltip` faz os dois de uma vez; o código não obriga.
+- **Estado não só pela cor.** O pressionado tem a borda de 1px em `--primary`, com contraste de 3:1 ou mais.
 - Foco sempre visível.
 
 ## Faça / Não faça
@@ -130,16 +132,8 @@ Valores no tema centralit: `--input` #71717a; `--accent` #f4f9ec no claro e #212
 
 ## Implementação React (@cit)
 
-Arquivo: `registry/cit/ui/toggle.tsx`. O componente `Toggle` é um botão nativo com `aria-pressed`; ícone e rótulo entram como filhos. Variante e tamanho pelas props `variant` e `size`, com os identificadores acima (classes no `toggleVariants`). Estado controlado pelas props do Base UI, `pressed` e `onPressedChange`. A área de toque vem do utilitário `touch-target` e o não quebrar linha, do `whitespace-nowrap`. Para a barra, vários `Toggle` dentro de um `ToggleGroup` com `multiple`.
+Arquivo: `registry/cit/ui/toggle.tsx`. O componente `Toggle` é um botão nativo com `aria-pressed`; ícone e rótulo entram como filhos. Variante e tamanho pelas props `variant` e `size`, com os identificadores acima (classes no `toggleVariants`). Estado controlado pelas props do Base UI, `pressed` e `onPressedChange`. A prop `tooltip` envolve o Toggle num Tooltip, como no Button; no só com ícone, o texto do tooltip também vira o nome acessível (um `aria-label` explícito vence). O pressionado tem borda de 1px em `--primary` nas duas variantes; o `default` nasce com borda transparente, para a medida não mudar. O hover é `hover:bg-accent hover:text-accent-foreground` na base do `toggleVariants`, igual nas duas variantes, e não mexe na borda. Não há classe de `aria-invalid`: o Toggle não tem erro. O tamanho `lg` continua aceito, marcado `@deprecated`, até a próxima versão maior. A área de toque vem do utilitário `touch-target` e o não quebrar linha, do `whitespace-nowrap`. Para a barra, vários `Toggle` dentro de um `ToggleGroup` com `multiple`. Não há menu "Mais" no componente (decidido em 21/12/2026): na barra que não cabe, quem monta a tela põe os menos usados num `DropdownMenu` no fim dela.
 
 ## O que muda no código
 
-- **Pressionado com pouco contraste:** o fundo `--accent` claro (#f4f9ec) fica em cerca de 1,1:1 com o branco. Ligado e desligado quase não se distinguem, ainda mais no `default`, que não tem borda. Pela decisão de 17/12, o pressionado ganha borda de 1px na cor `--primary` e texto `--accent-foreground` (3:1 ou mais): pôr no `toggleVariants`, nas duas variantes.
-- **Hover igual ao pressionado no `outline`:** o hover do `outline` usa o mesmo `--accent` do pressionado. Passar o ponteiro num Toggle desligado faz ele parecer ligado.
-- **Hover que clareia o texto no `default`:** o hover troca o texto para `--muted-foreground`, mais claro que o normal.
-- **Dois pressionados no DS:** o Button `active` tem fundo `--accent` **com anel interno**; o Toggle, só o fundo. Pela decisão de 17/12, a barra de ferramentas usa o Toggle, e o Button `active` ganha o mesmo visual do Toggle pressionado (borda de 1px em `--primary`, no lugar do anel interno). Trocar nos dois e na ficha do Button.
-- **Tooltip no só com ícone:** o Toggle não tem a prop `tooltip` do Button; o tooltip depende de quem monta (o Rich Text Editor monta; a vitrine do @cit, no exemplo de negrito e itálico, não). Dar ao Toggle o mesmo `tooltip` do Button. *Decidido em 17/12/2026: o Toggle só com ícone ganha a mesma opção de tooltip do Button.*
-- **Documentação de componentes:** o Toggle não tem entrada; o `.tsx` é a spec. A análise do @cit registrou que a documentação diz "sem tamanhos" e o código tem três.
-- **Tamanho `lg` sai:** pela decisão de 17/12, ficam só o `sm` e o padrão. Tirar o `lg` do `toggleVariants`.
-- **Barra que não cabe:** nada no código leva os Toggles menos usados para um menu. Pela decisão de 17/12, eles vão para um menu "Mais"; quem monta a barra faz, até o componente oferecer.
-- **Estilo `aria-invalid`:** o Toggle tem borda de erro, mas não é campo de formulário e não tem erro de validação. Avaliar tirar.
+Nada pendente.

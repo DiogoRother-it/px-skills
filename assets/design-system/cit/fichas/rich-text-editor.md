@@ -1,7 +1,8 @@
 # Rich text editor
 
 **Para que serve:** receber um texto de várias linhas com formatação mínima (negrito, itálico, listas e link), para um texto que será lido depois.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha
+**O `stable` cobre a barra curta:** a barra completa é uma variante futura, e as decisões abertas sobre ela (D1 a D3 e D6 do `editor-rico-comparacao.md`) não seguram o editor em `beta` (decidido em 21/12/2026).
 
 ## Use quando / Não use quando
 
@@ -32,7 +33,7 @@
 | Forma | Quando usar |
 |---|---|
 | Barra curta (a única que existe) | Negrito, itálico, lista com marcadores, lista numerada e link. O caso comum |
-| Barra completa (não existe no código) | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra e a barra completa ficam para a comparação de editores (D1 a D3 do `editor-rico-comparacao.md`); até lá, só a barra curta (decidido em 17/12/2026) |
+| Barra completa (variante futura, não existe no código) | Documento com títulos, tabelas e imagens (Guia 6). Existe no MR !20 e no ITSM, sem merge. O que entra em cada barra e a barra completa ficam para a comparação de editores (D1 a D3 do `editor-rico-comparacao.md`); até lá, só a barra curta (decidido em 17/12/2026). Não bloqueia o `stable` da barra curta (decidido em 21/12/2026) |
 | Com contador (máximo e/ou mínimo) | Mesmas regras do Textarea. O contador conta o texto, não o HTML |
 | Leitura | Exibir o texto gravado, em detalhe, lista ou card |
 | Texto puro | Busca, contagem, prévia numa lista, sem carregar o editor |
@@ -43,7 +44,7 @@
 
 ## Tamanhos
 
-Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto e sem teto. A tela pode mudar a altura. **Sem altura compacta:** o editor não tem uma altura menor, como a do Textarea (decisão 15) (decidido em 17/12/2026).
+Um só no código: área de texto com altura mínima de 200px, como o Textarea, crescendo com o texto até 320px; dali, o texto rola por dentro (decidido em 18/12/2026). A tela pode mudar a altura. **Sem altura compacta:** o editor não tem uma altura menor, como a do Textarea (decisão 15) (decidido em 17/12/2026).
 
 ## Especificação
 
@@ -54,15 +55,16 @@ Todo editor de formulário vai dentro de um **Field**, que liga rótulo, ajuda e
 1. **Rótulo**: obrigatório, sempre visível.
 2. **Caixa**: com a mesma borda do Textarea.
 3. **Barra de formatação**: um Toggle Group no topo da caixa, com tooltip em cada botão. Obrigatória.
-4. **Faixa do link**: um campo de endereço com Aplicar, Remover link e Cancelar, entre a barra e o texto. Só ao criar ou editar um link.
+4. **Faixa do link**: um campo de endereço com Cancelar, Remover link e Aplicar (o principal por último, à direita), entre a barra e o texto. Só ao criar ou editar um link. Endereço recusado (`javascript:`) e link que não cabe no limite mostram o aviso na própria faixa.
 5. **Área de texto**: obrigatória.
 6. **Contador**: opcional, embaixo, à direita.
-7. **Ajuda**: opcional, embaixo do campo.
-8. **Erro**: só com erro, embaixo do campo, no lugar da ajuda.
+7. **Aviso de texto colado cortado**: só com limite máximo, depois de uma colagem que passou dele. Embaixo da caixa.
+8. **Ajuda**: opcional, embaixo do campo.
+9. **Erro**: só com erro, embaixo do campo, no lugar da ajuda.
 
 ### Medidas
 
-Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda estão **a gerar**.
+Medidas do código; bastam para a ficha, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 | Parte | Medida | Origem |
 |---|---|---|
@@ -70,13 +72,13 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Barra | 8px nas laterais, 4px em cima e embaixo, 4px entre os botões, linha de 1px embaixo | `px-2`, `py-1`, `gap-1`, `border-b` |
 | Botão da barra | 32 × 32px; 44 × 44px abaixo de 640px | `h-8 min-w-8`; `max-sm:h-11 max-sm:min-w-11` |
 | Ícone do botão | 16px | `size-4` |
-| Área de texto | altura mínima de 200px; 16px nas laterais, 8px em cima e embaixo | `min-h-50`, `px-4`, `py-2` |
+| Área de texto | altura mínima de 200px e máxima de 320px, rolando por dentro (decidido em 18/12/2026); 16px nas laterais, 8px em cima e embaixo | `min-h-50`, `max-h-80`, `px-4`, `py-2` |
 | Listas | recuo de 24px | `ps-6` |
 | Entre parágrafos | 8px | `mt-2` |
 | Faixa do link | 8px de espaçamento e 8px entre as partes, linha de 1px embaixo | `px-2`, `py-2`, `gap-2`, `border-b` |
 | Campo e botões da faixa | 32px; 44px abaixo de 640px | `h-8`; `max-sm:h-11` |
 | Contador | 4px abaixo da caixa, à direita | `gap-1` |
-| Teto de altura | não definido no código | |
+| Aviso de texto colado cortado | 4px abaixo do contador (ou da caixa, sem contador) | `gap-1` |
 
 ### Cores
 
@@ -87,14 +89,15 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Botão de formato ativo | `--accent` | | `--accent-foreground` |
 | Erro | `--background` | `--destructive` | `--foreground` |
 | Desabilitado | `--disabled-bg`, sem sombra | `--disabled-border` | `--disabled-text`, também nos botões da barra |
-| Link no texto | | | `--primary`, sublinhado |
+| Link no texto | | | `--primary-ink`, sublinhado (decidido em 21/12/2026) |
 | Realce da busca | `--warning` a 30% | | `--warning-ink` |
 | Contador | | | `--muted-foreground`; no limite, a cor de erro |
+| Aviso de texto colado cortado | | | `--destructive-ink` |
 
 ### Tipografia
 
 - Texto e placeholder: `text-body-lg` (16px) abaixo de 768px e `text-body` (14px) a partir de 768px.
-- Contador: `text-body-sm` (12px).
+- Contador e aviso de texto colado cortado: `text-body-sm` (12px).
 - Botões da faixa do link: os do Button `sm`.
 
 ## Conteúdo
@@ -103,8 +106,10 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 - **Placeholder** com um exemplo do que escrever ("Descreva o problema, quando começou e o que já foi tentado"), ou vazio. Nunca no lugar do rótulo.
 - **Ajuda** quando a pessoa precisa saber quem vai ler: "Visível para o solicitante e enviada por e-mail."
 - **Limite:** se há máximo, diga o limite na ajuda ("Até 2.000 caracteres"), além do contador.
+- **Aviso de texto colado cortado**, em pt-BR por padrão e trocável: "Texto colado cortado no limite de 2000 caracteres." (decidido em 18/12/2026), o mesmo do Textarea. Vale também para o texto solto ou ditado que passou do limite (decidido em 21/12/2026).
+- **Aviso do link que não cabe**, em pt-BR por padrão e trocável: "O link não cabe no limite de 2000 caracteres." (decidido em 21/12/2026).
 - **Formatos:** só os cinco da barra. Nada de título, cor, tabela ou alinhamento na barra curta: o texto sai do produto (e-mail, outra tela) e cada formato a mais precisa ser exibido no destino.
-- **Textos da barra**, em pt-BR por padrão e trocáveis (ADR-0014): nome da barra "Formatação"; botões "Negrito", "Itálico", "Lista com marcadores", "Lista numerada" e "Link"; faixa do link "Endereço do link" (nome do campo), placeholder "https://", "Aplicar", "Remover link" e "Cancelar".
+- **Textos da barra**, em pt-BR por padrão e trocáveis (ADR-0014): nome da barra "Formatação"; botões "Negrito", "Itálico", "Lista com marcadores", "Lista numerada" e "Link"; faixa do link "Endereço do link" (nome do campo), placeholder "https://", "Aplicar", "Remover link", "Cancelar" e os avisos do endereço recusado e do link que não cabe.
 - **Obrigatório:** asterisco vermelho depois do rótulo, como em todo campo. O editor vazio devolve texto vazio, e o obrigatório se confere como no Textarea.
 - **Largura:** ocupa a coluna do grid, a largura toda no formulário.
 
@@ -120,6 +125,8 @@ Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vi
 | Somente leitura | Não existe no editor. O texto gravado é exibido como leitura, fora do editor (decidido em 17/12/2026) | O texto existe e não pode mudar (descrição de chamado fechado) |
 | Abaixo do mínimo | Contador mostra quantos faltam | O texto ainda não chegou ao mínimo |
 | Limite do contador | Contador na cor de erro | O texto chegou ao máximo |
+| Colagem cortada | Aviso em `--destructive-ink` embaixo da caixa, com ou sem contador; some na edição seguinte (decidido em 18/12/2026) | A pessoa colou, soltou ou ditou um texto que passava do máximo, e só o que cabia entrou (decidido em 21/12/2026) |
+| Link que não cabe | Aviso em `--destructive-ink` na faixa do link; a faixa fica aberta e o foco continua no endereço (decidido em 21/12/2026) | Sem texto selecionado, o endereço entraria como texto e passaria do máximo |
 
 ## Validação
 
@@ -135,7 +142,11 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 - **Clicar num botão da barra não tira o cursor do texto.** O formato vale para o trecho selecionado ou para o que a pessoa digitar a seguir.
 - **Link:** o botão abre a faixa do endereço com o foco no campo. Enter aplica, Esc fecha. Endereço sem protocolo ganha `https://`. Endereço digitado no texto vira link sozinho.
 - **Valor:** a tela recebe HTML a cada mudança, ou texto vazio quando o editor fica vazio. O valor mudado por fora (um modelo aplicado) atualiza o texto sem pular o cursor.
-- **Contador:** conta o texto enquanto a pessoa digita. Hoje não trava no máximo (ver "O que muda no código").
+- **Contador:** conta o texto enquanto a pessoa digita. O máximo trava, como no Textarea: o texto não passa do limite.
+- **Texto colado acima do limite:** entra até o limite, com a formatação do trecho que entrou, e o editor mostra o aviso "Texto colado cortado no limite de 2000 caracteres." (decidido em 18/12/2026). Antes, a colagem inteira era recusada. O aviso aparece também sem contador e some na edição seguinte. Uma quebra de parágrafo conta dois caracteres, como no contador.
+- **Texto solto ou ditado acima do limite:** o texto arrastado de fora e solto no campo, e o trecho que entra de uma vez sem colar (ditado, sugestão do teclado do celular), entram até o limite, com o mesmo aviso da colagem (decidido em 21/12/2026). Arrastar dentro do próprio campo só move o texto. A tecla digitada no limite continua só travada, sem aviso.
+- **Cresce com o texto** até 320px; dali, o texto rola por dentro e a barra continua visível no topo da caixa (decidido em 18/12/2026).
+- **Link sem texto selecionado:** o endereço entra no texto como o próprio link. Se ele passaria do limite, não entra: a faixa mostra "O link não cabe no limite de 2000 caracteres.", continua aberta e o foco fica no campo do endereço (decidido em 21/12/2026).
 
 ## Responsivo
 
@@ -146,11 +157,13 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 
 ## Acessibilidade
 
-- **Rótulo ligado ao texto**, pelo Field: o texto editável recebe `id`, `aria-invalid`, `aria-required` e `aria-describedby`, e é anunciado como caixa de texto de várias linhas (`role="textbox"`, `aria-multiline="true"`).
+- **Rótulo ligado ao texto**, pelo Field: o texto editável recebe `id`, `aria-invalid`, `aria-required` e `aria-describedby`, e é anunciado como caixa de texto de várias linhas (`role="textbox"`, `aria-multiline="true"`). O nome vem do rótulo do Field (`aria-labelledby` para o rótulo), porque um `<label>` não nomeia um texto editável sozinho.
 - **Campo sem rótulo visível:** nome acessível obrigatório (`aria-label`).
 - **A barra tem nome** ("Formatação") e cada botão tem nome e tooltip (decisão 2). O leitor de tela anuncia se o formato está ativo.
 - **O placeholder não é lido** pelo leitor de tela. Exemplo de formato importante vai na ajuda.
 - **O contador é anunciado sem interromper a pessoa**: perto do limite e no limite, não a cada letra.
+- **O aviso do link que não cabe é anunciado** na faixa e fica ligado ao campo do endereço (decidido em 21/12/2026).
+- **O aviso de texto colado cortado é anunciado** assim que aparece, sem interromper; no lugar do anúncio do limite, para não falar duas vezes.
 - O texto exibido pela leitura mantém listas e links como listas e links para o leitor de tela.
 
 ## Faça / Não faça
@@ -173,52 +186,37 @@ Mesma regra de todo campo (decisão 14, na ficha do Field):
 | Rótulo | `FieldLabel` |
 | Caixa | `RichTextEditor` (`data-slot="rich-text-editor"`) |
 | Barra de formatação | `ToggleGroup` `multiple` `size="sm"`, com `Tooltip` em cada `ToggleGroupItem` |
-| Faixa do link | `Input` `type="url"` e três `Button` `size="sm"` (Aplicar padrão, Remover link `outline`, Cancelar `ghost`) |
+| Faixa do link | `Input` `type="url"` e três `Button` `size="sm"`, nesta ordem: Cancelar `ghost`, Remover link `secondary`, Aplicar padrão. Aviso do endereço recusado e do link que não cabe (`labels.linkTooLong(maxLength)`, decidido em 21/12/2026) num `role="status"` ligado ao campo por `aria-describedby` |
 | Área de texto | `EditorContent` do Tiptap (`.tiptap`) |
-| Contador | `showCount` com `maxLength` e/ou `minLength`; texto por `counterLabel` |
+| Contador | `showCount` com `maxLength` e/ou `minLength`; texto por `counterLabel`. Ligado ao campo por `aria-describedby`; uma região só para o leitor de tela anuncia aos 90% (`nearLimitLabel`) e no limite |
+| Trava do máximo | extensão `limiteDeCaracteres` (plugin do ProseMirror que recusa a mudança que passaria do `maxLength`) |
+| Soltar e ditar | `handleDrop` (só o que vem de fora; mover dentro do campo fica com o editor) e `handleTextInput` (mais de um caractere de uma vez) da mesma extensão cortam como a colagem e ligam o mesmo aviso (decidido em 21/12/2026) |
+| Colagem cortada | `handlePaste` da mesma extensão: a colagem que não cabe é cortada (busca binária no conteúdo colado, conferindo o texto do documento resultante) e entra até o limite; o aviso, `pasteCutLabel(maxLength)`, fica num `role="status"` montado sempre que há `maxLength` |
+| Altura máxima | `max-h-80` e `overflow-y-auto` na área de texto (`.tiptap`) |
 | Ajuda | `FieldDescription` |
 | Erro | prop `error` do `Field` |
 
-**Props do editor:** `value` e `onChange(html)` (HTML, ou `""` vazio), `disabled`, `placeholder`, `labels` (os textos da barra; padrão em `DEFAULT_RICH_TEXT_EDITOR_LABELS`, chaves `toolbar`, `bold`, `italic`, `bulletList`, `orderedList`, `link`, `linkUrl`, `linkApply`, `linkRemove`, `linkCancel`, `linkUrlPlaceholder`), `showCount`, `maxLength`, `minLength`, `counterLabel`, `autoFocus`, `className`, `contentClassName` (muda a altura da área de texto) e os `aria-*`.
+**Props do editor:** `value` e `onChange(html)` (HTML, ou `""` vazio), `disabled`, `placeholder`, `labels` (os textos da barra; padrão em `DEFAULT_RICH_TEXT_EDITOR_LABELS`, chaves `toolbar`, `bold`, `italic`, `bulletList`, `orderedList`, `link`, `linkUrl`, `linkApply`, `linkRemove`, `linkCancel`, `linkUrlPlaceholder`, `linkInvalid`, `linkTooLong(maxLength)`), `showCount`, `maxLength`, `minLength`, `counterLabel`, `nearLimitLabel`, `pasteCutLabel` (padrão "Texto colado cortado no limite de {max} caracteres."), `autoFocus`, `className`, `contentClassName` (classes da área de texto; não serve para encolher o editor, que não tem altura compacta) e os `aria-*`.
 
 **Leitura:** `RichTextContent` com `value` e `highlight` (uma string é uma frase; uma lista realça cada termo). Passa o HTML por `generateJSON` e `generateHTML` com as mesmas extensões do editor e marca o realce com `<mark data-slot="rich-text-highlight">`.
 
 **Texto puro** (`rich-text-html.ts`): `richTextToPlainText`, `richTextToReadableText`, `richTextIsEmpty`, `isRichTextHtml`. `richTextToPlainText` também é exportado do editor, para quem já o importava.
 
 ```tsx
-<Field label="Descrição" description="Visível para o solicitante e enviada por e-mail.">
+<Field>
+  <FieldLabel>Descrição</FieldLabel>
   <FieldControl>
     <RichTextEditor value={html} onChange={setHtml} showCount maxLength={2000} />
   </FieldControl>
+  <FieldDescription>Visível para o solicitante e enviada por e-mail.</FieldDescription>
 </Field>
 <RichTextContent value={chamado.descricao} highlight={busca} />
 ```
 
 Faça `RichTextContent` para exibir HTML de outra pessoa; não use `dangerouslySetInnerHTML` direto com o HTML gravado.
 
+**Testes** (exigidos para `stable`, decidido em 21/12/2026): `tests/rich-text-editor.test.tsx`, em vitest com happy-dom, dentro do `npm test`. Cobrem o valor vazio, o desabilitado, o limite (digitar, colar, soltar, ditar), o contador, o link (aplicar, recusar, não caber), o nome pelo rótulo do Field e a leitura segura.
+
 ## O que muda no código
 
-- **O máximo não trava:** o contador fica vermelho no `maxLength`, mas a pessoa continua digitando e passa do limite. O comentário do código diz que o editor segue o Textarea, que trava. Travar, ou avisar como erro ao sair do campo.
-- **Contador abaixo do mínimo:** vermelho desde o campo vazio. Conflita com a decisão 14. Contador neutro enquanto falta; a falta vira erro do `Field` ao sair do campo.
-- **Cor do contador (decisão 6):** `text-destructive`. Passa a `text-destructive-ink`.
-- **Contador anunciado a cada tecla** (`aria-live="polite"`) e fora do `aria-describedby`. Mesmo ajuste do Textarea.
-- **Edição falsa ao montar:** o `setEditable(!disabled)` dispara o `onChange` sem a pessoa editar, e o formulário pode nascer com alterações não salvas. O ITSM já corrigiu com `setEditable(!disabled, false)`.
-- **Tokens sem reserva:** `border-disabled-border`, `bg-disabled-bg` e `text-disabled-text` só existem na marca `centralit`. O Tag input usa `var(--disabled-bg, var(--muted))`; fazer igual.
-- **Link sem texto selecionado:** o Aplicar não faz nada. Endereço com protocolo recusado (`javascript:`) some sem aviso. O ITSM já insere o endereço como texto e avisa o recusado.
-- **Ordem dos botões da faixa do link:** Aplicar vem primeiro, à esquerda. Pela regra de filas de botões da UX, o principal vai por último, à direita: Cancelar, Remover link, Aplicar. Remover link usa `outline`, que passa a `secondary` (decisão 1).
-- **Sem teto de altura:** a área cresce sem limite. Definir uma altura máxima e rolar por dentro, como no Textarea.
-- **Altura por classe solta:** o `contentClassName` serve para mudar a altura, e o próprio comentário dá como exemplo uma "caixa de comentário", o que contradiz o Guia 6. Não há altura compacta (17/12/2026): tirar o exemplo do comentário e não usar o `contentClassName` para encolher o editor.
-- **Palavra longa:** endereço ou código colado sem espaço estoura a largura. O ITSM já quebra (`wrap-anywhere`).
-- **Realce com cor em hex:** o `#f59e0b` de reserva no realce é cor fora de token.
-- **Sem testes** no @cit. O ITSM tem quatro arquivos de teste do editor.
-- **Exemplo na vitrine:** a vitrine do @cit não tem exemplo do editor. O script de medidas precisa de um.
-
-Diferenças entre a documentação e o código:
-- A documentação de componentes não tem entrada do editor; só o `component-status.md` o lista, como `beta`. Esta ficha passa a ser a regra.
-- O Guia 6 cita a barra completa, que não existe no `main` do @cit. Ela depende das decisões D1 a D6 do `editor-rico-comparacao.md`, que ficaram para a reformulação do @cit.
-
-Pendentes de decisão da UX (do `editor-rico-comparacao.md`):
-- D1, os níveis de barra; D2, imagem na barra curta; D3, fonte, tamanho e cor na barra completa: ficam para a comparação de editores; até lá, só a barra curta (17/12/2026).
-- D6, como o ITSM usa o editor do @cit sem cópia própria: fica para a comparação de editores, junto com D1 a D3 (17/12/2026).
-
-D4 (barra curta na resposta ao solicitante) e D5 (texto gravado exibido como leitura, fora do editor) foram decididos em 17/12/2026.
+Nada pendente.

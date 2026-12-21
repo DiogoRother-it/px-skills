@@ -1,7 +1,7 @@
 # Metric Card
 
 **Para que serve:** destacar um indicador num card: o que mede, o valor, a variação e o contexto da comparação, com gráfico pequeno opcional.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -120,4 +120,4 @@ Grade da ficha do Card: 1 coluna abaixo de 640, 2 a partir de 640, 4 a partir de
 
 ## O que muda no código
 
-- Componente novo.
+Nada pendente.
