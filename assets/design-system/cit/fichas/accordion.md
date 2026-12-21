@@ -67,6 +67,7 @@ Um só. O Accordion não tem tamanho no código e ocupa a largura toda de onde e
 | Espaço entre o rótulo e a seta | 16px | `gap-4` |
 | Seta | 16px | `size-4` |
 | Conteúdo, espaço interno | 16px nas laterais, 8px em cima, 16px embaixo | `px-4 pt-2 pb-4` |
+| Conteúdo com linhas da tabela, espaço interno | 16px nas laterais, nada em cima, 16px embaixo; o cabeçalho das colunas já traz 16px em cima | `px-4 pt-0 pb-4` |
 | Animação do painel e da seta | 200ms, curva padrão; nenhuma com movimento reduzido | `--duration-base`, `--ease-standard` |
 
 ### Cores por estado
@@ -91,11 +92,21 @@ Um só. O Accordion não tem tamanho no código e ocupa a largura toda de onde e
 - **Seta (chevron) de 16px à direita**, sempre. Ela gira quando o bloco abre. Não troque por mais e menos.
 - **Resumo no cabeçalho:** um Badge de contagem ou de status antes da seta ("Filtros de status 2"), para a pessoa saber o que há sem abrir.
 - **Nada clicável no cabeçalho além dele mesmo.** Botão, link ou checkbox vão dentro do conteúdo. Um controle dentro do cabeçalho vira dois alvos no mesmo lugar e confunde o teclado e o leitor de tela.
-- **Conteúdo:** texto, lista de detalhe, campos opcionais, filtros. Sem Accordion dentro de Accordion.
+- **Conteúdo:** texto, lista de detalhe, campos opcionais, filtros, linhas da tabela (abaixo). Sem Accordion dentro de Accordion.
+
+## Accordion com linhas da tabela
+
+Registros agrupados (chamados por fila, contratos por cliente): cada bloco é um grupo, e abrir o bloco mostra as linhas daquele grupo, como a tabela da página (decidido em 20/12/2026).
+
+- **As linhas são as da Table, na variante espaçada** (o padrão): cada linha é um card com borda de 1px e cantos de 8px, 8px entre as linhas e 8px em cima e embaixo nas células. Colunas centralizadas, hover da linha em `--muted` a 50% e as ações da linha no fim, como na [ficha da Table](table.md).
+- **Cabeçalho das colunas** igual ao da Table: negrito, sem borda e sem fundo, colado na primeira linha. Aparece em cada bloco aberto.
+- **Espaço do corpo:** 16px nas laterais e embaixo, nada em cima. A primeira coluna fica alinhada ao título do bloco.
+- **Cabeçalho do bloco:** o nome do grupo e, logo depois, a quantidade de registros em `--muted-foreground` ("Service Desk N1 · 4 chamados"), para a pessoa saber o tamanho do grupo sem abrir.
+- **Celular:** a tabela de dentro segue a regra de celular da Table.
 
 ## Collapsible
 
-O Collapsible é o primitivo cru: abre e fecha um trecho, sem visual nenhum. Quem monta define o gatilho. As regras completas estão na [ficha do Collapsible](collapsible.md).
+O Collapsible abre e fecha um trecho. O gatilho pronto é o `CollapsibleButton` (Button `link` com seta, rótulo que muda com o estado); o `CollapsibleTrigger` cru continua para quem monta o próprio. As regras completas estão na [ficha do Collapsible](collapsible.md).
 
 - **Gatilho:** Button variante `link` ou `ghost`, com a seta de 16px à direita.
 - **O rótulo diz o que acontece e muda com o estado:** "Mostrar mais" e "Mostrar menos", "Ver detalhes técnicos" e "Esconder detalhes técnicos".
@@ -169,10 +180,10 @@ O Collapsible é o primitivo cru: abre e fecha um trecho, sem visual nenhum. Que
 
 O que o React já faz sozinho:
 - `aria-expanded`, `aria-controls` e o título em volta do botão vêm do Base UI; a seta já sai com `aria-hidden`.
+- **Com linhas da tabela:** dentro do `AccordionContent` com `className="px-4 pt-0 pb-4"`, uma `Table` na variante `spaced` (o padrão), com o `TableHeader` das colunas.
 - O `className` do `AccordionContent` vai para o `div` interno, que é onde mora o espaço interno do conteúdo; o painel só anima a altura (`--accordion-panel-height`).
 - Com movimento reduzido, o painel e a seta mudam sem animação.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Collapsible** sem visual: oferecer um `CollapsibleTrigger` já montado. *Decidido em 17/12/2026: oferecer o gatilho pronto do Collapsible: Button `link` com seta.*
+Nada pendente.

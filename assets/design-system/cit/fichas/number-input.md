@@ -1,7 +1,7 @@
 # Number input
 
 **Para que serve:** receber um número, um valor em dinheiro ou um percentual, com o separador de milhar, o decimal e o símbolo do idioma (pt-BR por padrão).
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. A leitura, a formatação e a validação do número são as da ficha [Validações BR](validacoes-br.md).
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. A leitura, a formatação e a validação do número são as da ficha [Validações BR](validacoes-br.md).
 
 ## Use quando / Não use quando
 
@@ -70,7 +70,7 @@ As do [Input](input.md), com o campo de afixo:
 | Foco | `--background` | contorno de 2px `--ring` afastado 2px | `--foreground` | `--muted-foreground` |
 | Erro | `--background` | `--destructive` | `--foreground` | `--muted-foreground` |
 | Desabilitado | `--disabled-bg` | `--disabled-border` | `--disabled-text` | `--disabled-text` |
-| Somente leitura | `--muted` | `--input` | `--foreground` | `--muted-foreground` |
+| Somente leitura | nenhum | nenhuma, sem sombra | `--foreground`; vazio ("Não informado") em `--muted-foreground` | `--foreground`, como texto ao lado do valor (decidido em 20/12/2026) |
 
 ### Tipografia
 
@@ -91,7 +91,7 @@ As do [Input](input.md), com o campo de afixo:
 
 ## Estados
 
-Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--disabled-*`, sem opacidade; o símbolo também vai a `--disabled-text`) e somente leitura (fundo `--muted`; as setas não mudam o valor).
+Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--disabled-*`, sem opacidade; o símbolo também vai a `--disabled-text`) e somente leitura (decidido em 20/12/2026: sem caixa, o número formatado em texto, 14px em `--foreground`, 4px abaixo do rótulo, com o símbolo e a unidade ao lado, "R$ 1.234,56" ou "74 kg"; valor longo quebra a linha, nunca rola (decidido em 20/12/2026); sem os botões de mais e menos, e as setas não mudam o valor; vazio, "Não informado" em `--muted-foreground`; medidas na ficha do Input).
 
 ## Validação
 
@@ -142,7 +142,9 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--d
 | Erro | prop `error` do `Field` |
 | Valor do envio | `<input type="hidden">`, criado pelo `name` |
 
-**Props:** `formato` (`"decimal"`, `"moeda"`, `"percentual"`), `locale` (padrão `"pt-BR"`), `moeda` (padrão `"BRL"`), `casasMinimas`, `casasMaximas`, `min`, `max`, `step` (padrão 1), `unidade`, `name`, `size` (`"default"` ou `"sm"`), `value` e `defaultValue` (número), `onValueChange(valor | undefined)`.
+**Props:** `formato` (`"decimal"`, `"moeda"`, `"percentual"`), `locale` (padrão `"pt-BR"`), `moeda` (padrão `"BRL"`), `casasMinimas`, `casasMaximas`, `min`, `max`, `step` (padrão 1), `unidade`, `name`, `size` (`"default"` ou `"sm"`), `value` e `defaultValue` (número), `onValueChange(valor | undefined)`, `stepButtons` (mostra os botões de mais e menos no fim do campo; padrão `false`), `incrementLabel` e `decrementLabel` (nomes acessíveis dos botões; padrão "Aumentar" e "Diminuir").
+
+Os botões de mais e menos usam a mesma regra das setas, se desabilitam no mínimo e no máximo e ficam fora da ordem do Tab, como no padrão de spinbutton da WAI-ARIA: pelo teclado, as setas fazem o mesmo.
 
 ```tsx
 <NumberInput formato="moeda" min={1} max={100000} value={valor} onValueChange={setValor}
@@ -153,4 +155,4 @@ Os do Input: padrão, foco (2px `--ring` afastado 2px), erro, desabilitado (`--d
 
 ## O que muda no código
 
-- **Botões de mais e menos opcionais:** falta implementar. O campo ganha a opção de mostrar os dois botões, que somam e tiram o passo e respeitam o mínimo e o máximo.
+Nada pendente.

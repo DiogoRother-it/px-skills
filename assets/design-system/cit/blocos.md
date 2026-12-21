@@ -21,7 +21,7 @@ Exemplo: o Cabeçalho global. Todo produto usa a mesma barra, na mesma ordem. O 
 | Bloco | Ficha | O que o produto preenche | Status | Implementação React |
 |---|---|---|---|---|
 | Casca de página | [`casca-de-pagina.md`](fichas/casca-de-pagina.md) | O cabeçalho, o breadcrumb, o cabeçalho da página, o conteúdo e, se quiser, a largura máxima e a margem lateral | `novo` | Ainda não existe |
-| Cabeçalho global | [`cabecalho-global.md`](fichas/cabecalho-global.md) | Marca, menu, agentes, os itens do "+" de criar, sugestões da IA, busca, notificações, ajuda, itens da conta e o aviso de crise | `novo` | Ainda não existe. Base: `Navbar` |
+| Cabeçalho global | [`cabecalho-global.md`](fichas/cabecalho-global.md) | Marca, menu, agentes, os itens do "+" de criar, sugestões da IA, busca, notificações, ajuda, itens da conta e o aviso de crise | `novo` | `global-header` |
 | Telas de acesso | [`telas-de-acesso.md`](fichas/telas-de-acesso.md) | Lateral, marca, textos, o destino do código e o que acontece ao enviar | `beta` | `auth-layout` e os blocos do fluxo |
 | Telas de exceção | [`exception-state.md`](fichas/exception-state.md) | Textos, a área sem permissão, a previsão da manutenção, o protocolo, os destinos das ações e a tentativa | `beta` | `exception-state` |
 | Telas de IA | [`telas-de-ia.md`](fichas/telas-de-ia.md) | O texto da resposta, o status, as fontes, as etapas, a ação a aprovar e as sugestões | `beta` | Sem componente próprio: montados com as peças, na prancha 05 da vitrine |
@@ -33,7 +33,7 @@ Cada bloco tem o contrato dos espaços em duas formas, com o mesmo conteúdo (de
 1. **Na ficha:** uma tabela com o espaço, o que leva, se é obrigatório e o que acontece sem o dado.
 2. **Num arquivo JSON Schema** em [`contratos/`](contratos/), que qualquer stack e a IA do produto leem e usam para validar os dados antes de montar o bloco. Os nomes dos espaços são os mesmos nos dois, em minúsculas com hífen (`largura-maxima`).
 
-Já têm contrato: Casca de página e Cabeçalho global. Telas de acesso, Telas de exceção e Telas de IA ainda têm só a lista do que o produto preenche.
+Todos os blocos têm contrato: Casca de página, Cabeçalho global, Telas de acesso, Telas de exceção e Telas de IA.
 
 ## O que toda ficha de bloco tem
 

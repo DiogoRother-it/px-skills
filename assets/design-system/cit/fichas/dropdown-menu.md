@@ -64,7 +64,7 @@ O gatilho segue a ficha do Button:
 | Contêiner | largura mínima 128px; altura máxima o espaço livre da tela, com rolagem | `min-w-[8rem]`, `max-h-(--available-height)` |
 | Contêiner | 4px de espaço interno, borda de 1px, raio 8px | `p-1`, `border`, `rounded-md` (`--radius`) |
 | Distância do gatilho | 4px | posição a 4px, embaixo, alinhada ao início |
-| Item | padding de 8px nos dois eixos, raio 4px, 8px entre ícone e rótulo; altura não definida no código (8 + linha de 20 + 8 = 36px) | `px-2 py-2`, `rounded-sm` (`--radius` menos 4px), `gap-2` |
+| Item | padding de 8px nos dois eixos, raio 4px, 8px entre ícone e rótulo; altura de 36px (8 + linha de 20 + 8), e no mínimo 44px abaixo de 768px | `px-2 py-2`, `rounded-sm` (`--radius` menos 4px), `gap-2` |
 | Item abaixo de 768px | altura mínima 44px | `min-h-11` |
 | Item recuado, de marcar e de escolha | começa a 32px; a marca fica a 8px da borda, numa caixa de 14px | `ps-8`, `start-2`, `size-3.5` |
 | Ícone do item | 16px | `size-4` |
@@ -79,12 +79,12 @@ O gatilho segue a ficha do Button:
 |---|---|---|---|
 | Contêiner | `--popover` / `--popover-foreground`; borda `--border`; sombra `--shadow-priority` | não se aplica | não se aplica |
 | Item `default` | transparente / herdado; ícone `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text`, ícone `--disabled-text` |
-| Item `destructive` | transparente / `--destructive`; ícone `--destructive` | `--destructive` a 10% (a 20% no escuro) / `--destructive` | transparente / `--disabled-text` |
-| Item que abre submenu | transparente / herdado | `--accent` / `--accent-foreground`; fica assim enquanto o submenu está aberto | não definido no código |
+| Item `destructive` | transparente / `--destructive-ink`; ícone `--destructive-ink` (corrigido em 21/12/2026: o `--destructive` dava 4,1:1 com foco no claro e 2,9:1 no escuro) | `--destructive` a 10% (a 20% no escuro) / `--destructive-ink`; no mínimo 5,2:1 nas duas marcas, no claro e no escuro | transparente / `--disabled-text` |
+| Item que abre submenu | transparente / herdado | `--accent` / `--accent-foreground`; fica assim enquanto o submenu está aberto | igual ao padrão (transparente / herdado, seta em `--muted-foreground`): o código não dá cor de desabilitado ao gatilho; o submenu não abre (decidido em 21/12/2026) |
 | Separador | `--border` | não se aplica | não se aplica |
 | Atalho | texto `--muted-foreground` | não se aplica | não se aplica |
 
-Sem opacidade no desabilitado (decisão 18).
+Sem opacidade no desabilitado (decisão 18). **Item bloqueado** (decidido em 21/12/2026): as cores do desabilitado (texto e ícone `--disabled-text`), também em foco; em foco ganha o fundo `--accent` do item comum, para mostrar onde as setas estão, e o ponteiro vira o de "não permitido".
 
 **Tipografia:** item em `text-body` (14/20px, peso 400); rótulo de grupo em `text-label` (14/20px, peso 500); atalho em 12/16px peso 400 (`text-body-sm`), com letras espaçadas (`tracking-widest`).
 
@@ -114,10 +114,11 @@ Sem opacidade no desabilitado (decisão 18).
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% | Ponteiro ou teclado |
 | Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
+| Item bloqueado | Igual ao desabilitado, mas alcançável pelas setas e pelo ponteiro; um Tooltip mostra o motivo; não executa a ação (decidido em 21/12/2026) | A ação não vale agora, e o motivo não é óbvio |
 | Item marcado | Check à esquerda (liga e desliga) ou ponto (um entre vários) | Opção ativa |
 | Submenu aberto | O item que abriu fica com o fundo `accent` | Submenu à vista |
 
-**Desabilitado ou sumir?** Se a ação nunca vale para este tipo de item, ela não aparece. Se vale às vezes, aparece desabilitada. Quando o motivo não é óbvio, o código hoje não tem como dizer: ver "O que muda no código".
+**Desabilitado ou sumir?** Se a ação nunca vale para este tipo de item, ela não aparece. Se vale às vezes, aparece desabilitada. Quando o motivo não é óbvio, o item fica **bloqueado**: desenha como desabilitado e mostra o motivo num Tooltip, como o Button bloqueado (decidido em 21/12/2026). O motivo é curto, no máximo 2 linhas, e diz por que, e se der o que fazer: "Só o responsável pode reabrir o chamado".
 
 ## Carregamento
 
@@ -129,6 +130,7 @@ Sem opacidade no desabilitado (decisão 18).
 
 - **Abre** pelo clique, por Enter, Espaço ou seta para baixo no gatilho.
 - **Teclado:** setas para cima e para baixo passam pelos itens, pulando os desabilitados; seta para a direita abre o submenu e para a esquerda volta; digitar a primeira letra pula para o item; Enter aciona.
+- **Item bloqueado** (decidido em 21/12/2026): as setas não o pulam. Com o foco nele, pelo teclado, o Tooltip com o motivo abre na hora; com o ponteiro em cima, abre depois do atraso do Tooltip (500ms). Enter, Espaço e clique não fazem nada e o menu continua aberto. Fecha o Tooltip ao sair do item.
 - **Fecha** ao escolher um item, com Esc, ou clicando fora. O foco volta ao gatilho.
 - Item que não deve fechar o menu (liga e desliga de colunas, por exemplo) é exceção e precisa de motivo.
 - Um menu aberto por vez. O menu não abre outro overlay enquanto está aberto: fecha e então abre o próximo.
@@ -145,6 +147,7 @@ Sem opacidade no desabilitado (decisão 18).
 - **Gatilho só com ícone: tooltip obrigatório.** O nome acessível começa pelo texto do tooltip e diz de qual item são as ações ("Mais ações do chamado 123"), para que quem usa comando de voz encontre o botão pelo que vê.
 - O leitor de tela anuncia o gatilho como botão que abre menu, e cada item como item de menu, com o estado de marcado quando houver (`role="menu"`, `menuitem`, `menuitemcheckbox`, `menuitemradio`).
 - O item de perigo não depende só da cor: o rótulo diz a ação ("Excluir chamado").
+- **Item bloqueado:** é anunciado como item de menu indisponível (`aria-disabled="true"`), e o motivo é a descrição dele (`aria-describedby`), lida pelo leitor de tela sem depender do Tooltip aberto (decidido em 21/12/2026).
 - Foco sempre visível no item; volta ao gatilho ao fechar.
 
 ## Faça / Não faça
@@ -152,9 +155,10 @@ Sem opacidade no desabilitado (decisão 18).
 | Faça | Não faça |
 |---|---|
 | Editar, Duplicar, separador, Excluir | Excluir no meio da lista, ou primeiro |
-| "…" com tooltip "Ações" na linha da tabela | "…" sem tooltip, ou um ícone diferente em cada tela |
+| "…" com tooltip "Mais ações" na linha da tabela | "…" sem tooltip, ou um ícone diferente em cada tela |
 | Excluir no menu abrindo o Alert Dialog | Excluir que apaga direto, ao clicar no item |
 | As mesmas ações no "…" e no botão direito | Ação que só existe no botão direito |
+| Item bloqueado com o motivo, quando ele não é óbvio | Item desabilitado sem explicação, que a pessoa não sabe por que não funciona |
 | Split Button para Salvar / Salvar e novo | Dropdown Menu com variações da ação principal |
 | Select para escolher o status do chamado | Dropdown Menu fazendo papel de campo de formulário |
 | Grupos com separador quando passa de 7 ações | Menu com 15 itens soltos ou submenu dentro de submenu |
@@ -169,20 +173,17 @@ Arquivo: `registry/cit/ui/dropdown-menu.tsx` (o Context Menu, com as mesmas clas
 | Item de marcar | `DropdownMenuCheckboxItem` |
 | Grupo e item de escolha | `DropdownMenuRadioGroup` e `DropdownMenuRadioItem` |
 | Submenu | `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent` |
-| Rótulo de grupo | `DropdownMenuLabel`, dentro de `DropdownMenuGroup` |
+| Rótulo de grupo | `DropdownMenuLabel`, dentro de `DropdownMenuGroup` ou `DropdownMenuRadioGroup`. Solto, avisa no console (só no desenvolvimento) e vira texto comum, sem derrubar a tela |
 | Separador | `DropdownMenuSeparator` |
 | Atalho | `DropdownMenuShortcut` |
 | Recuo | prop `inset` no item e no rótulo |
+| Item bloqueado | `blockedReason` (texto) no `DropdownMenuItem` (decidido em 21/12/2026): o item fica `disabled` no Base UI, que o mantém focável pelas setas com `aria-disabled="true"` e não roda o `onClick`; marca `data-blocked`, devolve o ponteiro ao item e abre um `Tooltip` controlado no hover (500ms) e no foco pelo teclado. O motivo também vai num texto oculto ligado por `aria-describedby` |
+| Gatilho "…" | `DropdownMenuMoreTrigger`: Button `ghost` só com ícone (três pontos), `size` `icon-xs` (linha de tabela) ou `icon-sm` (padrão, card), `label` (tooltip, padrão "Mais ações") e `aria-label` para o nome mais longo, que começa pelo `label` ("Mais ações do chamado 123") |
+| Lista de ações | `DropdownMenuActions` com `actions` (`id`, `label`, `icon`, `onClick`, `variant`, `disabled`, `blockedReason`, `shortcut`): as comuns na ordem da lista, as de perigo no fim, depois de um separador. A mesma lista alimenta o `ContextMenuActions` da mesma linha |
+| Perigo no fim | ao abrir, o `DropdownMenuContent` confere a ordem e avisa no console, só no desenvolvimento, se o item `destructive` não vem por último, depois de um separador |
 
 O conteúdo (`DropdownMenuContent`) vem com `side="bottom"`, `align="start"` e `sideOffset={4}`; para alinhar pelo fim, `align="end"`.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Item bloqueado:** o item desabilitado não tem como mostrar o motivo (tooltip), como o Button bloqueado tem. Avaliar o mesmo recurso no item.
-- **Gatilho "…":** não há componente nem ícone padrão; cada tela monta o seu. Vale um gatilho pronto, com tooltip obrigatório.
-- **Item de perigo no fim:** a regra de vir por último, depois de separador, depende de quem monta.
-- **Context Menu** está `beta`, com o mesmo desenho do Dropdown Menu; o `ContextMenuLabel` e o `DropdownMenuLabel` quebram a tela se ficarem fora de um grupo.
-
-Das regras validadas em 2026-11-26:
-- Botão só com ícone aceita um nome acessível mais longo que o tooltip, que começa pelo texto dele ("Mais ações do chamado 123").
+Nada pendente.

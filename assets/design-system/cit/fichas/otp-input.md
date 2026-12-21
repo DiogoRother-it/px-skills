@@ -1,7 +1,7 @@
 # OTP Input
 
 **Para que serve:** receber um código de uso único que a pessoa recebeu por SMS, e-mail ou aplicativo (segundo fator, confirmação de telefone ou de e-mail), com uma casa por caractere.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -45,7 +45,7 @@ Todo OTP Input de formulário vai dentro de um **Field**, como o Input.
 
 ### Medidas
 
-Medidas do código. As geradas pelo script de medidas da `px-handoff` sobre a vitrine do @cit (prancha 11) ainda estão **a gerar**.
+Medidas do código; bastam para a ficha, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 | Medida | `sm` | `default` (computador) | `default` (abaixo de 768px) | Origem |
 |---|---|---|---|---|
@@ -148,5 +148,4 @@ Numa coluna mais estreita que o campo, as casas encolhem por igual (o campo não
 
 ## O que muda no código
 
-- **O proxy `input-otp`** (shadcn oficial) continua no catálogo gerado, com o visual do shadcn. Com o OTP Input do @cit, ele pode sair ou virar atalho para este. *Decidido em 17/12/2026: o `input-otp` vira atalho para o OTP Input do @cit.*
-- O `disabled-*` só existe na marca `centralit`, como no Input.
+Nada pendente.

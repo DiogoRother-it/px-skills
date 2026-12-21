@@ -68,7 +68,7 @@ Abaixo de 768px:
 
 **Cores:** as do Dialog no computador e as do Sheet no celular (fundo `--background`, borda `--border`, sombra `--shadow-modal`, fundo da tela `--overlay-scrim`). No celular, o cabeçalho tem a sombra `--shadow-header-bottom`.
 
-**Tipografia:** as do Dialog no computador (título em `text-title-3`, descrição em `text-body`) e as do Sheet no celular (título em peso 600, tamanho não definido no código; descrição em `text-body`).
+**Tipografia:** as do Dialog no computador (título em `text-title-3`, descrição em `text-body`) e as do Sheet no celular (título em 16/24px, peso 600, herdado da página (decidido em 21/12/2026); descrição em `text-body`).
 
 **Movimento:** no computador, o do Dialog. No celular, o painel entra deslizando 40px de baixo para cima, em `--duration-slower` (500ms) na entrada e `--duration-slow` (300ms) na saída, com `--ease-enter` e `--ease-exit`.
 
@@ -83,13 +83,13 @@ As regras do Dialog valem inteiras: título com o objeto da tarefa ("Motivo da r
 
 ## Estados
 
-Os do Dialog: fechado, aberto, carregando, erro ao carregar, erro ao salvar, com alterações não salvas. No celular, "aberto" é o painel encostado na base, com o fundo da tela escurecido.
+Os do Dialog: fechado, aberto, carregando, erro ao carregar, erro ao salvar, com alterações não salvas. No erro ao salvar, o primário continua habilitado e a mensagem aparece no campo e no topo do corpo, como no Dialog (decidido em 18/12/2026). No celular, "aberto" é o painel encostado na base, com o fundo da tela escurecido.
 
 ## Comportamento
 
 - **Computador:** igual ao Dialog. Abre com fade e leve zoom, centralizado; fecha pelo X, Esc, clique fora e Cancelar.
 - **Celular (abaixo de 768):** o painel sobe da base da tela. Fecha pelo X, Esc, clique fora (no fundo escurecido) e Cancelar.
-- **Arrastar o painel para baixo fecha**, no celular, como o X e o Cancelar (decidido em 17/12/2026). O código ainda não tem (ver "O que muda no código").
+- **Arrastar o painel para baixo fecha**, no celular, como o X e o Cancelar (decidido em 17/12/2026). O arraste começa pelo cabeçalho e o painel acompanha o dedo. **Soltar depois de 25% da altura do painel fecha**; antes disso, o painel volta ao lugar (decidido em 18/12/2026).
 - **Foco:** preso no painel enquanto aberto; volta ao gatilho ao fechar. Igual nas duas formas.
 - **Estado de aberto controlado pela tela** é obrigatório. Ao cruzar 768px (girar o tablet, redimensionar a janela), a raiz troca de Dialog para Sheet e remonta; o estado de aberto e o que foi digitado precisam morar fora dele.
 - **Aviso de descarte:** no computador, segue o Dialog (o aviso substitui o Dialog, Guia 3). No celular, o painel é um Sheet e o aviso abre por cima dele (ficha do Unsaved Guard).
@@ -113,7 +113,8 @@ Os do Dialog: fechado, aberto, carregando, erro ao carregar, erro ao salvar, com
 - **Título obrigatório** nas duas formas. É o nome do painel para o leitor de tela.
 - O X tem nome acessível ("Fechar"). Não tire o X, mesmo com Cancelar no rodapé.
 - Foco preso enquanto aberto e devolvido ao gatilho ao fechar.
-- Esc sempre fecha (ou abre o aviso de descarte).
+- Esc sempre fecha (ou abre o aviso de descarte), também com o foco no X do canto e o tooltip dele aberto: um Esc só fecha o painel (corrigido em 21/12/2026).
+- O Tab do último controle volta direto ao primeiro (e o Shift+Tab do primeiro, ao último), sem passar por nada fora do painel; o painel é `aria-modal="true"`, e o leitor de tela não sai dele enquanto está aberto (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -142,11 +143,11 @@ Arquivo: `registry/cit/ui/responsive-dialog.tsx`. Usa `registry/cit/ui/dialog.ts
 
 - **Use o modo controlado** (`open` e `onOpenChange`): ao cruzar 768px, a raiz troca de `Dialog` para `Sheet` e remonta.
 - No celular, o painel recebe as mesmas props do `ResponsiveDialogContent` (`showCloseButton`, `closeLabel` e as do Base UI), menos o `size`, que não se aplica.
+- **Arrastar para fechar (celular):** o arraste começa pelo cabeçalho (fora dos botões e campos), o painel acompanha o dedo, e soltar depois de um quarto da altura do painel fecha pelo `onOpenChange` de quem monta; antes disso, volta ao lugar. O `ResponsiveDialog` usa o `actionsRef` do Base UI para fechar (o `actionsRef` de quem monta continua valendo).
+- **Área segura (celular):** o `ResponsiveDialogFooter` soma `env(safe-area-inset-bottom)` aos 16px de baixo.
+- **Sombra do cabeçalho:** nas duas formas, quando o corpo rola (no computador, pelo `data-scrolled` do `DialogBody`).
+- O Sheet `bottom` fica só por dentro deste componente: no `SheetContent`, `top` e `bottom` estão `@deprecated`.
 
 ## O que muda no código
 
-- **Sheet `bottom`:** fica só como implementação interna. Tirar da lista de lados de uso direto do Sheet sem quebrar este componente.
-- **Arrastar para fechar:** o código não tem. Pela decisão de 17/12, arrastar o painel para baixo fecha, no celular.
-- **Área segura:** pela decisão de 17/12, o painel de baixo respeita a área segura do celular (a barra do sistema na base). Pôr o espaço da área segura no rodapé do painel.
-- **Cabeçalho diferente nas duas formas:** no celular o cabeçalho é o do Sheet (16px de espaço interno, sombra embaixo quando rola); no computador, o do Dialog (24px, sem sombra). A ficha do Dialog já propõe a mesma sombra. *Decidido em 17/12/2026: a mesma sombra embaixo do cabeçalho quando rola, nas duas formas; o espaço interno continua 16px no celular e 24px no computador.*
 - **Status `beta`:** validar o comportamento no celular (rodapé, teclado virtual cobrindo campos, barra do sistema) antes de tornar padrão. *Validação pendente com um produto real, não é decisão da UX.*

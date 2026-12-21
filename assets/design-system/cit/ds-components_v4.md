@@ -51,7 +51,7 @@ copia.
 
 ### Todo componente tem regra
 
-O índice está em [`fichas/README.md`](fichas/README.md). Os componentes que não têm entrada própria neste documento (`accordion`, `alert-dialog`, `badge`, `collapsible`, `command`, `dropdown-menu`, `field`, `internal-control`, `label`, `multi-select`, `navigation-menu`, `password-input`, `responsive-dialog`, `separator`, `toggle`, `toggle-group`, `unsaved-guard` e as peças de IA) têm a regra na ficha. O `label` segue a ficha do `field`; o `password-input`, a do `input`; o `date-range-picker` e o `date-time-picker`, a família Date Picker abaixo.
+O índice está em [`fichas/README.md`](fichas/README.md). Os componentes que não têm entrada própria neste documento (`accordion`, `alert-dialog`, `badge`, `collapsible`, `command`, `context-menu`, `dropdown-menu`, `field`, `internal-control`, `label`, `multi-select`, `navigation-menu`, `password-input`, `responsive-dialog`, `separator`, `toggle`, `toggle-group`, `unsaved-guard` e as peças de IA) têm a regra na ficha. O `label` segue a ficha do `field`; o `password-input`, a do `input`; o `date-range-picker` e o `date-time-picker`, a família Date Picker abaixo.
 
 Um componente novo só entra no catálogo com ficha. Divergir do `.tsx` continua sendo divergência declarada.
 
@@ -67,7 +67,7 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 |---|---|---|
 | Button | Direto | `Button`, variantes via prop `variant` |
 | Icon Button | Direto | `Button` com `size="icon"` |
-| Button Group | Composição | Flex de `Button`, ou `ToggleGroup` para variante segmentada |
+| Button Group | Composição | Flex de `Button`; sem variante segmentada (regra na ficha) |
 | Floating Action Button | Sem equivalente | Construir com `Button` + posicionamento próprio |
 | Split Button | Composição | `Button` + `DropdownMenu` |
 | Input Text | Direto | `Input` |
@@ -87,7 +87,7 @@ Antes de implementar qualquer componente abaixo, checar esta tabela. "Direto" si
 | Upload (todas as variações) | Sem equivalente | Não existe no shadcn. Usar input file nativo estilizado, ou lib externa (ex: react-dropzone) para variação com dropzone |
 | Alert | Direto | `Alert` |
 | Toast | Direto | `Sonner` (recomendação oficial do shadcn/ui para toast) |
-| Loading | Sem equivalente | Não existe componente próprio — usar spinner customizado simples |
+| Loading | Construção própria do @cit | `Loading`, sobre o `Loader2` do Lucide, o mesmo do Button. O spinner do shadcn saiu do DS (decisão 10); regra na ficha |
 | Skeleton | Direto | `Skeleton` |
 | Progress | Direto | `Progress` |
 | Navbar | Composição | `NavigationMenu` + layout próprio |
@@ -151,7 +151,7 @@ Só ícone, espaço curto (toolbar, linha de tabela)?
   → Icon Button (exige tooltip)
 
 Várias ações relacionadas lado a lado?
-  → Button Group (ou segmentado via ToggleGroup)
+  → Button Group
 
 Uma ação principal + variações no mesmo botão?
   → Split Button
@@ -235,7 +235,7 @@ Agrupamento de botões relacionados organizados como unidade.
 **Quando usar:** ações relacionadas, alternativas de escolha, filtros ou modos de visualização.
 **Não usar:** ações não relacionadas, mais de 5 opções (considerar outro padrão).
 
-**Variações:** Horizontal / Vertical / Segmentado (seleção única)
+**Variações:** Horizontal / Vertical (para escolha única entre opções, Toggle Group)
 **Tamanhos:** Small (32px) / Medium (40px) / Large (48px)
 
 **Regras:** Botões devem ser do mesmo contexto. Limitar a 3–5 itens.
@@ -697,7 +697,7 @@ Navegação principal entre páginas, no topo?
   → Navbar
 
 Muitas seções / hierarquia, acesso lateral constante?
-  → Sidebar (vira Sheet no mobile)
+  → Navegação de produto é o Cabeçalho global (menu lateral fora, decidido em 14/12/2026); Sidebar só dentro de uma tela, como filtros ou árvore
 
 Alternar visões do MESMO contexto, sem trocar de página?
   → Tabs
@@ -761,7 +761,7 @@ Navegação lateral para sistemas com muitas seções ou hierarquia mais profund
 - Em mobile: virar Sheet
 - Em modo colapsado: tooltip ao hover para labels
 
-**Implementação:** `shadcn add sidebar` ("Direto", componente oficial). Composição em `sidebar.tsx` sobre `SidebarProvider` (estado open/collapsed com persistência via cookie `sidebar_state`, 7 dias) + atalho de teclado **Ctrl/Cmd+B** para colapsar/expandir. Larguras via CSS var: **expandida 16rem (256px)**, **colapsada em ícone 4rem (64px)**, **mobile 18rem (288px)**. No mobile (`useIsMobile`, hook `@/hooks/use-mobile`) a Sidebar vira **Sheet** (Drawer), conforme a regra do DS. Modo colapsado usa `collapsible="icon"` com **Tooltip automático** nos itens (a label vira tooltip ao hover). Submenus via `SidebarMenuSub`. Usada como app-shell na demo do `src/App.tsx`. Cores próprias do sidebar via tokens `--sidebar-*` no `index.css`.
+**Implementação:** `shadcn add sidebar` ("Direto", componente oficial). Composição em `sidebar.tsx` sobre `SidebarProvider` (estado open/collapsed com persistência via cookie `sidebar_state`, 7 dias) + atalho de teclado **Ctrl/Cmd+B** para colapsar/expandir. Larguras via CSS var: **expandida 16rem (256px)**, **colapsada em ícone 4rem (64px)**, **mobile 18rem (288px)**. No mobile (`useIsMobile`, hook `@/hooks/use-mobile`) a Sidebar vira **Sheet** (Drawer), conforme a regra do DS. Modo colapsado usa `collapsible="icon"` com **Tooltip automático** nos itens (a label vira tooltip ao hover). Submenus via `SidebarMenuSub`. Não é a navegação do produto: essa é o Cabeçalho global (decidido em 14/12/2026). A Sidebar fica para navegação dentro de uma tela. Cores próprias do sidebar via tokens `--sidebar-*` no `index.css`.
 
 > **Responsividade:** parcial — o colapso desktop↔ícone e a virada mobile→Sheet estão validados. Auditoria responsiva completa da biblioteca (todos os breakpoints, todos os componentes) segue como dívida transversal no backlog (ver `CONTINUITY.md`).
 

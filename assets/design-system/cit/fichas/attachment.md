@@ -1,7 +1,7 @@
 # Attachment
 
 **Para que serve:** um arquivo anexado a uma mensagem ou a um campo, com o estado do envio.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS
 
 ## Use quando / Não use quando
 
@@ -95,6 +95,16 @@ O título e a descrição usam entrelinha justa (`leading-tight`) e cortam com r
 - Descrição: o tamanho ("2,4 MB") ou, no erro, o motivo ("Arquivo maior que 10 MB").
 - Ação: **Remover**, só ícone, Fantasma, com Tooltip.
 
+## Acessibilidade
+
+- **O nome do arquivo e o tamanho são lidos:** o título e a descrição são texto. No erro, a descrição diz o motivo.
+- **Área clicável:** quando o anexo abre o arquivo, a área que cobre o anexo é um botão (ou um link, quando leva a um endereço). O nome dela é o título e a descrição do anexo ("relatorio.pdf, 2,4 MB"); um nome passado pelo produto vence (corrigido em 20/12/2026: a área não tinha nome).
+- **Ações com nome:** o Remover, e qualquer outra ação, é botão só com ícone, com o nome que diz o quê, saído do Tooltip ("Remover arquivo"). As ações ficam acima da área clicável e recebem o próprio foco.
+- **Depois de remover:** o foco vai para o Remover do próximo anexo, depois para o do anterior e, sem nenhum, para o botão de anexar, como no Upload (decidido em 20/12/2026). Os vizinhos são os da mesma lista: o foco não pula para o anexo de outra lista da página (corrigido em 20/12/2026).
+- **Teclado:** Tab chega na área clicável e depois em cada ação, nesta ordem. Enter abre o arquivo ou faz a ação.
+- **Foco visível:** com a área clicável, o contorno de 2px em `--ring`, afastado 2px, vai na moldura inteira (decisão 18). As ações têm o foco do Button. No grupo que rola na horizontal, o contorno do primeiro e do último anexo aparece inteiro: o grupo tem nas laterais a folga do contorno (`--focus-ring-width` mais `--focus-ring-offset`), devolvida na margem, sem mudar o desenho (corrigido em 20/12/2026).
+- **Estado não só pela cor:** o erro tem o ícone na miniatura e o motivo em texto.
+
 ## Implementação React (@cit)
 
 Arquivo: `registry/cit/ui/attachment.tsx`.
@@ -107,6 +117,9 @@ Arquivo: `registry/cit/ui/attachment.tsx`.
 | Ações | `AttachmentActions`, com `AttachmentAction` (Button `ghost`, `icon-xs` por padrão) |
 | Área clicável | `AttachmentTrigger` (um `button` por padrão, ou o elemento do `render`) |
 | Grupo | `AttachmentGroup` |
+
+- **Remover:** `AttachmentAction` com `removes` cuida do foco depois de remover; passe `focusAfterLast` com a ref do botão de anexar. Procura o vizinho só no `AttachmentGroup` mais próximo (ou na lista `ul`, `ol` ou `role="list"` mais próxima), e não no `document` (corrigido em 20/12/2026).
+- **Grupo:** `AttachmentGroup` leva `px` e `scroll-px` iguais à folga do contorno e `-mx` igual, para o contorno não ser cortado pela rolagem (corrigido em 20/12/2026).
 
 ## O que muda no código
 

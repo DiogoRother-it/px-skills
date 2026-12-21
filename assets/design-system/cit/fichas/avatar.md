@@ -1,7 +1,7 @@
 # Avatar
 
 **Para que serve:** mostrar quem é a pessoa, com a foto ou as iniciais, ao lado do nome ou no lugar dele quando o espaço é curto; e várias pessoas juntas, com o excedente "+N".
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -85,7 +85,7 @@ As iniciais têm uma cor de fundo só, `secondary`, para todas as pessoas; não 
 
 ## Comportamento e teclado
 
-Sem teclado próprio. No grupo, o "+N" mostra os nomes que faltam no `title`. Ao clicar no "+N", abre um Popover com os nomes que faltam (decidido em 17/12/2026).
+No grupo, o "+N" é um botão: Tab chega a ele, e o clique, o Enter ou o Espaço abrem um Popover com os nomes que faltam (decidido em 17/12/2026). Esc fecha. Fora o "+N", o avatar não tem teclado.
 
 ## Responsivo
 
@@ -113,7 +113,7 @@ Os tamanhos não mudam com a tela. Avatar não é alvo de toque; quando estiver 
 - **Prontos:** `UserAvatar` (uma pessoa) e `AvatarStack` (o grupo). **Partes:** `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarStatus`, `AvatarBadge`, `AvatarGroup`, `AvatarGroupCount`. **Ajuda:** `getInitials`, que tira as iniciais do nome; o `UserAvatar` já usa.
 - **Props do `UserAvatar`:** `name`, `src`, `size` (`sm`, `default`, `lg`), `status` (`online`, `away`, `busy`, `offline`), `statusLabels` (nome de cada status) e `decorative` (tira do leitor de tela quando o nome já está ao lado; padrão `false`).
 - **Props do `AvatarStack`:** `people` (`{ name, src }`), `max` (padrão 4), `size`, `labels` (`group` e `more`) e `locale` (padrão `pt-BR`).
-- O `AvatarStack` já usa cada `UserAvatar` como `decorative` e põe `role="img"` com o nome do grupo; o "+N" tem `aria-hidden` e o `title` com o texto de `labels.more`.
+- O `AvatarStack` já usa cada `UserAvatar` como `decorative`. Sem excedente, o grupo é `role="img"` com o nome do grupo. Com o "+N", o grupo vira `role="group"` com o mesmo nome (para o botão continuar alcançável), e o "+N" é o gatilho de um Popover, com o nome de `labels.more` ("Mais 3 pessoas"), que lista os nomes que faltam.
 - Exemplo:
 
 ```tsx
@@ -123,5 +123,4 @@ Os tamanhos não mudam com a tela. Avatar não é alvo de toque; quando estiver 
 
 ## O que muda no código
 
-- Deixa de ser proxy do `@shadcn/avatar`. Os nomes das peças são os mesmos, então quem já importava `Avatar`, `AvatarImage`, `AvatarFallback`, `AvatarGroup`, `AvatarGroupCount` e `AvatarBadge` continua compilando; o visual muda (iniciais em `secondary`, peso 500, borda por cima da foto).
-- O "+N" do grupo abre um Popover com os nomes que faltam ao clicar (decidido em 17/12/2026). Hoje só tem o `title`.
+Nada pendente.

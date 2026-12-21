@@ -1,7 +1,7 @@
 # Refresh Status
 
 **Para que serve:** avisar, de forma discreta, que a tela está recarregando dados em segundo plano sem apagar o que já está nela: "Atualizando…" e depois "Atualizado às 16:42".
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -59,7 +59,7 @@ Fica numa linha, à direita do título da seção que atualiza (decidido em 17/1
 ## Conteúdo
 
 - **Atualizando:** "Atualizando…", com reticências.
-- **Atualizado:** "Atualizado agora há pouco" até 1 minuto depois da atualização; depois disso, "Atualizado às 16:42", hora e minuto no idioma da tela (decidido em 17/12/2026). O formato da hora pode ser trocado.
+- **Atualizado:** "Atualizado agora há pouco" até 1 minuto depois da atualização; depois disso, "Atualizado às 16:42", hora e minuto no idioma da tela (decidido em 17/12/2026). Se foi ontem, "Atualizado ontem às 16:42"; antes de ontem, "Atualizado em 12/12 às 16:42" (decidido em 17/12/2026). O formato da hora pode ser trocado.
 - **Erro:** "Não foi possível atualizar", e "Tentar novamente".
 - Todo texto pode ser trocado, em pt-BR por padrão.
 
@@ -80,7 +80,7 @@ Fica numa linha, à direita do título da seção que atualiza (decidido em 17/1
 - **Erro na atualização não apaga o conteúdo:** o que está na tela fica, com o aviso de erro e "Tentar novamente".
 - O anel é pequeno e cinza, e só gira enquanto atualiza.
 
-Teclado: só o "Tentar novamente" recebe foco.
+Teclado: só o "Tentar novamente" entra no Tab. Depois de usado, o foco vai para o aviso (corrigido em 20/12/2026).
 
 ## Responsivo
 
@@ -91,6 +91,7 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 - **O início e o fim não são anunciados**, nem quando a pessoa pediu para atualizar, para a tela não falar sem parar (decidido em 17/12/2026). Só o erro é anunciado, como alerta (`role="alert"`).
 - **Status nunca só por cor:** o erro tem ícone e texto; o atualizando tem o anel e o texto.
 - O anel e o ícone ficam escondidos do leitor de tela; o texto diz tudo.
+- **Foco depois de "Tentar novamente":** o botão sai da tela, e o foco vai para o próprio aviso, que passa a dizer "Atualizando…" e aceita foco só por script (`tabindex="-1"`). Assim o foco não cai no início da página (corrigido em 20/12/2026).
 
 ## Faça / Não faça
 
@@ -111,10 +112,12 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 | `updatedAt` | a hora da última atualização (`Date` ou número) |
 | `error` | a última atualização falhou |
 | `onRetry` | liga o "Tentar novamente" no erro |
-| `refreshingLabel`, `updatedLabel`, `errorLabel`, `retryLabel` | os textos (ADR-0014), padrões em pt-BR |
+| `refreshingLabel`, `recentLabel`, `updatedLabel`, `yesterdayLabel`, `dateLabel`, `errorLabel`, `retryLabel` | os textos (ADR-0014), padrões em pt-BR ("Atualizado agora há pouco", "Atualizado às 16:42", "Atualizado ontem às 16:42", "Atualizado em 12/12 às 16:42") |
 | `locale`, `formatTime` | idioma da hora (padrão "pt-BR") e formatador próprio |
-| `announce` | anuncia o início e o fim (padrão: só o erro) |
+| `announce` | `@deprecated`: o início e o fim não são anunciados. Continua funcionando até a próxima versão maior |
 
+- O texto troca sozinho no fim do primeiro minuto e na virada do dia.
+- O dia de "antes de ontem" sai de `Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit" })`.
 - A hora padrão sai de `Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" })`.
 - O anel é o `Loader2` do lucide com `animate-spin motion-reduce:animate-none`; o botão é `<Button variant="link" size="xs" className="px-0">`.
 
@@ -124,7 +127,4 @@ Igual em toda largura. Se não couber ao lado do título, desce para a linha de 
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Anúncio ao leitor de tela:** o código tem a opção `announce`, que liga o anúncio do início e do fim. Como o início e o fim não são anunciados, a opção sai.
-- **"Agora há pouco":** o código mostra sempre a hora. Passa a mostrar "Atualizado agora há pouco" até 1 minuto depois da atualização.
-- **Data de outro dia:** só a hora ("Atualizado às 16:42"), mesmo quando a última atualização foi em outro dia. *Decidido em 17/12/2026: "Atualizado ontem às 16:42"; antes de ontem, "Atualizado em 12/12 às 16:42".*
+Nada pendente.

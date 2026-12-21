@@ -1,7 +1,7 @@
 # Time picker
 
 **Para que serve:** receber um horário de 24 horas (hh:mm) digitado do jeito que a pessoa escreve: "930", "9:30" e "9h30" viram 09:30.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. A leitura e a validação da hora são as da ficha [Validações BR](validacoes-br.md).
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha. A leitura e a validação da hora são as da ficha [Validações BR](validacoes-br.md).
 
 ## Use quando / Não use quando
 
@@ -56,7 +56,7 @@ As do [Input](input.md) com ícone:
 | Foco | `--background` | contorno de 2px `--ring` afastado 2px | `--foreground` | `--muted-foreground` |
 | Erro | `--background` | `--destructive` | `--foreground` | `--muted-foreground` |
 | Desabilitado | `--disabled-bg` | `--disabled-border` | `--disabled-text` | `--disabled-text` |
-| Somente leitura | `--muted` | `--input` | `--foreground` | `--muted-foreground` |
+| Somente leitura | nenhum | nenhuma, sem sombra | `--foreground`; vazio ("Não informado") em `--muted-foreground` | sem ícone (decidido em 20/12/2026) |
 
 ### Tipografia
 
@@ -86,7 +86,7 @@ A regra completa está na ficha [Validações BR](validacoes-br.md), seção Hor
 
 ## Estados
 
-Os do Input: padrão, foco, erro, desabilitado e somente leitura.
+Os do Input: padrão, foco, erro, desabilitado e somente leitura. No somente leitura (decidido em 20/12/2026), a hora vira texto ("09:30"), 14px em `--foreground`, 4px abaixo do rótulo, sem caixa, sem o ícone de relógio e sem a seta da lista; quebra a linha se a coluna for estreita, nunca rola (decidido em 20/12/2026); vazio, "Não informado" em `--muted-foreground`. Medidas na ficha do Input.
 
 ## Validação
 
@@ -99,6 +99,8 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 - **Valor:** o que entra e sai do campo é "hh:mm"; campo vazio ou inválido é "sem valor".
 - **Envio nativo:** com nome no formulário, o formulário envia "hh:mm".
 - **Lista de horários:** o campo oferece uma lista de horários com passo de 30 minutos, como no Date Time Picker. Digitar continua valendo (decidido em 17/12/2026).
+- **Seta para baixo abre a lista na hora do campo** (ou na seguinte), e não em 00:00; sem hora, no primeiro horário (corrigido em 21/12/2026). Vale também no Date Time Picker.
+- **Horário em destaque:** fundo `--accent` e, pelo teclado, o contorno de 2px em `--ring` por dentro, como a opção do Select e do Combobox (corrigido em 21/12/2026). Pelo ponteiro, só o fundo.
 
 ## Responsivo
 
@@ -109,6 +111,7 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 
 - Rótulo, ajuda e erro ligados pelo Field; o erro é anunciado quando aparece.
 - O ícone é decorativo; o nome do campo vem do rótulo.
+- A lista de horários tem nome ("Horários") e a hora do campo é anunciada como a opção selecionada (corrigido em 21/12/2026).
 - `autocomplete="off"`.
 
 ## Faça / Não faça
@@ -130,9 +133,10 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 | Campo | `FieldControl` com o `TimePicker` dentro |
 | Ajuda | `FieldDescription` |
 | Erro | prop `error` do `Field` |
+| Lista de horários | `Autocomplete` do Base UI, ancorado na caixa do campo: abre filtrada pelo que foi digitado, ou inteira pela seta (`ChevronDown`, nome em `timeListLabel`), rolada até a hora do campo. Sem seta no desabilitado, nem quando a tela passa o próprio `endIcon`. No somente leitura, o `Autocomplete` sai: fica só o `Input` com `readOnly`, que mostra a hora como texto que quebra a linha, sem relógio, e `emptyLabel` (padrão "Não informado") no vazio |
 | Valor do envio | `<input type="hidden">`, criado pelo `name` |
 
-**Props:** `value` e `defaultValue` em "hh:mm"; `onValueChange(valor, { texto, valido })`, com `valor` `undefined` quando vazio ou inválido; `placeholder` (padrão "hh:mm"); `size` (`"default"` ou `"sm"`); `name`.
+**Props:** `value` e `defaultValue` em "hh:mm"; `onValueChange(valor, { texto, valido })`, com `valor` `undefined` quando vazio ou inválido; `placeholder` (padrão "hh:mm"); `size` (`"default"` ou `"sm"`); `name`; `timeStep` (minutos entre os horários da lista, padrão 30); `timeListLabel` (nome da seta, padrão "Mostrar horários"); `timeListName` (nome da lista, padrão "Horários", também no Date Time Picker).
 
 ```tsx
 <Field label="Início do expediente" error={erro}>
@@ -145,6 +149,4 @@ Os do Input: padrão, foco, erro, desabilitado e somente leitura.
 
 ## O que muda no código
 
-- **Lista de horários:** falta implementar a lista com passo de 30 minutos, como no Date Time Picker.
-- **24 horas em todos os idiomas** (mantém): o código já é sempre 24 horas; não entra formato de 12 horas (AM e PM) no inglês.
-- O Date Time Picker tem a própria leitura da hora; unificar com a leitura desta ficha (que aceita "930" e "9h30") é trabalho de código, sem mudança de regra.
+Nada pendente.

@@ -2,6 +2,7 @@
 
 **Para que serve:** montar as telas de conversa com a IA e com os agentes: a conversa, a resposta com as ações, o campo de pergunta, as sugestões, o raciocínio, as fontes, as tarefas do agente e a aprovação de uma ação do agente.
 **Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. Sem componente próprio: os blocos são montados com as peças do DS (Message, Bubble, Message Scroller, Input Group, Attachment, Item e Trace). **Referência:** prancha 05 da vitrine (`apps/vitrine/src/routes/vitrine/-components/preview-05/`). **Base:** AI Elements do shadcn, ajustado ao DS.
+**Para virar `stable`:** basta o critério geral; não precisa validar antes com um produto real (decidido em 21/12/2026).
 
 **Por que uma ficha só** (decisão do PX, 16/12/2026). Os oito blocos dividem as mesmas regras: o que a aprovação diz, a ordem dos botões, o status com ícone e texto, o anúncio da resposta só no fim, o parar, o erro com saída, a rolagem e o movimento reduzido. Separados, cada bloco repetiria essas regras. As fichas das sete peças continuam e valem por cima desta no detalhe de cada peça: [Message](message.md), [Bubble](bubble.md), [Message Scroller](message-scroller.md), [Input Group](input-group.md), [Attachment](attachment.md), [Item](item.md) e [Trace](trace.md). Esta ficha diz como as peças se juntam em cada bloco.
 
@@ -34,7 +35,7 @@ Os **estados da resposta** (respondendo, respondida, interrompida e erro) não s
 
 ## Especificação
 
-As medidas, cores e tipografia são as das peças, tiradas do código de cada uma. A geração automática das medidas da prancha 05 (script de medidas da `px-handoff`) ainda **está a gerar**; até lá, valem os valores abaixo.
+As medidas, cores e tipografia são as das peças, tiradas do código de cada uma. Bastam para a ficha, sem a tabela gerada pela `px-handoff` (decidido em 21/12/2026).
 
 **Medidas**
 
@@ -368,16 +369,22 @@ A pessoa aprova ou recusa uma ação do agente.
 
 ## O que é fixo e o que o produto preenche
 
-Este é um bloco ([`blocos.md`](../blocos.md)).
+Este é um bloco ([`blocos.md`](../blocos.md)). O contrato completo está em [`contratos/telas-de-ia.schema.json`](../contratos/telas-de-ia.schema.json).
 
 **Fixo:** os oito blocos com as peças de cada um, as regras de toda tela de IA (acima), os estados da resposta, a ordem dos botões, a rolagem e o visual.
 
 **O produto preenche:**
-- o texto da resposta e o status;
-- as fontes, as etapas do agente e a ação a aprovar, com a descrição do impacto;
-- as sugestões de pergunta;
-- os anexos aceitos;
-- os textos padrão, se quiser trocar.
+
+| Espaço | O que leva | Obrigatório | Formato | Sem o dado |
+|---|---|---|---|---|
+| `mensagens` | A conversa: quem fala, o texto e, nas respostas da IA, o estado | Sim | lista; estado `streaming`, `done`, `stopped` ou `error` | |
+| `fontes` (na resposta) | As fontes da resposta | Não | título e destino | Sem Sources |
+| `raciocinio` (na resposta) | O raciocínio | Não | texto | Sem Reasoning |
+| `etapas` (na resposta) | As etapas do agente, com o status | Não | texto e status do Trace | Sem Task |
+| `confirmacao` (na resposta) | A ação a aprovar, o impacto e se é grave | Não | pergunta, impacto, nome da ação | Sem Confirmation |
+| `sugestoes` | As perguntas sugeridas | Não | lista de textos | Sem Suggestion |
+| `anexos` | Os tipos e o tamanho aceitos | Não | tipos e bytes | Não aceita anexo |
+| `textos` | Os textos padrão | Não | um a um | Os textos da ficha |
 
 O que a IA responde, quais fontes usa, o que o agente pode fazer e o que precisa de aprovação são decisões do produto.
 
@@ -385,12 +392,12 @@ O que a IA responde, quais fontes usa, o que o agente pode fazer e o que precisa
 
 ## Implementação React (@cit)
 
-Sem componente próprio. Os blocos são montados com as peças do @cit: `registry/cit/ui/message.tsx`, `bubble.tsx`, `message-scroller.tsx`, `input-group.tsx`, `attachment.tsx`, `item.tsx` e `trace.tsx`. A prancha 05 da vitrine é o exemplo montado.
+Sem componente próprio (decidido em 17/12/2026: nenhum bloco vira componente por enquanto; se algum virar, por exemplo a Confirmation com o registro pronto, entra no catálogo com item de registry e esta ficha passa a citá-lo). Os blocos são montados com as peças do @cit: `registry/cit/ui/message.tsx`, `bubble.tsx`, `message-scroller.tsx`, `input-group.tsx`, `attachment.tsx`, `item.tsx` e `trace.tsx`. A prancha 05 da vitrine é o exemplo montado.
 
 | Bloco | Peças React |
 |---|---|
 | Chat | `MessageScrollerProvider`, `MessageScroller`, `MessageScrollerViewport` (`autoScroll` para acompanhar a resposta), `MessageScrollerContent`, `MessageScrollerItem` com `Message` (`align="end"` ou `align="start"`), `Bubble` dentro do `MessageContent`, `MessageScrollerButton` (`toEndLabel`, `toStartLabel`); opcionais `MessageGroup`, `MessageAvatar`, `MessageHeader` |
-| Message | `Message` (com `status`) › `MessageContent` › `Bubble variant="ghost"` › `MessageFooter`; `MessageStopped` e `MessageError` (`onRetry`, que pode devolver uma Promise; `announcement` troca o texto anunciado) |
+| Message | `Message` (com `status`) › `MessageContent` › `Bubble variant="ghost"` › `MessageFooter`; `MessageStopped` (`onContinue` liga o "Continuar") e `MessageError` (`onRetry`, que pode devolver uma Promise; `focusAfterRetry` com a ref do campo de pergunta); `announcement` no `Message` troca o texto anunciado |
 | Prompt Input | `InputGroupAddon align="block-start"` com os `Attachment` de `size="sm"`; `InputGroupTextarea`; `InputGroupAddon align="block-end"` com Anexar e Enviar ou Parar. Tamanho denso: `size="sm"` |
 | Suggestion | `Button variant="secondary" size="sm"` com `shrink-0`, numa fila com `no-scrollbar scroll-fade-x` |
 | Reasoning | `Trace` › `TraceCollapsible` › `TraceCollapsibleTrigger` com a `TraceLine` (`status="running"` enquanto pensa) › `TraceCollapsibleContent`. O ícone girando leva `motion-reduce:animate-none` |
@@ -400,9 +407,4 @@ Sem componente próprio. Os blocos são montados com as peças do @cit: `registr
 
 ## O que muda no código
 
-- **Status `beta`:** validar os blocos com um produto real (o X AI e o Hyper Agents) antes de tornar `stable`.
-- **Sem componente próprio:** os blocos são montagens das peças. Decidido em 17/12/2026: nenhum vira componente por enquanto. Se algum virar no futuro (por exemplo, a Confirmation com o registro pronto), ele entra no catálogo com item de registry e esta ficha passa a citá-lo.
-- **Prancha 05:** os botões só ícone do campo (Anexar, Enviar, Parar) têm `aria-label` sem Tooltip; a ficha do Button pede Tooltip em todo botão só ícone. O anexo de exemplo não tem o Remover. Os links das fontes não abrem em outra aba nem dizem "abre em outra aba" no nome.
-- **Decisões de 17/12/2026 que a prancha 05 ainda não segue:** tirar a dica "Enter envia. Shift + Enter quebra a linha." de baixo do campo; guardar o texto digitado durante a resposta e enviar quando ela termina (hoje o Enviar fica desabilitado e nada é enviado depois); anunciar o fim da Task, concluída ou com erro; na Confirmation, levar o foco ao registro e anunciar o registro; abaixo de 768px, empilhar os botões da Confirmation com o principal em cima (hoje a fila fica à direita).
-- **Message:** a ação "Continuar" na linha "Resposta interrompida." e o foco no campo de pergunta depois de "Tentar novamente" (ficha do Message).
-- **Medidas da prancha:** a gerar com o script de medidas da `px-handoff` sobre a prancha 05 da vitrine (geradas do código, nunca escritas à mão).
+Nada pendente.

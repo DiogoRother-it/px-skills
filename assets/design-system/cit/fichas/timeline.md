@@ -1,7 +1,7 @@
 # Timeline
 
 **Para que serve:** mostrar o histórico de eventos de um registro, em ordem, numa linha do tempo vertical.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -75,7 +75,7 @@ Outras cores: trilho `border`; título `foreground`; data e descrição `muted-f
 ## Conteúdo
 
 - **Título:** o que aconteceu, no passado ("Chamado resolvido"). É ele que diz o evento, não a cor.
-- **Data e hora:** formatadas pelo idioma (Intl, padrão data curta e hora; idioma padrão `pt-BR`), no elemento `time` com o atributo `datetime` em ISO para máquina.
+- **Data e hora:** formatadas pelo idioma (Intl; idioma padrão `pt-BR`), no padrão do guia de escrita e formatos: data curta, "às" e hora em 24 horas ("18/12/2026 às 14:30"), no elemento `time` com o atributo `datetime` em ISO para máquina.
 - **Descrição:** uma linha de apoio (quem, por onde).
 - **Ordem:** mais novo em cima (decidido em 17/12/2026). O componente mostra na ordem que recebe: quem monta passa os eventos do mais novo para o mais antigo.
 - **Histórico longo:** mostra 20 eventos e um **Load More** que traz mais 20 de cada vez (decidido em 17/12/2026).
@@ -86,7 +86,7 @@ Não é interativo. Carregando: Skeleton de lista com avatar (ficha do Skeleton)
 
 ## Comportamento e teclado
 
-Sem teclado próprio. Conteúdo com link ou botão segue o deles.
+Sem teclado próprio. Conteúdo com link ou botão segue o deles. Com o tooltip da data exata, a data entra no Tab, com o contorno de foco, e o foco abre o tooltip com a data exata; sem tooltip, ela não entra no Tab (corrigido em 21/12/2026).
 
 ## Responsivo
 
@@ -109,7 +109,11 @@ Data e hora vão para baixo do título quando não cabem ao lado. O marcador e o
 ## Implementação React (@cit)
 
 - **Arquivo:** `registry/cit/ui/timeline.tsx`, com `Timeline` (o `ol`) e `TimelineItem`.
-- **`TimelineItem`:** `title`, `time` (Date ou texto ISO), `dateFormat` (opções do `Intl.DateTimeFormat`, padrão `dateStyle: "short"` e `timeStyle: "short"`), `locale` (padrão `pt-BR`), `icon`, `marker` (troca o marcador inteiro), `tone`, `description`, `titleLevel` (3 a 6) e o conteúdo como filho.
+- **`TimelineItem`:** `title`, `time` (Date ou texto ISO), `dateFormat` (opções do `Intl.DateTimeFormat`; sem ele, data curta, "às" e hora, juntadas por `dateAt`), `locale` (padrão `pt-BR`), `timeLabel` (troca o texto visível da data, como o tempo relativo), `timeTooltip` (a data completa no tooltip da data e para o leitor de tela), `icon`, `marker` (troca o marcador inteiro), `tone`, `description`, `titleLevel` (3 a 6) e o conteúdo como filho.
+- **`Timeline`:** `loadMore` liga o Load More no fim da lista (histórico longo). Aceita as props do `LoadMore` (`loading`, `error`, `onRetry` e os textos `loadMoreLabel`, `retryLabel`, `countLabel`, `errorLabel`, `endLabel`, `loadingLabel`), mais `onLoadMore`, `total`, `hasMore` e `pageSize`.
+  - Sem `onLoadMore`, a Timeline recebe o histórico inteiro e mostra `pageSize` eventos de cada vez (padrão 20, o `LOAD_MORE_PAGE_SIZE`); o total é a quantidade de filhos.
+  - Com `onLoadMore`, os eventos vêm do servidor: o app acrescenta a leva aos filhos e passa `total` (ou `hasMore`, na lista por cursor), `loading` e `error`.
+  - Nos dois casos: o botão Secundário "Carregar mais" com o carregando do Button, a contagem "Mostrando 20 de 134", o erro com "Tentar novamente" no mesmo botão e "Isso é tudo" no fim. Ao chegar a leva, o foco vai para o primeiro evento novo (que passa a aceitar foco por script e mostra o `focus-ring` do DS, corrigido em 21/12/2026), e o leitor de tela ouve a contagem nova.
 - Carregando: `ListSkeleton` com `avatar`.
 - Exemplo:
 
@@ -117,9 +121,14 @@ Data e hora vão para baixo do título quando não cabem ao lado. O marcador e o
 <Timeline>
   <TimelineItem title="SLA de resposta cumprido" time={new Date()} tone="success" />
 </Timeline>
+
+<Timeline loadMore={{ onLoadMore: carregar, total, loading, error }}>
+  {eventos.map((e) => (
+    <TimelineItem key={e.id} title={e.titulo} time={e.quando} />
+  ))}
+</Timeline>
 ```
 
 ## O que muda no código
 
-- Componente novo.
-- **Histórico longo:** falta ligar o Load More à Timeline, de 20 em 20 eventos.
+Nada pendente.

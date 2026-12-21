@@ -1,7 +1,7 @@
 # Context Menu
 
 **Para que serve:** atalho pelo botão direito (ou pressão longa no toque) para as ações de um item, repetindo ações que já estão visíveis em outro lugar.
-**Status:** `beta` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha (mesmo desenho do Dropdown Menu)
+**Status:** `stable` (0.0.0) · **Implementação de referência:** React (@cit), no fim da ficha (mesmo desenho do Dropdown Menu)
 
 ## Use quando / Não use quando
 
@@ -77,14 +77,16 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 |---|---|---|---|
 | Contêiner | `--popover` / `--popover-foreground`; borda `--border`; sombra `--shadow-priority` | não se aplica | não se aplica |
 | Item `default` | transparente / herdado; ícone `--muted-foreground` | `--accent` / `--accent-foreground` | transparente / `--disabled-text`, ícone também |
-| Item `destructive` | transparente / `--destructive`; ícone `--destructive` | `--destructive` a 10% (20% no escuro) / `--destructive` | transparente / `--disabled-text` |
-| Item que abre submenu | transparente / herdado | `--accent` / `--accent-foreground`, também com o submenu aberto | não definido no código |
+| Item `destructive` | transparente / `--destructive-ink`; ícone `--destructive-ink` (corrigido em 21/12/2026: o `--destructive` dava 4,1:1 com foco no claro e 2,9:1 no escuro) | `--destructive` a 10% (20% no escuro) / `--destructive-ink`; no mínimo 5,2:1 nas duas marcas, no claro e no escuro | transparente / `--disabled-text` |
+| Item que abre submenu | transparente / herdado | `--accent` / `--accent-foreground`, também com o submenu aberto | igual ao padrão (transparente / herdado, seta em `--muted-foreground`): o código não dá cor de desabilitado ao gatilho; o submenu não abre (decidido em 21/12/2026) |
 | Separador | `--border` | não se aplica | não se aplica |
 | Atalho | texto `--muted-foreground` | não se aplica | não se aplica |
 
+**Item bloqueado** (decidido em 21/12/2026): as cores do desabilitado, também em foco, com o fundo `--accent` do foco, como no Dropdown Menu.
+
 **Tipografia:** item em `text-body` (14/20px, peso 400); rótulo de grupo em `text-label` (14/20px, peso 500); atalho em 12/16px peso 400 (`text-body-sm`), com letras espaçadas.
 
-**Movimento e camada:** aparece com esmaecimento e leve zoom (95%). A camada é 50, escrita como número e não pelo token `--z-overlay` (que vale o mesmo). Duração e curva da animação não definidas no código (o Dropdown Menu usa `--duration-fast` e `--ease-enter` / `--ease-exit`).
+**Movimento e camada:** aparece com esmaecimento e leve zoom (95%). A camada é o token `--z-overlay`. Duração `--duration-fast`, curva `--ease-enter` ao abrir e `--ease-exit` ao fechar, como o Dropdown Menu.
 
 **Tempo:** pressão longa de meio segundo para abrir no toque.
 
@@ -112,16 +114,17 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% (20% no escuro) | Ponteiro ou teclado |
 | Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
+| Item bloqueado | Igual ao desabilitado, mas alcançável pelas setas e pelo ponteiro; um Tooltip mostra o motivo; não executa a ação (decidido em 21/12/2026) | A ação não vale agora, e o motivo não é óbvio |
 | Item marcado | Check (liga e desliga) ou ponto (um entre vários) à esquerda | Opção ativa |
 | Submenu aberto | O item que abriu fica com fundo `accent` | Submenu à vista |
 
-**Desabilitado ou sumir?** A mesma regra do Dropdown Menu, e o mesmo resultado nos dois menus: o que aparece desabilitado no "…" aparece desabilitado aqui.
+**Desabilitado ou sumir?** A mesma regra do Dropdown Menu, e o mesmo resultado nos dois menus: o que aparece desabilitado no "…" aparece desabilitado aqui, e o que aparece bloqueado, com o motivo, aparece bloqueado aqui com o mesmo motivo (decidido em 21/12/2026).
 
 ## Comportamento
 
 - **Abre** com o botão direito sobre a área e, no toque, com pressão longa de meio segundo.
 - **Substitui o menu do navegador** só na área do gatilho. Fora dela, o botão direito continua o do navegador.
-- **Dentro do menu, o teclado** é o do Dropdown Menu: setas passam pelos itens, seta para a direita abre o submenu e para a esquerda volta, primeira letra pula para o item, Enter aciona.
+- **Dentro do menu, o teclado** é o do Dropdown Menu: setas passam pelos itens, seta para a direita abre o submenu e para a esquerda volta, primeira letra pula para o item, Enter aciona. O item bloqueado se comporta como no Dropdown Menu: as setas param nele, o Tooltip com o motivo abre no foco e no hover, e Enter ou clique não fazem nada (decidido em 21/12/2026).
 - **Fecha** ao escolher um item, com Esc ou clicando fora.
 - **Ao escolher,** o retorno vem fora do menu: carregamento na linha e toast no fim (Guia 8). Perigo abre o **Alert Dialog**.
 - Um menu aberto por vez. Abrir o botão direito em outra linha fecha o anterior.
@@ -139,7 +142,9 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 - **O teclado não tem caminho garantido** para abrir o Context Menu. Por isso toda ação dele tem de estar no "…" ou num botão visível, que o teclado e o leitor de tela alcançam.
 - Dentro do menu, o leitor de tela anuncia cada item como item de menu, com o estado de marcado quando houver.
 - O item de perigo não depende só da cor: o rótulo diz a ação ("Excluir chamado").
+- **Item bloqueado:** anunciado como item de menu indisponível (`aria-disabled="true"`), com o motivo como descrição (`aria-describedby`), sem depender do Tooltip aberto (decidido em 21/12/2026).
 - Foco sempre visível no item.
+- Ao fechar o menu (Esc, clique fora ou escolha de um item), o foco volta para a área que abriu o menu: para o que tinha o foco dentro dela, para a própria área se ela recebe foco, ou para o primeiro controle dela (na linha da tabela, a caixa de marcar). A área sem nenhum controle recebe o foco só por script, sem entrar na ordem do Tab. O foco nunca cai no começo da página (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -158,27 +163,22 @@ Arquivo: `registry/cit/ui/context-menu.tsx`, no Base UI, com as mesmas classes d
 
 | Peça da ficha | Componente |
 |---|---|
-| Área que abre o menu | `ContextMenuTrigger`, composto com a linha ou o card pelo `render` |
+| Área que abre o menu | `ContextMenuTrigger`, composto com a linha ou o card pelo `render`. Com o menu aberto, ganha o fundo `--muted` a 50% (`data-popup-open`), o mesmo da linha com o "…" aberto |
 | Menu | `ContextMenuContent` (`side="bottom"`, `align="start"`, `sideOffset={0}`) |
+| Seleção em lote | `selectedCount` no `ContextMenuContent` (2 ou mais): título no topo do menu com a contagem, que também nomeia o menu, e um separador embaixo. Texto em `selectedLabel` (padrão "{n} selecionados"). As ações sobre as linhas marcadas são de quem monta |
+| Lista de ações | `ContextMenuActions` com `actions`, no mesmo formato do `DropdownMenuActions`: a mesma lista alimenta o "…" e o botão direito da linha, e o perigo vai para o fim, depois de um separador |
 | Item (`default` ou `destructive`) | `ContextMenuItem` com `variant` |
 | Item de marcar | `ContextMenuCheckboxItem` |
 | Grupo e item de escolha | `ContextMenuRadioGroup` e `ContextMenuRadioItem` |
 | Submenu | `ContextMenuSub`, `ContextMenuSubTrigger`, `ContextMenuSubContent` (`side="right"`, `alignOffset={-3}`) |
-| Rótulo de grupo | `ContextMenuLabel`, sempre dentro de `ContextMenuGroup` |
+| Rótulo de grupo | `ContextMenuLabel`, dentro de `ContextMenuGroup` ou `ContextMenuRadioGroup`. Solto, avisa no console (só no desenvolvimento) e vira texto comum, sem derrubar a tela |
 | Separador | `ContextMenuSeparator` |
 | Atalho | `ContextMenuShortcut` |
 | Recuo | prop `inset` |
+| Item bloqueado | `blockedReason` (texto) no `ContextMenuItem` e na ação do `ContextMenuActions`, igual ao do `DropdownMenuItem` (decidido em 21/12/2026): `disabled` no Base UI (focável, `aria-disabled="true"`, sem `onClick`), `data-blocked`, `Tooltip` controlado no hover (500ms) e no foco, motivo num texto oculto ligado por `aria-describedby` |
 
-A pressão longa de meio segundo é o padrão do Base UI. A camada está como `z-50` no código.
+A pressão longa de meio segundo é o padrão do Base UI. A camada é `--z-overlay`. Ao abrir, o `ContextMenuContent` confere a ordem do perigo como o Dropdown Menu e avisa no console, só no desenvolvimento.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Status `beta`:** deixou de ser cópia do `@shadcn/context-menu` e passou ao Base UI com as classes do Dropdown Menu. Com esta ficha, pode subir para `stable`.
-- **Sem entrada na documentação:** o Context Menu está fora até da lista de pendentes. A documentação antiga usa "menu contextual" para as ações por linha da tabela (`ds-patterns.md` e entrada da Table). Pela regra, o "…" é Dropdown Menu e o Context Menu é só o atalho do botão direito. Trocar o termo.
-- **Rótulo fora de grupo:** o `ContextMenuLabel` solto derruba a tela ("MenuGroupContext is missing"), como o `DropdownMenuLabel`. Avaliar um aviso no desenvolvimento ou aceitar o rótulo solto.
-- **Mesmos itens nos dois menus:** depende de quem monta repetir os itens à mão. Vale uma lista de ações única que alimente o "…" e o botão direito da mesma linha.
-- **Item bloqueado** sem como mostrar o motivo, como no Dropdown Menu.
-- **Linha destacada com o menu aberto:** falta destacar a linha da tabela enquanto o menu do botão direito está aberto, como no "…".
-- **Menu numa linha marcada:** falta agir sobre todas as marcadas e mostrar no título do menu quantas são.
-- **Exemplo da vitrine:** "Copiar", "Recortar" e "Colar" numa área tracejada, sem o "…" equivalente. Trocar por uma linha de tabela do ITSM com as mesmas ações do "…".
+Nada pendente.

@@ -1,7 +1,7 @@
 # Activity Feed
 
 **Para que serve:** mostrar quem fez o quê e quando, agrupado por dia: a atividade de uma equipe, de um projeto ou de um registro.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -19,12 +19,13 @@ Uma só. O avatar é o `default` (32px).
 
 **Anatomia**
 
-1. Grupo por dia: título do dia ("Hoje", "Ontem" ou a data).
-2. A lista do dia, que é uma **Timeline**.
-3. Em cada item: o avatar de quem fez no marcador (ou o ícone do sistema).
-4. A frase "**Nome** ação **alvo**".
-5. A hora, à direita da frase.
-6. Detalhe opcional embaixo (comentário, anexo).
+1. Filtro opcional por tipo, acima da lista: um **Toggle Group** com "Todos" primeiro.
+2. Grupo por dia: título do dia ("Hoje", "Ontem" ou a data).
+3. A lista do dia, que é uma **Timeline**.
+4. Em cada item: o avatar de quem fez no marcador (ou o ícone do sistema).
+5. A frase "**Nome** ação **alvo**".
+6. A hora, à direita da frase.
+7. Detalhe opcional embaixo (comentário, anexo).
 
 **Medidas**
 
@@ -34,6 +35,8 @@ Uma só. O avatar é o `default` (32px).
 | Avatar no marcador | 32px | avatar `default` |
 | Espaço entre o título do dia e a lista | 16px | `gap-4` |
 | Espaço entre os dias | 24px | `gap-6` |
+| Filtro | Toggle Group segmentado `outline`, `sm` (32px) | ficha do Toggle Group |
+| Espaço entre o filtro e o primeiro dia | 24px | `gap-6` |
 
 **Cores**
 
@@ -55,19 +58,32 @@ Uma só. O avatar é o `default` (32px).
 
 - **Frase:** nome de quem fez, a ação no passado e o alvo ("**Bruno Lima** resolveu o chamado **INC-1038**"). Nome e alvo em destaque; a ação em `muted-foreground`.
 - **Sem pessoa:** é o sistema ("Sistema"), com o ícone do sistema no marcador.
-- **Dias:** "Hoje" e "Ontem" em relação ao momento atual; os outros formatados pelo idioma (Intl, padrão "12 de dezembro de 2026"). **Tempo de cada item:** relativo até 24 horas ("há 5 minutos"); depois disso, data e hora formatadas pelo idioma. A data completa aparece no tooltip do tempo (decidido em 17/12/2026).
+- **Dias:** "Hoje" e "Ontem" em relação ao momento atual; os outros formatados pelo idioma (Intl, padrão "12 de dezembro de 2026"). **Tempo de cada item:** relativo só no mesmo dia, na tabela abaixo.
 - **Ordem:** mais novo primeiro; o componente agrupa os dias consecutivos na ordem que recebe.
-- **Textos configuráveis** (ADR-0014): "Hoje", "Ontem" e "Sistema".
+- **Filtro:** "Todos" primeiro, depois os tipos com nomes curtos e paralelos ("Comentários", "Status", "Anexos").
+- **Textos configuráveis** (ADR-0014): "Hoje", "Ontem", "Sistema", "Todos", o nome acessível do filtro ("Filtrar por tipo"), "ontem às 14:30", "16/12/2026 às 14:30", o título e a linha do vazio ("Nenhuma atividade ainda", "Quando alguém agir, a atividade aparece aqui.") e do filtro sem resultado ("Nenhuma atividade deste tipo", "Escolha outro tipo ou Todos."). "agora", "há 5 minutos" e "há 3 horas" vêm do idioma.
+
+**Tempo de cada item**, na regra de [Escrita e formatos](../escrita-e-formatos.md) (seção 7):
+
+| Quando | Mostra |
+| --- | --- |
+| Menos de 1 minuto | agora |
+| Menos de 1 hora | há 5 minutos |
+| Hoje, há 1 hora ou mais | há 3 horas |
+| Dia anterior | ontem às 14:30 |
+| Antes disso | 16/12/2026 às 14:30 |
+
+Mudou o dia, vira "ontem às": um item das 22:00 de ontem, visto à 01:00, é "ontem às 22:00" (decidido em 20/12/2026). A data e a hora exatas aparecem sempre no tooltip do tempo (decidido em 17/12/2026).
 
 ## Estados
 
-Não é interativo. Carregando: Skeleton de lista com avatar. Sem atividade: **Empty** ("Nenhuma atividade ainda"). Mais itens: **Load More** no fim.
+Não é interativo. Carregando: Skeleton de lista com avatar. Sem atividade: **Empty** ("Nenhuma atividade ainda"), que o componente mostra quando a lista chega vazia (corrigido em 21/12/2026). Mais itens: **Load More** no fim, de 20 em 20, como na Timeline; ao carregar, o foco vai para o primeiro item novo (corrigido em 21/12/2026).
 
 ## Comportamento e teclado
 
-Sem teclado próprio. Alvo que leva ao registro é link (Guia 5).
+Sem teclado próprio. Alvo que leva ao registro é link (Guia 5). O tempo de cada item entra no Tab, com o contorno de foco, e o foco abre o tooltip com a data e a hora exatas (corrigido em 21/12/2026).
 
-**Filtro por tipo de atividade:** opcional, o produto decide se mostra (decidido em 17/12/2026).
+**Filtro por tipo de atividade:** opcional, o produto decide se mostra (decidido em 17/12/2026). Quando mostra, é um **Toggle Group** acima da lista, com "Todos" primeiro e um item por tipo; seleção única, efeito imediato, sempre um item pressionado (decidido em 18/12/2026). Filtro sem resultado: **Empty** de sem resultado ("Nenhuma atividade deste tipo") no lugar da lista, com o filtro à vista, anunciado ao leitor de tela sem tirar o foco do filtro (corrigido em 21/12/2026).
 
 ## Responsivo
 
@@ -90,8 +106,12 @@ A hora desce para baixo da frase quando não cabe ao lado.
 ## Implementação React (@cit)
 
 - **Arquivo:** `registry/cit/ui/activity-feed.tsx`. Monta `Timeline`, `TimelineItem` e `UserAvatar` (como `decorative`).
-- **Props:** `items` (cada um com `id`, `actor` com `name` e `src`, `action`, `target`, `date` e `detail`), `locale` (padrão `pt-BR`), `now` (o "agora" para Hoje e Ontem; padrão o momento da renderização), `dayFormat`, `timeFormat`, `headingLevel` (padrão 3), `systemIcon` e `labels` (`today`, `yesterday`, `system`).
-- Carregando: `ListSkeleton` com `avatar`.
+- **Props:** `items` (cada um com `id`, `actor` com `name` e `src`, `action`, `target`, `date`, `detail` e `type`), `locale` (padrão `pt-BR`), `now` (o "agora" para Hoje e Ontem; padrão o momento da renderização), `dayFormat`, `timeFormat` (troca o formato dos itens mais antigos que ontem; sem ele, data curta, "às" e hora), `fullDateFormat` (a data completa do tooltip; padrão data por extenso e hora), `headingLevel` (padrão 3), `systemIcon`, `filter`, `loadMore` e `labels` (`today`, `yesterday`, `system`, `filterAll`, `filterLabel`, `emptyTitle`, `emptyDescription`, `emptyFilterTitle`, `emptyFilterDescription`, e as funções `yesterdayAt(hora)` e `dateAt(data, hora)`).
+- Filtro (decidido em 18/12/2026): `filter` com `options` (cada uma com `value` e `label`), `value` (controlado), `defaultValue` e `onValueChange`. Monta `ToggleGroup` `outline` `sm` com `ToggleGroupItem`; o valor `ACTIVITY_FEED_FILTER_ALL` (`"all"`) é o "Todos" e fica reservado. O componente filtra pelo `type` de cada item; filtro que vai ao servidor usa `value` e `onValueChange` e passa os `items` já filtrados. Sem `filter`, nada muda. Dependência do registro: `toggle-group`.
+- Tempo de cada item: "agora", "há 5 minutos" e "há 3 horas" pelo `Intl.RelativeTimeFormat` (`numeric: "auto"`, minutos e horas arredondados para baixo); no dia anterior, `labels.yesterdayAt` com a hora em 24 horas ("ontem às 14:30"); antes disso, `labels.dateAt` com a data curta e a hora ("16/12/2026 às 14:30"), ou `timeFormat`, quando dado. A data completa (`fullDateFormat`) vai no tooltip do tempo e, para o leitor de tela, no lugar do texto visível.
+- Vazio (corrigido em 21/12/2026): sem itens visíveis, `EmptyState` no lugar dos dias; com o filtro num tipo sem itens, `EmptyState` `kind="no-results"` (anunciado), e o `ToggleGroup` fica. Dependência do registro: `empty`.
+- Load More (corrigido em 21/12/2026): `loadMore` com a forma do `loadMore` da Timeline (`onLoadMore`, `onRetry`, `total`, `hasMore`, `pageSize`, padrão 20, e as props do `LoadMore`). Sem `onLoadMore`, o feed recebe a atividade inteira e mostra `pageSize` itens por vez; com ele, o app acrescenta a leva aos `items`. O foco vai para o primeiro item novo. Dependência do registro: `load-more`.
+- Carregando: `ListSkeleton` com `avatar`, montado por quem usa no lugar do `ActivityFeed`.
 - Exemplo:
 
 ```tsx
@@ -102,6 +122,4 @@ A hora desce para baixo da frase quando não cabe ao lado.
 
 ## O que muda no código
 
-- Componente novo.
-- Tempo relativo até 24 horas ("há 5 minutos"), depois data e hora, com a data completa no tooltip (decidido em 17/12/2026). Hoje o item mostra só a hora.
-- Filtro opcional por tipo de atividade (decidido em 17/12/2026). Hoje não existe.
+Nada pendente.

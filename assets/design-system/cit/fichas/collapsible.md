@@ -51,11 +51,11 @@ O Collapsible é o primitivo cru: abre e fecha, sem visual nenhum. O visual vem 
 
 | Parte | Medida | Origem |
 |---|---|---|
-| Conjunto e trecho | sem medida própria | não definido no código |
+| Conjunto e trecho | 0 de padding e de margem; ocupam a largura de quem os contém e o trecho corta o que passa da altura (decidido em 21/12/2026) | o código não põe medida no conjunto nem no trecho |
 | Gatilho | as do Button escolhido | ficha do Button |
 | Seta | 16px, o ícone de controle (decisão 7) | ficha do Button |
-| Espaço entre o gatilho e o trecho aberto | 12px no exemplo da vitrine; o componente não define | `pt-3`, no exemplo |
-| Animação do trecho | hoje nenhuma | não definido no código |
+| Espaço entre o gatilho e o trecho aberto | 0 no componente; quem monta põe o espaço (12px no exemplo da vitrine). No "Mostrar mais" pronto de texto, 8px entre o texto e o gatilho (decidido em 21/12/2026) | `pt-3`, no exemplo; `gap-2` no texto pronto |
+| Animação do trecho | desliza pela altura em 200ms; com movimento reduzido, abre de uma vez | altura medida pelo Base UI, `--duration-base`, `motion-reduce:transition-none` |
 
 ### Cores por estado
 
@@ -92,7 +92,7 @@ O rótulo segue o Button (`text-label`). O trecho não tem estilo próprio; no e
 
 - **Teclado:** Tab chega ao gatilho; **Enter ou Espaço** abrem e fecham. O foco fica no gatilho.
 - **O conteúdo do trecho fechado sai da página** (padrão do código). Num texto que a pessoa pode procurar com Ctrl+F, ligar a busca do navegador no trecho fechado (o atributo HTML `hidden="until-found"`): a busca acha o texto e abre o trecho.
-- **Animação:** o trecho desliza ao abrir e fechar, como o Accordion; com movimento reduzido, abre de uma vez (decidido em 17/12/2026). Hoje o código abre de uma vez, sem deslizar.
+- **Animação:** o trecho desliza ao abrir e fechar, como o Accordion; com movimento reduzido, abre de uma vez (decidido em 17/12/2026).
 - **Aberto ou fechado não fica guardado** entre visitas: cada visita começa fechada (decidido em 17/12/2026).
 
 ## Responsivo
@@ -103,7 +103,7 @@ O rótulo segue o Button (`text-label`). O trecho não tem estilo próprio; no e
 
 ## Acessibilidade
 
-- O componente liga o gatilho ao trecho e informa se está aberto ou fechado (`aria-expanded` e `aria-controls` no gatilho).
+- O componente informa no gatilho se o trecho está aberto ou fechado (`aria-expanded`, sempre) e, só enquanto está aberto, liga o gatilho ao trecho (`aria-controls`): fechado, o trecho sai da página, e não há o que ligar.
 - **O gatilho é um botão**, nunca um link: ele não muda o endereço (Guia 5).
 - A seta é decorativa e fica escondida do leitor de tela; o estado vem do próprio gatilho e do rótulo.
 - Foco sempre visível. Nunca tire o contorno de foco.
@@ -121,33 +121,30 @@ O rótulo segue o Button (`text-label`). O trecho não tem estilo próprio; no e
 
 ## Implementação React (@cit)
 
-**Arquivo:** `registry/cit/ui/collapsible.tsx`, sobre o Collapsible do Base UI. Os componentes não têm classe nenhuma.
+**Arquivo:** `registry/cit/ui/collapsible.tsx`, sobre o Collapsible do Base UI. O `CollapsibleContent` tem só a animação de altura; o `CollapsibleButton` é o gatilho pronto.
 
 | Parte | Componente | Props |
 |---|---|---|
 | Conjunto | `Collapsible` | `open`, `defaultOpen`, `onOpenChange`, `disabled` |
-| Gatilho | `CollapsibleTrigger`, montado sobre um Button pelo `render` | |
+| Gatilho pronto | `CollapsibleButton` | `variant` (`link`, o padrão, ou `ghost`), `label` (padrão "Mostrar mais"), `openLabel` (padrão "Mostrar menos"), `disabled` |
+| Gatilho cru | `CollapsibleTrigger`, montado sobre um Button pelo `render` | |
 | Trecho | `CollapsibleContent` | `hiddenUntilFound` (busca do navegador no trecho fechado) |
+| "Mostrar mais" de texto longo | `CollapsibleText` | o texto nos filhos; fechado, mostra 3 linhas cortadas (`line-clamp-3`) e o gatilho logo depois; `label`, `openLabel` e `variant` como no `CollapsibleButton`. O gatilho só aparece quando o texto passa de 3 linhas |
 
 ```tsx
 <Collapsible>
-  <CollapsibleTrigger render={<Button variant="link" />}>
-    Ver detalhes técnicos
-    <ChevronDownIcon aria-hidden />
-  </CollapsibleTrigger>
+  <CollapsibleButton
+    label="Ver detalhes técnicos"
+    openLabel="Esconder detalhes técnicos"
+  />
   <CollapsibleContent>…</CollapsibleContent>
 </Collapsible>
 ```
 
-O que o React já faz sozinho: `aria-expanded` e `aria-controls` no gatilho, vindos do Base UI. A troca do rótulo, a seta e o giro dela ficam com quem monta.
+Erro num trecho fechado: o trecho abre pelo `open` controlado do `Collapsible`, que quem monta o formulário liga ao enviar com erro, como no Accordion. As medidas desta ficha foram lidas do código.
+
+O que o React já faz sozinho: `aria-expanded` no gatilho, sempre, e `aria-controls` só enquanto o trecho está aberto, vindos do Base UI. Fechado, o `CollapsibleContent` sai do DOM, e o gatilho fica sem `aria-controls` (não aponta para um id que não existe). O `CollapsibleButton` troca o rótulo pelo estado, põe a seta de 16px à direita, escondida do leitor de tela, e gira a seta ao abrir (sem giro com movimento reduzido). Com o `CollapsibleTrigger` cru, rótulo e seta ficam com quem monta.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Sem entrada na documentação:** o Collapsible está na lista dos que "o arquivo do componente é a spec". A documentação só avisa da armadilha com o Accordion. Esta ficha passa a ser a regra.
-- **Sem gatilho pronto:** cada tela monta o seu. Oferecer um `CollapsibleTrigger` já montado como Button `link` ou `ghost`, com a seta de 16px que gira, a troca de rótulo por estado e a seta escondida do leitor de tela.
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
-- **Exemplo da vitrine:** usa o gatilho em Button `outline`, sem seta e com rótulo fixo ("Regras do kit"). Pela decisão 1, `outline` é sinônimo do `secondary` até sair. Trocar por `link` ou `ghost`, com seta e rótulo que muda.
-- **Animação:** o painel não tem classe de animação. O Base UI já expõe `--collapsible-panel-height` e os atributos `data-starting-style` e `data-ending-style`. Pela decisão de 17/12, o trecho desliza como o Accordion e abre de uma vez com movimento reduzido: pôr a animação.
-- **Abrir o trecho com erro ao enviar:** nada no código faz. Depende de quem monta o formulário.
-- **Corte do "Mostrar mais":** o código não tem corte de linhas. Pela decisão de 17/12, o texto fechado mostra 3 linhas; cada tela monta o corte até o componente oferecer.
+Nada pendente.

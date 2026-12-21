@@ -38,7 +38,7 @@ Uma variante só: painel claro (`--popover`), com borda, sombra e texto `--popov
 
 ## Tamanhos
 
-Um tamanho padrão: 288px de largura, a mesma largura máxima do Tooltip. Conteúdo mais largo, como um calendário ou uma paleta, pode mudar a largura do painel (só para conteúdo de forma fixa, nunca para caber mais texto). Se o texto não cabe em 288px, é Dialog ou Sheet.
+Um tamanho só, que acompanha o conteúdo: **no mínimo 240px e no máximo 360px** de largura (decidido em 18/12/2026), e nunca mais que a tela menos 32px. **Conteúdo maior vai para um Sheet**, não para um Popover mais largo. Conteúdo de forma fixa, como um calendário, uma paleta ou a lista de um campo, tem a largura dele (nunca para caber mais texto).
 
 ## Especificação
 
@@ -56,10 +56,10 @@ Um tamanho padrão: 288px de largura, a mesma largura máxima do Tooltip. Conte�
 
 | Parte | Medida | Origem no código |
 |---|---|---|
-| Painel | largura fixa de 288px; padding de 16px; borda de 1px; raio 8px; sem seta | `w-72`, `p-4`, `border`, `rounded-md` (`--radius`) |
+| Painel | largura do conteúdo, de 240px a 360px, no máximo a tela menos 32px (decidido em 18/12/2026); padding de 16px; borda de 1px; raio 8px; sem seta | `w-fit`, `min-w-60`, `max-w-[min(22.5rem,calc(100vw-2rem))]`, `p-4`, `border`, `rounded-md` (`--radius`) |
 | Distância do gatilho | 4px, embaixo e centralizado por padrão | posição `bottom`, alinhamento `center`, distância 4px |
 | Cabeçalho | 4px entre título e descrição | `gap-1` |
-| Altura máxima | não definida no código | não se aplica |
+| Altura máxima | nenhuma: o painel cresce com o conteúdo (decidido em 21/12/2026) | o código não limita a altura |
 
 **Cores**
 
@@ -71,7 +71,7 @@ Um tamanho padrão: 288px de largura, a mesma largura máxima do Tooltip. Conte�
 
 O painel não tem estados de cor próprios: os estados são dos controles dentro dele.
 
-**Tipografia:** título em `text-label` (14/20px, peso 500); descrição em `text-body` (14/20px, peso 400). O texto solto no painel, fora do cabeçalho, não tem tamanho definido no código (herda da página).
+**Tipografia:** título em 14/20px, peso 600, como o título do Dialog e do Sheet (decidido em 17/12/2026); descrição em `text-body` (14/20px, peso 400). O texto solto no painel, fora do cabeçalho, não tem tamanho definido no código (herda da página).
 
 **Movimento e camada:** camada `--z-overlay`; abre com esmaecimento, zoom de 95% e deslize de 8px a partir do gatilho, em `--duration-fast` (150ms), com `--ease-enter` na entrada e `--ease-exit` na saída.
 
@@ -111,7 +111,7 @@ O painel não tem estados de cor próprios: os estados são dos controles dentro
 
 ## Responsivo
 
-- No celular, o painel de 288px cabe na tela; perto da borda, ele se desloca para caber.
+- No celular, o painel fica entre 240px e 360px, nunca mais que a tela menos 32px; perto da borda, ele se desloca para caber.
 - Área de toque mínima de 44px no gatilho e nos botões dentro do painel.
 - Conteúdo que no celular fica apertado no Popover vai para o Responsive Dialog.
 
@@ -130,6 +130,7 @@ O painel não tem estados de cor próprios: os estados são dos controles dentro
 | Popover com a regra do SLA e o link "Saiba mais" | Tooltip com link dentro |
 | Tooltip "Editar" no botão de lápis | Popover que abre ao passar o mouse |
 | Popover com um campo e "Aplicar" | Popover com um formulário de seis campos |
+| Sheet para o conteúdo que passa de 360px | Popover alargado para caber mais texto |
 | Ação do Popover que fecha o Popover e abre o Alert Dialog no lugar | Alert Dialog empilhado sobre o Popover aberto |
 | Dropdown Menu para a lista de ações da linha | Popover com uma lista de botões fazendo papel de menu |
 | Popover alinhado pela borda no fim da linha | Painel cortado na borda da tela |
@@ -146,11 +147,8 @@ Arquivo: `registry/cit/ui/popover.tsx`.
 | Painel | `PopoverContent`, com `side` (padrão `bottom`), `align` (padrão `center`), `sideOffset` (padrão 4) e `alignOffset` |
 | Cabeçalho | `PopoverHeader`, com `PopoverTitle` e `PopoverDescription` |
 
-Para conteúdo de forma fixa mais largo (calendário, paleta), a largura muda pelo `className` do `PopoverContent`.
+Largura: o `PopoverContent` já vem com o piso de 240px e o teto de 360px (`w-fit min-w-60`, teto `22.5rem`). Para conteúdo de forma fixa (calendário, paleta, a lista de um campo), passe a largura no `className` (`w-auto`, `w-(--anchor-width)`): com uma largura própria, o piso e o teto saem. Nunca use isso para caber mais texto.
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- **Raio:** o Popover usa 8px e os modais 12px (decisão 8). Confirmar se o Popover fica em 8px, igual a menus e listas. *Decidido em 17/12/2026: 8px, como menus e listas.*
-- **Largura:** o 288px é fixo (`w-72`), não um máximo. Avaliar largura que acompanha o conteúdo até 288px, como o Tooltip.
-- **Título:** usa peso 500, enquanto Dialog, Sheet e Alert Dialog usam 600. Alinhar ou registrar o motivo. *Decidido em 17/12/2026: peso 600, como Dialog e Sheet.*
+Nada pendente.

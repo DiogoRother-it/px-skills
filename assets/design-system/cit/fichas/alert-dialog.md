@@ -41,8 +41,8 @@ O Cancelar é sempre o Secundário (`secondary`, o padrão).
 
 | Tamanho | Largura | Identificador | Quando usar |
 |---|---|---|---|
-| Pequeno | De 320 a 384, conforme o texto | `sm` | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
-| Médio | Até 512 | `default` (padrão) | Descrição com mais de uma frase, ou com a lista do que será afetado |
+| Pequeno | De 320 a 384, conforme o texto | `sm` (padrão) | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
+| Médio | Até 512 | `default` | Descrição com mais de uma frase, ou com a lista do que será afetado |
 
 **Padrão do DS:** `sm` para confirmação simples (título, descrição curta e dois botões); o tamanho padrão quando a janela lista os itens afetados ou tem texto mais longo (decisão da UX, 2026-11-26).
 
@@ -64,7 +64,7 @@ O Cancelar é sempre o Secundário (`secondary`, o padrão).
 | `sm` | a do conteúdo, de no mínimo 320px e no máximo 384px (ou a tela menos 32px, se for menor) | `w-fit min-w-80 max-w-[min(24rem,calc(100%-2rem))]` |
 | `default` | até 512px a partir de 640px de tela; abaixo, a tela menos 32px | `sm:max-w-lg`, `max-w-[calc(100%-2rem)]` |
 
-Altura máxima: não definida no código.
+Altura máxima: nenhuma; o diálogo cresce com o conteúdo, porque o código não limita a altura (decidido em 21/12/2026).
 
 | Parte | Medida | Origem no código |
 |---|---|---|
@@ -106,7 +106,7 @@ Altura máxima: não definida no código.
 ## Posição
 
 - **Centralizado na tela**, sobre um fundo escuro a 50%.
-- **Botões: Cancelar antes, confirmação por último, à direita.** Em Perigo, a confirmação é `destructive`.
+- **Botões: Cancelar antes, confirmação por último, à direita.** Em Perigo, a confirmação é `destructive`. O DS tem um **rodapé pronto**, que já monta os dois nessa ordem: quem monta só diz o rótulo da ação e a variante, e o Cancelar já vem com o rótulo "Cancelar" (decidido em 18/12/2026). Use o rodapé pronto sempre que a confirmação tem só esses dois botões.
 - **Um overlay por vez.** O Alert Dialog nunca fica empilhado sobre um Dialog.
 - **Dentro de um Dialog:** a confirmação destrutiva é sempre um Alert Dialog que **substitui** o Dialog (troca): o Dialog fecha e o Alert Dialog abre no lugar. Nunca empilhado, e nunca resolvida dentro do próprio Dialog. Ao cancelar, o Dialog volta como estava, com os dados preenchidos.
 - **Dentro de um Sheet:** é a única exceção. O Sheet pode abrir o Alert Dialog por cima e continua aberto embaixo.
@@ -173,17 +173,25 @@ Arquivo: `registry/cit/ui/alert-dialog.tsx`.
 
 | Peça da ficha | Componente e props |
 |---|---|
-| Painel e tamanho | `AlertDialogContent` com `size` (`default` ou `sm`); já põe o foco inicial no Cancelar |
+| Painel e tamanho | `AlertDialogContent` com `size` (`sm`, o padrão, ou `default`); já põe o foco inicial no Cancelar |
 | Mídia | `AlertDialogMedia` |
 | Cabeçalho | `AlertDialogHeader`, com `AlertDialogTitle` e `AlertDialogDescription` |
-| Rodapé | `AlertDialogFooter` |
+| Rodapé | `AlertDialogFooter`. **Rodapé pronto** (decidido em 18/12/2026): com `actionLabel`, ele mesmo monta o `AlertDialogCancel` e depois o `AlertDialogAction`; os filhos não entram. Props: `actionLabel`, `cancelLabel` (padrão "Cancelar"), `actionVariant` (padrão `default`), `onAction`, `actionLoading`, `closeOnAction` (padrão `true`), `actionProps` e `cancelProps`. Sem `actionLabel`, a ordem fica com quem monta |
 | Confirmação | `AlertDialogAction` com `variant` (padrão `default`) e `loading` |
 | Cancelar | `AlertDialogCancel` (padrão `secondary`) |
 
-Confirmação com carregamento: `closeOnClick={false}` e `loading` no `AlertDialogAction`, com o `open` controlado. O clique só chama o `onClick`; quem monta liga o `loading` durante o envio e fecha no sucesso.
+Confirmação com carregamento: `closeOnClick={false}` e `loading` no `AlertDialogAction` (no rodapé pronto, `closeOnAction={false}` e `actionLoading`), com o `open` controlado. O clique só chama o `onClick`; quem monta liga o `loading` durante o envio e fecha no sucesso.
+
+```tsx
+<AlertDialogFooter
+  actionLabel="Excluir chamado"
+  actionVariant="destructive"
+  closeOnAction={false}
+  actionLoading={excluindo}
+  onAction={async () => { if (await excluir()) setOpen(false) }}
+/>
+```
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- **Ordem dos botões:** no código depende de quem monta pôr o Cancelar antes. Avaliar um rodapé pronto que já ponha Cancelar antes e a confirmação por último.
-- **Tamanho padrão no código:** o `size` padrão do código é o `default`; o padrão do DS para a confirmação simples é o `sm`. Trocar o padrão do código muda a largura de toda confirmação já montada. *Decidido em 17/12/2026: o padrão do código passa a ser `sm`, com aviso no registro de mudanças, porque muda a largura das confirmações já montadas.*
+Nada pendente.

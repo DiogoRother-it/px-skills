@@ -1,7 +1,7 @@
 # Filter Panel
 
 **Para que serve:** reunir a busca e os filtros de uma lista: a faixa acima da lista (Filter Bar) e o painel de filtros avançados com "Limpar" e "Aplicar" (Filter Panel), mostrando quantos filtros estão ativos.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. As fichas dos filtros ativos são o [Filter Chip](filter-chip.md); a contagem é anunciada pela [Live Region](live-region.md).
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha. As fichas dos filtros ativos são o [Filter Chip](filter-chip.md); a contagem é anunciada pela [Live Region](live-region.md).
 
 ## Use quando / Não use quando
 
@@ -44,7 +44,7 @@ Na variante `inline`, a partir de 768px, o painel é um card na página com tít
 
 ### Medidas
 
-As geradas pelo script de medidas ainda estão **a gerar**. Do código:
+Do código:
 
 | Parte | Medida | Origem |
 |---|---|---|
@@ -128,6 +128,8 @@ As geradas pelo script de medidas ainda estão **a gerar**. Do código:
 
 **`FilterPanel`:** `children` (os campos), `activeCount` (os filtros valendo), `onApply`, `onClear`, `open` e `onOpenChange` (controlado; descarte o rascunho no `onOpenChange(false)`), `layout` (`"sheet"` ou `"inline"`), `description`, `labels` (`trigger`, `triggerWithCount`, `apply`, `clear`, `activeCount`; padrão em `DEFAULT_FILTER_PANEL_LABELS`). O botão é um `Button` `variant="secondary"` com `startIcon={<SlidersHorizontal />}`; o painel é um `SheetContent` `side="right"` `size="sm"`.
 
+Foco depois de "Limpar filtros": o `FilterChips` procura, na mesma `FilterBar`, o botão marcado `data-slot="filter-panel-trigger"` e leva o foco a ele quando o grupo some.
+
 ```tsx
 <FilterBar
   search={<Input startIcon={<Search />} aria-label="Buscar chamados" />}
@@ -139,5 +141,4 @@ As geradas pelo script de medidas ainda estão **a gerar**. Do código:
 
 ## O que muda no código
 
-- Componentes novos (decisão 20). Os padrões da documentação já citavam "Filter Bar", sem componente.
-- Foco depois de "Limpar filtros": hoje o grupo das fichas some e o foco não vai a lugar nenhum. Falta levar o foco ao botão "Filtros" do painel.
+Nada pendente.

@@ -37,7 +37,7 @@ O Radio não tem variante visual nem tamanho. O que muda é a orientação e o v
 | Orientação | Como montar | Quando usar |
 |---|---|---|
 | Vertical | Padrão do grupo de rádio (uma coluna, 8px entre opções) | O caso comum. Sempre que alguma opção tem ajuda ou o rótulo passa de duas ou três palavras |
-| Horizontal | Opções em linha, por ajuste de layout; ainda não há opção de orientação (ver "O que muda no código") | Só 2 ou 3 opções de uma ou duas palavras cada ("Sim" e "Não"; "Pessoa física" e "Pessoa jurídica") |
+| Horizontal | Opções lado a lado a partir de 768px, com 24px entre elas (decidido em 18/12/2026) | Só 2 ou 3 opções de uma ou duas palavras cada ("Sim" e "Não"; "Pessoa física" e "Pessoa jurídica") |
 
 No celular, o horizontal vira vertical sempre que não couber numa linha.
 
@@ -80,7 +80,8 @@ O Radio tem um tamanho só.
 | Bolinha de marcado | 8px | `size-2` |
 | Sombra | `--sh-flat` (nenhuma no desabilitado) | `shadow-flat` |
 | Área de toque abaixo de 768px | 44 × 44px, invisível, sem mudar o desenho | utilitário `touch-target` do tema |
-| Espaço entre as opções | 8px | `gap-2` |
+| Espaço entre as opções, vertical | 8px | `gap-2` |
+| Espaço entre as opções, horizontal | 24px (decidido em 18/12/2026); se quebrar de linha, 8px entre as linhas | `gap-x-6`, `gap-y-2` |
 | Espaço entre círculo e rótulo | 8px | `gap-2` do Field em linha |
 | Espaço abaixo do título | 4px | `mb-1` da legenda |
 | Padding | não tem | |
@@ -91,11 +92,11 @@ O Radio tem um tamanho só.
 |---|---|---|---|
 | Desmarcado | transparente (no escuro, `--input` a 30%) | | `--input` |
 | Marcado | igual ao desmarcado | `--primary` | `--input` |
-| Hover | não definido no código | não definido no código | não definido no código |
+| Hover (fora do desabilitado e do somente leitura) | igual ao estado | igual ao estado | `--primary` |
 | Foco | igual ao estado | igual ao estado | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro (do grupo) | igual ao estado | igual ao estado | `--destructive`, em todas as opções |
 | Desabilitado (grupo ou opção) | `--disabled-fill`, sem sombra | `--disabled-text` | `--disabled-fill` |
-| Somente leitura | não definido no código | não definido no código | não definido no código |
+| Somente leitura | `--muted`, sem sombra e sem hover | `--muted-foreground` | `--input` |
 
 Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 
@@ -120,11 +121,11 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 |---|---|---|
 | Desmarcado | Círculo com borda `--input`, fundo transparente | Sempre |
 | Marcado | Bolinha de 8px em `--primary` no centro do círculo | A opção escolhida |
-| Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
+| Hover | Borda em `--primary`, como no Checkbox (decidido em 17/12/2026) | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18), na opção com foco | Navegando pelo teclado |
 | Erro | Borda `destructive` sólida em todas as opções, mensagem embaixo do grupo. Vale com o erro no grupo com título ou no Field em volta do grupo de rádio | Grupo obrigatório sem escolha |
 | Desabilitado (grupo ou opção) | Bolinha em `--disabled-fill`, o ponto em `--disabled-text` e o rótulo em `--disabled-text`. Sem opacidade (decisão 18) | O grupo ou a opção não se aplica agora |
-| Somente leitura | Mostra a escolha e não muda ao clicar. Não existe na implementação de referência | Tela de detalhe que reaproveita o formulário |
+| Somente leitura | Círculo em `--muted`, sem hover; a bolinha de marcado em `--muted-foreground`. Mostra a escolha e não muda ao clicar | Tela de detalhe que reaproveita o formulário |
 
 **Opção desabilitada:** se a pessoa vai estranhar, explique na ajuda da opção ou do grupo.
 
@@ -170,7 +171,8 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 | Rótulo da opção | `FieldLabel`, numa linha `Field orientation="horizontal"` |
 | Ajuda da opção, ajuda do grupo | `FieldDescription` (a da opção dentro de `FieldContent`) |
 | Erro e obrigatório | `error` e `required` no `FieldSet`; `required` também no `RadioGroup` |
-| Horizontal | não há prop: hoje é um `className` no `RadioGroup` |
+| Horizontal | `orientation="horizontal"` no `RadioGroup`: lado a lado a partir de 768px, com 24px entre as opções, e vertical abaixo disso. Padrão `vertical` |
+| Somente leitura | `readOnly` no `RadioGroup` |
 
 O que o React já faz sozinho:
 - As opções ficam vermelhas quando o `RadioGroup` recebe `aria-invalid` (pelo `FieldControl`) ou quando o `FieldSet` em volta tem `error` (`data-invalid`).
@@ -194,6 +196,4 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- **Orientação:** não há prop `orientation`. O horizontal depende de `className`. Propor uma prop com quebra para vertical no celular. *Decidido em 17/12/2026: opção horizontal, que vira vertical abaixo de 768px.*
-- **Hover e somente leitura:** não existem. O Base UI tem `readOnly` no `RadioGroup`. *Decidido em 17/12/2026: iguais ao Checkbox: borda em `--primary` no hover; no somente leitura, fundo `--muted`, sem hover, marcado em `--muted-foreground`.*
-- **Documentação antiga:** não cita orientação nem a regra do valor inicial além de "pré-selecionado ou nenhum, quando permitido". Esta ficha passa a ser a regra.
+Nada pendente.

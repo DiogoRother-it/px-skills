@@ -1,7 +1,7 @@
 # Multi-select
 
 **Para que serve:** escolher várias opções de uma lista, que abre ao clicar e continua aberta enquanto a pessoa marca.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -15,7 +15,7 @@
 
 **Parecidos:** Guias 1 (escolher valores) e 2 (ligar e escolher). A ficha do **Select** traz a tabela completa do Guia 1 e a regra da busca.
 
-**Multi-select ou Tag input?** A pergunta é de onde vem o valor. Se ele **sai de uma lista**, é Multi-select: a pessoa marca, e não consegue escolher algo que não existe. Se a pessoa **digita** o valor, é Tag input: ele junta a caixa, os chips e o teclado (Enter, vírgula, colar uma lista). Nunca monte um campo de valores juntando Input e Badges, nem Select e Badges.
+**Multi-select ou Tag input?** A pergunta é de onde vem o valor. Se ele **sai de uma lista**, é Multi-select: a pessoa marca, e não consegue escolher algo que não existe. Se a pessoa **digita** o valor, é Tag input: ele junta a caixa, os chips e o teclado (Enter, vírgula, colar uma lista). Nunca monte um campo de valores juntando Input e Badges, nem Select e Badges. As etiquetas também ajudam a distinguir os dois: no Multi-select ficam embaixo do campo; no Tag input, dentro da caixa.
 
 ## Variantes
 
@@ -26,7 +26,7 @@
 
 **Qual usar?** No formulário, `badges`: a pessoa confere o que vai salvar sem abrir a lista. Em filtro de barra, `count`: a barra não pode crescer.
 
-**Limite de etiquetas.** Só no `badges`. As etiquetas além do limite viram uma etiqueta "+N". Use quando a escolha pode passar de duas linhas de etiquetas: o limite é o que cabe em duas linhas na largura do campo. O "+N" hoje só informa: os escondidos se veem e se tiram abrindo a lista. Ver "O que muda no código".
+**Limite de etiquetas.** Só no `badges`. As etiquetas além do limite viram uma etiqueta "+N". Use quando a escolha pode passar de duas linhas de etiquetas: o limite é o que cabe em duas linhas na largura do campo. O "+N" é um botão: o clique abre a lista, onde os escondidos se veem e se tiram (decidido em 17/12/2026).
 
 **Partes da lista:**
 
@@ -102,13 +102,13 @@
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
 | Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--input` |
-| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--input` |
+| Hover | igual ao padrão no claro; no escuro, `--input` a 50% (como o Select) | igual ao padrão | `--input` |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text`, também o placeholder | `--disabled-border`, sem sombra |
-| Somente leitura | `--muted`, também no hover | igual ao padrão | `--input` |
+| Somente leitura | nenhum | `--foreground`; vazio ("Não informado") em `--muted-foreground` | nenhuma, sem sombra (decidido em 20/12/2026) |
 | Lista aberta | `--popover` | `--popover-foreground` | `--border` |
-| Opção em foco | `--accent` | `--accent-foreground` | |
+| Opção em foco | `--accent` | `--accent-foreground` | pelo teclado, contorno de 2px em `--ring` por dentro da opção (corrigido em 20/12/2026) |
 | Descrição da opção, carregando, sem resultados, pé da lista | | `--muted-foreground` | |
 | Erro ao carregar | | `--destructive-ink` | |
 | Etiqueta | `--secondary` | `--secondary-foreground` | |
@@ -139,15 +139,15 @@
 | Estado | Como fica | Quando |
 |---|---|---|
 | Padrão | Borda `--input` (a mesma do Input e do Select), placeholder em `--muted-foreground` | Sempre |
-| Hover | Fundo um tom acima | Ponteiro em cima |
+| Hover | Igual ao Select: sem fundo de hover no claro; no escuro, `--input` a 50% | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo, com busca no topo e rodapé | Depois do clique, Enter ou Espaço |
-| Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
+| Opção em foco | Fundo `--accent`; pelo teclado, também o contorno de 2px em `--ring`, por dentro da opção, porque o fundo sozinho não chega a 3:1 (corrigido em 20/12/2026) | Ponteiro ou seta sobre a opção |
 | Com escolha | Contagem no campo; no `badges`, etiquetas embaixo | Uma ou mais opções marcadas |
 | Sem resultados | O texto de sem resultados (padrão "Nada encontrado.") no lugar das opções. O rodapé continua | A busca não achou nada |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Obrigatório sem nenhuma escolha, ou escolha que não vale |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`. Sem opacidade (decisão 18). Etiquetas sem X | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`; o foco continua visível. Mostra a contagem e as etiquetas, sem X, e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Somente leitura | Sem caixa: os rótulos escolhidos em texto comum, separados por vírgula ("Hardware, Rede"), 14px em `--foreground`, 4px abaixo do rótulo, sem contagem, sem etiquetas, sem X e sem seta. Vazio: "Não informado" em `--muted-foreground`. Cursor comum; o texto continua selecionável e copiável, e o campo segue na ordem do Tab, com o foco em volta do texto. Não abre (decidido em 20/12/2026; medidas na ficha do Input) | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
 Desabilitado ou somente leitura: a mesma regra do Input.
 
@@ -175,9 +175,14 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - **Multi-select sem rótulo visível** (filtro numa barra): nome acessível (`aria-label`) obrigatório. O campo é um `combobox`, e a contagem dentro dele não vira nome: sem nome acessível, o leitor de tela anuncia só "caixa de combinação" e não diz que há filtro aplicado.
 - **O X de cada etiqueta diz o quê:** "Remover Suporte N1" (a implementação de referência já monta assim).
 - **O "+N" diz o que é** para o leitor de tela: "mais 4 selecionados".
+- **A remoção é anunciada:** tirar uma etiqueta pelo X faz o leitor de tela ouvir "[rótulo] removido" (decidido em 17/12/2026), e o foco vai para a próxima etiqueta, ou para o campo.
 - A busca tem nome acessível, com o mesmo verbo do placeholder: "Buscar grupo".
-- Somente leitura é anunciado como tal (`aria-readonly`).
-- Foco sempre visível, no campo, na busca, na opção, no rodapé e no X de cada etiqueta.
+- **A lista tem nome** em pt-BR: o rótulo do campo, ou "Opções" (corrigido em 21/12/2026: o leitor de tela ouvia "Suggestions").
+- **O painel que abre tem nome:** o do campo (o rótulo ou o nome acessível dele), e não só "caixa de diálogo" (corrigido em 21/12/2026).
+- **As opções marcadas são anunciadas como selecionadas** (`aria-selected`), numa lista de escolha múltipla (`aria-multiselectable`); a caixa de cada opção é só desenho (corrigido em 21/12/2026).
+- O sem resultados é anunciado (`role="status"`), uma vez por busca vazia, também na busca no servidor (corrigido em 21/12/2026).
+- Somente leitura é anunciado como tal (`aria-readonly`). O valor é um texto com papel de caixa de texto, que entra no Tab e leva o nome do rótulo (decidido em 20/12/2026).
+- Foco sempre visível, no campo, na busca (contorno de 2px em `--ring` por dentro da faixa, como no Command, corrigido em 21/12/2026), na opção, no rodapé e no X de cada etiqueta.
 
 ## Faça / Não faça
 
@@ -204,9 +209,12 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 | Placeholder e busca | `placeholder` (padrão "Selecionar..."), `searchPlaceholder` (padrão "Buscar..."), `searchLabel` (padrão "Buscar na lista"), `searchable`, `filter` |
 | Rodapé | `selectAllLabel` (padrão "Selecionar todos"), `selectFoundLabel(n)`, `showSelectAll`, `clearLabel` (padrão "Limpar") |
 | X da etiqueta | `removeLabel(rotulo)` |
+| Anúncio da remoção | `removedLabel(rotulo)` (padrão "{rótulo} removido"), numa região `role="status"` |
+| "+N" abre a lista | o "+N" é um `button` que abre a lista |
 | Lista vinda do servidor | `loading`, `loadingText`, `error`, `errorText`, `onRetry`, `retryLabel`, `onSearch`, `searchDebounce`, `listFooter`, `emptyText` |
-| Somente leitura, desabilitado | `readOnly`, `disabled` |
+| Somente leitura, desabilitado | `readOnly`, `disabled`. No somente leitura, o campo vira um `div` com `role="textbox"`, `aria-readonly`, `tabIndex` 0 e o mesmo `id`, nomeado pelo rótulo do `Field`; vazio mostra `emptyLabel` (padrão "Não informado"); o separador é `readOnlySeparator` (padrão ", ") |
 | Rótulo | `FieldControl` em volta do `MultiSelect`; sem rótulo visível, `aria-label` |
+| Nome da lista | `listLabel` (padrão: o `aria-label` do campo, o texto do rótulo ligado ao gatilho, ou "Opções"). As opções marcadas levam `checked` no `CommandItem`, e a `CommandList` leva `aria-multiselectable` |
 
 O que o React já faz sozinho:
 - O Checkbox da opção é só desenho (`aria-hidden`, `tabIndex={-1}`); quem marca é o item do `Command`.
@@ -233,12 +241,4 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código:
-- **Hover e borda** iguais aos do Combobox e diferentes do Select (o foco já é o mesmo nos três, decisão 18). Os três deviam ter a mesma aparência de campo. *Decidido em 17/12/2026: mesma aparência do Select: sem fundo de hover no claro e, no escuro, `--input` a 50%.*
-- **"+N" sem ação:** já tem o texto para leitor de tela (`moreLabel`), mas não faz nada ao clicar. Sugestão: ao clicar, abrir a lista ou mostrar todas as etiquetas. *Decidido em 17/12/2026: o clique no "+N" abre a lista.*
-- **Anúncio da remoção:** o foco já vai para a próxima etiqueta, ou para o campo, como o Tag input faz. Falta anunciar a remoção. *Decidido em 17/12/2026: anunciar "[rótulo] removido".*
-- **Etiquetas fora e dentro da caixa:** no Multi-select as etiquetas ficam embaixo do campo; no Tag input, dentro da caixa. A diferença é do código e ajuda a distinguir os dois; fica assim, a menos que a UX mude.
-
-Diferenças entre a documentação antiga e o código:
-- **Sem regra na documentação:** o `multi-select` está na lista de componentes sem regra. Esta ficha passa a ser a regra.
-- **Status:** o `component-status.md` diz que sem resultados e lista longa não estão na vitrine do @cit. Falta mostrar os dois, mais o `badges` com `maxVisible`.
+Nada pendente.

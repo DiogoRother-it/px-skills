@@ -134,7 +134,7 @@ Rótulo da aba em `text-label` (14/20px, peso 500); no código está como `text-
 
 - **Teclado:** Tab entra na fila e para na aba ativa. Setas para os lados (ou para cima e para baixo, na vertical) andam entre as abas, e da última voltam à primeira. Home e End vão à primeira e à última. **Enter ou Espaço ativam** a aba com foco. Tab de novo sai da fila e vai para o conteúdo.
 - **A aba só troca com Enter, Espaço ou clique**, não ao passar o foco com as setas. É o padrão do código e fica assim: evita carregar conteúdo do servidor a cada seta.
-- **A aba ativa fica no endereço da página** (por exemplo, `?aba=historico`), para voltar, recarregar e compartilhar caindo na mesma aba.
+- **A aba ativa fica no endereço da página** (por exemplo, `?aba=historico`), para voltar, recarregar e compartilhar caindo na mesma aba. Trocar de aba troca o endereço sem criar uma entrada nova no histórico: o Voltar do navegador sai da página, e não volta pelas abas. A aba padrão fica fora do endereço, e um valor que não é aba cai na aba padrão (decidido em 21/12/2026).
 - **O conteúdo das abas ocultas sai da página** (padrão do código). Por isso aba não serve para dividir formulário: o que foi digitado numa aba oculta se perde, a não ser que o produto guarde o estado.
 
 ## Responsivo
@@ -150,6 +150,7 @@ Rótulo da aba em `text-label` (14/20px, peso 500); no código está como `text-
 - **A contagem faz parte do nome da aba** e o leitor de tela lê "Anexos, 3": a vírgula vai num texto só para o leitor de tela.
 - Ícone decorativo, escondido do leitor de tela; o nome vem do rótulo.
 - Foco sempre visível. Nunca tire o contorno de foco.
+- O painel também é parada de Tab (o Tab que sai da fila cai nele) e mostra o mesmo contorno de foco das abas (corrigido em 21/12/2026).
 
 ## Faça / Não faça
 
@@ -170,8 +171,9 @@ Rótulo da aba em `text-label` (14/20px, peso 500); no código está como `text-
 |---|---|---|
 | Conjunto | `Tabs` | `orientation` (`horizontal` ou `vertical`), `value`, `defaultValue`, `onValueChange` |
 | Fila | `TabsList` | `variant` (`line`, padrão, ou `default`, `@deprecated`) |
-| Aba | `TabsTrigger` | `value`, `count` (contagem), `countVariant` (`secondary`, padrão, ou `default`), `disabled` |
+| Aba | `TabsTrigger` | `value`, `count` (contagem), `countVariant` (`secondary`, padrão, ou `default`), `disabled`, `disabledReason` (o motivo no tooltip; corrigido em 21/12/2026) |
 | Painel | `TabsContent` | `value` |
+| Aba no endereço | `useTabsUrlState` | `defaultValue`, `param` (padrão "aba"), `values` (as abas que existem); devolve `value` e `onValueChange` para o `Tabs` |
 
 ```tsx
 <Tabs defaultValue="dados">
@@ -186,13 +188,13 @@ Rótulo da aba em `text-label` (14/20px, peso 500); no código está como `text-
 
 O que o React já faz sozinho:
 - Os papéis e a ligação entre aba e painel vêm do Base UI.
+- O `disabledReason` desabilita a aba e mostra o motivo num Tooltip no hover e no foco (a aba segue alcançável pelo ponteiro e pelas setas), e o motivo vira a descrição da aba para o leitor de tela (`aria-describedby`), como no item bloqueado do Dropdown Menu (corrigido em 21/12/2026). Dependência do registro: `tooltip`.
 - O `count` some com zero, vira "99+" acima de 99 e põe a vírgula só para o leitor de tela.
 - O `TabsList` mede a rolagem (`data-overflow`), esmaece a borda do lado que ainda rola e leva a aba ativa à vista quando ela muda, mexendo só na rolagem da fila.
 - A área de toque de 44px no celular é um pseudoelemento da aba, por dentro da fila.
+- O `useTabsUrlState` segue a regra decidida em 21/12/2026: lê o parâmetro do endereço, troca com `history.replaceState` (mantendo o `history.state` do roteador) e acompanha o voltar e o avançar (`popstate`); na aba padrão, tira o parâmetro do endereço; valor fora de `values` cai no `defaultValue`. Com TanStack Router e `search` validado, use o parâmetro do roteador com a mesma regra.
+- A variante `default` (segmentada) está marcada `@deprecated` (decisão 15) e sai do código quando os produtos deixarem de usar.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Aba na URL:** não há apoio no componente; depende de cada produto.
-- A variante segmentada (`default`) sai de vez quando os produtos deixarem de usar (hoje `@deprecated`, decisão 15).
-- As medidas da ficha foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
+Nada pendente.

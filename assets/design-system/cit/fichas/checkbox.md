@@ -76,7 +76,7 @@ O Checkbox tem um tamanho só.
 | Medida | Valor | Origem |
 |---|---|---|
 | Caixa | 16 × 16px | `size-4` |
-| Raio | 4px | `rounded-[4px]` |
+| Raio | 4px | `rounded-sm` (`--radius` menos 4px) |
 | Borda | 1px | `border` |
 | Check e traço | 14px | `size-3.5` |
 | Sombra | `--sh-flat` (nenhuma no desabilitado) | `shadow-flat` |
@@ -93,11 +93,11 @@ O Checkbox tem um tamanho só.
 | Desmarcado | transparente (no escuro, `--input` a 30%) | | `--input` |
 | Marcado | `--primary` | `--primary-foreground` | `--primary` |
 | Indeterminado | `--primary` | `--primary-foreground` | `--primary` |
-| Hover | não definido no código | não definido no código | não definido no código |
+| Hover (fora do desabilitado e do somente leitura) | igual ao estado | igual ao estado | `--primary` |
 | Foco | igual ao estado | igual ao estado | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro | igual ao estado | igual ao estado | `--destructive` |
 | Desabilitado, marcado ou não | `--disabled-fill`, sem sombra | `--disabled-text` | `--disabled-fill` |
-| Somente leitura | não definido no código | não definido no código | não definido no código |
+| Somente leitura, marcado ou não | `--muted`, sem sombra e sem hover | `--muted-foreground` | `--input` |
 
 Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 
@@ -124,11 +124,11 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 | Desmarcado | Caixa com borda `--input`, fundo transparente | Sempre |
 | Marcado | Fundo e borda `--primary`, check em `--primary-foreground` | A opção está escolhida |
 | Indeterminado | Igual ao marcado, com traço no lugar do check | Grupo com parte das opções marcadas |
-| Hover | Borda um tom mais escura (hoje não muda) | Ponteiro em cima |
+| Hover | Borda em `--primary` (decidido em 17/12/2026) | Ponteiro em cima |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Aceite obrigatório não marcado, grupo obrigatório vazio |
 | Desabilitado | Caixa em `--disabled-fill`, marcada ou não, e o marcador em `--disabled-text`; rótulo em `--disabled-text`. Sem opacidade (decisão 18) | A opção não se aplica agora |
-| Somente leitura | Mostra o estado e não muda ao clicar. Não existe na implementação de referência | Tela de detalhe que reaproveita o formulário |
+| Somente leitura | Caixa em `--muted`, sem hover; o marcador em `--muted-foreground`. Mostra o estado e não muda ao clicar | Tela de detalhe que reaproveita o formulário |
 
 **Desabilitado sem explicação** só quando o motivo é óbvio na tela. Se a pessoa vai se perguntar, a ajuda do campo diz o motivo.
 
@@ -147,6 +147,7 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 ## Acessibilidade
 
 - **Rótulo ligado à caixa**, sempre (o `for` do rótulo com o mesmo `id` da caixa).
+- **Ajuda e erro ligados à caixa**, também no Field em linha: o leitor de tela lê a ajuda (ou o erro) junto com a caixa (corrigido em 21/12/2026).
 - **Checkbox sem rótulo visível** (linha de tabela): nome acessível obrigatório que identifica o registro ("Selecionar chamado 4521"), não só "Selecionar".
 - **Grupo:** `fieldset` com `legend`. O leitor de tela lê o título do grupo antes de cada opção.
 - **Indeterminado** é anunciado como "misto" pelo leitor de tela.
@@ -171,10 +172,11 @@ Rótulo e ajuda seguem a ficha do Field (desabilitado: `--disabled-text`).
 
 | Contrato | No React |
 |---|---|
-| Caixa | `Checkbox`, com `checked`, `onCheckedChange`, `indeterminate`, `disabled` |
+| Caixa | `Checkbox`, com `checked`, `onCheckedChange`, `indeterminate`, `disabled`, `readOnly` |
+| Grupo com "Selecionar todos" | `CheckboxGroup` (sobre o do Base UI) com `value`, `onValueChange` e `allValues`; o `Checkbox` com `parent` vira o "Selecionar todos" e fica indeterminado sozinho; cada opção é um `Checkbox` com `value` |
 | Rótulo | `FieldLabel`, com o mesmo `id` do `Checkbox` |
 | Ajuda | `FieldDescription`, dentro de `FieldContent` |
-| Linha | `Field orientation="horizontal"` com `FieldContent` |
+| Linha | `Field orientation="horizontal"` com `FieldControl` em volta do `Checkbox` e `FieldContent` |
 | Grupo | `FieldSet` com `FieldLegend variant="label"`; `required` e `error` no `FieldSet` |
 | Erro de uma caixa | prop `error` do `Field` |
 | Estado do "Selecionar todos" na tabela | `useRowSelection` da Table |
@@ -185,17 +187,18 @@ O que o React já faz sozinho:
 
 ```tsx
 <Field orientation="horizontal">
-  <Checkbox id="copia" checked={copia} onCheckedChange={setCopia} />
+  <FieldControl>
+    <Checkbox checked={copia} onCheckedChange={setCopia} />
+  </FieldControl>
   <FieldContent>
-    <FieldLabel htmlFor="copia">Enviar cópia ao solicitante</FieldLabel>
+    <FieldLabel>Enviar cópia ao solicitante</FieldLabel>
     <FieldDescription>Ele recebe o e-mail de cada atualização.</FieldDescription>
   </FieldContent>
 </Field>
 ```
 
+O `FieldControl` dá ao `Checkbox` o id do Field (o `FieldLabel` aponta para ele sozinho) e liga a ajuda e o erro pelo `aria-describedby` (exemplo corrigido em 21/12/2026: o anterior deixava a ajuda fora da descrição). Sem `FieldControl`, com o `id` próprio, o `Field` em linha também liga a ajuda e o erro ao controle.
+
 ## O que muda no código
 
-- **Hover:** não há estilo de hover. A documentação antiga lista o estado. *Decidido em 17/12/2026: no hover, a borda fica em `--primary`.*
-- **Somente leitura:** não existe. O Base UI tem `readOnly` no `Checkbox.Root`; falta o estilo. *Decidido em 17/12/2026: caixa com fundo `--muted`, sem hover; marcado em `--muted-foreground`.*
-- **Grupo:** o @cit não embrulha o `CheckboxGroup` do Base UI, que já faz o "Selecionar todos" com o indeterminado (`parent`). Hoje cada tela calcula o estado na mão (a vitrine faz isso em `notification-settings.tsx`). *Decidido em 17/12/2026: o @cit passa a ter o grupo pronto, com "Selecionar todos" e o indeterminado.*
-- **Documentação antiga:** diz "Hover" como estado existente e não cita grupo, somente leitura nem a regra do indeterminado. Esta ficha passa a ser a regra.
+Nada pendente.

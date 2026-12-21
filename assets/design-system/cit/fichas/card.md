@@ -100,7 +100,7 @@ Uma densidade por grade.
 |---|---|---|---|---|
 | `elevated` | `--card` | `--border` | `--shadow-card` | `--card-foreground` |
 | `flat` | `--card` | `--border` | nenhuma | `--card-foreground` |
-| `ghost` | `--muted` a 40% | nenhuma | nenhuma | `--card-foreground` |
+| `ghost` | `--muted` cheio (decidido em 17/12/2026) | nenhuma | nenhuma | `--card-foreground` |
 
 - **Hover do card clicável inteiro:** sombra `--shadow-priority`.
 - **Foco do card clicável:** contorno sólido de 2px em `--ring`, afastado 2px.
@@ -111,10 +111,10 @@ Uma densidade por grade.
 
 **Tipografia**
 
-- Título: peso 600, linha igual ao tamanho (`font-semibold leading-none`). O tamanho não é definido no código (herda do contêiner); a escala do ds-foundations aponta `text-title-4` para título de card.
+- Título: peso 600, linha igual ao tamanho (`font-semibold leading-none`). O código não dá tamanho, então o título fica com os 16px da página (decidido em 21/12/2026); a escala do ds-foundations aponta `text-title-4` para título de card.
 - Descrição: `text-body` (14px).
 - Variação da métrica: 14px, peso 500 (`text-label`).
-- Valor da métrica: não definido no card (quem monta o card de resumo define; o Metric Card usa `text-title-1`).
+- Valor da métrica: o Card não dá tamanho, então herda os 16px da página; quem monta o card de resumo pode trocar (o Metric Card usa `text-title-1`) (decidido em 21/12/2026).
 
 ## Conteúdo
 
@@ -140,7 +140,7 @@ Um card tem **um só jeito** de ser usado: ou ele inteiro é o alvo, ou ele tem 
 - **Clicável que leva a outra página é link** (Guia 5): muda o endereço, então abre com Ctrl+clique em nova aba e é anunciado como link. O card inteiro é um elemento `a` com `href`.
 - **Clicável que abre Sheet ou Dialog é botão** (Guia 5): o card inteiro é um elemento `button` com `type="button"`.
 - **Clicável com uma ação extra:** só o botão "…" no canto do cabeçalho, que não dispara o clique do card, como na linha da Table. Mais que isso, vira card com ações. O alvo é o título (um link), que estende a área de clique ao card todo; a ação do canto fica por cima e não dispara o card.
-- **Seleção** (marcar vários cards) não existe no código. Até existir, use Table para seleção em lote.
+- **Seleção** (marcar vários cards) não faz parte do Card: para seleção em lote, use Table. Entra no Card só se um produto pedir.
 
 ## Posição
 
@@ -229,6 +229,4 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Seleção de cards** não existe. Criar só se um produto pedir.
-- **Contraste do `ghost`:** fundo `muted` a 40% sobre o fundo da página pode não separar o bloco; conferir. *Decidido em 17/12/2026: o `ghost` usa o fundo `--muted` cheio, sem os 40%.*
+Nada pendente.

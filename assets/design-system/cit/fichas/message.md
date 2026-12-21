@@ -1,7 +1,7 @@
 # Message
 
 **Para que serve:** mostrar uma mensagem da conversa com a IA ou com uma pessoa: o turno, o avatar, o cabeçalho e o rodapé com as ações.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS (prancha 05 da vitrine)
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS (prancha 05 da vitrine)
 
 ## Use quando / Não use quando
 
@@ -57,6 +57,7 @@
 | Recuo lateral do cabeçalho, do rodapé e da linha interrompida | 16px (0 quando o balão é `ghost`, para alinhar ao texto) | `px-4` |
 | Espaço entre o aviso de erro e o botão | 8px | `gap-2` |
 | Botão "Tentar novamente" | Secundário, tamanho `sm` | ficha do Button |
+| Ação "Continuar" | Button variante Link, tamanho `sm`, sem recuo lateral, 8px depois do texto da linha (decidido em 21/12/2026) | ficha do Button, guia de escolha (ação de baixo destaque dentro de um texto) |
 
 **Cores**
 
@@ -95,7 +96,7 @@ Na mensagem da pessoa, só **Editar**, e só na última.
 
 **Resposta interrompida e erro** (decidido em 17/12/2026):
 
-- A resposta interrompida tem ação própria: "Continuar", na linha "Resposta interrompida.".
+- A resposta interrompida tem ação própria: "Continuar", na linha "Resposta interrompida.". É um Link pequeno logo depois do texto da linha, e não um botão com fundo (decidido em 21/12/2026): a ação é de baixo destaque e fica junto da frase que a explica.
 - O rodapé aparece na resposta interrompida (para copiar o que chegou). Na resposta com erro, não aparece.
 - O "Tentar novamente" fica dentro do balão de erro, embaixo do aviso, como botão Secundário pequeno.
 - Depois de "Tentar novamente", o foco vai para o campo de pergunta.
@@ -111,6 +112,9 @@ O estado vale para a mensagem da resposta da IA. A resposta nova nasce `streamin
 | Texto da linha interrompida | "Resposta interrompida." | O texto da linha |
 | Aviso de erro | "Não foi possível responder." | O texto do balão de erro |
 | Rótulo do botão de erro | "Tentar novamente" | O rótulo do botão |
+| Rótulo da ação de continuar | "Continuar" | O rótulo da ação na linha interrompida |
+| Ação de continuar | nenhuma | "Continuar" só aparece se o produto oferecer a ação de continuar a resposta |
+| Campo de pergunta | nenhum | O campo que recebe o foco depois de "Tentar novamente" e de "Continuar". O produto informa qual é |
 | Ação de tentar de novo | nenhuma | O botão "Tentar novamente" só aparece se o produto oferecer a ação de tentar de novo. Se a ação demora, o botão fica carregando até ela terminar, dando certo ou não |
 | Carregando do botão | o tempo da ação | O produto pode controlar o carregando por fora |
 
@@ -121,6 +125,7 @@ O estado vale para a mensagem da resposta da IA. A resposta nova nasce `streamin
 - O texto anunciado é o conteúdo da mensagem como está na tela, sem botões, cabeçalho, rodapé nem o que é `aria-hidden="true"`; blocos seguidos viram frases separadas.
 - A lista do Message Scroller vem com `aria-live="off"`, para não anunciar cada pedaço por conta própria. Não ponha `aria-live` na lista.
 - Enquanto responde, a mensagem fica com `aria-busy`.
+- Depois de "Continuar", a linha interrompida sai da tela e o foco não fica perdido: vai para o campo de pergunta, quando o produto informa qual é, ou para a própria mensagem que volta a responder, que recebe o foco só por script, sem entrar na ordem do Tab (corrigido em 21/12/2026). Na mensagem, o foco vindo do teclado mostra o contorno de foco do DS (corrigido em 21/12/2026).
 - As ações têm nome acessível e Tooltip com o mesmo texto.
 
 ## Faça / Não faça
@@ -150,13 +155,13 @@ Arquivo: `registry/cit/ui/message.tsx`.
 <Message status={status}>
   <MessageContent>
     {status === "error" ? (
-      <MessageError onRetry={tentarDeNovo} />
+      <MessageError onRetry={tentarDeNovo} focusAfterRetry={campoRef} />
     ) : (
       <Bubble variant="ghost">
         <BubbleContent>{texto}</BubbleContent>
       </Bubble>
     )}
-    {status === "stopped" && <MessageStopped />}
+    {status === "stopped" && <MessageStopped onContinue={continuar} />}
     {(status === "done" || status === "stopped") && <MessageFooter>{/* ações */}</MessageFooter>}
   </MessageContent>
 </Message>
@@ -167,15 +172,17 @@ Arquivo: `registry/cit/ui/message.tsx`.
 | `Message` | `status` | nenhum | `streaming`, `done`, `stopped` ou `error`. Sem ele, a mensagem não anuncia nada (a pergunta da pessoa fica sem) |
 | `Message` | `announcement` | o texto da mensagem na tela | Texto anunciado no fim, no lugar do que está na tela |
 | `MessageStopped` | `label` | "Resposta interrompida." | O texto da linha |
+| `MessageStopped` | `continueLabel` | "Continuar" | O rótulo da ação |
+| `MessageStopped` | `onContinue` | nenhum | Continuar a resposta. Sem ele, a linha não mostra "Continuar". A ação é `<Button variant="link" size="sm" className="px-0">` |
 | `MessageError` | `label` | "Não foi possível responder." | O aviso |
 | `MessageError` | `retryLabel` | "Tentar novamente" | O rótulo do botão |
 | `MessageError` | `onRetry` | nenhum | Tentar de novo. Sem ele, não há botão. Se devolver uma Promise, o botão fica carregando (o `loading` do Button) até ela terminar, dando certo ou não |
 | `MessageError` | `retrying` | o tempo da Promise | Carregando controlado por fora |
+| `MessageStopped` | `focusAfterContinue` | a mensagem | Ref do campo de pergunta: recebe o foco depois do clique em "Continuar". Sem ela, o foco vai para o elemento `data-slot="message"`, que ganha `tabIndex={-1}` e o `focus-visible:focus-ring` (corrigido em 21/12/2026) |
+| `MessageError` | `focusAfterRetry` | nenhum | Ref do campo de pergunta: recebe o foco logo depois do clique em "Tentar novamente" (no quadro seguinte, quando o balão de erro já pode ter saído) |
 
 O que o React já faz sozinho: o `Message` com `status` cria a região `aria-live` (`sr-only`), lê o texto da tela numa cópia do `MessageContent`, limpa o anúncio depois de 7 s (`TEMPO_DO_ANUNCIO`) e põe `aria-busy` no `streaming`. O `MessageScrollerContent` já vem com `aria-live="off"`.
 
 ## O que muda no código
 
-- Os estados de erro e de resposta interrompida e o anúncio no fim vêm prontos (`MessageError`, `MessageStopped` e `status`).
-- A linha "Resposta interrompida." ganha a ação "Continuar" (decidido em 17/12/2026). Hoje o `MessageStopped` só tem o texto.
-- Depois de "Tentar novamente", o foco vai para o campo de pergunta (decidido em 17/12/2026). Hoje o `MessageError` não move o foco.
+Nada pendente.

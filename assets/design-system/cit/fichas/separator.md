@@ -34,7 +34,7 @@
 |---|---|---|---|
 | Espessura | 1px de altura | 1px de largura | `h-px` / `w-px` |
 | Comprimento | 100% da largura do pai | 100% da altura do pai | `w-full` / `h-full` |
-| Espaço em volta | não definido no código | não definido no código | |
+| Espaço em volta | 16px acima e abaixo | 16px à esquerda e à direita | `my-4` / `mx-4` |
 | Raio | nenhum | nenhum | |
 
 **Cores**
@@ -50,7 +50,7 @@ Não tem texto.
 ## Conteúdo
 
 - Sem texto. Linha com texto no meio ("ou") é o separador com texto do Field (FieldSeparator).
-- **Espaço de 16px de cada lado da linha:** acima e abaixo na horizontal, à esquerda e à direita na vertical (decidido em 17/12/2026). Hoje o código não define o espaço.
+- **Espaço de 16px de cada lado da linha:** acima e abaixo na horizontal, à esquerda e à direita na vertical (decidido em 17/12/2026). O componente já traz o espaço.
 
 ## Estados
 
@@ -59,12 +59,13 @@ Nenhum. A linha não é interativa.
 ## Responsivo
 
 - A horizontal ocupa a largura do pai em qualquer tela.
-- **Quando a linha de grupos quebra em várias** no celular, **a vertical some** (decidido em 17/12/2026).
+- **Quando a linha de grupos quebra em várias** no celular, **a vertical some** (decidido em 17/12/2026). **A vertical só existe entre itens da mesma linha**: na quebra, ela some, e não vira uma linha solta no começo ou no fim de uma fila (decidido em 18/12/2026).
+- **Quem esconde é o contêiner.** A linha não tem como saber que a fila quebrou; o contêiner sabe em que largura os grupos empilham e esconde a vertical nessa mesma largura.
 
 ## Acessibilidade
 
 - O leitor de tela anuncia o Separator como separador (`role="separator"`). Use quando a divisão tem sentido para quem não vê (dois blocos de natureza diferente).
-- **Linha só visual não deve ser anunciada.** Hoje o código não tem como esconder (ver "O que muda no código").
+- **Linha só visual não deve ser anunciada:** use `decorative`, que troca o papel por `none`.
 - A linha em `border` não precisa de contraste de 3:1: não é controle nem informação. Quando ela é a única marca de que há dois blocos, o espaço ou o título do bloco tem de dizer isso também.
 
 ## Faça / Não faça
@@ -83,8 +84,10 @@ Nenhum. A linha não é interativa.
 | Prop | Parte da regra |
 |---|---|
 | `orientation` | `"horizontal"` (padrão) ou `"vertical"` |
+| `decorative` | linha só visual: `role="none"`, o leitor de tela não anuncia (padrão `false`) |
 
-- Classes: `shrink-0 bg-border`, com `h-px w-full` na horizontal e `h-full w-px` na vertical.
+- Classes: `shrink-0 bg-border`, com `h-px w-full my-4` na horizontal e `h-full w-px mx-4` na vertical. Outro espaço vai no `className` (`my-2`, como no `ItemSeparator`).
+- **Vertical na quebra de linha** (decidido em 18/12/2026): o CSS não sabe quando uma fila `flex-wrap` quebrou, por isso o componente não esconde a vertical sozinho. O contêiner esconde no mesmo corte em que os grupos empilham, pelo `className` do `Separator` (por exemplo, fila que empilha abaixo de 768px: `max-md:hidden`). Fila que quebra em qualquer largura, sem corte fixo, não leva a vertical: separe os grupos só pelo espaço.
 - Os separadores que não são este: `FieldSet` e `FieldSeparator` (ficha do Field), `ItemSeparator` (ficha do Item), `DropdownMenuSeparator`, `ContextMenuSeparator`, `CommandSeparator` e `SelectSeparator`.
 
 ```tsx
@@ -98,8 +101,4 @@ Nenhum. A linha não é interativa.
 
 ## O que muda no código
 
-- **Sem entrada na documentação:** o Separator está na lista dos sem regra. Esta ficha passa a ser a regra.
-- **Sempre anunciado:** o `Separator` do Base UI 1.8.0 sai sempre com `role="separator"`, sem a opção de linha decorativa que o Radix tinha (`decorative`). Linha só visual é anunciada à toa. Avaliar uma prop `decorative` que troque o papel por `none`.
-- **Sem espaço padrão:** cada tela põe a margem. Pela decisão de 17/12, o espaço é de 16px de cada lado da linha: pôr no componente.
-- **Exemplos da vitrine:** cards copiados do shadcn (consumo de energia, álbum, poupança). Trocar por um exemplo do ITSM.
-- **Vertical na quebra de linha:** o código não esconde a vertical quando a linha de grupos quebra. Pela decisão de 17/12, ela some nesse caso.
+Nada pendente.

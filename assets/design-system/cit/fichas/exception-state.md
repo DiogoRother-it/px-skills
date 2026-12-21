@@ -1,7 +1,8 @@
 # Exception State
 
 **Para que serve:** ocupar o lugar do conteúdo quando ele não pode aparecer, dizendo o que houve e o que a pessoa pode fazer: página não encontrada, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
+**Para virar `stable`:** basta o critério geral; não precisa validar antes com um produto real (decidido em 21/12/2026).
 
 ## Use quando / Não use quando
 
@@ -86,7 +87,7 @@ De cima para baixo:
 | Aviso da tentativa | texto `--warning-ink` sobre `--warning-bg` |
 | Quadro do suporte | fundo `--card`, borda `--border`, texto `--foreground` |
 | Quadro do suporte no fim das tentativas | fundo `--destructive-bg`, borda `--destructive-border` |
-| Link do e-mail | `--primary`, sublinhado no hover; foco com contorno de 2px em `--ring`, afastado 2px |
+| Link do e-mail | `--primary-ink`, o texto da marca (o `--primary` da run2biz dava 4.15:1 sobre o `--destructive-bg` no claro; com o `--primary-ink`, 4.77:1) (decidido em 21/12/2026), sublinhado no hover; foco com contorno de 2px em `--ring`, afastado 2px |
 | Botão de tentar bloqueado | `--disabled-bg`, `--disabled-border`, `--disabled-text` |
 | Tela cheia | fundo `--background`, altura mínima da tela |
 
@@ -178,18 +179,23 @@ Regra da UX (2026-12-16):
 
 ## O que é fixo e o que o produto preenche
 
-Este é um bloco ([`blocos.md`](../blocos.md)).
+Este é um bloco ([`blocos.md`](../blocos.md)). O contrato completo está em [`contratos/exception-state.schema.json`](../contratos/exception-state.schema.json).
 
 **Fixo:** os seis tipos, com o ícone, a cor e as ações de cada um; onde cada tipo aparece por padrão; a ordem das ações (secundária antes, a principal por último); as regras de várias tentativas; e as medidas e o visual.
 
 **O produto preenche:**
-- os textos, um a um ou o título e o texto de uma vez (os padrões estão em "Conteúdo");
-- a área que falta na tela sem permissão e o nome do produto na manutenção;
-- a previsão de volta da manutenção;
-- o protocolo, o código e o horário do erro do sistema, atualizados a cada falha;
-- os destinos das ações ("Voltar", "Ir para o início", "Pedir acesso", "Entrar de novo") e a tentativa;
-- os números das tentativas, se quiser trocar o padrão (3, 5s, 15s);
-- onde a tela aparece, se quiser trocar o padrão do tipo.
+
+| Espaço | O que leva | Obrigatório | Formato | Sem o dado |
+|---|---|---|---|---|
+| `tipo` | Qual dos seis tipos | Sim | um dos identificadores de Variantes | |
+| `onde` | Dentro do conteúdo ou tela cheia | Não | `inline` ou `fullscreen` | O padrão do tipo |
+| `textos` | O título e o texto | Não | um a um, ou os dois de uma vez | Os textos de "Conteúdo" |
+| `area` | A área que falta (sem permissão) | Não | texto | O texto padrão sem a área |
+| `produto` | O nome do produto (manutenção) | Não | texto | |
+| `previsao` | A previsão de volta (manutenção) | Não | data e hora, ou texto | Só a segunda linha |
+| `suporte` | Protocolo, código, horário e e-mail do suporte (erro do sistema) | Não | atualizados a cada falha | O quadro do suporte sem o dado |
+| `acoes` | O destino de Voltar, Início, Pedir acesso, Entrar de novo e da tentativa | Não | endereço ou ação do produto | Voltar usa o histórico; Início vai para "/"; Pedir acesso não aparece; Entrar de novo e tentar recarregam a página |
+| `tentativas` | Outros números de tentativa e espera | Não | máximo e esperas em segundos | 3 tentativas, 5s e 15s |
 
 **Quando falta um dado:** sem destino, "Pedir acesso" não aparece. Sem previsão, a manutenção mostra só a segunda linha. Sem tentativa definida, tentar recarrega a página.
 
@@ -213,7 +219,7 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 | `kind` | o tipo |
 | `layout` | `inline` ou `fullscreen` (padrão pelo tipo) |
 | `brand` | a marca do produto na tela cheia |
-| `icon`, `media` | troca o ícone; troca o círculo inteiro (ilustração) |
+| `icon`, `media` | troca o ícone; troca o círculo inteiro pela ilustração, que é do produto (o @cit não traz nenhuma) |
 | `title`, `description`, `labels` | troca o título e o texto de uma vez, ou cada texto |
 | `headingLevel` | 1 (padrão) ou 2 |
 | `autoFocus` | foco no título ao aparecer (padrão ligado) |
@@ -241,5 +247,4 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 
 ## O que muda no código
 
-- **Status `beta`:** validar com um produto real (ITSM) as seis telas e o fluxo de tentativas antes de tornar `stable`. *Validação pendente com um produto real (ITSM), não é decisão da UX.*
-- **Ilustração por produto:** o slot `media` existe, mas nenhum produto tem ilustração ainda.
+Nada pendente.

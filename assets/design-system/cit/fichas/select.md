@@ -74,6 +74,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | 9 | Setas de rolagem da lista | Só quando a lista rola |
 | 10 | Carregando ou erro ao carregar, com "Tentar novamente" | Só nesses estados, no lugar das opções |
 | 11 | Ajuda ou erro (do Field) | Não |
+| 12 | Botão de limpar (X), antes da seta | Só no Select de filtro opcional, com valor escolhido |
 
 ### Medidas por tamanho
 
@@ -87,7 +88,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | Seta e ícones | 16px | 16px | `size-4` (decisão 7) |
 | Fonte | 14px | 14px | `text-sm` |
 | Sombra do gatilho | `--sh-flat` | `--sh-flat` | `shadow-flat` |
-| Largura do gatilho | a do conteúdo | igual | `w-fit` |
+| Largura do gatilho | toda a largura disponível, como os outros campos | igual | `w-full` |
 | Lista: largura mínima | 128px, e no mínimo a do gatilho | igual | `min-w-[8rem]` |
 | Lista: padding e distância do campo | 4px e 4px | igual | `p-1`, deslocamento 4 |
 | Lista: altura máxima | a disponível na tela | igual | |
@@ -95,6 +96,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | Opção | padding de 8px (32px à direita, para o check); raio de 4px; no mínimo 44px de altura abaixo de 768px | igual | `py-2 ps-2 pe-8`, `rounded-sm`, `max-md:min-h-11` |
 | Título de grupo | 12px, padding de 8px | igual | `text-xs`, `p-2` |
 | Separador | 1px, 4px de margem | igual | `h-px`, `my-1` |
+| Botão de limpar | X de 16px, 8px antes da seta; área de toque de 44px | igual | `size-4` |
 | Carregando e erro | padding de 24px em cima e embaixo e 16px nas laterais; o "Tentar novamente" 8px abaixo da mensagem | igual | `py-6 px-4`, `gap-2` |
 
 ### Cores por estado
@@ -102,13 +104,14 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
 | Padrão | `--background` (no escuro, `--input` a 30%) | herda (`--foreground`); placeholder e ícones em `--muted-foreground`; seta a 50% de opacidade | `--input` |
-| Hover | não definido no código no claro; no escuro, `--input` a 50% | igual ao padrão | igual ao padrão |
+| Hover | no claro, igual ao padrão (o código não muda o fundo); no escuro, `--input` a 50% (decidido em 21/12/2026) | igual ao padrão | igual ao padrão |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text`, também placeholder e ícones | `--disabled-border`, sem sombra |
-| Somente leitura | `--muted`, também no hover | igual ao padrão | `--input` |
+| Somente leitura | nenhum | `--foreground`; vazio ("Não informado") em `--muted-foreground` | nenhuma, sem sombra (decidido em 20/12/2026) |
 | Lista aberta | `--popover` | `--popover-foreground` | `--border` |
-| Opção em foco | `--accent` | `--accent-foreground` | |
+| Botão de limpar | | `--foreground` a 50% de opacidade; 100% no hover | |
+| Opção em foco | `--accent` | `--accent-foreground` | pelo teclado, contorno de 2px em `--ring` por dentro da opção (corrigido em 20/12/2026) |
 | Opção desabilitada | | `--disabled-text` | |
 | Título de grupo | | `--muted-foreground` | |
 | Separador | `--border` | | |
@@ -129,7 +132,7 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 - **Opções curtas**, uma linha, primeira letra maiúscula. O campo mostra a opção escolhida e corta o texto longo com reticências.
 - **Ordem com sentido:** a ordem natural (Baixa, Média, Alta) ou a alfabética. Não traga a mais usada para o topo, porque isso quebra a ordem natural; se uma opção é o caso comum, ela pode vir como valor inicial.
 - **Ícone de 16px** nas opções e na seta (decisão 7).
-- **Largura:** no formulário, o campo ocupa a coluna do grid, como o Input. A implementação de referência nasce com a largura do conteúdo.
+- **Largura:** no formulário, o campo ocupa a coluna do grid, como o Input e o Combobox. A implementação de referência nasce com a largura toda; numa barra de ferramentas, a tela dá a largura (a paginação usa a do conteúdo).
 
 **Textos dos estados da lista** (todos configuráveis, com padrão em pt-BR; os mesmos do Combobox):
 
@@ -146,10 +149,10 @@ O `sm` muda só a altura (pelos tokens `--control-h-sm` e `--control-h-md`): pad
 | Padrão | Borda `--input`, placeholder em `--muted-foreground` | Sempre |
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px (decisão 18) | Navegando pelo teclado |
 | Aberto | Lista em `--popover`, com sombra, embaixo do campo (para cima sem espaço) | Depois do clique, Enter, Espaço ou seta |
-| Opção em foco | Fundo `--accent` | Ponteiro ou seta sobre a opção |
+| Opção em foco | Fundo `--accent`; pelo teclado, também o contorno de 2px em `--ring`, por dentro da opção, porque o fundo sozinho não chega a 3:1 (corrigido em 20/12/2026) | Ponteiro ou seta sobre a opção |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Campo obrigatório vazio ou escolha inválida |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`; o foco continua visível. Mostra o valor e não abre | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Somente leitura | Sem caixa: o rótulo da opção escolhida em texto comum, 14px em `--foreground`, 4px abaixo do rótulo, sem seta e sem X. Vazio: "Não informado" em `--muted-foreground`. Cursor comum; o texto continua selecionável e copiável, e o campo segue na ordem do Tab, com o foco em volta do texto. Não abre (decidido em 20/12/2026; medidas na ficha do Input) | O valor existe e é mostrado, mas a pessoa não pode mudar |
 | Carregando | O Loading (anel e "Carregando opções…") dentro da lista, no lugar das opções (decidido em 17/12/2026) | As opções ainda não chegaram |
 | Erro ao carregar | Mensagem em `destructive-ink` e o botão "Tentar novamente" no lugar das opções | As opções não vieram. O botão só aparece quando a tela sabe refazer a carga |
 
@@ -164,7 +167,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 - Opção desabilitada é pulada pelas setas.
 - **Lista longa demais para a tela:** rola, com setas de rolagem em cima e embaixo. Se chegou a rolar, provavelmente é caso de Combobox.
 - **Erro ao carregar:** a lista abre com o foco no "Tentar novamente", para quem usa teclado alcançar o botão (a lista do Select não é parada de Tab). O botão refaz a carga sem fechar a lista; quando as opções chegam, as setas andam por elas.
-- **Não há como limpar** a escolha no Select. Se o campo é opcional e a pessoa precisa voltar ao vazio, use o Combobox com o botão de limpar, mesmo com até 7 opções (exceção ao Guia 1).
+- **Botão de limpar só no Select de filtro opcional** (decidido em 18/12/2026): o filtro numa barra acima da tabela, em que o vazio quer dizer "sem filtro", pode ter o botão de limpar dentro do campo, que volta ao vazio. **Nunca em formulário.** Campo de formulário opcional que precisa voltar ao vazio usa o Combobox com o botão de limpar, mesmo com até 7 opções (exceção ao Guia 1).
 
 ## Responsivo
 
@@ -176,7 +179,8 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 - **Rótulo ligado ao campo**, pelo Field, no gatilho.
 - **Select sem rótulo visível** (filtro numa barra): nome acessível obrigatório.
-- Somente leitura é anunciado como tal (`aria-readonly`).
+- Somente leitura é anunciado como tal (`aria-readonly`). O valor é um texto com papel de caixa de texto, que entra no Tab e leva o nome do rótulo (decidido em 20/12/2026).
+- **A lista tem nome:** o do rótulo do campo (`aria-labelledby`), ou o nome acessível do gatilho quando não há rótulo visível (corrigido em 20/12/2026).
 - Carregando e erro ao carregar são anunciados (`role="status"`).
 - Foco sempre visível, no campo, na opção e no "Tentar novamente".
 
@@ -189,6 +193,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 | Combobox para Grupo solucionador (vem do servidor) | Select com 40 grupos e rolagem |
 | Multi-select para vários grupos | Vários Selects iguais, um embaixo do outro |
 | Placeholder "Selecione a prioridade" | Opção "Nenhum" no topo da lista fazendo papel de limpar |
+| Botão de limpar no Select de filtro "Situação" acima da tabela | Botão de limpar no Select de Prioridade do formulário |
 | Select `sm` num filtro ao lado de um Button `sm` | Select de 40 numa barra de botões de 32 |
 
 ## Implementação React (@cit)
@@ -197,7 +202,7 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 
 | Contrato | No React |
 |---|---|
-| Campo e somente leitura | `Select` (raiz), com `readOnly`: fica fechado e marca `aria-readonly` no gatilho |
+| Campo e somente leitura | `Select` (raiz), com `readOnly`: fica fechado, e o `SelectTrigger` vira um `div` com `role="textbox"`, `aria-readonly`, `tabIndex` 0 e o mesmo `id`, nomeado pelo rótulo do `Field` (`aria-labelledby`), com o `SelectValue` de dentro. Vazio mostra `emptyLabel` (padrão "Não informado"), na raiz |
 | Gatilho e tamanho | `SelectTrigger` com `size="sm"` ou `size="default"` (padrão); o valor em `SelectValue` |
 | Lista | `SelectContent`. `position="popper"` (padrão, embaixo do campo) ou `"item-aligned"` (por cima); `side="bottom"`, `sideOffset={4}` |
 | Opção, desabilitada | `SelectItem`, com `disabled` |
@@ -206,12 +211,20 @@ Desabilitado ou somente leitura: a mesma regra do Input.
 | Carregando | `loading` e `loadingText` no `SelectContent` |
 | Erro ao carregar | `error` (`true` ou texto), `errorText`, `onRetry` e `retryLabel` no `SelectContent` |
 | Rótulo | `FieldControl` em volta do `SelectTrigger` |
+| Botão de limpar (só filtro opcional) | `onClear` e `clearLabel` (padrão "Limpar seleção") no `Select`, com `value` controlado |
 
 O que o React já faz sozinho:
 - Com erro ao carregar e `onRetry`, o "Tentar novamente" (`Button variant="ghost" size="sm"`) recebe `autoFocus`, porque a lista do Select não é parada de Tab.
 - A precedência é carregando, depois erro, depois a lista.
 - O gatilho usa o utilitário `touch-target` do tema; a opção vai a `min-h-11` abaixo de 768px.
 - A lista não usa `h-(--anchor-height)`, que no Base UI prendia a lista na altura do gatilho.
+
+**Botão de limpar (`onClear`).** ⚠️ Só no Select de filtro opcional, em que o vazio quer dizer "sem filtro" (decidido em 18/12/2026). **Nunca em formulário:** campo de formulário opcional que precisa voltar ao vazio usa o Combobox com `onClear`.
+- `onClear` vai no `Select` (raiz), que precisa de `value` controlado: a função zera o valor (`setSituacao(null)`). `clearLabel` é o nome acessível do X (padrão "Limpar seleção").
+- O X aparece só com valor escolhido, e nunca com `readOnly` ou `disabled`.
+- O X é um `button` irmão do gatilho, e não filho (botão dentro de botão é HTML inválido): o `SelectTrigger` ganha um invólucro `relative w-full` (`data-slot="select-trigger-wrapper"`), e o X (`data-slot="select-clear"`) é desenhado por cima de um lugar reservado no gatilho, 8px antes da seta, com área de toque de 44px pelo `::after`. É parada de Tab depois do gatilho, e ao limpar o foco volta ao gatilho. Mesmo desenho do X do Combobox.
+- Sem `onClear`, o DOM e o desenho do gatilho são os de sempre.
+- Com `onClear`, a largura vem do invólucro, que ocupa a largura toda: numa barra de filtros, quem dá a largura é o contêiner do Select, e não o `className` do `SelectTrigger`.
 
 ```tsx
 <Field required error={erro}>
@@ -230,9 +243,19 @@ O que o React já faz sozinho:
 </Field>
 ```
 
+```tsx
+// Filtro opcional acima da tabela: o vazio é "sem filtro".
+<Select value={situacao} onValueChange={setSituacao} onClear={() => setSituacao(null)}>
+  <SelectTrigger size="sm" aria-label="Situação">
+    <SelectValue placeholder="Todas as situações" />
+  </SelectTrigger>
+  <SelectContent>
+    <SelectItem value="aberto">Aberto</SelectItem>
+    <SelectItem value="resolvido">Resolvido</SelectItem>
+  </SelectContent>
+</Select>
+```
+
 ## O que muda no código
 
-- **Largura:** o gatilho nasce `w-fit`; o Combobox nasce com a largura toda. Os dois deviam ter o mesmo comportamento. *Decidido em 17/12/2026: largura toda nos dois, como os outros campos.*
-- O Select não tem `onClear`, que o Combobox, o Multi-select e os seletores de data já têm.
-- **Select que carrega do servidor:** o `SelectContent` aceita `loading` e `error`, mas a regra da busca manda lista vinda do servidor para o Combobox. O caso que sobra é a lista curta e fixa que o produto busca ao abrir a tela. *Decidido em 17/12/2026: o Select carrega do servidor só a lista curta e fixa buscada ao abrir a tela; lista que depende de busca é Combobox.*
-- **Carregando sem anel:** o Select mostra só o texto. Passa a mostrar o Loading (com o anel) dentro da lista, como o Combobox. *Decidido em 17/12/2026: "Carregando opções…" nos dois, com o anel.*
+Nada pendente.

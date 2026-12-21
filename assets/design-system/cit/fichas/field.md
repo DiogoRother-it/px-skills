@@ -41,7 +41,7 @@ Todo campo de formulário vai dentro de um **Field**. Ele gera os ids e liga ró
 | 2 | Rótulo | Sim, sempre visível | O nome do campo. No campo obrigatório, ganha o asterisco |
 | 3 | Asterisco | Só no obrigatório | Depois do rótulo, escondido do leitor de tela |
 | 4 | Controle | Sim | O campo em si (Input, Select...), ligado ao rótulo, à ajuda e ao erro. Um campo só por Field |
-| 5 | Ajuda | Não | Uma frase embaixo do campo |
+| 5 | Ajuda | Não | Uma frase embaixo do campo. Com o contador do campo (Textarea, Tag input), ajuda à esquerda e contador à direita, na mesma linha (decidido em 21/12/2026) |
 | 6 | Erro | Só com erro | Embaixo do campo, no lugar da ajuda |
 | 7 | Sequência de campos | Não | Empilha vários Field com espaço padrão |
 | 8 | Grupo com título (`fieldset` com `legend`) | Não | Seção de formulário ou grupo de opções. Pode ser obrigatório (asterisco na legenda) e ter erro (mensagem embaixo das opções) |
@@ -57,8 +57,9 @@ O Field não tem tamanho; as medidas são de espaço entre as partes.
 | Medida | Valor | Origem |
 |---|---|---|
 | Espaço entre rótulo, controle e ajuda ou erro | 8px | `gap-2` |
+| Rótulo até o valor, no campo de texto somente leitura (decidido em 20/12/2026) | 4px: o valor sobe 4px; a ajuda continua 8px abaixo dele | `-mt-1` no valor |
 | Espaço entre campos da sequência e dentro do grupo com título | 16px | `gap-4` |
-| Asterisco até o texto do rótulo e da legenda | 8px | `gap-2` no rótulo, `ms-2` na legenda |
+| Asterisco até o texto do rótulo e da legenda | 4px (decidido em 21/12/2026) | `gap-2` do rótulo menos 4px no asterisco, `ms-1` na legenda |
 | Espaço abaixo da legenda | 4px | `mb-1` |
 | Espaço entre título e texto ao lado do controle | 4px | `gap-1` |
 | Entrelinha do rótulo | 1 | `leading-none` |
@@ -70,11 +71,11 @@ O Field não tem tamanho; as medidas são de espaço entre as partes.
 
 | Estado | Rótulo e legenda | Ajuda | Erro | Asterisco |
 |---|---|---|---|---|
-| Padrão | herda o texto da página (`--foreground`) | `--muted-foreground` | | `--destructive` |
-| Erro | igual ao padrão | sai da tela | `--destructive-ink` | `--destructive` |
-| Desabilitado (campo ou grupo) | `--disabled-text`, cursor de não permitido | `--disabled-text` | | `--destructive` |
+| Padrão | herda o texto da página (`--foreground`) | `--muted-foreground` | | `--destructive-ink` (corrigido em 21/12/2026: o `--destructive` dava 3,81:1 no escuro) |
+| Erro | igual ao padrão | sai da tela | `--destructive-ink` | `--destructive-ink` (corrigido em 21/12/2026) |
+| Desabilitado (campo ou grupo) | `--disabled-text`, cursor de não permitido | `--disabled-text` | | `--destructive-ink` (corrigido em 21/12/2026) |
 
-O controle (fundo, texto e borda) segue a ficha de cada campo. Divisória: linha em `--border`; texto do meio em `--muted-foreground` sobre `--background`.
+O controle (fundo, texto e borda) segue a ficha de cada campo. No somente leitura, o campo de texto não tem fundo nem borda: o valor é texto em `--foreground`, e o vazio, "Não informado", em `--muted-foreground` (decidido em 20/12/2026; detalhe na ficha do Input). Divisória: linha em `--border`; texto do meio em `--muted-foreground` sobre `--background`.
 
 ### Tipografia
 
@@ -128,15 +129,24 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 | Obrigatório | Asterisco vermelho depois do rótulo | Campo que precisa de valor para enviar |
 | Erro | O campo com borda `destructive` sólida; a mensagem em `destructive-ink` embaixo, no lugar da ajuda (a ajuda sai da tela enquanto há erro) | Valor que não passou na validação |
 | Desabilitado | O campo com as cores próprias de desabilitado; rótulo e ajuda também em `--disabled-text`, sem opacidade (decisão 18). Marcar o Field como desabilitado desabilita o controle | O campo não se aplica agora |
-| Somente leitura | Rótulo normal; o campo segue a regra do componente (fundo `--muted`, texto legível e copiável) | O valor existe e é mostrado, mas a pessoa não pode mudar |
+| Somente leitura | Rótulo normal. O campo de texto perde a caixa (sem borda, fundo, sombra, altura de campo nem padding): o valor é texto comum, 14px com 20px de linha, em `--foreground`, alinhado à esquerda do rótulo e 4px abaixo dele; a ajuda fica 8px abaixo do valor. Vazio: "Não informado" em `--muted-foreground`. O texto continua selecionável e copiável, e o campo segue na ordem do Tab, com o foco em volta do texto (decidido em 20/12/2026). Checkbox, Radio, Switch, código de verificação e assinatura seguem a regra do próprio componente | O valor existe e é mostrado, mas a pessoa não pode mudar |
 
 **Rótulo do campo desabilitado:** o rótulo e a ajuda passam a `--disabled-text`, como o campo, para o bloco todo mostrar que está fora de uso (decisão 18). O Field desabilitado desabilita o controle e pinta o rótulo e a ajuda; num grupo com título desabilitado (`fieldset` com `disabled`), a legenda, os rótulos e as ajudas também mudam.
 
 **Desabilitado ou somente leitura?** Somente leitura mostra um dado que vale, e que a pessoa pode ler e copiar. Desabilitado é um campo que não se aplica agora. Se a pessoa vai se perguntar por que não pode editar, a ajuda do campo diz o motivo. Detalhe na ficha do Input.
 
+**Ícones e complementos no somente leitura** (decidido em 20/12/2026). Vale para todo campo de texto. O teste: sem este elemento, a pessoa lê o valor do mesmo jeito? Se lê, ele sai; se não lê, ele fica, como texto.
+
+| O quê | No somente leitura | Exemplo |
+|---|---|---|
+| O que só serve para digitar ou escolher: botões de mais e menos, seta da lista, calendário, relógio, mostrar senha, limpar, contador | Sai | "Quantidade de licenças: 25", sem os botões |
+| Ícone que só ilustra o tipo do campo: envelope do e-mail, pessoa do responsável, lupa | Sai | "Responsável: Marina Alves", sem o ícone |
+| Moeda, unidade e percentual (prefixo ou sufixo) | Fica, como texto colado ao valor, na cor do valor | R$ 12.450,00 · 2,4 kg · 30 dias · 15% |
+| Ícone que diz algo que o texto não diz | Vira texto, no valor ou no rótulo | o cadeado de confidencial vira "Confidencial" ao lado do valor |
+
 ## Comportamento
 
-- **Clicar no rótulo** leva o cursor ao campo. No Checkbox e no Switch em linha, clicar no rótulo marca o controle.
+- **Clicar no rótulo** leva o cursor ao campo. No Checkbox e no Switch em linha, clicar no rótulo marca o controle. No campo somente leitura, clicar no rótulo põe o foco no valor (corrigido em 20/12/2026).
 - **Teclado:** o Field não entra na ordem do Tab; só o campo de dentro entra.
 - O erro aparece e some conforme "Validação". A mensagem não pisca nem troca de lugar quando o valor muda.
 - O controle do Field aceita um campo só. Um grupo de Radio ou de Checkbox vai num grupo com título (`fieldset`), e não no controle do Field.
@@ -177,7 +187,7 @@ Regra da UX (decisão 14, 2026-11-26), para todo campo:
 | Parte | Componente ou prop |
 |---|---|
 | Campo completo | `Field`, com as props `required`, `error`, `disabled` e `orientation` (`"vertical"` ou `"horizontal"`) |
-| Rótulo | `FieldLabel` (usa o `Label`) |
+| Rótulo | `FieldLabel` (usa o `Label`), com `htmlFor` igual ao `id` do campo e id próprio `<id>-label`, para o controle que o `<label for>` não nomeia (Slider, Signature pad) se ligar por `aria-labelledby`. No clique, foca o elemento do `id` quando ele não é rotulável pelo HTML (o valor somente leitura, um `div` com `role="textbox"`), é focável e não está desabilitado |
 | Controle | `FieldControl` com o campo dentro. Aceita um filho só |
 | Ajuda | `FieldDescription` |
 | Erro | prop `error` do `Field` (vira `FieldError`) |
@@ -190,7 +200,11 @@ O que o React já faz sozinho:
 - O `Field` gera os ids. O `FieldControl` clona o filho e injeta `id`, `aria-invalid`, `aria-describedby`, `aria-required` e `disabled`; as props explícitas no filho ganham.
 - Com `error`, o `FieldDescription` não renderiza e sai do `aria-describedby`; o `FieldError` renderiza com `role="alert"`.
 - `<Field disabled>` passa o `disabled` ao controle do `FieldControl` e pinta o `FieldLabel` e o `FieldDescription`; num `<fieldset disabled>` (`FieldSet`), a legenda, os rótulos e as ajudas também mudam.
+- Controle que descobre o próprio erro (o Tag input, com o valor recusado) o mostra pelo `Field` com `useFieldControlError(mensagem)`: o `Field` desenha o `FieldError`, tira a ajuda e marca o controle, como no `error`. O `error` do consumidor vence.
 - No `Field` em linha com erro, a mensagem desce para a linha de baixo (`basis-full`).
+- No `Field` em linha, o controle solto (sem `FieldControl`, com o `id` próprio) também recebe o id da ajuda ou do erro no `aria-describedby`, sem perder o que já tinha (corrigido em 21/12/2026). O `useFieldControlHint` devolve ainda o id do erro mostrado, para o controle que liga a própria descrição (o Tag Input).
+- Controle com dica própria (o Tag input) a passa ao `Field` com `useFieldControlHint(dica)`: sem `FieldDescription`, o `Field` a mostra como ajuda, em 14px, ligada ao campo; com `FieldDescription`, ela não aparece (decidido em 21/12/2026).
+- Controle com contador (Textarea, Tag input) marca o contador com `data-field-aside`: o `Field` empilhado põe ajuda ou erro à esquerda e o contador à direita, na mesma linha (decidido em 21/12/2026).
 - Grupo obrigatório de Radio: passe também `required` ao `RadioGroup`, que leva o `aria-required`.
 - O `Label` pinta o rótulo de `--disabled-text` ao lado de um controle desabilitado (`peer-disabled`, `peer-data-disabled`) e dentro de `fieldset:disabled`.
 
@@ -209,7 +223,4 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-Diferenças entre esta ficha e o código atual:
-- **Asterisco a 8px do rótulo** (o `gap-2` do `Label`). Propor 4px.
-- **Rótulo em duas linhas:** o `Label` usa entrelinha 1, e as linhas ficam coladas. Se o rótulo puder quebrar, usar entrelinha normal.
-- O `disabled-*` e o `destructive-ink` só existem na marca `centralit`.
+Nada pendente.

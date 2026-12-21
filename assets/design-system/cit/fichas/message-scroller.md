@@ -1,7 +1,7 @@
 # Message Scroller
 
 **Para que serve:** a rolagem da conversa: acompanha a resposta enquanto chega e para quando a pessoa sobe para reler.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, com `@shadcn/react`
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, com `@shadcn/react`
 
 ## Especificação
 
@@ -48,6 +48,8 @@
 
 - A lista é um `role="log"` com `aria-live="off"`: não anuncia cada pedaço da resposta. Quem anuncia, uma vez no fim, é a mensagem com estado (ficha do Message).
 - Os textos do botão são configuráveis, em pt-BR por padrão (ADR-0014): "Ir para a mensagem mais recente" e, para o botão que leva ao início, "Ir para o início da conversa".
+- **A área que rola é uma região focável** (as setas rolam a conversa), com o foco de 2px em `--ring` desenhado por dentro da borda (corrigido em 20/12/2026).
+- **Foco depois de "Ir para a mensagem mais recente":** o botão some depois do clique, e o foco vai para a área que rola. Não cai no início da página, e as setas continuam rolando a conversa (corrigido em 20/12/2026).
 - Com "reduzir movimento", a rolagem não anima.
 
 ## Faça / Não faça

@@ -1,7 +1,7 @@
 # Page Toc (sumário da página)
 
 **Para que serve:** listar as seções de uma página longa e marcar a seção atual enquanto a pessoa rola, levando a cada seção no clique.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -79,7 +79,7 @@ Nenhuma. Itens de nível 2 (subseção) ficam recuados.
 - A seção atual é a última cujo topo passou da linha de leitura, uma distância ajustável abaixo do topo da área que rola (padrão 96px, a altura do cabeçalho global com folga). Antes da primeira seção, vale a primeira. No fim da rolagem, a última seção é a atual.
 - Funciona com a página rolando ou com um contêiner rolando.
 - Clique: rola até a seção e põe o foco nela, para o próximo Tab seguir dali. Rolagem suave; com movimento reduzido (do sistema ou do painel de acessibilidade), salto direto.
-- **O clique muda o endereço** da página para o da seção (`#id`), para a pessoa poder compartilhar o link da seção (decidido em 17/12/2026). Hoje o código não muda (ver "O que muda no código").
+- **O clique muda o endereço** da página para o da seção (`#id`), para a pessoa poder compartilhar o link da seção (decidido em 17/12/2026).
 
 ## Responsivo
 
@@ -123,11 +123,9 @@ Nenhuma. Itens de nível 2 (subseção) ficam recuados.
 
 O que o React já faz sozinho:
 - Ouve a rolagem de qualquer área da página (fase de captura), então funciona com a janela ou com um contêiner rolando.
-- No clique, rola até a seção (suave, ou direto com movimento reduzido do sistema ou do painel de acessibilidade), põe `tabindex="-1"` na seção quando ela não é focável e leva o foco até ela, sem mudar o endereço.
+- No clique, rola até a seção (suave, ou direto com movimento reduzido do sistema ou do painel de acessibilidade), põe `tabindex="-1"` na seção quando ela não é focável e leva o foco até ela e põe o `#id` da seção no endereço (`history.replaceState`, sem novo passo no histórico).
+- Abaixo de 768px, vira um Collapsible fechado com o título ("Nesta página") como gatilho (`CollapsibleButton` `ghost`) e a lista dentro. Quem monta põe o componente no topo do conteúdo nessa largura.
 
 ## O que muda no código
 
-- Componente novo (decisão 20).
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas ainda está **a gerar**.
-- **Endereço no clique:** o código rola e leva o foco sem mudar o endereço. Pela decisão de 17/12, o clique põe o `#id` da seção no endereço.
-- **Celular:** o componente não tem a forma de celular. Pela decisão de 17/12, abaixo de 768px o sumário vira um Collapsible "Nesta página" no topo; o componente ainda não faz essa troca sozinho.
+Nada pendente.

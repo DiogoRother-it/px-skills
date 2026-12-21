@@ -1,7 +1,7 @@
 # Page Progress
 
 **Para que serve:** mostrar, numa barra fina logo abaixo do cabeçalho global, que a página nova está carregando depois de um clique no menu ou num link.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -91,7 +91,7 @@ Igual em toda largura: a barra acompanha a largura do cabeçalho.
 
 ## Acessibilidade
 
-- **O leitor de tela ouve só o fim: "Carregado".** Nada no início nem no meio (decidido em 17/12/2026). A troca rápida, que não mostra a barra, não anuncia nada.
+- **O leitor de tela ouve só o fim: "Carregado".** Nada no início nem no meio (decidido em 17/12/2026). A troca rápida, que não mostra a barra, não anuncia nada. **Na falha, a barra some calada**: sem "Carregado", e quem fala é o alerta de erro da tela (decidido em 20/12/2026).
 - A barra fica escondida do leitor de tela (`aria-hidden`); quem fala é a região `role="status"`.
 - **Movimento reduzido:** sem animação, só o estado; a barra fica parada (ver Estados).
 - **Status nunca só por cor:** a barra é um sinal extra; quem não a vê ouve o anúncio, e a página nova traz o próprio esqueleto depois de 300ms.
@@ -114,13 +114,16 @@ Igual em toda largura: a barra acompanha a largura do cabeçalho.
 |---|---|
 | `loading` | o sinal de carregando. Na casca do app: `useRouterState({ select: (s) => s.isLoading })` |
 | `delay` | o limiar, padrão 150 |
-| `label` | o anúncio do início, padrão "Carregando página" |
-| `doneLabel` | o anúncio do fim, padrão "Página carregada" |
+| `label` | `@deprecated`: o início não é anunciado; a prop é ignorada e continua aceita até a próxima versão maior |
+| `doneLabel` | o anúncio do fim, padrão "Carregado" |
+| `error` | a carga falhou: ligue junto com o fim, e o "Carregado" não é anunciado |
 
 - Ponha dentro do cabeçalho global, que precisa ter `position` (o `Navbar` é `sticky`).
 - A animação usa a Web Animations API (`el.animate`), e não transição de CSS: a transição pede um quadro com a barra no zero, que atrasa em aba em segundo plano.
 - O esqueleto da página: `SkeletonRegion` (já com 300ms), `usePageSkeleton(loading)` para quem monta à mão, ou o `pendingComponent` da rota no TanStack Router com `defaultPendingMs: 300` (a casca do app já vem assim).
 - A região `role="status"` existe sempre (`sr-only`).
+- Segue o movimento reduzido do sistema e do painel de acessibilidade (`data-a11y-motion="reduce"`, lido por um `MutationObserver` no `<html>`): a barra entra parada.
+- Não anuncia o início; anuncia o `doneLabel` no fim, e esvazia a região a cada troca nova.
 
 ```tsx
 const carregando = useRouterState({ select: (s) => s.isLoading })
@@ -132,7 +135,4 @@ const carregando = useRouterState({ select: (s) => s.isLoading })
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Anúncio do início:** o código anuncia "Carregando página" ao começar. Passa a não anunciar o início.
-- **Anúncio do fim:** o padrão do `doneLabel` passa de "Página carregada" para "Carregado".
-- **Movimento reduzido pelo painel:** a barra anima pelo JavaScript e hoje só segue o "reduzir movimento" do sistema. Com o "Reduzir movimento" do painel de acessibilidade ligado (`data-a11y-motion="reduce"`), ela também tem de entrar parada, sem crescer.
+Nada pendente.

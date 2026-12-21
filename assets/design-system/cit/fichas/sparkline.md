@@ -1,7 +1,7 @@
 # Sparkline
 
 **Para que serve:** mostrar a tendência de uma série curta numa linha pequena, sem eixo, ao lado de um número.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha.
 
 ## Use quando / Não use quando
 
@@ -19,7 +19,7 @@
 | Com área | `area` | Destacar o volume, em card de indicador |
 | Sem ponto final | ponto final desligado | Quando o último valor já está escrito ao lado |
 
-Tamanho em largura e altura (padrão 96 por 32). Cor de 1 a 5: os tokens de gráfico do tema (`--chart-1` a `--chart-5`), nunca hex. Use a mesma cor da série em todo o produto (Abertos sempre na mesma cor).
+Largura do espaço onde está (padrão) ou fixa em px; altura fixa (padrão 32). Cor de 1 a 5: os tokens de gráfico do tema (`--chart-1` a `--chart-5`), nunca hex. Use a mesma cor da série em todo o produto (Abertos sempre na mesma cor).
 
 ## Especificação
 
@@ -35,7 +35,7 @@ Sem eixo, grade, rótulo ou tooltip. Série vazia: uma linha tracejada no meio d
 
 | Parte | Medida | Origem |
 |---|---|---|
-| Tamanho | 96 por 32px (padrão; configurável) | largura e altura do SVG |
+| Tamanho | largura do espaço (padrão) ou fixa; altura de 32px (padrão; configurável) | `width="fill"` (SVG com `width="100%"`) ou número; `height` |
 | Linha | 2px, pontas e junções arredondadas, espessura fixa ao escalar | traço do SVG |
 | Ponto final | 5px de diâmetro | raio 2,5 |
 | Folga em cima e embaixo | 3px, para o traço e o ponto não serem cortados | código |
@@ -90,8 +90,8 @@ A linha acompanha a largura do espaço onde está (o card, a célula); a altura 
 
 ## Implementação React (@cit)
 
-- **Arquivo:** `registry/cit/ui/sparkline.tsx`. SVG próprio, sem dependência.
-- **Props:** `data` (os valores, em ordem), `label`, `color` (1 a 5, padrão 1), `area`, `showLast` (padrão `true`; `showLast={false}` tira o ponto), `width` e `height` (padrão 96 e 32), `valueFormat` (opções do `Intl.NumberFormat`), `locale` (padrão `pt-BR`) e `labels` (`summary` e `empty`).
+- **Arquivo:** `registry/cit/ui/sparkline.tsx`. SVG próprio, sem dependência: o `chart` do shadcn (recharts) pesa para uma linha sem eixo. O `chart` continua como proxy para gráficos com eixo.
+- **Props:** `data` (os valores, em ordem), `label`, `color` (1 a 5, padrão 1), `area`, `showLast` (padrão `true`; `showLast={false}` tira o ponto), `width` (padrão `"fill"`, que acompanha a largura do espaço; um número fixa em px) e `height` (padrão 32), `valueFormat` (opções do `Intl.NumberFormat`), `locale` (padrão `pt-BR`) e `labels` (`summary` e `empty`).
 - A cor é aplicada como `var(--chart-N)` no traço e no preenchimento.
 - Exemplo:
 
@@ -101,5 +101,4 @@ A linha acompanha a largura do espaço onde está (o card, a célula); a altura 
 
 ## O que muda no código
 
-- Componente novo, em SVG próprio: o `chart` do shadcn (recharts) pesa para uma linha sem eixo. O `chart` continua como proxy para gráficos com eixo.
-- A linha passa a acompanhar a largura do espaço (decidido em 17/12/2026). Hoje a largura é fixa em px (padrão 96) e não estica sozinha.
+Nada pendente.

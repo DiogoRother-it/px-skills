@@ -83,9 +83,33 @@ Todo Input de formulário vai dentro de um **Field** (rótulo, ajuda e erro: ver
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px (`--focus-ring-width`, `--focus-ring-offset`) |
 | Erro | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text` (também ícones, prefixo e sufixo) | `--disabled-border`, sem sombra |
-| Somente leitura | `--muted` | igual ao padrão | `--input` |
+| Somente leitura | nenhum | `--foreground`, também prefixo e sufixo; vazio ("Não informado") em `--muted-foreground` | nenhuma, sem sombra (decidido em 20/12/2026) |
 
-Outras cores: ícones, prefixo e sufixo em `--muted-foreground`; o botão de mostrar a senha vai a `--foreground` no hover. Texto selecionado: fundo `--primary`, texto `--primary-foreground`. Contador em `--muted-foreground`, e em `--destructive-ink` ao chegar ao limite.
+Outras cores: ícones, prefixo e sufixo em `--muted-foreground` (no somente leitura, prefixo e sufixo em `--foreground`); o botão de mostrar a senha vai a `--foreground` no hover. Texto selecionado: fundo `--primary`, texto `--primary-foreground`. Contador em `--muted-foreground`, e em `--destructive-ink` ao chegar ao limite.
+
+### Somente leitura (decidido em 20/12/2026)
+
+O que sai e o que fica (ícones, botões, prefixo e sufixo) segue a regra geral da ficha do [Field](field.md), em "Ícones e complementos no somente leitura".
+
+O valor deixa de ser campo e vira texto. Vale para todos os campos de texto do DS: Input, Number Input, Textarea, Select, Combobox, Multi-select, Tag input, Date Picker, Date Range Picker, Date Time Picker e Time Picker.
+
+| Medida | Valor | Origem |
+|---|---|---|
+| Borda, fundo, sombra | nenhum | |
+| Altura de campo, padding | nenhum: a altura é a da linha de texto | |
+| Fonte do valor | 14px, com 20px de linha, em `--foreground` | `text-sm`, `leading-5` |
+| Alinhamento | na borda esquerda do rótulo | |
+| Rótulo até o valor | 4px (o Field dá 8px; o valor sobe 4px) | |
+| Valor até a ajuda | 8px, como no Field | `gap-2` |
+| Foco | contorno de 2px em `--ring`, afastado 2px, em volta do texto, com raio pequeno (4px) | `rounded-sm` |
+| Valor vazio | "Não informado", em `--muted-foreground` (texto configurável) | |
+
+- **Prefixo e sufixo** viram texto ao lado do valor, 4px dele: "R$ 1.234,56", "12 dias".
+- **Ícones das pontas saem**, também o botão de mostrar a senha. Ícone no campo ajuda a reconhecer onde digitar, e aqui não se digita. Se o ícone carrega sentido, o sentido vai para o rótulo.
+- **O contador sai:** não há o que digitar.
+- **Valor longo quebra a linha** (decidido em 20/12/2026): nunca rola dentro do campo nem é cortado. A largura acompanha o texto até a largura da coluna; dali, o texto desce para a linha seguinte, também no meio de uma palavra ou número longo sem espaço.
+- O texto continua selecionável e copiável, com o cursor comum.
+- **Desabilitado não muda:** mantém o visual de desabilitado.
 
 ### Tipografia
 
@@ -112,7 +136,7 @@ Outras cores: ícones, prefixo e sufixo em `--muted-foreground`; o botão de mos
 | Foco | Contorno sólido de 2px na cor `--ring`, afastado 2px; a borda não muda (decisão 18) | Campo com o cursor |
 | Erro | Borda `destructive` sólida, mensagem embaixo | Valor que não passou na validação |
 | Desabilitado | Fundo `--disabled-bg`, borda `--disabled-border`, texto `--disabled-text`, no claro e no escuro. Sem opacidade (decisão 18) | O campo não se aplica agora |
-| Somente leitura | Fundo `--muted`, cursor comum; o foco continua visível. O texto continua legível e copiável | O valor existe e é mostrado no formulário, mas a pessoa não pode mudar |
+| Somente leitura | Sem caixa: o valor é texto comum, 14px em `--foreground`, 4px abaixo do rótulo, com prefixo e sufixo ao lado e sem ícones. Vazio: "Não informado" em `--muted-foreground`. Cursor comum; o texto continua selecionável e copiável, e o campo segue na ordem do Tab, com o foco em volta do texto (decidido em 20/12/2026) | O valor existe e é mostrado no formulário, mas a pessoa não pode mudar |
 | Limite do contador | Contador em `destructive-ink` | O texto chegou ao `maxlength` |
 
 **Desabilitado ou somente leitura?** Somente leitura mostra um dado que vale, e que a pessoa pode ler e copiar (número do chamado, quem abriu). Desabilitado é um campo que não se aplica agora, e o valor nem conta. Se a pessoa vai se perguntar por que não pode editar, a ajuda do campo diz o motivo.
@@ -151,6 +175,7 @@ Não mostre erro antes de a pessoa terminar de digitar e sair do campo. Depois q
 - O erro é anunciado assim que aparece.
 - O botão de mostrar senha tem nome ("Mostrar senha", "Ocultar senha").
 - O contador é anunciado sem interromper a pessoa (`aria-live="polite"`).
+- **Somente leitura:** o leitor de tela anuncia uma caixa de texto somente leitura, com o nome do rótulo, a ajuda e o obrigatório, como no campo. Segue na ordem do Tab.
 
 ## Faça / Não faça
 
@@ -175,7 +200,8 @@ Não mostre erro antes de a pessoa terminar de digitar e sair do campo. Depois q
 | Prefixo e sufixo | `prefix`, `suffix` |
 | Contador | `showCount` com `maxLength` |
 | Tamanho | `size="sm"` ou `size="default"` (padrão). Um número em `size` continua sendo o atributo do HTML (largura em caracteres), com a altura padrão |
-| Somente leitura | `readOnly` |
+| Somente leitura | `readOnly`. Vazio mostra `emptyLabel` (padrão "Não informado") |
+| Só letras | `lettersOnly`: tira os dígitos ao digitar e ao colar, e devolve o cursor ao lugar |
 | Obrigatório | `required` no `Field` |
 | Campo de moeda | `CurrencyInput`, controlado por número em reais (`value`, `defaultValue`, `onValueChange(valor ou undefined)`), com `locale` (padrão `"pt-BR"`) e `currencyPrefix` (padrão `"R$"`) |
 | Nomes do botão de senha | `showPasswordLabel` (padrão "Mostrar senha") e `hidePasswordLabel` (padrão "Ocultar senha") |
@@ -184,7 +210,7 @@ O que o React já faz sozinho:
 - Com qualquer afixo, o campo vira um invólucro flex que leva borda, foco, desabilitado e erro, e o `<input>` fica sem borda dentro. Sem afixo, é o `<input>` puro.
 - `type="password"` ganha o botão de mostrar (ícones `Eye` e `EyeOff`), a menos que venha um `endIcon` próprio. O botão usa o utilitário `touch-target` do tema.
 - O `startIcon` e o `endIcon` levam o ícone a 16px; um ícone com `size-*` próprio fica com o dele.
-- Somente leitura é pela prop, e não pelo pseudo `:read-only`, que também casaria o desabilitado.
+- Somente leitura é pela prop, e não pelo pseudo `:read-only`, que também casaria o desabilitado. Para o valor longo quebrar a linha (decidido em 20/12/2026), o `<input>` nativo sai: o valor é um `div` com `whitespace-pre-wrap` e `break-words`, o visual do `readOnlyValueClass` e os atributos do `readOnlyValueProps` de `registry/cit/lib/utils.ts` (`role="textbox"`, `aria-readonly`, `tabIndex` 0, o mesmo `id`, `aria-labelledby` para o rótulo do `Field` em `<id>-label`, e `aria-describedby`, `aria-required` e `aria-invalid` repassados). Prefixo e sufixo vão como texto, 4px do valor; o vazio mostra `emptyLabel`; senha aparece como pontos. Com `name`, um `<input type="hidden">` ao lado leva o valor no envio do formulário. A `ref` passa a apontar para o `div` (`focus()` funciona; `value` e `select()` não). Dentro do `Field` vertical, o `-mt-1` sobe o valor 4px. Com `disabled`, vale o visual de desabilitado. Dentro do Input Group, o somente leitura continua sendo o `<input>`, com a caixa do grupo.
 
 ```tsx
 <Field error={erro} required>
@@ -199,6 +225,4 @@ O que o React já faz sozinho:
 
 ## O que muda no código
 
-- O `disabled-*` e o `destructive-ink` só existem na marca `centralit` (o Tag input já trata isso com reserva).
-- A documentação antiga não cita prefixo, sufixo, senha, somente leitura nem CurrencyInput. Esta ficha passa a ser a regra.
-- **Só letras:** criar a opção no Input que bloqueia dígitos ao digitar (decidido em 17/12/2026).
+Nada pendente.

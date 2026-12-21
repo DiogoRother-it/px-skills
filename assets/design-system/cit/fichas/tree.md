@@ -1,7 +1,7 @@
 # Tree
 
 **Para que serve:** navegar e escolher um item numa hierarquia (pastas, categorias, organograma), pelo mouse ou pelo teclado de árvore, com seleção simples ou múltipla.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -37,6 +37,7 @@ Sem tamanhos. Linha de 32px no computador e 44px no celular.
 | 4 | **Caixa de marcar**, desenhada na seleção múltipla | Só na múltipla |
 | 5 | **Ícone** do item, 16px | Não |
 | 6 | **Rótulo** | Sim |
+| 7 | **Check de escolhido**, 16px, no fim da linha, como a opção escolhida do Select (decidido em 21/12/2026) | Só no item escolhido da simples; a múltipla segue com a caixa de marcar |
 
 Os itens vêm por dados: cada item tem um identificador, um rótulo, um ícone opcional, os filhos e se está desabilitado. Só os visíveis são desenhados, em lista plana, com o nível, a posição e o total de irmãos ditos ao leitor de tela.
 
@@ -53,19 +54,22 @@ Os itens vêm por dados: cada item tem um identificador, um rótulo, um ícone o
 | Seta | 16px | `size-4` |
 | Caixa de marcar | 16px, raio de 4px, borda de 1px, check de 14px | `size-4`, `rounded-[4px]`, `size-3.5` |
 | Ícone | 16px | `size-4` |
+| Check de escolhido (simples) | 16px, no fim da linha, 8px depois do rótulo | `size-4`, `gap-2` |
 | Rótulo, espaço vertical | 4px | `py-1` |
 | Seta, giro ao abrir | 90 graus; sem animação com movimento reduzido | `rotate-90` |
 
 ### Cores por estado
 
-| Estado | Texto | Fundo | Caixa de marcar (múltipla) |
+| Estado | Texto | Fundo | Caixa de marcar (múltipla) ou check de escolhido (simples) |
 |---|---|---|---|
-| Padrão | `--foreground`; seta e ícone em `--muted-foreground` | transparente | borda `--input`, sombra `--shadow-flat` (no escuro, fundo `--input` a 30%) |
+| Padrão | `--foreground`; seta e ícone em `--muted-foreground` | transparente | caixa: borda `--input`, sombra `--shadow-flat` (no escuro, fundo `--input` a 30%) |
 | Hover | `--foreground` | `--muted` | |
 | Foco | | | contorno de 2px em `--ring`, afastado 2px, só na linha |
-| Escolhido (simples) | `--accent-foreground`, peso 500 | `--accent` | |
-| Marcado (múltipla) | `--foreground` | transparente | fundo e borda `--primary`, check em `--primary-foreground` |
-| Desabilitado | `--disabled-text`, sem hover | transparente | fundo e borda `--disabled-fill`, check em `--disabled-text`, sem sombra |
+| Escolhido (simples) | `--accent-foreground`, peso 500 | `--accent` | check de 16px em `--primary` (decidido em 21/12/2026) |
+| Marcado (múltipla) | `--foreground` | transparente | caixa: fundo e borda `--primary`, check em `--primary-foreground` |
+| Desabilitado | `--disabled-text`, sem hover | transparente | caixa: fundo e borda `--disabled-fill`, check em `--disabled-text`, sem sombra; check de escolhido em `--disabled-text` |
+
+O check de escolhido em `--primary` sobre o `--accent` passa de 3:1, o mínimo de ícone (medido no navegador): centralit 4.84:1 no claro e 4.45:1 no escuro; run2biz 4.16:1 no claro e 5.28:1 no escuro.
 
 ### Tipografia
 
@@ -85,7 +89,7 @@ Rótulo em `text-body` (14/20px, peso 400; no código, `text-sm`). Escolhido na 
 | Padrão | Texto `foreground` | Sempre |
 | Hover | Fundo `muted` | Ponteiro em cima |
 | Foco | Contorno de 2px na cor `--ring`, afastado 2px (decisão 18), só na linha | Navegando pelo teclado |
-| Escolhido (simples) | Fundo `accent`, texto `accent-foreground` em peso 500 | Item escolhido |
+| Escolhido (simples) | Fundo `accent`, texto `accent-foreground` em peso 500 e check de 16px em `--primary` no fim da linha (decidido em 21/12/2026) | Item escolhido |
 | Marcado (múltipla) | Caixa no Primário com o check | Item marcado |
 | Aberto | Seta virada para baixo e filhos à vista | Item com filhos aberto |
 | Alguns (múltipla) | Caixa do pai no estado "alguns" | Parte dos filhos marcada |
@@ -123,8 +127,8 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
 
 ## Acessibilidade
 
-- `role="tree"` com nome (`aria-label` ou `aria-labelledby`); itens com `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` (só com filhos) e `aria-selected`.
-- Na múltipla, `aria-multiselectable` na árvore. A caixa de marcar é só desenho: o estado é o `aria-selected` da linha.
+- `role="tree"` com nome (`aria-label` ou `aria-labelledby`); itens com `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` (só com filhos) e o estado da escolha (`aria-selected` na simples, `aria-checked` na múltipla).
+- Na múltipla, a caixa de marcar é só desenho: o estado é o `aria-checked` da linha, com `mixed` no pai que tem parte dos filhos marcada. Na simples, o estado é o `aria-selected`; o check de escolhido também é só desenho (`aria-hidden`).
 - Desabilitado com `aria-disabled`, e continua alcançável.
 
 ## Faça / Não faça
@@ -141,11 +145,16 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
 
 | Prop | O que é |
 |---|---|
-| `items` | Os itens, cada um um `TreeNode`: `id`, `label`, `textValue` (texto para a busca por letra quando o `label` não é texto), `icon`, `children`, `disabled` |
+| `items` | Os itens, cada um um `TreeNode`: `id`, `label`, `textValue` (texto para a busca por letra e para a `search` quando o `label` não é texto), `icon`, `children`, `hasChildren` (filhos que vêm do servidor) e `disabled` |
 | `selectionMode` | `single` (padrão) ou `multiple` |
 | `selected`, `defaultSelected`, `onSelectedChange` | Os ids escolhidos |
 | `expanded`, `defaultExpanded`, `onExpandedChange` | Os ids abertos |
+| `loadChildren` | Busca os filhos de um item com `hasChildren` e sem `children` quando ele abre; devolve uma promessa com os filhos. Os que chegam ficam guardados na árvore |
+| `search` | Termo da busca, vindo do campo do app. Filtra e abre os pais até cada item achado |
+| `labels` | Textos da carga dos filhos: `loading` ("Carregando"), `loadError` ("Não foi possível carregar os itens."), `retry` ("Tentar novamente") e `loaded` (anúncio do fim: "3 itens carregados", "Nenhum item dentro"). Padrões em `DEFAULT_TREE_LABELS` |
 | `aria-label` | Nome da árvore, quando não há título visível ligado por `aria-labelledby` |
+
+`filterTreeNodes(items, search)` devolve os itens filtrados, os ids achados (`matches`) e os pais abertos (`ancestors`): com `matches` vazio, o app mostra o Empty.
 
 ```tsx
 <Tree
@@ -154,18 +163,25 @@ O teclado segue o padrão de árvore do WAI-ARIA. Um só item fica na ordem do T
   defaultExpanded={["rede"]}
   onSelectedChange={setCategoria}
 />
+
+<Tree
+  aria-label="Pastas"
+  items={pastas}
+  loadChildren={(pasta) => api.subpastas(pasta.id)}
+  search={termo}
+/>
 ```
 
 O que o React já faz sozinho:
 - Achata a árvore e desenha só os visíveis, com `aria-level`, `aria-setsize`, `aria-posinset`, `aria-expanded` e `aria-selected` em cada linha.
 - Todo o teclado da tabela acima, com um só item na ordem do Tab (`tabIndex` móvel).
 - O clique na seta abre e fecha sem escolher; a seta não é um botão à parte, para não criar um segundo ponto de Tab por linha.
+- Na simples, o escolhido leva o `CheckIcon` de 16px no fim da linha (`data-slot="tree-item-check"`, `aria-hidden`), em `text-primary`; no item desabilitado, `text-disabled-text`.
 - O recuo de cada nível vai por estilo em linha (`padding-inline-start`), calculado pelo nível.
+- Na múltipla, marcar o pai marca o ramo, e o pai fica em "alguns" (`aria-checked="mixed"`) com parte dos filhos marcada. Filho desabilitado não entra na conta.
+- Filhos do servidor: ao abrir, chama o `loadChildren` uma vez. Enquanto carrega, uma linha dentro do nó com o Skeleton de uma linha (depois dos 300ms do padrão Loading State) e o pai com `aria-busy`. Se a promessa falha, a mesma linha mostra o erro e o botão "Tentar novamente" (fora do Tab; pelo teclado, Enter ou Espaço na linha). As duas linhas andam pelas setas; se o foco estava nela quando a carga termina, ele vai ao primeiro filho (ou ao pai, sem filhos). O leitor de tela ouve o início, o erro e o fim da carga (`useAnnouncer` do Live Region). Sem filhos na resposta, o item vira folha.
+- Busca: sem diferença de acento nem de maiúscula, como o Command, no `textValue` ou no `label` em texto. O item achado fica com os filhos dele, fechados; os pais até ele abrem. Enquanto há termo, abrir e fechar valem só para a busca e não mudam o `expanded`; ao limpar, volta o que estava aberto. Só os filhos já carregados entram na busca.
 
 ## O que muda no código
 
-- Componente novo (decisão 20).
-- Na múltipla, marcar o pai marca os filhos, com o estado "alguns" no pai (decidido em 17/12/2026). Hoje cada item é independente.
-- Filhos carregados do servidor ao abrir, com Skeleton de uma linha e erro com "Tentar novamente" dentro do nó (decidido em 17/12/2026). Hoje os filhos vêm todos nos dados.
-- Busca que filtra e abre até o item achado (decidido em 17/12/2026). Hoje só existe a busca por letra do teclado.
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
+Nada pendente.

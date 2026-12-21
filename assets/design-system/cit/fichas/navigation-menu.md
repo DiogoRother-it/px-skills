@@ -54,14 +54,16 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Parte | Medida | Origem |
 |---|---|---|
 | Fila, espaço entre os domínios | 4px | `gap-1` |
-| Domínio, altura | 36px, com área de toque mínima | `h-9`, `touch-target` |
+| Domínio, altura | 40px, como os botões do cabeçalho global, com área de toque mínima | `h-10`, `touch-target` |
 | Domínio, espaço interno | 16px nas laterais, 8px em cima e embaixo | `px-4 py-2` |
 | Domínio, raio | 8px | `rounded-md` (`--radius`) |
-| Seta | 16px, a 4px do texto, 1px abaixo do centro; gira 180 graus em 300ms | `size-4`, `ms-1`, `top-[1px]`, `duration-300` |
+| Ícone do domínio | 16px, à esquerda do nome, a 8px dele (decidido em 18/12/2026) | `size-4`, `me-2` |
+| Seta | 16px, a 4px do texto, centrada; gira 180 graus em 300ms | `size-4`, `ms-1`, `--duration-slow` |
 | Painel flutuante, distância do domínio | 8px, embaixo, alinhado ao início | deslocamento de 8 |
 | Painel flutuante, raio e borda | 8px, borda de 1px | `rounded-md`, `border` |
-| Painel flutuante, deslocamento entre domínios | 350ms, curva de saída suave | `duration-[0.35s]`, `ease-[cubic-bezier(0.22,1,0.36,1)]`, fora dos tokens de movimento |
-| Painel flutuante, ao abrir e fechar | cresce de 90% e aparece | `scale-90`, `opacity-0` |
+| Painel flutuante, deslocamento entre domínios | 300ms, curva padrão | `--duration-slow`, `--ease-standard` |
+| Painel flutuante, ao abrir e fechar | cresce de 90% e aparece em 200ms | `scale-90`, `opacity-0`, `--duration-base` |
+| Painel das telas, troca de domínio | desliza metade da largura para o lado do novo domínio e aparece, em 200ms | `data-activation-direction`, `--duration-base` |
 | Painel das telas, espaço interno | 8px | `p-2` |
 | Tela, espaço interno | 8px | `p-2` |
 | Tela, raio | 4px | `rounded-sm` (`--radius` - 4px) |
@@ -77,7 +79,7 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 | Domínio, aberto | `--accent-foreground` | `--accent` a 50% (no hover e no foco, `--accent`) | |
 | Painel flutuante | `--popover-foreground` | `--popover` | borda `--border`, sombra `--shadow-priority` |
 | Tela, hover e foco | `--accent-foreground` | `--accent` | |
-| Tela atual | `--accent-foreground` | `--accent` a 50% | |
+| Tela atual | `--accent-foreground` | `--accent`, como no `NavbarLink` do arquivo de referência | |
 | Ícone na tela | `--muted-foreground` | | |
 
 ### Tipografia
@@ -89,7 +91,7 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 
 ## Conteúdo
 
-- **Domínio com ícone** no título, à esquerda do nome. O clique abre as telas do domínio (ficha do cabeçalho global).
+- **Domínio com ícone** no título, à esquerda do nome, com 16px (decidido em 18/12/2026). O clique abre as telas do domínio (ficha do cabeçalho global).
 - **Telas só com texto, sem ícone.**
 - **Nome do domínio:** substantivo curto, do vocabulário do produto ("Atendimento", "Mudanças"). Primeira letra maiúscula, o resto minúsculo.
 - **Nome da tela:** o mesmo título que a tela mostra no topo ("Fila de chamados", "Base de conhecimento").
@@ -109,12 +111,12 @@ Nenhuma no código. A orientação é sempre horizontal no cabeçalho.
 
 ## Comportamento
 
-- **Abre só pelo clique** (ficha do cabeçalho global). Passar o ponteiro não abre o painel (decidido em 17/12/2026). Hoje o código abre também ao passar o ponteiro (ver "O que muda no código").
+- **Abre só pelo clique** (ficha do cabeçalho global). Passar o ponteiro não abre o painel nem troca de domínio (decidido em 17/12/2026).
 - **Teclado:** Tab passa pelos domínios. Enter, Espaço ou seta para baixo abrem o painel; Tab passa pelas telas; **Esc fecha e devolve o foco ao domínio** (RQ-08 e RQ-31).
 - **Um painel aberto por vez.** Abrir um domínio fecha o outro, e abrir qualquer painel do cabeçalho fecha os demais (ficha do cabeçalho global).
 - **Trocar de domínio com o painel aberto** move o painel para o novo domínio, sem fechar e abrir.
 - **O clique numa tela leva à tela** e fecha o painel. O menu só navega: não executa ação.
-- **Animação:** o painel cresce de 90% e aparece; com movimento reduzido, deve abrir de uma vez.
+- **Animação:** o painel cresce de 90% e aparece; com movimento reduzido, abre de uma vez, sem girar a seta e sem deslizar entre domínios.
 
 ## Responsivo
 
@@ -160,6 +162,7 @@ O Navigation Menu só aparece a partir de 1280px. Abaixo disso, o cabeçalho tro
 | Posição | `NavigationMenuItem` | |
 | Domínio que abre telas | `NavigationMenuTrigger` | |
 | Painel das telas | `NavigationMenuContent` | |
+| Ícone do domínio | `icon` do `NavigationMenuTrigger` | sai com 16px, a 8px do nome, com `aria-hidden` |
 | Tela | `NavigationMenuLink` | `href`, `active` (põe `aria-current="page"`) |
 | Painel flutuante | `NavigationMenuViewport` e `NavigationMenuPositioner` | `side` (padrão `bottom`), `sideOffset` (padrão 8), `align`, `alignOffset` |
 | Estilo do domínio | `navigationMenuTriggerStyle` | para um `NavigationMenuLink` direto na fila |
@@ -169,9 +172,7 @@ O Navigation Menu só aparece a partir de 1280px. Abaixo disso, o cabeçalho tro
   <NavigationMenu>
     <NavigationMenuList>
       <NavigationMenuItem>
-        <NavigationMenuTrigger>
-          <HeadsetIcon aria-hidden /> Atendimento
-        </NavigationMenuTrigger>
+        <NavigationMenuTrigger icon={<HeadsetIcon />}>Atendimento</NavigationMenuTrigger>
         <NavigationMenuContent>
           <NavigationMenuLink href="/fila" active>Fila de chamados</NavigationMenuLink>
           <NavigationMenuLink href="/kb">Base de conhecimento</NavigationMenuLink>
@@ -184,24 +185,15 @@ O Navigation Menu só aparece a partir de 1280px. Abaixo disso, o cabeçalho tro
 
 O que o React já faz sozinho:
 - O Base UI abre e fecha o painel, dá o teclado (Enter, Espaço, seta para baixo, Esc com o foco de volta ao domínio), anuncia o estado do domínio e move o painel entre domínios sem fechar.
-- Abre também ao passar o ponteiro, depois de 50ms (padrão do Base UI).
+- Abre só pelo clique ou pelo teclado: o `NavigationMenu` cancela a abertura e a troca de domínio pelo ponteiro, que o Base UI faria depois de 50ms. O `onValueChange` de quem monta não recebe essas mudanças canceladas.
+- O painel das telas desliza para o lado do novo domínio pelo `data-activation-direction` do Base UI; com movimento reduzido, a seta, o painel e o deslocamento entre domínios não animam.
+- O `NavigationMenuIndicator` está `@deprecated`: montava uma seta sobre o ícone do gatilho, que não é seta de indicação. Sai na próxima versão maior.
 - A seta do domínio já sai com `aria-hidden`.
+- O ícone do domínio (`icon`) sai com 16px (decidido em 18/12/2026) e `aria-hidden`. Um ícone passado direto nos filhos do domínio também fica com 16px, mas sem o espaço de 8px: prefira o `icon`.
+- O `NavigationMenuLink` fica numa linha (`flex items-center`): a tela mostra só o nome, e uma descrição passada nos filhos não empilha embaixo.
+- O `NavigationMenuList` e o `NavigationMenuContent` contam os domínios e as telas e avisam no console, só no desenvolvimento, quando passam de 7 domínios ou de 12 telas por domínio.
+- As medidas desta ficha foram lidas do código.
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Sem entrada na documentação:** está na lista dos sem regra. A documentação antiga só diz "Navbar = NavigationMenu + layout próprio". Com a decisão de 14/12, ele é peça do cabeçalho global.
-- **Animação entre domínios não funciona:** o `NavigationMenuContent` usa atributos do Radix (`data-[motion=from-start]` e parecidos). O Base UI 1.8.0 marca a direção com `data-activation-direction`. Trocar.
-- **Classes que nunca valem:** o `NavigationMenuContent` tem um bloco inteiro em `group-data-[viewport=false]`, também do Radix. O `NavigationMenu` do Base UI não tem essa opção. Tirar ou reescrever.
-- **`NavigationMenuIndicator` usa a parte errada:** monta a seta de indicação sobre o `NavigationMenu.Icon`, que no Base UI é o ícone do gatilho. Conferir se aparece; tirar ou trocar pela parte de seta.
-- **Altura do domínio:** 36px (`h-9`), fora da escala de 24, 32, 40 e 48 (decisão 3). Os botões do cabeçalho global têm 40px. Alinhar com o arquivo de referência.
-- **Abre ao passar o ponteiro:** padrão do Base UI, depois de 50ms. Pela decisão de 17/12, o painel abre só pelo clique: desligar a abertura pelo ponteiro.
-- **Domínio sem ícone:** o gatilho não tem lugar para o ícone; cada tela monta o seu.
-- **Tela atual:** pinta o fundo `accent` a 50%. Seguir o arquivo de referência do cabeçalho, como no `NavbarLink`.
-- **Corte de 768px:** o painel muda de forma em `md` (768px). O cabeçalho usa 640, 1280 e 1440px.
-- **Movimento reduzido:** falta o `motion-reduce` na seta, no painel e no deslocamento entre domínios.
-- As medidas foram lidas do código. A tabela gerada pelo script de medidas da `px-handoff` sobre a vitrine do @cit ainda está **a gerar**.
-- **Exemplo da vitrine:** "Catálogo" e "Docs" soltos no card, fora de um cabeçalho. Trocar por um menu do produto do ITSM dentro do cabeçalho global.
-- **Descrição embaixo do nome da tela:** a implementação aceita. Pela decisão de 17/12, a tela mostra só o nome: tirar a descrição do `NavigationMenuLink` e dos exemplos.
-- **Desabilitado:** o código pinta o domínio desabilitado em `--disabled-text`. Pela decisão de 17/12, o estado não existe (sem acesso, não aparece): tirar o estilo.
-- **Limite de domínios e telas:** o código não limita. Pela decisão de 17/12, até 7 domínios e até 12 telas por domínio; conferir nos exemplos.
+Nada pendente.

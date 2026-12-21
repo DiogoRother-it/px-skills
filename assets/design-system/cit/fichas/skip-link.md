@@ -85,4 +85,4 @@ Arquivo: `registry/cit/ui/skip-link.tsx`. O componente `SkipLink` gera o `href` 
 
 ## O que muda no código
 
-- Componente novo (decisão 20). Falta pôr na casca do `@cit/app` junto do cabeçalho global, quando ele existir.
+- **Casca do app:** falta pôr o Skip Link na casca do `@cit/app`, junto do cabeçalho global, quando ele existir.

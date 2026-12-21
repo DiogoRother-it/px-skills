@@ -89,17 +89,22 @@
     },
     "agentes": {
       "type": "array",
-      "description": "Tarefas dos agentes. Vazio ou ausente: a pílula não aparece.",
+      "description": "Tarefas dos agentes. Vazio ou ausente: a pílula e o painel de agentes não aparecem (produto sem IA funcional não tem). A fase da pílula sai das tarefas: alguma aguardando, aguardando; alguma rodando, rodando; todas concluídas, concluíram.",
       "items": {
         "type": "object",
         "required": [
+          "id",
           "titulo",
           "fase"
         ],
         "additionalProperties": false,
         "properties": {
-          "titulo": {
+          "id": {
             "type": "string"
+          },
+          "titulo": {
+            "type": "string",
+            "description": "No presente enquanto roda, no passado ao terminar."
           },
           "fase": {
             "enum": [
@@ -108,10 +113,27 @@
               "concluida"
             ]
           },
+          "progresso": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
           "agentes": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "object",
+              "required": [
+                "nome"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "nome": {
+                  "type": "string"
+                },
+                "descricao": {
+                  "type": "string"
+                }
+              }
             }
           },
           "passos": {
@@ -141,13 +163,40 @@
                 }
               }
             }
+          },
+          "aprovacao": {
+            "type": "object",
+            "description": "Na fase aguardando. Recusar antes, a ação nomeada por último, à direita.",
+            "required": [
+              "pergunta",
+              "impacto",
+              "acao"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pergunta": {
+                "type": "string"
+              },
+              "impacto": {
+                "type": "string"
+              },
+              "acao": {
+                "type": "string",
+                "description": "Nome do botão de aprovar, pela ação (\"Isolar servidor\"), nunca \"Aprovar\"."
+              },
+              "grave": {
+                "type": "boolean",
+                "default": false,
+                "description": "Ação irreversível e grave: o botão usa Perigo."
+              }
+            }
           }
         }
       }
     },
     "ia": {
       "type": "object",
-      "description": "Pergunte à IA. Ausente: o botão não aparece.",
+      "description": "Pergunte à IA. Ausente: o botão e o painel não aparecem. O painel fica à direita e mostra a conversa do produto, montada com as Telas de IA.",
       "additionalProperties": false,
       "properties": {
         "sugestoes": {

@@ -120,9 +120,8 @@ Este é um bloco ([`blocos.md`](../blocos.md)). O contrato completo está em [`c
 
 ## Implementação React (@cit)
 
-**Ainda não existe.** Será montada sobre o Skip Link, o Cabeçalho global (que também ainda não existe), o Page Progress, o Page Header e o Toaster do `sonner` do @cit. Hoje o Toaster já sai abaixo do cabeçalho: `offset` de 80px no topo e 24px à direita, e `mobileOffset` de 72px no topo e 16px dos lados. O token já existe como `--page` (classe `bg-page`).
+**Ainda não existe.** Será montada sobre o Skip Link, o Cabeçalho global (`global-header`), o Page Progress, o Page Header e o Toaster do `sonner` do @cit. Hoje o Toaster já sai abaixo do cabeçalho: `offset` de 80px no topo e 24px à direita, e `mobileOffset` de 72px no topo e 16px dos lados. O token já existe como `--page` (classe `bg-page`).
 
 ## O que muda no código
 
 - **Componente novo** no @cit, com os espaços do contrato.
-- **Cabeçalho global** precisa existir antes (ficha dele).

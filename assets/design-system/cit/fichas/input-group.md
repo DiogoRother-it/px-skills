@@ -1,7 +1,7 @@
 # Input Group
 
 **Para que serve:** um campo com peças coladas: o campo de pergunta da IA com anexar e enviar, ou um campo com ícone, texto ou botão dentro.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha · **Base:** AI Elements do shadcn, ajustado ao DS
 
 ## Use quando / Não use quando
 
@@ -108,6 +108,7 @@ O campo de uma linha acompanha a altura do grupo.
 
 - O grupo e cada peça são `role="group"`.
 - O erro vem do campo (`aria-invalid`), como em todo campo.
+- O botão só com ícone dentro do grupo recebe o nome do balão (`aria-label`), como o botão só com ícone fora dele; um nome explícito vence (corrigido em 21/12/2026).
 
 ## Implementação React (@cit)
 
@@ -137,4 +138,4 @@ O campo leva `data-slot="input-group-control"`; o grupo lê o foco, o erro e o d
 
 ## O que muda no código
 
-- O shadcn pintava o grupo como desabilitado quando qualquer botão dentro dele estava desabilitado (o Enviar vazio). Corrigido: só o campo conta.
+Nada pendente.

@@ -1,7 +1,7 @@
 # Load More
 
 **Para que serve:** fechar uma lista que carrega aos poucos, com a contagem do que está na tela e o botão "Carregar mais", o erro com "Tentar novamente" e o fim da lista.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -91,10 +91,10 @@ Igual em toda largura. O bloco fica centralizado embaixo da lista.
 
 ## Acessibilidade
 
-- Uma região de anúncio (`role="status"`) diz "Carregando mais itens" no início e a contagem nova no fim ("Mostrando 40 de 134"), com "Isso é tudo" quando acabou.
+- Uma região de anúncio (`role="status"`) diz "Carregando mais itens" no início e a contagem nova no fim ("Mostrando 40 de 134"), com "Isso é tudo" quando acabou. Se a carga falha, a região se esvazia e quem fala é o alerta (corrigido em 20/12/2026).
 - O erro entra como alerta (`role="alert"`) e é lido na hora.
 - **Status nunca só por cor:** o erro tem ícone e texto.
-- O botão usa o carregando do Button: `aria-busy` e o nome continua o rótulo.
+- O botão usa o carregando do Button: `aria-busy` e o nome continua o rótulo. Enquanto carrega, ele continua focável, marcado como indisponível (`aria-disabled`) e sem aceitar outro clique, para o foco não se perder (corrigido em 20/12/2026).
 
 ## Faça / Não faça
 
@@ -109,7 +109,7 @@ Igual em toda largura. O bloco fica centralizado embaixo da lista.
 
 ## Implementação React (@cit)
 
-**Arquivo:** `registry/cit/ui/load-more.tsx`. Exporta `LoadMore` e `useLoadMoreFocus`. Na Table, a paginação é a `TablePagination`.
+**Arquivo:** `registry/cit/ui/load-more.tsx`. Exporta `LoadMore`, `useLoadMoreFocus` e `LOAD_MORE_PAGE_SIZE` (20, a leva padrão). Na Table, a paginação é a `TablePagination`.
 
 | Prop | Parte da regra |
 |---|---|
@@ -121,6 +121,8 @@ Igual em toda largura. O bloco fica centralizado embaixo da lista.
 | `loadMoreLabel`, `retryLabel`, `countLabel`, `errorLabel`, `endLabel`, `loadingLabel` | os textos (ADR-0014), padrões em pt-BR |
 
 - O foco no primeiro item novo é o `useLoadMoreFocus(count)`: chame `expectNew()` no clique e ligue `itemRef(i)` em cada item. Se o item não é focável, ele ganha `tabIndex={-1}`.
+- A contagem fica embaixo do botão e do "Isso é tudo".
+- O `errorLabel` tem um padrão genérico; o produto que sabe o motivo passa o motivo.
 - "Carregar mais" e "Tentar novamente" são o mesmo `<Button variant="secondary" loading={loading}>`.
 
 ```tsx
@@ -131,13 +133,10 @@ itens.map((item, i) => <li key={item.id} ref={foco.itemRef(i)}>…</li>)
   total={134}
   loading={carregando}
   error={falhou}
-  onLoadMore={() => { foco.expectNew(); carregar() }}
+  onLoadMore={() => { foco.expectNew(); carregar(LOAD_MORE_PAGE_SIZE) }}
 />
 ```
 
 ## O que muda no código
 
-Diferenças entre esta ficha, o código e a documentação atual:
-- **Posição da contagem:** o código põe a contagem acima do botão. Passa para embaixo do botão (e do "Isso é tudo").
-- **Tamanho da leva:** o componente não tem padrão; 20 está só no exemplo. A leva padrão passa a ser 20.
-- **Mensagem de erro** genérica por padrão: cada produto diz o motivo quando souber.
+Nada pendente.

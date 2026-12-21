@@ -1,7 +1,7 @@
 # Filter Chip
 
 **Para que serve:** mostrar um filtro que está valendo numa lista ("Status: Aberto") e removê-lo pelo X, sem abrir o painel de filtros.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha. É o Badge removível na variante `outline`.
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha. É o Badge removível na variante `outline`.
 
 ## Use quando / Não use quando
 
@@ -29,7 +29,7 @@ Nenhuma. É sempre a etiqueta `outline` do Badge.
 
 ### Medidas
 
-As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicável; o X ganha área de toque de 44px no celular (decidido em 17/12/2026). As geradas pelo script de medidas ainda estão **a gerar**.
+As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicável; o X ganha área de toque de 44px no celular (decidido em 17/12/2026).
 
 | Medida | Valor | Origem |
 |---|---|---|
@@ -77,7 +77,7 @@ As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicáve
 - Remover a ficha aplica na hora; não volta ao rascunho do painel nem pede "Aplicar" (decidido em 17/12/2026).
 - Anuncia "Filtro Status: Aberto removido", sem mover o foco. A tela pode desligar o anúncio.
 - Dentro da fila, o foco vai para o X da ficha seguinte, ou da anterior quando era a última.
-- A fila some quando não há ficha.
+- A fila some quando não há ficha. Se a pessoa removeu a única ficha pelo X, o foco vai para o botão "Filtros" da barra de filtros, ou para o lugar que a tela indicar, como depois de "Limpar filtros", e não cai no topo da página (corrigido em 21/12/2026).
 - "Limpar filtros" só aparece quando a tela oferece limpar tudo.
 
 ## Responsivo
@@ -112,7 +112,7 @@ As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicáve
 
 **Props da ficha:** `label`, `value`, `onRemove`, `removeLabel(filtro)` (padrão "Remover filtro {filtro}"), `removedAnnouncement(filtro)` (padrão "Filtro {filtro} removido"; `false` desliga).
 
-**Props da fila:** `onClearAll` (sem ele, o "Limpar filtros" não aparece), `clearAllLabel` (padrão "Limpar filtros"), `aria-label` (padrão "Filtros ativos"). O "Limpar filtros" é um `Button` `variant="link"` `size="sm"`.
+**Props da fila:** `onClearAll` (sem ele, o "Limpar filtros" não aparece), `clearAllLabel` (padrão "Limpar filtros"), `aria-label` (padrão "Filtros ativos"), `emptyFocusTarget` (ref do elemento que recebe o foco quando a fila some; sem ele, o `FilterPanel` da mesma `FilterBar`). O "Limpar filtros" é um `Button` `variant="link"` `size="sm"`.
 
 ```tsx
 <FilterChips onClearAll={limparTudo}>
@@ -123,4 +123,4 @@ As do Badge: a ficha tem a altura do Badge, 24px, e não cresce por ser clicáve
 
 ## O que muda no código
 
-- Componente novo (decisão 20), montado sobre o Badge removível.
+Nada pendente.
