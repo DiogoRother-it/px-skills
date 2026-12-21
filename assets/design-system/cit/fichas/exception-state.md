@@ -164,7 +164,7 @@ Regra da UX (2026-12-16):
 
 ## Responsivo
 
-- **Abaixo de 768 (celular):** as ações empilham na largura do texto, com a **principal em cima** (regra do rodapé do Dialog e do Responsive Dialog), com 44px de altura para o dedo. A partir de 768, ficam em fila, com a principal por último, à direita.
+- **Abaixo de 768 (celular):** as ações empilham na largura do texto, com a **principal em cima** (regra do rodapé do Dialog e do Responsive Dialog), com 44px de altura para o dedo. A partir de 768, ficam em fila, com a principal por último, à direita. Empilhadas, o Tab segue a tela: passa primeiro pela principal, em cima, e depois pelas de baixo (decidido em 21/12/2026).
 - O texto e o quadro do suporte ocupam a largura toda, até 440px. O e-mail quebra só quando não cabe na linha.
 - Margem lateral de 16px no celular e de 32px a partir de 768.
 

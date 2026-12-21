@@ -85,7 +85,7 @@ Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o c
 ## Responsivo
 
 - Grade: 1 coluna abaixo de 640px, 2 a partir de 640, 3 a partir de 1024.
-- No celular, o rodapé empilha na largura toda, com o primário em cima (ficha do Card).
+- Abaixo de 640px, o rodapé empilha na largura toda, com o primário em cima (ficha do Card). Empilhados, o Tab segue a tela: passa primeiro pelo primário, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 - Campos com o rótulo ao lado a partir de 640px; embaixo dele no celular.
 
 ## Acessibilidade

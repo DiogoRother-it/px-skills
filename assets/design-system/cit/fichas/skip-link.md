@@ -1,7 +1,7 @@
 # Skip Link
 
 **Para que serve:** o "Pular para o conteúdo", primeiro elemento da página na ordem do Tab, que leva o foco ao conteúdo principal sem passar pelos itens do cabeçalho global.
-**Status:** `beta` · **Implementação de referência:** React (@cit), no fim da ficha
+**Status:** `stable` · **Implementação de referência:** React (@cit), no fim da ficha
 
 ## Use quando / Não use quando
 
@@ -83,6 +83,8 @@ Nenhuma.
 
 Arquivo: `registry/cit/ui/skip-link.tsx`. O componente `SkipLink` gera o `href` a partir de `targetId` (padrão `conteudo`); o texto vem por `children` (padrão "Pular para o conteúdo"). No clique, põe `tabindex="-1"` no alvo se faltar, move o foco e chama `scrollIntoView({ block: "start" })`, sem animação. Um `onClick` do produto roda antes e pode cancelar com `preventDefault`.
 
+Na casca: a Casca de página (`page-shell`) já põe o `SkipLink` antes do `GlobalHeader`, com o alvo no `<main>` dela, e a casca do `@cit/app` usa a Casca de página como layout padrão.
+
 ## O que muda no código
 
-- **Casca do app:** falta pôr o Skip Link na casca do `@cit/app`, junto do cabeçalho global, quando ele existir.
+Nada pendente.

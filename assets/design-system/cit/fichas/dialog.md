@@ -70,7 +70,7 @@ Abaixo de 640px, todos os tamanhos ocupam a largura toda menos 16px de cada lado
 | Painel | padding de 24px; 16px entre cabeçalho, corpo e rodapé; borda de 1px; raio 12px (decisão 8) | `p-6`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
 | Cabeçalho | 8px entre título e descrição; centralizado abaixo de 640px, alinhado ao início a partir dele; quando o corpo rola, sombra embaixo, de borda a borda do painel, como no Sheet | `gap-2`, `text-center sm:text-start`, `shadow-header-bottom` |
 | Corpo | vai de borda a borda do painel, com os mesmos 24px por dentro, para a barra de rolagem ficar na borda | `-mx-6 px-6` |
-| Rodapé | 8px entre os botões, como no Sheet; empilhados abaixo de 768px, com o primário em cima; em fila à direita a partir de 768px | `gap-2`, `flex-col-reverse md:flex-row md:justify-end` |
+| Rodapé | 8px entre os botões, como no Sheet; empilhados abaixo de 768px, com o primário em cima e primeiro no Tab; em fila à direita a partir de 768px | `gap-2`, `flex-col md:flex-row md:justify-end` |
 | X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
 | Mídia (não use) | círculo de 48px, ícone de 24px | `size-12`, `size-6` |
 
@@ -165,7 +165,7 @@ O Dialog tem três partes, nesta ordem:
 ## Responsivo
 
 - **Abaixo de 640px**, o Dialog ocupa a largura toda menos 16px de cada lado e o cabeçalho fica centralizado.
-- **No celular (abaixo de 768)**, os botões do rodapé ficam empilhados na largura toda, com o primário **em cima**. A partir de 768, ficam em fila à direita, com o primário por último.
+- **No celular (abaixo de 768)**, os botões do rodapé ficam empilhados na largura toda, com o primário **em cima**. A partir de 768, ficam em fila à direita, com o primário por último. Empilhados, o Tab segue a tela: passa primeiro pelo primário, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 - **No celular (abaixo de 768), use o Responsive Dialog.** Ele é o mesmo Dialog no computador e vira um painel que sobe da base da tela no celular, com cantos de cima arredondados, até 90% da altura e o corpo rolando. As partes são as mesmas.
 - **Todo Dialog com formulário, em produto que roda no celular, é Responsive Dialog**. O Dialog puro fica para telas que só existem no computador.
 - O painel de baixo do celular é sempre o Responsive Dialog. O Sheet `bottom` saiu do DS.

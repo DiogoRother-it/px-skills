@@ -73,7 +73,7 @@ Largura base: 75% da tela (`w-3/4`). Abaixo de 640px, a largura toda nos dois la
 | Painel | 16px entre cabeçalho, corpo e rodapé; sem espaço interno próprio; borda de 1px só no lado de dentro; sem raio | `gap-4`, `border-s` (direita) ou `border-e` (esquerda) |
 | Cabeçalho | 16px de espaço interno, 8px entre título e descrição | `p-4`, `gap-2` |
 | Corpo | 16px de espaço interno | `p-4` |
-| Rodapé | 16px de espaço interno, 8px entre os botões; em fila à direita a partir de 768px, empilhados abaixo, com o primário em cima | `p-4`, `gap-2`, `flex-col-reverse md:flex-row md:justify-end` |
+| Rodapé | 16px de espaço interno, 8px entre os botões; em fila à direita a partir de 768px, empilhados abaixo, com o primário em cima e primeiro no Tab | `p-4`, `gap-2`, `flex-col md:flex-row md:justify-end` |
 | X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
 
 **Cores**
@@ -165,7 +165,7 @@ O Sheet tem três partes, nesta ordem:
 ## Responsivo
 
 - **Abaixo de 640px o Sheet ocupa a largura toda** (decidido em 18/12/2026). De 640px em diante, vale o tamanho escolhido, com o piso de 35%.
-- Rodapé no celular: botões na largura toda, empilhados, com o primário **em cima** (regra do Button).
+- Rodapé no celular: botões na largura toda, empilhados, com o primário **em cima** (regra do Button). Empilhados, o Tab segue a tela: passa primeiro pelo primário, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 - Tabela dentro do Sheet empilha pela largura do painel, não da tela (ver ficha da Table).
 - Área de toque do X: 32px no código; no celular, dentro de uma área de 44px.
 

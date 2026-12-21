@@ -71,7 +71,7 @@ Altura máxima: nenhuma; o diálogo cresce com o conteúdo, porque o código nã
 | Painel | padding de 24px; 16px entre cabeçalho, corpo e rodapé; borda de 1px; raio 12px (decisão 8) | `p-6`, `gap-4`, `border`, `rounded-lg` (`--radius` mais 4px) |
 | Cabeçalho | 8px entre título e descrição; centralizado; no `default` sem mídia, alinhado ao início a partir de 640px | `gap-2`, `text-center`, `sm:text-start` |
 | Mídia | círculo de 48px, ícone de 24px, 8px abaixo dele | `size-12 rounded-full`, `size-6`, `mb-2` |
-| Rodapé, `default` | 16px entre os botões; empilhados abaixo de 640px, com a confirmação em cima; em fila à direita a partir de 640px | `gap-4`, `flex-col-reverse sm:flex-row sm:justify-end` |
+| Rodapé, `default` | 16px entre os botões; empilhados abaixo de 640px, com a confirmação em cima e primeiro no Tab; em fila à direita a partir de 640px | `gap-4`, `flex-col sm:flex-row sm:justify-end` |
 | Rodapé, `sm` | duas colunas iguais em qualquer largura, 16px entre elas | `grid-cols-[repeat(2,minmax(min-content,1fr))]`, `gap-4` |
 | Botões | os do Button no tamanho `default` (40px) | `size="default"` |
 
@@ -143,7 +143,7 @@ Toda confirmação que chama o servidor mostra carregamento no botão de confirm
 ## Responsivo
 
 - No celular, o painel ocupa a largura toda menos 16px de cada lado.
-- **Tamanho padrão no celular:** os botões ficam empilhados, com largura toda e a confirmação **em cima**. O título e a descrição ficam centralizados.
+- **Tamanho padrão no celular:** os botões ficam empilhados, com largura toda e a confirmação **em cima**. Empilhados, o Tab segue a tela: passa primeiro pela confirmação, em cima, e depois pelo Cancelar (decidido em 21/12/2026). O título e a descrição ficam centralizados.
 - **Tamanho `sm`:** os dois botões ficam lado a lado em qualquer largura, Cancelar à esquerda e confirmação à direita.
 - Área de toque de no mínimo 44px nos botões.
 

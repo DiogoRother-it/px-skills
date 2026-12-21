@@ -4,7 +4,7 @@
   "repo": "https://gitlab.cithyper.click/centralit/shadcn.git",
   "ref": "main",
   "caminho": "docs/design-system",
-  "commit": "04f4c997bb35ac7e7a602eea96008f0751db55de",
-  "data": "2026-12-21T10:02:41-03:00",
-  "versao": "1.7.1"
+  "commit": "b18d72067c86e23954b10ca5335f16e78455cfda",
+  "data": "2026-12-21T12:18:21-03:00",
+  "versao": "1.8.0"
 }

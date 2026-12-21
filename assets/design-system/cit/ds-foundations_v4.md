@@ -293,6 +293,7 @@ O Tooltip fica sem sombra: o fundo escuro sobre o claro já o destaca, e ele som
 - Sombra comunica hierarquia e elevação; o nível vem do mapa acima
 - **Hover:** só o Card clicável inteiro muda de sombra, subindo um nível (de `shadow-card` para `shadow-priority`). Botão, campo e item de lista mudam de cor no hover, não de sombra
 - **Borda com sombra:** opcional. O elemento com sombra pode ter ou não a borda de 1px (`--border`). No tema escuro a sombra aparece pouco, então sem borda a separação fica só pela diferença de fundo
+- **Controle sobre imagem:** um campo ou botão posto sobre uma imagem ou um banner (como a busca grande de um portal) usa `shadow-card` no lugar de `shadow-flat`, para se destacar da imagem (decidido em 21/12/2026)
 - Uma camada sobre a outra usa o nível da camada de cima: um menu aberto dentro de um Dialog continua `shadow-priority`
 - Valor de sombra escrito à mão (`shadow-[...]`) só para anel de destaque que não é elevação, como o indicador da Sidebar
 - Nunca usar as classes utilitárias do Tailwind (`shadow-sm/md/lg/xl`) — usar apenas os tokens semânticos acima
@@ -377,6 +378,7 @@ Acessibilidade não é camada adicional — é aplicada em todos os componentes 
 - Toda interação deve ser possível via teclado
 - Elementos interativos devem ter estado de foco visível. Um padrão só (decisão 18): contorno sólido de 2px na cor `--ring`, afastado 2px do elemento (`outline`, não `box-shadow`, para não brigar com as sombras). No código, `focus-visible:focus-ring`. O foco não troca a borda do campo, e o erro é uma borda `destructive` sólida, sem halo
 - **Ordem do Tab** (decidido em 17/12/2026): o Tab passa por campos e ações na ordem em que aparecem na tela, de cima para baixo e da esquerda para a direita, e o Shift+Tab volta. Nenhum elemento sai dessa ordem: nada de ordem forçada (`tabindex` maior que 0), e elemento escondido ou desabilitado não recebe foco.
+- **Rodapé empilhado no celular:** o Tab segue a tela, com o principal primeiro, em cima, e os de baixo depois. Na fila do computador, o secundário antes e o principal por último, à direita (decidido em 21/12/2026).
 - **O que entra no Tab:** só o que a pessoa usa (campo, botão, link, controle). Texto, rótulo, ícone decorativo e o contêiner do campo (Field, Card) não entram.
 - **Grupos andam pelas setas:** grupo de opções (Radio Group, Toggle Group), abas, barra de ferramentas, menu e lista de opções recebem o Tab uma vez só, e as setas andam por dentro. O Tab seguinte sai do grupo.
 - **Painel que abre por cima** (Dialog, Sheet, Alert Dialog, menu): o foco vai para dentro ao abrir, o Tab fica preso no painel enquanto ele está aberto, e o foco volta para quem abriu ao fechar.

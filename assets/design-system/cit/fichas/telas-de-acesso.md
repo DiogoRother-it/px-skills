@@ -182,7 +182,7 @@ Textos padrão (todos trocáveis, ADR-0014):
 ## Responsivo
 
 - **Abaixo de 1024px:** a lateral some (decidido em 17/12/2026).
-- **Abaixo de 768px:** os botões ocupam a largura toda, empilhados, com o principal em cima (ficha do Button); a partir de 768, em fila à direita, com o principal por último.
+- **Abaixo de 768px:** os botões ocupam a largura toda, empilhados, com o principal em cima (ficha do Button); a partir de 768, em fila à direita, com o principal por último. Empilhados, o Tab segue a tela: passa primeiro pelo principal, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 - **Botão Entrar na largura toda**, também no computador (decidido em 17/12/2026).
 - **Botões de 48px** (`lg`) nas telas de entrada, como manda a ficha do Button para a ação principal de tela de entrada. No aviso de sessão, o tamanho padrão do Dialog.
 - Toda ação tem área de toque de 44 × 44px no celular (decisão 18): os links "Esqueci a senha" e "Reenviar código" são Buttons Link e já a têm; o mostrar senha vem do Input.
