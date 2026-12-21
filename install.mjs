@@ -230,6 +230,9 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.37.1": [
+    "@cit 1.7.1: check visivel no Multi-select e hover do Combobox corrigido.",
+  ],
   "1.37.0": [
     "@cit 1.7.0: 95 componentes stable, guia de escrita e formatos e o",
     "  verificador. Somente leitura sem borda, Table em cartoes, --primary-ink.",
