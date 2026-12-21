@@ -91,7 +91,7 @@
     },
     "excecao": {
       "type": "object",
-      "description": "Exceção no lugar do conteúdo (ficha do Exception State).",
+      "description": "Exceção no lugar do cabeçalho da página e do conteúdo; o breadcrumb fica (ficha do Exception State).",
       "required": [
         "tipo"
       ],

@@ -35,7 +35,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 
 | Bloco | Para que serve | Status |
 |---|---|---|
-| [Casca de página](casca-de-pagina.md) | a estrutura de toda tela de produto: cabeçalho global, barra de carregamento, o conteúdo com as margens do grid sobre o fundo `--page` e o lugar dos avisos, abaixo do cabeçalho. | `novo` |
+| [Casca de página](casca-de-pagina.md) | a estrutura de toda tela de produto: cabeçalho global, barra de carregamento, o conteúdo com as margens do grid sobre o fundo `--page` e o lugar dos avisos, abaixo do cabeçalho. | `stable` |
 | [Cabeçalho global](cabecalho-global.md) | a barra do topo, igual em todos os produtos do CITSmart X AI. Leva à marca e ao menu do produto, e às ações comuns: agentes, IA, busca, criar, notificações e conta, com a ajuda dentro da conta. | `novo` |
 | [Telas de acesso](telas-de-acesso.md) | montar as telas por onde a pessoa entra e se mantém no produto: layout (`auth-layout`), entrar (`sign-in-form`), força da senha (`password-strength`), esqueci a senha (`forgot-password`), nova senha (`new-password`), segundo fator (`two-factor`) e sessão expirando (`session-timeout`). | `beta` |
 | [Exception State](exception-state.md) | ocupar o lugar do conteúdo quando ele não pode aparecer: não encontrado, sem permissão, erro do sistema, sem conexão, manutenção e sessão expirada, com as tentativas e o suporte. | `stable` |
@@ -178,5 +178,5 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 |---|---|---|
 | [Visually Hidden](visually-hidden.md) | texto que só o leitor de tela lê, fora da tela mas na árvore de acessibilidade: o nome completo de um ícone, um título de seção. | `stable` |
 | [Live Region e Announcer](live-region.md) | anunciar ao leitor de tela uma mudança na tela sem mover o foco: a contagem de resultados, um filtro removido, um rascunho salvo. | `stable` |
-| [Skip Link](skip-link.md) | o "Pular para o conteúdo", primeiro elemento da página na ordem do Tab, que leva o foco ao conteúdo principal. | `beta` |
+| [Skip Link](skip-link.md) | o "Pular para o conteúdo", primeiro elemento da página na ordem do Tab, que leva o foco ao conteúdo principal. | `stable` |
 | [Accessibility Panel](accessibility-panel.md) | um botão com o símbolo de acessibilidade, para o cabeçalho global, que abre as preferências visuais (tamanho do texto, contraste, movimento, espaçamento, links e foco), guardadas no navegador. | `stable` |

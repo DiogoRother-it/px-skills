@@ -127,7 +127,7 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 ## Responsivo
 
 - O texto quebra e fica centralizado em qualquer largura.
-- Abaixo de 768px, os botões empilham na largura toda, com o principal em cima.
+- Abaixo de 768px, os botões empilham na largura toda, com o principal em cima. Empilhados, o Tab segue a tela: passa primeiro pelo principal, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 
 ## Acessibilidade
 
@@ -176,7 +176,7 @@ O Empty não tem hover, foco nem desabilitado: quem recebe o foco são os botõe
 
 - O `EmptyMedia` tem `variant` (`default`, sem moldura, ou `icon`, no círculo) e `tone` (`neutral` ou `warning`). No `EmptyState`, o `no-permission` usa `warning` só no `page`; no `section`, é `neutral`.
 - O `EmptyTitle` aceita `level`; sem ele, é um `div`.
-- O `EmptyActions` empilha com `flex-col-reverse` abaixo de 768px, para o principal ficar em cima.
+- O `EmptyActions` empilha abaixo de 768px com o principal em cima e primeiro no DOM (`flex-col` com os filhos na ordem da tela, pelo `useStackedOrder`), para o Tab seguir a tela. Na fila, a ordem é a que você escreveu: o secundário antes, o principal por último.
 - Na Table, a linha de estado é a `TableStateRow` (`variant="error"` para o erro), que monta o `Empty` `section` dentro da célula.
 
 ```tsx

@@ -63,7 +63,7 @@ Abaixo de 768px:
 | Painel | largura toda; altura do conteúdo até 90% da tela; cantos de cima com raio 12px (decisão 8); borda de 1px em cima; 16px entre cabeçalho, corpo e rodapé | `inset-x-0 bottom-0`, `max-h-[90dvh]`, `rounded-t-lg` (`--radius` mais 4px), `border-t`, `gap-4` |
 | Cabeçalho | 16px de espaço interno, 8px entre título e descrição | `p-4`, `gap-2` |
 | Corpo | 16px de espaço interno | `p-4` |
-| Rodapé | 16px de espaço interno, 8px entre os botões; empilhados, com o primário em cima | `p-4`, `gap-2`, `flex-col-reverse` |
+| Rodapé | 16px de espaço interno, 8px entre os botões; empilhados, com o primário em cima e primeiro no Tab | `p-4`, `gap-2`, `flex-col` |
 | X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
 
 **Cores:** as do Dialog no computador e as do Sheet no celular (fundo `--background`, borda `--border`, sombra `--shadow-modal`, fundo da tela `--overlay-scrim`). No celular, o cabeçalho tem a sombra `--shadow-header-bottom`.
@@ -104,7 +104,7 @@ Os do Dialog: fechado, aberto, carregando, erro ao carregar, erro ao salvar, com
 | A partir de 768 | Dialog centralizado, no tamanho escolhido |
 | Abaixo de 768 | Painel de baixo, largura toda, cantos de cima arredondados, até 90% da altura, corpo rolando |
 
-- **Rodapé no celular:** botões na largura toda, empilhados, com o primário **em cima** (regra do Button).
+- **Rodapé no celular:** botões na largura toda, empilhados, com o primário **em cima** (regra do Button). Empilhados, o Tab segue a tela: passa primeiro pelo primário, em cima, e depois pelos de baixo (decidido em 21/12/2026).
 - Área de toque do X e dos botões: no mínimo 44px no celular.
 - **O painel respeita a área segura do celular:** o rodapé fica acima da barra do sistema na base da tela (decidido em 17/12/2026).
 

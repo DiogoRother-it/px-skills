@@ -140,7 +140,7 @@ Todo botão que chama o servidor mostra carregamento. Regra completa no Guia 8, 
 
 ## Responsivo
 
-- No celular, botões de rodapé podem ocupar a largura toda, empilhados, com o primário **em cima**.
+- No celular, botões de rodapé podem ocupar a largura toda, empilhados, com o primário **em cima**. Empilhados, o Tab segue a tela: passa primeiro pelo primário, em cima (decidido em 21/12/2026).
 - Área de toque de no mínimo 44 × 44px abaixo de 768px (decisão 18), por dentro e sem mudar o desenho: o denso (24), o pequeno (32) e o médio (40) ficam dentro de uma área invisível maior, centrada no botão. Vem no botão; quem usa só o visual do botão em células vizinhas (o dia do Calendar) não ganha a área, porque ali uma área invadiria a outra. A Pagination põe a área no próprio link.
 
 ## Acessibilidade
