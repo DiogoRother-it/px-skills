@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.37.1 — 2026-12-21
+
+**@cit 1.7.1.** As fichas vêm da versão 1.7.1: o check da caixa marcada aparece dentro do Multi-select e do Command, e a ficha do Combobox corrige o hover do gatilho (igual ao Select).
+
 ## 1.37.0 — 2026-12-21
 
 **O @cit 1.7.0 chega às skills.** As fichas, os guias e os contratos dos blocos vêm da versão 1.7.0 do @cit: 95 componentes `stable`, conferidos no teclado, na árvore de acessibilidade, nos dois temas e nas duas marcas.

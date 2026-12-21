@@ -100,7 +100,7 @@ Muda só a altura do gatilho, como no Select: o padding, o texto, a lista e as o
 | Estado | Fundo | Texto | Borda |
 |---|---|---|---|
 | Padrão | `--background` | `--foreground`; placeholder em `--muted-foreground`; seta a 50% de opacidade | `--input` |
-| Hover | `--border` (no escuro, `--muted`) | igual ao padrão | `--input` |
+| Hover | sem mudança no claro (`--background`); no escuro, `--input` a 50%, igual ao Select | igual ao padrão | `--input` |
 | Foco | igual ao padrão | igual ao padrão | não muda; contorno de 2px em `--ring`, afastado 2px |
 | Erro do campo | igual ao padrão | igual ao padrão | `--destructive` |
 | Desabilitado | `--disabled-bg` | `--disabled-text`, também o placeholder | `--disabled-border`, sem sombra |
