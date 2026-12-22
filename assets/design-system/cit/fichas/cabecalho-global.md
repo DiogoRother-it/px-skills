@@ -39,7 +39,7 @@ Da esquerda para a direita, sempre nesta ordem:
 |---|---|---|
 | 1 | Menu de aplicativos | Nove pontos, que abrem o drawer do CITSmart. Só no estado com drawer |
 | 2 | Marca | Símbolo e nome do produto, na família "Lâmina e ponto" (RQ-28). O clique leva à home do produto |
-| 3 | Menu do produto | Os domínios do produto. Cada domínio tem ícone no título e abre os subitens (as telas), que não têm ícone |
+| 3 | Menu do produto | As abas do produto, cada uma com ícone: aba que leva direto à tela (Tickets, Problemas) ou domínio que abre as telas dele. No fim, o "Mais", com o resto das telas |
 | 4 | Pílula de agentes | As tarefas dos agentes, em três fases. Sem tarefa, ela não aparece |
 | 5 | Pergunte à IA | Abre o painel da IA à direita |
 | 6 | Busca | Abre a busca com o chip do produto |
@@ -58,6 +58,10 @@ Nos dois estados oficiais:
 - **Um painel aberto por vez.** Abrir um fecha o outro.
 - Na Início, a barra não tem menu do produto, pílula nem breadcrumb (RQ-02).
 - Breadcrumb é opcional, fica no conteúdo e nunca aparece numa home (Derick, 02/12).
+- **A troca de idioma fica só no menu da conta (avatar)**, em Idioma (decidido em 22/12/2026). Nenhuma tela, barra ou cabeçalho do produto tem outro seletor de idioma: nada de fila de botões ou seletor solto. Tela sem o cabeçalho (login, erro solto) segue o idioma guardado da pessoa ou o do navegador.
+- **Itens do menu da conta com ícone** (decidido em 22/12/2026): Idioma leva a bandeira do idioma escolhido; Tema, o sol ou a lua do tema atual; Acessibilidade, o ícone de acessibilidade; Ajuda, o ponto de interrogação; Sair, a seta de saída. Dentro do submenu de Idioma, cada idioma tem a bandeira antes do nome; no de Tema, o sol e a lua.
+- **Idiomas obrigatórios:** português (pt-BR, Brasil), inglês (en-US, Estados Unidos), espanhol (es-ES, Espanha) e árabe (ar-SA, Arábia Saudita). Cada um escrito na própria língua ("Português", "English", "Español", "العربية"). Em árabe, a tela vira da direita para a esquerda.
+- **Bandeira em imagem (SVG), nunca em emoji:** o Windows não desenha bandeira em emoji e mostra as letras do país. O @cit traz as bandeiras do pacote `country-flag-icons` (licença MIT), com 16 por 12px e contorno de 1px em `--border`.
 
 ### Medidas
 
@@ -66,7 +70,9 @@ Nos dois estados oficiais:
 | Padding lateral da barra | 24px à esquerda e à direita a partir de 768px, e 16px abaixo disso: sempre o mesmo padding lateral do corpo da página (fundamentos, seção 4), para a marca e o conteúdo começarem na mesma linha. Substitui os 32px anteriores | decisão do Diogo (PX), 16/12/2026 |
 | Botões de ícone (nove pontos, criar, IA, busca, notificações, conta) | 40px | arquivo de referência (RQ-05) |
 | Faixa embaixo da barra | 2px | arquivo de referência (RQ-04) |
-| Cortes de largura | 640, 1280 e 1440px | arquivo de referência (RQ-08) |
+| Cortes de largura | 640, 1024, 1280 e 1440px | arquivo de referência (RQ-08); 1024px decidido em 22/12/2026 |
+| Painel do "Mais" | 480px de largura (no máximo a tela menos 32px), 16px de padding, linhas de 32px, 4px entre elas; altura no máximo a da janela menos 80px, com rolagem por dentro | decidido em 22/12/2026 |
+| × de esquecer a última tela | 24px | decidido em 22/12/2026 |
 | Altura da barra | 56px | decisão do Diogo (PX), 17/12/2026 |
 | Espaços entre as partes, tamanho da marca, da pílula e dos painéis | não definidos na ficha nem no código | |
 
@@ -84,19 +90,63 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 
 ## Menu do produto
 
-- **Domínios** no título, cada um com ícone. O clique abre os subitens do domínio.
-- **Subitens** (as telas) só com texto, sem ícone.
-- O domínio da tela atual fica marcado como ativo, com `aria-current="page"` na tela atual.
-- **Domínios que não cabem** na largura vão para um **"Mais"** no fim da fila, que abre cada domínio com as telas dele. Se a tela atual está num domínio do "Mais", o "Mais" fica marcado como ativo (decidido em 18/12/2026).
+Decidido em 22/12/2026, no modelo do ITSM.
+
+**Abas do topo.** Cada item tem ícone e é de um destes dois tipos, que o produto escolhe por item:
+- **Aba direta:** leva direto à tela (Tickets, Problemas, Conhecimentos).
+- **Domínio:** abre um menu com as telas dele, só com texto, sem ícone.
+
+A aba ou o domínio da tela atual fica marcado como ativo, com `aria-current="page"` na tela atual.
+
+**Quem cede espaço primeiro** (decidido em 22/12/2026), a partir de 1024px:
+1. **Abas com ícone e nome e a pílula de agentes completa**, sempre que cabem.
+2. Se não cabem, **a pílula de agentes fica compacta** (o ícone, o anel e a porcentagem) e as abas continuam com o nome.
+3. Se nem assim cabem, **as abas ficam só com o ícone**, com o nome no Tooltip e para o leitor de tela.
+
+A barra nunca rola de lado, e nada passa por baixo das ações da direita. **Abaixo de 1024px**, o menu vai para a gaveta (ver Responsivo) e a pílula volta a ser a completa.
+
+### O "Mais"
+
+O "Mais" fica no fim das abas e leva o resto das telas do produto. **O produto decide o que vai nele:** um Acesso rápido opcional e a árvore de módulos (módulo › grupo › tela). Não é o lugar das abas que não cabem: as abas encolhem para o ícone.
+
+**Fechado:** o botão "Mais" com a seta para baixo. Ele fica marcado quando a tela atual mora nele.
+
+**Aberto:**
+- Painel de **480px**, que abre para baixo e **entra em profundidade no mesmo painel**. Nada abre para o lado. O painel nunca passa da altura da janela: rola por dentro.
+- **Primeiro nível em duas colunas:** "Acesso rápido" (telas soltas, com ícone) e "Módulos". Sem Acesso rápido, só a coluna de Módulos.
+- **Seta ›** em `--muted-foreground` no item que tem telas dentro. O grupo mostra quantas telas tem.
+- **Abre já no nível da tela atual**, com a tela marcada e o texto "você está aqui".
+- **Nos níveis de módulo e de grupo:** o título com "‹" para voltar um nível; embaixo, **a migalha do caminho inteiro** ("Mais › Processos › Gerência de Portfólio e Catálogo"), em que cada passo volta àquele nível e o atual fica sem link; e, abaixo, a busca **"Pesquise aqui"** em linha própria, na largura do painel, que filtra as telas daquele nível. Sem resultado: "Nenhuma tela encontrada".
+- No nível do grupo, um subgrupo vira título, com as telas dele embaixo, sem mais um nível.
+
+**O "Mais" lembra o último:**
+- Depois de abrir uma tela pelo "Mais", o botão vira **dividido**: "Mais ▾ | nome da tela". Ele continua assim nas abas fixas.
+- "Mais" abre o menu. O nome volta direto à última tela, **como a pessoa a deixou** (filtros, busca, item aberto). Isso é do produto: a rota guarda o estado ou a tela o restaura.
+- Um **×** de 24px à direita do nome ("Esquecer {tela}") esquece a tela, e o botão volta a ser só "Mais", sem navegar.
+- Quando falta espaço, o nome da tela encolhe, cortado com reticências, e aparece inteiro no Tooltip.
+- Sem lista de "Recentes" no menu e sem aba nova no cabeçalho.
+- Uma tela sem item próprio conta como a tela-mãe (a visão do contrato acende "Mais | Portfólio").
+- Uma tela do "Mais" que também é uma aba fixa abre a aba fixa e não vira o atalho.
+- O verde do atalho é só o hover.
 
 ## Pílula e painel de agentes
 
-| Fase | Quando |
-|---|---|
-| Rodando | Os agentes estão fazendo tarefas. Anel de progresso |
-| Aguardando você | Uma ou mais tarefas esperam a aprovação da pessoa. A pílula ganha destaque e a contagem |
-| Concluíram | As tarefas terminaram |
-| (Sem tarefa) | A pílula não aparece, nem desabilitada |
+| Fase | Quando | Como fica |
+|---|---|---|
+| Rodando | Os agentes estão fazendo tarefas | Contorno `--border`, fundo `--background`. Ponto de 8px no verde da IA (`--agents-ai`), pulsando; "1 tarefa ·" e o robô com o número de agentes; divisor; anel no verde da IA (`--agents-ai-ring`) e a porcentagem |
+| Aguardando você | Uma ou mais tarefas esperam a aprovação da pessoa | Fundo âmbar (`--agents-waiting-bg`), borda `--agents-waiting-border`, texto `--agents-waiting-ink`, hover `--agents-waiting-hover`; ícone de mão, "1 aguardando você", divisor, anel âmbar (`--agents-waiting-ring`) e a porcentagem. A borda chama, pulsando |
+| Concluíram | As tarefas terminaram | Texto `--muted-foreground`, check no teal da plataforma (`--agents-done-ink`), "Agentes concluíram" e 100% |
+| (Sem tarefa) | | A pílula não aparece, nem desabilitada |
+
+**Medidas da pílula** (styleguide do ecossistema): 32px de altura, raio total, 12px nas laterais (medida própria da pílula, fora da grade de 8, decisão de 15/12/2026), 8px entre as partes, texto de 14px peso 500, divisor de 1px por 16px, anel de 16px.
+
+**Completa e compacta:**
+- **Completa:** o ícone da fase, o texto (rodando: "1 tarefa ·" e o robô com o número de agentes; nas outras fases, "1 aguardando você" ou "Agentes concluíram"), o divisor, o anel e a porcentagem.
+- **Compacta:** o ícone da fase, o anel e a porcentagem. Ela entra só quando o espaço falta, antes de as abas perderem o nome (ver Menu do produto).
+- Abaixo de 640px: o ícone da fase e a porcentagem.
+- Com movimento reduzido, o ponto e a borda não pulsam.
+
+As cores do verde da IA, do âmbar e do teal são **reservadas** (styleguide do ecossistema): não mudam com a marca do produto. O nome completo da fase vai para o leitor de tela em toda largura.
 
 - **Os painéis fazem parte do bloco** (decidido em 18/12/2026): o painel de agentes e o da IA vêm prontos no cabeçalho, e o produto decide se tem cada um. Sem tarefas de agentes, não há pílula nem painel; sem IA, não há o botão nem o painel.
 - O clique abre o painel de agentes, com **três camadas no mesmo corpo**: lista de tarefas → tarefa → agente. A pessoa entra e volta entre elas sem trocar de painel.
@@ -111,7 +161,7 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 | Busca | Abre com o chip do produto e "Buscar no {Produto}". O "/" (fora de campo de texto) e Ctrl/Cmd+K (em qualquer lugar) abrem a busca, que é a paleta da tela; o "/" troca o escopo. Outros produtos só entram quando a pessoa tira o chip (RQ-13 e RQ-14) |
 | Criar ("+") | Botão de ícone "+" com Tooltip "Criar". Abre um menu com os itens que o produto preenche, cada um com ícone e texto ("Novo chamado"). Com um item só, o clique já executa, sem abrir menu. Sem itens, o botão não aparece. Não leva ações da tela aberta (decidido em 18/12/2026) |
 | Notificações | Abas e contador. O clique leva à tela certa (RQ-15) |
-| Conta | Idioma (os 7 da casca; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada), Ajuda e Sair, que encerra a sessão no Keycloak (RQ-06). A Ajuda é um submenu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado (decidido em 18/12/2026). O produto pode pôr itens próprios aqui |
+| Conta | Idioma, com a bandeira de cada um (português, inglês, espanhol e árabe obrigatórios; em árabe, a tela vira da direita para a esquerda), tema claro ou escuro (a escolha fica guardada), Ajuda e Sair, que encerra a sessão no Keycloak (RQ-06). A Ajuda é um submenu com Tour guiado, Central de Ajuda, Notas de atualização e Atalhos de teclado (decidido em 18/12/2026). O produto pode pôr itens próprios aqui |
 
 ## Integrado ou individual
 
@@ -132,7 +182,8 @@ Não definida na ficha nem no código. O menu do produto segue a ficha do Naviga
 |---|---|
 | 1440px ou mais | Modo normal |
 | 1280 a 1439px | Modo compacto: a marca fica só com o símbolo |
-| 640 a 1279px | Os domínios vão para o botão de menu |
+| 1024 a 1279px | As abas ficam com ícone e nome; só com o ícone, e o nome no Tooltip, quando os nomes não cabem (decidido em 22/12/2026) |
+| 640 a 1023px | As abas, os domínios e o "Mais" vão para o botão de menu (gaveta) |
 | Abaixo de 640px | Menu em tela cheia, em acordeão, com a ajuda no pé. Os nove pontos saem da barra e os aplicativos ficam no topo da gaveta do menu; a pílula fica só com o anel, a contagem ou o check (decidido em 18/12/2026) |
 
 - As larguras são iguais em todo produto.
@@ -152,7 +203,8 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 | `produto` | Nome, símbolo e o destino da home | Sim | |
 | `estado` | `com-drawer` (padrão) ou `sem-drawer` | Não | Com drawer |
 | `modo` | `integrado` (padrão) ou `individual` | Não | Integrado |
-| `menu` | Domínios, cada um com rótulo, ícone e as telas (rótulo e destino) | Não | O menu não aparece (como na Início) |
+| `menu` | As abas: rótulo, ícone e o destino (aba direta) ou as telas (domínio) | Não | As abas não aparecem (como na Início) |
+| `mais` | Acesso rápido (telas com ícone, opcional), a árvore de módulos (módulo › grupo › tela) e a tela atual | Não | O "Mais" não aparece |
 | `agentes` | Tarefas, com título, fase (`rodando`, `aguardando`, `concluida`), progresso, agentes, passos e a aprovação | Não | A pílula e o painel de agentes não aparecem |
 | `ia` | A conversa do painel e as sugestões de pergunta | Não | O Pergunte à IA e o painel não aparecem |
 | `busca` | As telas que a busca encontra | Não | A busca não aparece |
@@ -164,7 +216,7 @@ Este é um bloco ([`blocos.md`](../blocos.md)).
 
 Em resumo, o produto preenche só isto:
 - o símbolo e o nome do produto;
-- os domínios e as telas do menu;
+- as abas e os domínios do menu, e o que vai no "Mais" (Acesso rápido e módulos);
 - as tarefas, os agentes, os passos e os textos de cada um;
 - os itens do "+" (o que se cria no produto e para onde cada um leva);
 - as sugestões da IA, as telas da busca e as notificações;
@@ -178,6 +230,8 @@ Em resumo, o produto preenche só isto:
 - A barra é um `<header>`, e o menu do produto fica num `<nav>` com nome ("Navegação do {Produto}").
 - Todo botão de ícone tem nome acessível e Tooltip com o mesmo texto. O botão de nove pontos se chama "Abrir os aplicativos".
 - Tela atual com `aria-current="page"`, não só a cor.
+- Aba só com o ícone: o nome fica no Tooltip e no texto para o leitor de tela.
+- No "Mais", a migalha é um `<nav>` com nome ("Caminho no Mais") e o passo atual tem `aria-current="location"`; a busca tem nome ("Pesquisar telas neste nível"); "‹" diz para onde volta ("Voltar para Processos"). O nome da última tela diz "Voltar para {tela}" e o × diz "Esquecer {tela}".
 - Todo fluxo pelo teclado; Esc fecha o painel aberto e devolve o foco a quem o abriu (RQ-31).
 - Contraste AA em claro e escuro (RQ-30).
 
@@ -204,7 +258,22 @@ RQ-04, RQ-05 e RQ-08 foram atualizados em 15/12 para seguir o arquivo de referê
 <GlobalHeader
   product={{ name: "ITSM", symbol: <Headset />, href: "/" }}
   apps={[{ label: "Início", href: "/inicio" }, { label: "ITSM", href: "/", current: true }]}
-  menu={[{ label: "Tickets", icon: <FileText />, current: true, screens: [{ label: "Fila", href: "/fila", current: true }] }]}
+  menu={[
+    { label: "Tickets", icon: <FileText />, href: "/tickets", current: true },
+    { label: "Relatórios", icon: <Folder />, screens: [{ label: "Painéis", href: "/paineis" }] },
+  ]}
+  more={{
+    currentHref: rotaAtual,
+    quickAccess: [{ label: "Itens de configuração", href: "/cmdb", icon: <Building2 /> }],
+    modules: [
+      {
+        label: "Processos",
+        children: [
+          { label: "Gerência de Portfólio e Catálogo", children: [{ label: "Portfólio", href: "/portfolio" }] },
+        ],
+      },
+    ],
+  }}
   ai={{ content: <ConversaDaIa /> }}
   agents={{ tasks: tarefas, onApprove: aprovar, onReject: recusar }}
   search={{ items: telasDaBusca }}
@@ -220,7 +289,7 @@ RQ-04, RQ-05 e RQ-08 foram atualizados em 15/12 para seguir o arquivo de referê
 ```
 
 - **Acessibilidade e atalho:** `accessibility` liga o item "Acessibilidade" no menu da conta, que abre o `AccessibilitySheet`; Ctrl/Cmd+K abre a busca, além do "/".
-- **O que já faz sozinho:** a ordem, os 56px, a faixa de 2px, 24px dos lados (16px abaixo de 768px), a sombra só depois de rolar, as larguras (marca só com o símbolo de 1280 a 1439px, domínios na gaveta abaixo de 1280px, gaveta em tela cheia com a ajuda no pé e os aplicativos no topo abaixo de 640px), o "/" que abre a busca, o chip do produto (sem × no modo `standalone`), o "+" que executa direto com um item só, os domínios que não cabem no "Mais", o painel de agentes (lista, tarefa e agente, com a aprovação e Esc devolvendo o foco à pílula), o painel da IA, o contador do sino e o aviso de crise com as bordas pulsando (paradas com movimento reduzido).
+- **O que já faz sozinho:** a ordem, os 56px, a faixa de 2px, 24px dos lados (16px abaixo de 768px), a sombra só depois de rolar, as larguras (marca só com o símbolo de 1280 a 1439px, menu na gaveta abaixo de 1024px, gaveta em tela cheia com a ajuda no pé e os aplicativos no topo abaixo de 640px), o "/" que abre a busca, o chip do produto (sem × no modo `standalone`), o "+" que executa direto com um item só, as abas só com o ícone quando os nomes não cabem, o "Mais" (painel de 480px em profundidade, migalha, busca, "você está aqui" e o botão dividido que lembra a última tela, guardada no `sessionStorage`), o painel de agentes (lista, tarefa e agente, com a aprovação e Esc devolvendo o foco à pílula), o painel da IA, o contador do sino e o aviso de crise com as bordas pulsando (paradas com movimento reduzido).
 - **Textos:** todos trocáveis por `labels`, com pt-BR por padrão (ADR-0014).
 - **Roteador:** `renderLink` troca o `<a>` pelo link do roteador do produto.
 - **Demonstração:** prancha 12 da vitrine, com dados do ITSM.
