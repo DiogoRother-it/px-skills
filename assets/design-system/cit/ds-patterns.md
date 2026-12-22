@@ -57,7 +57,7 @@ Existe coleção de itens da mesma entidade / usuário precisa visualizar dados 
 
 [ Área de busca e filtros ]
   Campo de busca principal
-  Filtros rápidos: Toggle ou Toggle Group; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group de seleção múltipla
+  Filtros rápidos: Toggle Group em pílulas (`shape="pills"`, decidido em 22/12/2026) ou Toggle; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group em pílulas de seleção múltipla
   Acesso a filtros avançados (Sheet)
 
 [ Ações em massa ] (quando aplicável)
@@ -531,7 +531,7 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 ```
 [ Barra de busca e filtros ]
   Campo de busca principal (à esquerda)
-  Filtros rápidos: Toggle ou Toggle Group; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group de seleção múltipla
+  Filtros rápidos: Toggle Group em pílulas (`shape="pills"`, decidido em 22/12/2026) ou Toggle; com várias escolhas ao mesmo tempo, Multi-select (recomendado) ou Toggle Group em pílulas de seleção múltipla
   Acesso a filtros avançados (Sheet)
   Indicação de filtros ativos (chips com remoção individual)
   "Limpar filtros" (quando há filtros ativos)

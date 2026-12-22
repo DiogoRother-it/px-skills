@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.1 — 2026-12-22
+
+**@cit bb93fa1 (depois da 1.8.0).** As fichas trazem o Toggle Group em pílulas para filtros rápidos (soltas, ponta redonda, quebram linha, de 2 a 7, a ligada em verde claro com borda verde, nunca o verde cheio do botão principal), o Batch Toast com Ocultar e Cancelar numa linha abaixo da barra e o tamanho do Switch corrigido (20 × 32).
+
 ## 1.38.0 — 2026-12-21
 
 **@cit 1.8.0.** As fichas vêm da versão 1.8.0: a Casca de página (bloco com a estrutura de toda tela: Pular para o conteúdo, Cabeçalho global, breadcrumb, cabeçalho da página, conteúdo no grid, exceção e avisos) e o Skip Link viram stable; no celular, o Tab do rodapé empilhado passa primeiro pelo botão principal, que fica em cima; campo ou botão sobre imagem usa a sombra de cartão.
