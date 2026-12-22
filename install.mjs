@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.38.4": [
+    "@cit 03a2536: Cabecalho global com o Mais do ITSM e idioma com bandeiras.",
+    "Acoes de um item: CTA, secundaria e menu; Alert Dialog pequeno ate 448px.",
+  ],
   "1.38.3": [
     "@cit 72e3606: cabecalho Acoes da Table com o fundo dos outros; botoes 32px.",
   ],

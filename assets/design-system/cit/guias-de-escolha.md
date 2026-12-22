@@ -59,6 +59,8 @@ Um overlay por vez. A única exceção é o Sheet, que pode abrir um Dialog ou u
 
 Não use Split Button com ações que não são variações da principal (use Dropdown Menu), nem Context Menu como único caminho para uma ação.
 
+**Ações de um item (linha da tabela, cartão):** a ordem é **CTA, secundária, "⋮"**, ao contrário dos rodapés, onde o CTA fica por último, à direita. No rodapé, a fila de botões com texto encerra uma tarefa; no item, os ícones começam uma tarefa, e a ação mais usada vem primeiro. Uma ação extra sozinha fica à vista; o "⋮" só aparece com pelo menos duas ações dentro (ficha da Table, "Ações por linha").
+
 ## Guia 5, ir ou fazer
 
 | Situação | Use |

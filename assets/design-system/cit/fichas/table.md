@@ -143,13 +143,30 @@ Na última coluna, **a coluna de ações** (decidido em 22/12/2026, no modelo do
 | Parte | Como fica |
 |---|---|
 | Cabeçalho | Rótulo visível **"Ações"**, centralizado |
-| CTA da linha | **Um só por linha**, sempre à vista: a ação mais usada (Ver, Abrir, Editar). Button Primário (`default`) só com ícone, `icon-sm` (32px), **com tooltip** |
-| Mais ações | Depois do CTA, o botão "⋮" (três pontos na vertical), Button Secundário só com ícone, `icon-sm` (32px), com tooltip "Mais ações", que abre o Dropdown Menu com as outras ações (Guia 4). Sem outras ações, o "⋮" não aparece |
+| CTA da linha | **Um só por linha**, sempre à vista e sempre o primeiro: a ação mais usada (Ver, Abrir, Editar). Button Primário (`default`) só com ícone, `icon-sm` (32px), **com tooltip** |
+| Secundária | Depois do CTA, no máximo uma ação à vista: Button Secundário só com ícone, `icon-sm` (32px), com tooltip. Se for Excluir, Perigo secundário (`destructive-secondary`), que abre Alert Dialog |
+| Mais ações | Por último, o botão "⋮" (três pontos na vertical), Button Secundário só com ícone, `icon-sm` (32px), com tooltip "Mais ações", que abre o Dropdown Menu com as outras ações (Guia 4) |
 | Espaço entre os botões | 8px |
 | Posição | Presa à direita: continua à vista quando a tabela rola de lado. Fundo da linha (o do card, ou `--muted` na linha selecionada) |
 
-- Nunca mais de um botão Primário na linha. Ações raras ou de perigo ficam sempre no "⋮".
-- Excluir fica no "⋮", como item `destructive`, por último, e abre Alert Dialog.
+**Ordem: CTA, secundária, "⋮"** (decidido em 22/12/2026, depois de pesquisa de mercado). Na linha, a ação mais importante vem primeiro, da esquerda para a direita, e o "⋮" fica sempre no fim.
+
+> [!important] **Por que aqui o CTA vem primeiro, se nos formulários ele fica à direita?**
+> São duas situações diferentes, com duas regras:
+> - **Rodapé de formulário, Dialog, Sheet e cabeçalho da página:** uma fila de botões **com texto** que **encerra uma tarefa** (Cancelar, Salvar). A pessoa lê, decide e termina no fim da fila, à direita. Ali o CTA fica por último, à direita (ficha do Button).
+> - **Ações de um item** (linha da tabela, cartão do formato Cartões): botões **só com ícone** que **começam uma tarefa** sobre aquele registro (Ver, Editar). A pessoa procura a ação mais usada, então ela vem primeiro, sempre no mesmo lugar em todas as linhas. O "⋮" não é uma ação: é o menu com as outras, e fica sempre no fim.
+>
+> É o que fazem Carbon, PatternFly, Cloudscape, SAP Fiori, Wix e Pega: nenhum deles põe o CTA à direita das secundárias na linha da tabela, e todos põem o "Mais" por último.
+
+| A linha tem, além do CTA | Fica assim |
+|---|---|
+| Nada | CTA |
+| Uma ação | CTA · secundária. Sem "⋮": uma ação sozinha não vai para o menu, para não custar um clique a mais |
+| Duas ou mais | CTA · "⋮", ou CTA · secundária · "⋮" com a mais usada à vista. O "⋮" só aparece com pelo menos duas ações dentro |
+
+- **Posições fixas:** a coluna reserva o espaço de cada posição usada na tabela, alinhado à esquerda dentro da coluna. A linha sem secundária ou sem "⋮" deixa o espaço vazio, e o CTA cai na mesma coluna em todas as linhas.
+- Nunca mais de um botão Primário na linha, e nunca mais de uma secundária à vista.
+- Excluir, quando está no "⋮", é item `destructive`, por último. Nos dois casos, abre Alert Dialog.
 - Clicar na linha toda pode abrir o Sheet de detalhe (documentação antiga). Nesse caso, os botões da linha não disparam o clique da linha.
 - **Context Menu** (botão direito na linha) é atalho e repete as ações do "⋮", nunca é o único caminho (Guia 4).
 
@@ -236,7 +253,8 @@ Título nunca genérico ("Sem dados").
 | Cortar coluna secundária e levar o detalhe para o Sheet | Tabela com rolagem lateral |
 | Paginação da tabela com a mesma variante | Rodapé de paginação montado à mão, sem elipse |
 | "Mostrando 1 a 10 de 124 tickets" | Contagem com traço entre os números, ou só "124 itens" |
-| Um CTA à vista e o resto no "⋮" | Cinco ícones soltos em cada linha, ou dois botões Primários |
+| CTA, a secundária e o "⋮" nessa ordem | Cinco ícones soltos em cada linha, ou dois botões Primários |
+| Uma ação extra sozinha à vista | Um "⋮" com uma ação só dentro |
 | Ícone de lápis com tooltip "Editar" | Ícone sem tooltip |
 | Skeleton com a altura da linha real | Spinner no meio da tela inteira |
 | "Nenhum resultado para \"rede\"" com "Limpar filtros" | "Sem dados" |
@@ -280,7 +298,7 @@ Os dois formatos são a mesma Table, e a troca de formato não perde nada (decid
 2. Cartão: superfície clicável, com a borda lateral de 4px.
 3. Faixa 1, identificação: seleção, ícone de prioridade (opcional), identificador como link, contexto em níveis ("Serviço › Atividade"), meta opcional com ícones pequenos e divisores finos e, na ponta direita, o status (ponto e rótulo).
 4. Faixa 2, campos: colunas de largura fixa, iguais em todos os cartões da página, cada campo com rótulo pequeno sobre o valor; uma coluna flexível fica com a sobra; no fim, a coluna fixa das ações.
-5. Ações: o primário só com ícone (o CTA, "Ver"), e depois o "⋮" com o menu.
+5. Ações: na ordem da linha da Tabela: o primário só com ícone (o CTA, "Ver"), a secundária, se houver, e o "⋮" com o menu.
 6. Faixa 3, rodapé (opcional): uma linha com um texto cortado à esquerda e indicadores pequenos à direita.
 
 **Medidas**
@@ -336,7 +354,7 @@ Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px par
 - **Status:** no formato Cartões, ponto de 8px na cor do status e o rótulo escrito por extenso, na ponta direita da faixa 1. No formato Tabela, o status continua no **Badge** (decidido em 20/12/2026).
 - **Borda lateral de estado:** opcional, 4px, só para estado que pede ação: `destructive` (vencido) e `warning` (a vencer). Sem estado, a lateral fica na cor da borda (decidido em 20/12/2026). **Nunca é o sinal único:** o estado também aparece escrito no cartão (o texto do prazo, por exemplo, "Venceu há 2 h").
 - **Campos:** os mesmos em todos os cartões da página e na mesma ordem, para a mesma informação cair sempre no mesmo lugar. Rótulo curto. Valor de uma linha, cortado com reticências, com o texto inteiro no tooltip. Sem valor: "Não informado".
-- **Ações:** um primário só por cartão, só com ícone e tooltip, antes do "⋮". O "⋮" leva o mesmo menu da linha do formato Tabela.
+- **Ações:** a mesma ordem da linha do formato Tabela: um primário só por cartão, só com ícone e tooltip; depois, no máximo uma secundária à vista; por último, o "⋮", com o mesmo menu da linha. O "⋮" só aparece com pelo menos duas ações dentro.
 - **Rodapé:** um texto de uma linha (um resumo ou a descrição) e indicadores pequenos (anexos, vínculos) com nome para o leitor de tela. Se o rodapé aparece, e se os indicadores ficam nele ou na ponta direita da primeira faixa, é escolha do PX para o produto (decidido em 20/12/2026). Sem texto nem indicador, o rodapé não aparece.
 - O que é do produto (o significado do prazo, do resumo, dos indicadores) entra nos espaços: o DS fixa a forma, não o negócio.
 
@@ -406,7 +424,7 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableActionsHead`, `TableActionsCe
 - Barra de ações em lote: a `BulkActionsBar` (ficha própria). A `TableSelectionBar` está `@deprecated`: aceita as mesmas props e monta a `BulkActionsBar` por dentro, até a próxima versão maior.
 - Linha de estado: a `TableStateRow` monta o Empty `section` dentro da célula (ícone em círculo de 48px; no erro, o ícone em `--destructive`).
 - Com `stackOnMobile` ou `stackOnNarrow` e a variante `spaced`, a Table avisa no console do desenvolvimento (não trava no tipo).
-- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões centralizados com 8px entre eles, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos (transparente). Quando a tabela rola de lado, defina `--table-surface` no contêiner com a cor que está atrás dela (`var(--page)` na página, `var(--card)` dentro de um Card): o cabeçalho preso fica opaco nessa cor e os rótulos que passam por baixo não aparecem. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
+- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões na ordem CTA, secundária e "⋮", com 8px entre eles; `slots` reserva o espaço da linha com mais botões, de 1 a 3, padrão 2, e os botões ficam alinhados à esquerda nele, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos (transparente). Quando a tabela rola de lado, defina `--table-surface` no contêiner com a cor que está atrás dela (`var(--page)` na página, `var(--card)` dentro de um Card): o cabeçalho preso fica opaco nessa cor e os rótulos que passam por baixo não aparecem. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
 - O empilhamento usa o `@utility table-stack`, que vem no `css` do item do registry.
 
 ```tsx

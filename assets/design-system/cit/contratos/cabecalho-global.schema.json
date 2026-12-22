@@ -48,13 +48,12 @@
     },
     "menu": {
       "type": "array",
-      "description": "Domínios do produto. Vazio ou ausente: o menu não aparece (a Início não tem).",
+      "description": "Abas do produto: aba direta (com destino) ou domínio (com telas). Vazio ou ausente: as abas não aparecem (a Início não tem).",
       "items": {
         "type": "object",
         "required": [
           "rotulo",
-          "icone",
-          "telas"
+          "icone"
         ],
         "additionalProperties": false,
         "properties": {
@@ -83,7 +82,57 @@
                 }
               }
             }
+          },
+          "destino": {
+            "type": "string",
+            "description": "Aba direta: leva a esta tela."
           }
+        },
+        "oneOf": [
+          {
+            "required": [
+              "destino"
+            ]
+          },
+          {
+            "required": [
+              "telas"
+            ]
+          }
+        ]
+      }
+    },
+    "mais": {
+      "type": "object",
+      "description": "O navegador do \"Mais\" no fim das abas. Ausente: o \"Mais\" não aparece.",
+      "required": [
+        "modulos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "acessoRapido": {
+          "type": "array",
+          "description": "Telas soltas, com ícone, na primeira coluna. Opcional.",
+          "items": {
+            "$ref": "#/$defs/noDoMais"
+          }
+        },
+        "modulos": {
+          "type": "array",
+          "minItems": 1,
+          "description": "A árvore: módulo › grupo › tela.",
+          "items": {
+            "$ref": "#/$defs/noDoMais"
+          }
+        },
+        "telaAtual": {
+          "type": "string",
+          "description": "Destino da tela atual; a tela sem item próprio passa o da tela-mãe."
+        },
+        "lembrarUltima": {
+          "type": "boolean",
+          "default": true,
+          "description": "O botão dividido que volta à última tela aberta pelo \"Mais\"."
         }
       }
     },
@@ -369,6 +418,38 @@
         },
         "o-que-os-agentes-fazem": {
           "type": "string"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "noDoMais": {
+      "type": "object",
+      "required": [
+        "rotulo"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rotulo": {
+          "type": "string"
+        },
+        "destino": {
+          "type": "string",
+          "description": "Tela. Sem destino, é um grupo."
+        },
+        "icone": {
+          "type": "string",
+          "description": "Só no Acesso rápido."
+        },
+        "desabilitado": {
+          "type": "boolean",
+          "description": "A tela ainda não existe ou a pessoa não tem acesso."
+        },
+        "filhos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/noDoMais"
+          }
         }
       }
     }

@@ -98,7 +98,8 @@ Estados que valem para toda variante:
 
 ## Posição
 
-- **O primário fica sempre por último, à direita.** Em toda fila de botões, o secundário vem antes: Cancelar, depois Salvar.
+- **O primário fica sempre por último, à direita.** Em toda fila de botões com texto que encerra uma tarefa (rodapé de formulário, Dialog, Sheet, cabeçalho da página), o secundário vem antes: Cancelar, depois Salvar.
+- **Exceção: as ações de um item** (linha da Table e cartão do formato Cartões), só com ícone. Lá a ordem é CTA, secundária e "⋮": a ação mais usada primeiro, no mesmo lugar em todas as linhas, e o menu por último. O porquê está na ficha da Table, "Ações por linha" (decidido em 22/12/2026).
 - O grupo fica alinhado à direita da superfície. Informação de apoio (um resumo, um número) vai à esquerda do grupo.
 
 ## Estados

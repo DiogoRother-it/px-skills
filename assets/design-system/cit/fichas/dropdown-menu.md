@@ -8,6 +8,7 @@
 | Use quando | Não use quando, e use |
 |---|---|
 | Várias ações sobre um item: o botão "⋮" na linha da tabela ou no card | São 2 a 5 ações que cabem e devem ficar visíveis → **Button Group** (Guia 4) |
+| | Sobra uma ação só além do CTA da linha → a ação fica à vista, como botão só com ícone (ficha da Table, "Ações por linha"). O "⋮" só existe com pelo menos duas ações dentro |
 | Ações da página ou da seleção que não cabem no cabeçalho: o botão "Ações" | É a ação principal com variações dela (Salvar / Salvar e novo) → **Split Button** (Guia 4) |
 | Ações raras, que não merecem botão próprio | É escolher o valor de um campo → **Select** ou **Combobox** (Guia 1) |
 | | É ir para outra página → **Link** (Guia 5); menu de navegação → **Navigation Menu** |

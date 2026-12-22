@@ -41,7 +41,7 @@ O Cancelar é sempre o Secundário (`secondary`, o padrão).
 
 | Tamanho | Largura | Identificador | Quando usar |
 |---|---|---|---|
-| Pequeno | De 320 a 384, conforme o texto | `sm` (padrão) | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
+| Pequeno | De 320 a 448, conforme o texto | `sm` (padrão) | Pergunta e descrição curtas. Os dois botões dividem a largura em duas colunas iguais |
 | Médio | Até 512 | `default` | Descrição com mais de uma frase, ou com a lista do que será afetado |
 
 **Padrão do DS:** `sm` para confirmação simples (título, descrição curta e dois botões); o tamanho padrão quando a janela lista os itens afetados ou tem texto mais longo (decisão da UX, 2026-11-26).
@@ -61,7 +61,7 @@ O Cancelar é sempre o Secundário (`secondary`, o padrão).
 
 | Identificador | Largura | Origem no código |
 |---|---|---|
-| `sm` | a do conteúdo, de no mínimo 320px e no máximo 384px (ou a tela menos 32px, se for menor) | `w-fit min-w-80 max-w-[min(24rem,calc(100%-2rem))]` |
+| `sm` | a do conteúdo, de no mínimo 320px e no máximo 448px (ou a tela menos 32px, se for menor). Era 384px até 22/12/2026, e "Continuar editando" quebrava em duas linhas | `w-fit min-w-80 max-w-[min(28rem,calc(100%-2rem))]` |
 | `default` | até 512px a partir de 640px de tela; abaixo, a tela menos 32px | `sm:max-w-lg`, `max-w-[calc(100%-2rem)]` |
 
 Altura máxima: nenhuma; o diálogo cresce com o conteúdo, porque o código não limita a altura (decidido em 21/12/2026).
