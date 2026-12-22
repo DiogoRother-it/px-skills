@@ -230,6 +230,10 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.38.2": [
+    "@cit 406cbbb: Table com a coluna Acoes do ITSM (CTA + menu).",
+    "Mais acoes passa a usar os tres pontos na vertical.",
+  ],
   "1.38.1": [
     "@cit bb93fa1: Toggle Group em pilulas para filtros rapidos.",
     "Batch Toast com os botoes abaixo da barra; Switch 20 x 32.",

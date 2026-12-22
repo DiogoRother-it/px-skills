@@ -80,7 +80,7 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 | Fundo da linha | sem fundo | `--card` em cada célula |
 | Borda | linha `--border` embaixo do cabeçalho e de cada linha (a última sem) | `--border` em volta de cada linha |
 | Hover na linha | `--muted` a 50% | `--muted` a 50% nas células |
-| Menu aberto na linha (o "…" ou o botão direito) | `--muted` a 50% | `--muted` a 50% nas células (corrigido em 21/12/2026) |
+| Menu aberto na linha (o "⋮" ou o botão direito) | `--muted` a 50% | `--muted` a 50% nas células (corrigido em 21/12/2026) |
 | Selecionada | `--muted` | `--muted` nas células, por cima do hover e da zebra (corrigido em 21/12/2026) |
 | Zebra (linhas pares) | `--muted` a 30% | `--muted` a 30% nas células |
 | Cabeçalho fixo | `--background` | `--background` |
@@ -138,17 +138,20 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 
 ### Ações por linha
 
-Dois formatos, na última coluna:
+Na última coluna, **a coluna de ações** (decidido em 22/12/2026, no modelo do ITSM):
 
-| Formato | Quando usar |
+| Parte | Como fica |
 |---|---|
-| Botões só com ícone, `ghost`, tamanho `icon-xs` (24), **com tooltip** | Até 2 ações frequentes, que a pessoa usa em quase toda linha (Editar, Ver) |
-| **Dropdown Menu** no botão "…" | 3 ou mais ações, ou ações raras (Guia 4) |
+| Cabeçalho | Rótulo visível **"Ações"**, centralizado |
+| CTA da linha | **Um só por linha**, sempre à vista: a ação mais usada (Ver, Abrir, Editar). Button Primário (`default`) só com ícone, `icon-sm` (32px), **com tooltip** |
+| Mais ações | Depois do CTA, o botão "⋮" (três pontos na vertical), Button Secundário só com ícone, `icon-sm` (32px), com tooltip "Mais ações", que abre o Dropdown Menu com as outras ações (Guia 4). Sem outras ações, o "⋮" não aparece |
+| Espaço entre os botões | 8px |
+| Posição | Presa à direita: continua à vista quando a tabela rola de lado. Fundo da linha (o do card, ou `--muted` na linha selecionada) |
 
-- Pode combinar: 1 ou 2 ícones e o "…" com o resto.
-- Excluir na linha como botão: **Perigo secundário** (`destructive-secondary`). No Dropdown Menu: item `destructive`, por último.
+- Nunca mais de um botão Primário na linha. Ações raras ou de perigo ficam sempre no "⋮".
+- Excluir fica no "⋮", como item `destructive`, por último, e abre Alert Dialog.
 - Clicar na linha toda pode abrir o Sheet de detalhe (documentação antiga). Nesse caso, os botões da linha não disparam o clique da linha.
-- **Context Menu** (botão direito na linha) é atalho e repete as ações do "…", nunca é o único caminho (Guia 4).
+- **Context Menu** (botão direito na linha) é atalho e repete as ações do "⋮", nunca é o único caminho (Guia 4).
 
 ### Paginação
 
@@ -181,7 +184,7 @@ Regra da documentação antiga: **a tabela não rola de lado.** Se as colunas n�
 |---|---|---|
 | Padrão | Linhas no fundo do card (`spaced`) ou com divisória (`divided`) | Sempre |
 | Hover na linha | Fundo um tom acima | Ponteiro em cima |
-| Menu aberto | A linha fica com o fundo do hover enquanto o "…" está aberto | Dropdown Menu aberto na linha |
+| Menu aberto | A linha fica com o fundo do hover enquanto o "⋮" está aberto | Dropdown Menu aberto na linha |
 | Selecionada | Fundo `muted` | Checkbox marcado |
 | Carregando | **Skeleton** no lugar do corpo, com o cabeçalho real e a mesma altura de linha dos dados | Primeira carga, troca de página ou filtro |
 | Vazio | Linha de estado com o **Empty** `section`: ícone, título específico, descrição e ação (decidido em 17/12/2026) | Ver os tipos abaixo |
@@ -233,7 +236,7 @@ Título nunca genérico ("Sem dados").
 | Cortar coluna secundária e levar o detalhe para o Sheet | Tabela com rolagem lateral |
 | Paginação da tabela com a mesma variante | Rodapé de paginação montado à mão, sem elipse |
 | "Mostrando 1 a 10 de 124 tickets" | Contagem com traço entre os números, ou só "124 itens" |
-| "…" com Dropdown Menu para 3 ou mais ações | Cinco ícones soltos em cada linha |
+| Um CTA à vista e o resto no "⋮" | Cinco ícones soltos em cada linha, ou dois botões Primários |
 | Ícone de lápis com tooltip "Editar" | Ícone sem tooltip |
 | Skeleton com a altura da linha real | Spinner no meio da tela inteira |
 | "Nenhum resultado para \"rede\"" com "Limpar filtros" | "Sem dados" |
@@ -277,7 +280,7 @@ Os dois formatos são a mesma Table, e a troca de formato não perde nada (decid
 2. Cartão: superfície clicável, com a borda lateral de 4px.
 3. Faixa 1, identificação: seleção, ícone de prioridade (opcional), identificador como link, contexto em níveis ("Serviço › Atividade"), meta opcional com ícones pequenos e divisores finos e, na ponta direita, o status (ponto e rótulo).
 4. Faixa 2, campos: colunas de largura fixa, iguais em todos os cartões da página, cada campo com rótulo pequeno sobre o valor; uma coluna flexível fica com a sobra; no fim, a coluna fixa das ações.
-5. Ações: o primário só com ícone (o CTA, "Ver"), e depois o "…" com o menu.
+5. Ações: o primário só com ícone (o CTA, "Ver"), e depois o "⋮" com o menu.
 6. Faixa 3, rodapé (opcional): uma linha com um texto cortado à esquerda e indicadores pequenos à direita.
 
 **Medidas**
@@ -333,7 +336,7 @@ Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px par
 - **Status:** no formato Cartões, ponto de 8px na cor do status e o rótulo escrito por extenso, na ponta direita da faixa 1. No formato Tabela, o status continua no **Badge** (decidido em 20/12/2026).
 - **Borda lateral de estado:** opcional, 4px, só para estado que pede ação: `destructive` (vencido) e `warning` (a vencer). Sem estado, a lateral fica na cor da borda (decidido em 20/12/2026). **Nunca é o sinal único:** o estado também aparece escrito no cartão (o texto do prazo, por exemplo, "Venceu há 2 h").
 - **Campos:** os mesmos em todos os cartões da página e na mesma ordem, para a mesma informação cair sempre no mesmo lugar. Rótulo curto. Valor de uma linha, cortado com reticências, com o texto inteiro no tooltip. Sem valor: "Não informado".
-- **Ações:** um primário só por cartão, só com ícone e tooltip, antes do "…". O "…" leva o mesmo menu da linha do formato Tabela.
+- **Ações:** um primário só por cartão, só com ícone e tooltip, antes do "⋮". O "⋮" leva o mesmo menu da linha do formato Tabela.
 - **Rodapé:** um texto de uma linha (um resumo ou a descrição) e indicadores pequenos (anexos, vínculos) com nome para o leitor de tela. Se o rodapé aparece, e se os indicadores ficam nele ou na ponta direita da primeira faixa, é escolha do PX para o produto (decidido em 20/12/2026). Sem texto nem indicador, o rodapé não aparece.
 - O que é do produto (o significado do prazo, do resumo, dos indicadores) entra nos espaços: o DS fixa a forma, não o negócio.
 
@@ -348,9 +351,9 @@ Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px par
 ### Comportamento do cartão
 
 - **O cartão inteiro é clicável** e abre o detalhe. Ele recebe foco pelo Tab, e o Enter abre.
-- Os controles de dentro (seleção, identificador, botões, "…") são alcançados pelo Tab, cada um na sua vez, e o clique ou o Enter neles faz só a ação deles: não abre o cartão.
+- Os controles de dentro (seleção, identificador, botões, "⋮") são alcançados pelo Tab, cada um na sua vez, e o clique ou o Enter neles faz só a ação deles: não abre o cartão.
 - Quem arrasta o mouse para selecionar um texto do cartão não abre o detalhe.
-- O botão direito no cartão pode abrir o mesmo menu do "…" (Context Menu), como atalho; nunca é o único caminho.
+- O botão direito no cartão pode abrir o mesmo menu do "⋮" (Context Menu), como atalho; nunca é o único caminho.
 
 ### Responsivo do cartão
 
@@ -374,7 +377,7 @@ Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px par
 | O mesmo molde de colunas em todos os cartões da página | Colunas que mudam de largura de um cartão para o outro |
 | Borda lateral vermelha e "Venceu há 2 h" escrito | Só a borda vermelha |
 | Ponto e rótulo "Em atendimento" na ponta direita | Badge no formato Cartões, ou só o ponto |
-| Um primário só por cartão, antes do "…" | Três botões primários no cartão |
+| Um primário só por cartão, antes do "⋮" | Três botões primários no cartão |
 | Manter a seleção e a ordem ao trocar de formato | Limpar a seleção ao trocar de Tabela para Cartões |
 | Rodapé de uma linha, cortado | Rodapé que quebra em várias linhas e muda a altura do cartão |
 
@@ -382,7 +385,7 @@ Exemplo de molde, do ITSM: 152, 208, 160 e 144px, a coluna flexível e 112px par
 
 **Arquivo:** `registry/cit/ui/table.tsx`. O rodapé de paginação é o `TablePagination`, em `registry/cit/ui/pagination.tsx`.
 
-Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell`, `TableFooter`, `TableCaption`, `TableSkeleton`, `TableStateRow`, `TableSelectAllBanner`, `TableSelectionBar`, `TableSelectionAction` e o hook `useRowSelection`.
+Partes: `Table`, `TableHeader`, `TableHead`, `TableActionsHead`, `TableActionsCell`, `TableBody`, `TableRow`, `TableCell`, `TableFooter`, `TableCaption`, `TableSkeleton`, `TableStateRow`, `TableSelectAllBanner`, `TableSelectionBar`, `TableSelectionAction` e o hook `useRowSelection`.
 
 | Prop | Parte da regra |
 |---|---|
@@ -403,7 +406,7 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
 - Barra de ações em lote: a `BulkActionsBar` (ficha própria). A `TableSelectionBar` está `@deprecated`: aceita as mesmas props e monta a `BulkActionsBar` por dentro, até a próxima versão maior.
 - Linha de estado: a `TableStateRow` monta o Empty `section` dentro da célula (ícone em círculo de 48px; no erro, o ícone em `--destructive`).
 - Com `stackOnMobile` ou `stackOnNarrow` e a variante `spaced`, a Table avisa no console do desenvolvimento (não trava no tipo).
-- Botão de linha: `<Button variant="ghost" size="icon-xs" tooltip="Editar" aria-label="Editar chamado 123">`.
+- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões centralizados com 8px entre eles, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho preso usa o fundo de `--table-surface`, que por padrão é o `--page`; com a tabela dentro de um Card, defina `--table-surface: var(--card)` no contêiner. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
 - O empilhamento usa o `@utility table-stack`, que vem no `css` do item do registry.
 
 ```tsx
@@ -412,12 +415,20 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
     <TableRow>
       <TableHead sortDirection="asc" onSort={ordenar}>Abertura</TableHead>
       <TableHead>Total</TableHead>
+      <TableActionsHead />
     </TableRow>
   </TableHeader>
   <TableBody>
     <TableRow>
       <TableCell data-label="Abertura">12/11/2026</TableCell>
       <TableCell data-label="Total" numeric>R$ 1.500,00</TableCell>
+      <TableActionsCell>
+        <Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123"><EyeIcon /></Button>
+        <DropdownMenu>
+          <DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />
+          <DropdownMenuContent align="end">…</DropdownMenuContent>
+        </DropdownMenu>
+      </TableActionsCell>
     </TableRow>
   </TableBody>
 </Table>
@@ -449,7 +460,7 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableBody`, `TableRow`, `TableCell
 | `TableCardsSort` | o "Ordenar por" (`options`, `value` e `onValueChange` ligados a `sort.state` e `sort.setSort`, `labels`) |
 
 - Cliques e Enter que nascem num controle de dentro do cartão (link, botão, checkbox, item de menu, mesmo num portal) não chamam o `onOpen`; não precisa de `stopPropagation`.
-- O `TableCard` não traz o Context Menu pronto (confirmado em 20/12/2026): o produto que quiser o atalho do botão direito envolve o cartão no `ContextMenu`, com o mesmo menu do "…".
+- O `TableCard` não traz o Context Menu pronto (confirmado em 20/12/2026): o produto que quiser o atalho do botão direito envolve o cartão no `ContextMenu`, com o mesmo menu do "⋮".
 - O `useTableSort` ganhou o `setSort`, para o "Ordenar por" mudar o mesmo estado do cabeçalho da Tabela.
 - Exemplo completo na vitrine, prancha 14.
 

@@ -18,7 +18,7 @@
 | Forma | Como | Quando |
 |---|---|---|
 | Clicável inteiro | o título é o link ou botão para o detalhe, sem ações no rodapé | Um destino só: abrir o detalhe |
-| Com "…" | o título é o link ou botão, e o "…" no canto | Abrir mais ações raras |
+| Com "⋮" | o título é o link ou botão, e o "⋮" no canto | Abrir mais ações raras |
 | Com ações | botões no rodapé, o título é só texto | Duas ações frequentes |
 
 É a regra "um só jeito de usar o card" da ficha do Card. O acento só reforça o status.
@@ -31,7 +31,7 @@
 2. Cada cartão é um **Card** `compact`.
 3. Título: o identificador do registro.
 4. Linha de apoio opcional (solicitante, categoria).
-5. "…" no canto, opcional.
+5. "⋮" no canto, opcional.
 6. Status (**Badge**).
 7. Os campos numa **Description List** `horizontal`.
 8. Ações no rodapé, opcional.
@@ -77,7 +77,7 @@ Os do Card: hover e foco só no clicável inteiro; carregando com o Skeleton de 
 
 ## Comportamento e teclado
 
-Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o cartão todo, e o "…" fica por cima dele. Com ações: o Tab passa pelos botões.
+Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o cartão todo, e o "⋮" fica por cima dele. Com ações: o Tab passa pelos botões.
 
 - **Sem seleção em lote nos Record Cards.** Seleção e ação em lote são na Table (decidido em 17/12/2026). Para uma fila em cartões com seleção em lote, use o **formato Cartões da Table** (decidido em 20/12/2026): cartões largos de três faixas, um por linha, que dividem com a Tabela a seleção, a barra de lote, a ordenação e a paginação. Record Cards são cartões pequenos em grade, de poucos campos, sem lote.
 - **Trocar entre tabela e cartões:** a pessoa pode trocar a vista com um Toggle Group, e a escolha fica guardada por tela (decidido em 17/12/2026).
@@ -92,7 +92,7 @@ Clicável inteiro: Tab chega no título, Enter abre; o alvo do título cobre o c
 
 - Lista de cartões (`ul` e `li`), com a contagem anunciada.
 - Título como h3 (padrão; o nível é configurável de h2 a h6).
-- "…" com nome que diz o registro ("Ações do chamado INC-1042").
+- "⋮" com nome que diz o registro ("Ações do chamado INC-1042").
 
 ## Faça / Não faça
 

@@ -7,9 +7,9 @@
 
 | Use quando | Não use quando, e use |
 |---|---|
-| Atalho para as ações de uma linha da tabela que já estão no "…" da mesma linha: o botão direito no chamado 4821 mostra Atribuir a mim, Duplicar, Encerrar | A ação só existiria no botão direito → **Dropdown Menu** no "…" ou um **Button** visível (Guia 4) |
+| Atalho para as ações de uma linha da tabela que já estão no "⋮" da mesma linha: o botão direito no chamado 4821 mostra Atribuir a mim, Duplicar, Encerrar | A ação só existiria no botão direito → **Dropdown Menu** no "⋮" ou um **Button** visível (Guia 4) |
 | Atalho para as ações de um card ou de um anexo que já têm botão próprio | É a lista de ações principal do item → **Dropdown Menu** (Guia 4) |
-| Telas de uso intenso, onde a pessoa ganha tempo sem levar o ponteiro até o "…" | São 2 a 5 ações que devem ficar visíveis → **Button Group** (Guia 4) |
+| Telas de uso intenso, onde a pessoa ganha tempo sem levar o ponteiro até o "⋮" | São 2 a 5 ações que devem ficar visíveis → **Button Group** (Guia 4) |
 | | É atalho de comandos e navegação → **Command** (Guia 1) |
 | | É ir para outra página → **Link** (Guia 5) |
 
@@ -23,7 +23,7 @@
 |---|---|
 | 2 a 5 ações relacionadas, todas visíveis | Button Group |
 | Uma ação principal frequente com variações dela (Salvar / Salvar e novo) | Split Button |
-| Lista de ações sobre um item (botão "…" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
+| Lista de ações sobre um item (botão "⋮" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
 | Atalho pelo botão direito | **Context Menu**, sempre repetindo ações que já estão visíveis em outro lugar |
 
 ## Variantes
@@ -92,8 +92,8 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 
 ## Conteúdo
 
-- **Os mesmos itens, na mesma ordem e com os mesmos rótulos do "…" da mesma linha.** A pessoa aprende um menu e reconhece o outro.
-- Pode mostrar menos itens que o "…", nunca mais (decidido em 17/12/2026).
+- **Os mesmos itens, na mesma ordem e com os mesmos rótulos do "⋮" da mesma linha.** A pessoa aprende um menu e reconhece o outro.
+- Pode mostrar menos itens que o "⋮", nunca mais (decidido em 17/12/2026).
 - **Rótulo com verbo**, curto: "Atribuir a mim", "Duplicar", "Encerrar chamado".
 - Ícone de 16px à esquerda, em cinza; no perigo, na cor de erro. Ou todos os itens do grupo têm ícone, ou nenhum.
 - Ação que pede mais informação termina com reticências: "Mover para…".
@@ -110,7 +110,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 | Estado | Como fica | Quando |
 |---|---|---|
 | Fechado | Só a área, sem marca nenhuma de que tem menu | Padrão |
-| Aberto | Menu com sombra no ponteiro. A linha da tabela fica destacada enquanto ele está aberto, como no "…" (decidido em 17/12/2026) | Botão direito ou pressão longa |
+| Aberto | Menu com sombra no ponteiro. A linha da tabela fica destacada enquanto ele está aberto, como no "⋮" (decidido em 17/12/2026) | Botão direito ou pressão longa |
 | Item em foco | Fundo `accent` | Ponteiro em cima ou setas do teclado |
 | Item de perigo em foco | Fundo na cor de erro a 10% (20% no escuro) | Ponteiro ou teclado |
 | Item desabilitado | Texto e ícone em `--disabled-text`, sem opacidade (decisão 18), sem clique | A ação não vale para este item, e o motivo é óbvio |
@@ -118,7 +118,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 | Item marcado | Check (liga e desliga) ou ponto (um entre vários) à esquerda | Opção ativa |
 | Submenu aberto | O item que abriu fica com fundo `accent` | Submenu à vista |
 
-**Desabilitado ou sumir?** A mesma regra do Dropdown Menu, e o mesmo resultado nos dois menus: o que aparece desabilitado no "…" aparece desabilitado aqui, e o que aparece bloqueado, com o motivo, aparece bloqueado aqui com o mesmo motivo (decidido em 21/12/2026).
+**Desabilitado ou sumir?** A mesma regra do Dropdown Menu, e o mesmo resultado nos dois menus: o que aparece desabilitado no "⋮" aparece desabilitado aqui, e o que aparece bloqueado, com o motivo, aparece bloqueado aqui com o mesmo motivo (decidido em 21/12/2026).
 
 ## Comportamento
 
@@ -139,7 +139,7 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 
 ## Acessibilidade
 
-- **O teclado não tem caminho garantido** para abrir o Context Menu. Por isso toda ação dele tem de estar no "…" ou num botão visível, que o teclado e o leitor de tela alcançam.
+- **O teclado não tem caminho garantido** para abrir o Context Menu. Por isso toda ação dele tem de estar no "⋮" ou num botão visível, que o teclado e o leitor de tela alcançam.
 - Dentro do menu, o leitor de tela anuncia cada item como item de menu, com o estado de marcado quando houver.
 - O item de perigo não depende só da cor: o rótulo diz a ação ("Excluir chamado").
 - **Item bloqueado:** anunciado como item de menu indisponível (`aria-disabled="true"`), com o motivo como descrição (`aria-describedby`), sem depender do Tooltip aberto (decidido em 21/12/2026).
@@ -150,8 +150,8 @@ Um só, o mesmo do Dropdown Menu: no mínimo 128px de largura, cresce com o rót
 
 | Faça | Não faça |
 |---|---|
-| Os mesmos itens do "…" no botão direito da linha | Um menu diferente em cada um |
-| Encerrar no "…" e no botão direito | Encerrar só no botão direito |
+| Os mesmos itens do "⋮" no botão direito da linha | Um menu diferente em cada um |
+| Encerrar no "⋮" e no botão direito | Encerrar só no botão direito |
 | Editar, Duplicar, separador, Excluir | Excluir no meio, ou primeiro |
 | Excluir abrindo o Alert Dialog | Excluir que apaga direto, ao clicar |
 | Rótulo de grupo dentro de um grupo | Rótulo solto, que derruba a tela |
@@ -163,10 +163,10 @@ Arquivo: `registry/cit/ui/context-menu.tsx`, no Base UI, com as mesmas classes d
 
 | Peça da ficha | Componente |
 |---|---|
-| Área que abre o menu | `ContextMenuTrigger`, composto com a linha ou o card pelo `render`. Com o menu aberto, ganha o fundo `--muted` a 50% (`data-popup-open`), o mesmo da linha com o "…" aberto |
+| Área que abre o menu | `ContextMenuTrigger`, composto com a linha ou o card pelo `render`. Com o menu aberto, ganha o fundo `--muted` a 50% (`data-popup-open`), o mesmo da linha com o "⋮" aberto |
 | Menu | `ContextMenuContent` (`side="bottom"`, `align="start"`, `sideOffset={0}`) |
 | Seleção em lote | `selectedCount` no `ContextMenuContent` (2 ou mais): título no topo do menu com a contagem, que também nomeia o menu, e um separador embaixo. Texto em `selectedLabel` (padrão "{n} selecionados"). As ações sobre as linhas marcadas são de quem monta |
-| Lista de ações | `ContextMenuActions` com `actions`, no mesmo formato do `DropdownMenuActions`: a mesma lista alimenta o "…" e o botão direito da linha, e o perigo vai para o fim, depois de um separador |
+| Lista de ações | `ContextMenuActions` com `actions`, no mesmo formato do `DropdownMenuActions`: a mesma lista alimenta o "⋮" e o botão direito da linha, e o perigo vai para o fim, depois de um separador |
 | Item (`default` ou `destructive`) | `ContextMenuItem` com `variant` |
 | Item de marcar | `ContextMenuCheckboxItem` |
 | Grupo e item de escolha | `ContextMenuRadioGroup` e `ContextMenuRadioItem` |

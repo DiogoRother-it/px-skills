@@ -54,7 +54,7 @@ Um overlay por vez. A única exceção é o Sheet, que pode abrir um Dialog ou u
 |---|---|
 | 2 a 5 ações relacionadas, todas visíveis | Button Group |
 | Uma ação principal frequente com variações dela (Salvar / Salvar e novo) | Split Button |
-| Lista de ações sobre um item (botão "…" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
+| Lista de ações sobre um item (botão "⋮" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
 | Atalho pelo botão direito | Context Menu, sempre repetindo ações que já estão visíveis em outro lugar |
 
 Não use Split Button com ações que não são variações da principal (use Dropdown Menu), nem Context Menu como único caminho para uma ação.

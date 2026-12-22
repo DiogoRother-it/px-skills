@@ -542,7 +542,7 @@ Combinação de Table com área de refinamento de dados. Pattern essencial para 
 [ Tabela ]
   Cabeçalho com ordenação por coluna
   Linhas com dados filtrados
-  Ações por linha (inline ou no "…" da linha, um Dropdown Menu)
+  Ações por linha (inline ou no "⋮" da linha, um Dropdown Menu)
 
 [ Paginação ]
 ```
