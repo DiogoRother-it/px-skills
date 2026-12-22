@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.5 — 2026-12-22
+
+**@cit 050c371.** No menu da conta do Cabeçalho global, a bandeira do idioma escolhido fica à esquerda, no lugar do ícone, como os outros itens: sem o ícone de idiomas e nunca solta entre o texto e a seta.
+
 ## 1.38.4 — 2026-12-22
 
 **@cit 03a2536.** Cabeçalho global no modelo do ITSM: abas diretas ou domínios, o "Mais" como navegador (Acesso rápido e Módulos, migalha, busca, "você está aqui" e o botão que lembra a última tela), e quando falta espaço a pílula de agentes compacta antes de as abas virarem ícone. A pílula volta às cores do styleguide. O menu da conta ganha ícones e a bandeira de cada idioma (SVG), com o árabe obrigatório; a troca de idioma fica só aí. Ações de um item na ordem CTA, secundária e ⋮. Alert Dialog pequeno até 448px.
