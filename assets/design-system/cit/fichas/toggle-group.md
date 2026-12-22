@@ -31,13 +31,14 @@ Não use Tabs para filtrar uma lista (use Toggle Group).
 
 ## Variantes
 
-O que varia é o modo de escolha e a forma. **Não existe a forma separada** (itens com espaço entre si): escolher um valor entre opções soltas é Radio (decidido em 17/12/2026).
+O que varia é o modo de escolha e a forma. A forma separada existe só como **pílulas, para filtros rápidos** (decidido em 22/12/2026). Fora disso, escolher um valor entre opções soltas é Radio (decidido em 17/12/2026).
 
 | Formato | Identificador | Quando usar |
 |---|---|---|
 | Uma opção | seleção única (padrão) | **Alternar a exibição e filtrar entre opções que se excluem.** É o caso do Guia 2 |
 | Várias opções | seleção múltipla | Só para juntar Toggles de uma barra de ferramentas (negrito, itálico, lista). Cada item liga e desliga sozinho |
-| Segmentado | `outline` com espaçamento 0 (padrão): itens colados, borda única | **O padrão do DS** para alternar a exibição e filtrar |
+| Segmentado | `outline`, forma `segmented` (padrão): itens colados, borda única | **O padrão do DS** para alternar a exibição (lista ou grade, dia ou semana) |
+| Pílulas | `outline`, forma `pills`: pílulas soltas, de ponta redonda, com 8px entre elas | **Só para filtros rápidos** na barra acima de uma lista ou tabela ("Todos", "Minhas aprovações", "Vencidos"), de escolha única ou múltipla (decidido em 22/12/2026). Tamanho `sm` |
 | Sem borda | `default` | Dentro de uma barra que já tem borda ou fundo (a barra do editor) |
 
 **Filtros rápidos com várias escolhas ao mesmo tempo** (por exemplo, prioridade Alta e Crítica juntas, na barra acima da tabela), decisão da UX de 17/12/2026: o recomendado é o **Multi-select**, que não ocupa espaço na barra. O Toggle Group de seleção múltipla também vale, quando o PX quer as opções à vista e elas cabem na barra.
@@ -58,7 +59,7 @@ O tamanho vem do grupo e vale para todos os itens. **Sem o grande de 48px** (`lg
 | Parte | Obrigatória |
 |---|---|
 | 1. Grupo (`role="group"`) | Sim |
-| 2. Itens, cada um com um valor próprio | Sim, de 2 a 5 |
+| 2. Itens, cada um com um valor próprio | Sim, de 2 a 5 (pílulas: de 2 a 7) |
 | 3. Nome do grupo: `aria-label` no grupo, ou rótulo visível ligado a ele | Sim (ver "Acessibilidade") |
 | 4. Ícone do item, 16px | Não. Sem rótulo, o ícone é obrigatório, com tooltip (ver "Acessibilidade") |
 | 5. Rótulo do item | Não |
@@ -75,8 +76,9 @@ O tamanho vem do grupo e vale para todos os itens. **Sem o grande de 48px** (`lg
 | Espaçamento | Cantos | Borda (`outline`) | Espaço entre itens |
 |---|---|---|---|
 | 0 (padrão, segmentado) | só o primeiro e o último, 8px (`rounded-md` = `--radius`); os do meio, retos | 1px em `--input`, sem dobrar entre os itens: cada item entra 1px por cima do anterior. O pressionado fica por cima dos vizinhos, com a borda `--primary` nos quatro lados, também no meio do grupo | 0 |
+| Pílulas (filtros rápidos) | todos redondos (`rounded-full`) | 1px em `--input` em cada pílula, com a sombra `shadow-flat` do Toggle `outline`; a pressionada com borda `--primary` | 8px (`gap-2`), também entre as linhas |
 
-O grupo ocupa só a largura dos itens, até a largura disponível. **Os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026): abaixo de 768px, o grupo que não cabe vira Select (ver "Responsivo"). Área de toque abaixo de 768px: no mínimo 44 × 44px por item, por dentro.
+O grupo ocupa só a largura dos itens, até a largura disponível. **No segmentado, os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026); **as pílulas quebram**, com 8px entre as linhas (decidido em 22/12/2026): abaixo de 768px, o grupo que não cabe vira Select (ver "Responsivo"). Área de toque abaixo de 768px: no mínimo 44 × 44px por item, por dentro.
 
 **Cores por variante e estado** (fundo / texto / borda): as mesmas do Toggle.
 
@@ -93,7 +95,7 @@ Hover igual nas duas variantes, sem borda nova: a borda `--primary` é só do pr
 
 - **Opções paralelas:** todas do mesmo tipo e no mesmo formato ("Lista", "Grade"; "Dia", "Semana", "Mês").
 - **Curtas:** uma ou duas palavras. O item não quebra linha.
-- **Quantidade: de 2 a 5 itens** (decidido em 17/12/2026).
+- **Quantidade: de 2 a 5 itens** (decidido em 17/12/2026). **Pílulas de filtro rápido: de 2 a 7** (decidido em 22/12/2026); os outros filtros vão para o Sheet de filtros.
 - **Filtro começa por "Todos"** quando há a opção de não filtrar.
 - **Só com ícone** quando o ícone é conhecido (lista, grade). Cada item é um quadrado de 40px (32px no `sm`) e leva nome acessível e tooltip (ver "Acessibilidade").
 - Primeira letra maiúscula, o resto minúsculo. Sem ponto final.
@@ -115,11 +117,13 @@ Hover igual nas duas variantes, sem borda nova: a borda `--primary` é só do pr
 - **Efeito imediato.** A exibição troca na hora; o filtro aplica na hora (decisão 14).
 - **A escolha da exibição fica guardada** entre visitas, por tela, no navegador (decidido em 17/12/2026).
 - **Filtro que vai ao servidor:** a lista mostra o carregamento dela (Skeleton, Guia 8), o grupo não.
+- **Pílula que abre um menu** (por exemplo "Todas as aprovações", que deixa escolher de quem): fica logo depois do grupo, com a mesma altura, ponta redonda e as cores de pílula. A parte do rótulo liga o filtro; a seta, com nome próprio ("Escolher aprovadores"), abre um Dropdown Menu. Ligada, as duas partes ficam com o fundo `--accent` e a borda `--primary`.
 
 ## Responsivo
 
 - No celular, área de toque de no mínimo 44 × 44px em cada item (decisão 18), a mesma do Toggle, sem mudar o desenho.
-- **Grupo que não cabe na largura** (decisão da UX, 17/12/2026): abaixo de 768px, o grupo que não cabe vira **Select**, com as mesmas opções e o mesmo valor. Se couber, continua Toggle Group. **Os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026). A troca por Select é de quem monta a tela, que conhece as opções e o nome do campo; o componente só garante que os itens não quebram.
+- **Pílulas que não cabem na largura** (decidido em 22/12/2026): descem para a linha de baixo, com 8px entre as linhas, e continuam à vista. Não viram Select.
+- **Segmentado que não cabe na largura** (decisão da UX, 17/12/2026): abaixo de 768px, o grupo que não cabe vira **Select**, com as mesmas opções e o mesmo valor. Se couber, continua Toggle Group. **Os itens nunca quebram para a linha de baixo** (decidido em 18/12/2026). A troca por Select é de quem monta a tela, que conhece as opções e o nome do campo; o componente só garante que os itens não quebram.
 - **Barra de ferramentas que não cabe** (vários Toggles num grupo com seleção múltipla, como a do Rich Text Editor): o grupo não traz um menu "Mais" pronto, por enquanto (decidido em 21/12/2026). Quem monta a tela leva os menos usados para um Dropdown Menu no fim da barra, até existir um componente de barra de ferramentas (ficha do Toggle).
 
 ## Acessibilidade
@@ -135,6 +139,8 @@ Hover igual nas duas variantes, sem borda nova: a borda `--primary` é só do pr
 | Faça | Não faça |
 |---|---|
 | Toggle Group "Todos, Abertos, Fechados" acima da lista de chamados | Abas "Todos, Abertos, Fechados" para filtrar a lista |
+| Pílulas nos filtros rápidos, com a ligada em `--accent` e borda `--primary` | Pílula ligada em verde cheio, igual ao botão principal: parece uma ação |
+| Segmentado para alternar lista ou grade | Pílulas para alternar a exibição |
 | Lista ou grade com um sempre pressionado | Grupo em que a pessoa solta tudo e a lista fica sem modo |
 | Tabs para Dados, Histórico e Anexos do chamado | Toggle Group para trocar de seção do chamado |
 | Radio para a prioridade no formulário do chamado | Toggle Group como campo de formulário |
@@ -147,7 +153,8 @@ Arquivo: `registry/cit/ui/toggle-group.tsx`, que usa o `toggleVariants` do `regi
 
 | Conceito da ficha | Na implementação |
 |---|---|
-| Grupo | `ToggleGroup` (`role="group"`), com `variant` e `size`. O `spacing` (número; padrão 0) continua aceito, marcado `@deprecated`: o grupo é sempre colado |
+| Grupo | `ToggleGroup` (`role="group"`), com `variant` e `size`. O `spacing` (número; padrão 0) continua aceito, marcado `@deprecated`: o segmentado é sempre colado |
+| Forma | `shape`: `segmented` (padrão) ou `pills`. Em `pills` o grupo usa `gap-2`, cada item `rounded-full`, o `spacing` é ignorado e o item marca `data-shape="pills"` |
 | Sempre um pressionado | Na seleção única, o grupo recusa a troca para o vazio (`eventDetails.cancel()`); o `onValueChange` não recebe `[]` |
 | Guardar a exibição | `storageKey` (uma chave por tela, como `"chamados:exibicao"`): guarda a escolha no `localStorage` e a devolve na próxima visita, no modo não controlado |
 | Item e seu valor | `ToggleGroupItem` com `value` |
@@ -158,9 +165,9 @@ Arquivo: `registry/cit/ui/toggle-group.tsx`, que usa o `toggleVariants` do `regi
 | Grupo inteiro desabilitado | `disabled` no `ToggleGroup` |
 | Espaço entre itens | `gap` de `--spacing` vezes o `spacing` |
 | Borda que não dobra | no `outline` segmentado, cada item depois do primeiro leva `-ms-px`; o pressionado sobe com `z-[1]` e o foco com `z-10` |
-| De 2 a 5 itens | o `ToggleGroup` conta os itens ao montar e avisa no console, só no desenvolvimento, quando passa disso |
+| De 2 a 5 itens (pílulas: de 2 a 7) | o `ToggleGroup` conta os itens ao montar e avisa no console, só no desenvolvimento, quando passa disso |
 | Realce com Tooltip | o pressionado também vale por `aria-pressed` e `aria-checked`, além do `data-pressed`: o item com `tooltip` é montado como gatilho do Tooltip e o realce não depende de qual atributo chega ao botão |
-| Sem quebra de linha | `flex-nowrap` no grupo. A troca por `Select` abaixo de 768px é de quem monta a tela |
+| Quebra de linha | segmentado: `flex-nowrap`, e a troca por `Select` abaixo de 768px é de quem monta a tela; pílulas: `flex-wrap` com `gap-2` |
 | Área de toque | `touch-target`, vindo do Toggle |
 
 O item com rótulo troca o `px-2` e a largura mínima do Toggle por `px-4` e `min-w-0`; o só com ícone fica com os do Toggle.

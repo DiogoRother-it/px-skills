@@ -34,7 +34,7 @@
 | Tamanho | Trilho | Identificador | Quando usar |
 |---|---|---|---|
 | Pequeno | 14 × 24 | `sm` | Linha de tabela e listas densas |
-| Médio | 18 × 32 | `default` | Listas de configurações e o caso comum |
+| Médio | 20 × 32 | `default` | Listas de configurações e o caso comum |
 
 ## Especificação
 

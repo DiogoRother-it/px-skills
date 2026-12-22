@@ -25,8 +25,8 @@ Uma só, na largura do Toast.
 Em andamento:
 1. **Título:** o que está acontecendo, com o total ("Fechando 48 chamados…").
 2. **Andamento:** "12 de 48" e a barra do Progress, determinada. Com lote esperando, "1 na fila" na mesma linha, à direita (decidido em 18/12/2026).
-3. **Ocultar:** botão Fantasma `sm`, à direita, antes do Cancelar (decidido em 18/12/2026).
-4. **Cancelar** (só quando a ação permite): botão Secundário `sm`, à direita, por último.
+3. **Ocultar:** botão Fantasma `sm`, numa linha abaixo da barra, à direita, antes do Cancelar (decidido em 18/12/2026; linha própria decidida em 22/12/2026).
+4. **Cancelar** (só quando a ação permite): botão Secundário `sm`, na mesma linha do Ocultar, por último.
 
 Resultado:
 1. **Ícone e título** do Toast: sucesso, aviso (parte falhou), erro (tudo falhou) ou ícone de X (cancelado).
@@ -45,6 +45,8 @@ Resultado:
 | Barra | 8px de altura, raio total, na largura do aviso | Progress (`h-2 rounded-full`) |
 | Ocultar | 32px de altura | Button `ghost` `sm` (`h-8`) |
 | Cancelar | 32px de altura | Button `secondary` `sm` (`h-8`) |
+| Espaço entre a barra e a linha dos botões | 8px | `gap-2` |
+| Linha dos botões | abaixo da barra, alinhada à direita | `flex justify-end` |
 | Espaço entre Ocultar e Cancelar | 8px | `gap-2` |
 | Espaço entre "12 de 48" e "1 na fila" | no mínimo 8px; "1 na fila" encostado à direita | `gap-2` |
 | Espaço entre a contagem e "Ver falhas" | 4px | `gap-1` |
