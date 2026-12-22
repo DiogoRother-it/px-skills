@@ -67,7 +67,7 @@ Altura da área da tabela: uma altura máxima liga a rolagem vertical dentro del
 | Coluna de valores | largura mínima do bloco de números: 12 caracteres, ajustável | | `12ch` |
 | Linha de estado | 160px de altura mínima (cresce com o conteúdo), ícone de 32px, 8px entre as partes, 8px acima da ação | | `h-40`, `size-8`, `gap-2`, `mt-2` |
 | Legenda | 16px acima | | `mt-4` |
-| Botão de ação na linha | 24px (`icon-xs`), área de toque de 44px | | Button |
+| Botões da coluna de ações | 32px (`icon-sm`), 8px entre eles, área de toque de 44px abaixo de 768px | | Button |
 | Faixa "selecionar todos" | padding 16px nas laterais e 8px em cima e embaixo, raio 8px, 8px entre as partes | | `px-4 py-2 rounded-md gap-x-2` |
 | Barra de seleção | a 24px do fim da tela; largura no máximo a da tela menos 16px de cada lado; padding 24px nas laterais (16px abaixo de 640px) e 8px em cima e embaixo; raio 12px; 16px entre os blocos; separador de 32px de altura | | `bottom-6`, `max-w-[calc(100%-2rem)]`, `px-6 py-2`, `rounded-lg`, `gap-4`, `h-8 w-px` |
 | Ação em lote | ícone de 20px em cima, rótulo embaixo, 4px entre eles; padding 8px nas laterais e 4px em cima e embaixo; raio 8px | | `size-5`, `gap-1`, `px-2 py-1`, `rounded-md` |
@@ -218,7 +218,7 @@ Título nunca genérico ("Sem dados").
 - No cartão empilhado, as colunas secundárias podem sair.
 - Paginação no celular: "Anterior" e "Próximo" viram só a seta.
 - Barra de seleção abaixo de 640px: duas linhas, contador e X em cima, ações embaixo.
-- Botões de linha (24px) ficam dentro de uma área de toque de 44px.
+- Os botões da coluna de ações (32px) ficam dentro de uma área de toque de 44px abaixo de 768px.
 
 ## Acessibilidade
 
@@ -406,7 +406,7 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableActionsHead`, `TableActionsCe
 - Barra de ações em lote: a `BulkActionsBar` (ficha própria). A `TableSelectionBar` está `@deprecated`: aceita as mesmas props e monta a `BulkActionsBar` por dentro, até a próxima versão maior.
 - Linha de estado: a `TableStateRow` monta o Empty `section` dentro da célula (ícone em círculo de 48px; no erro, o ícone em `--destructive`).
 - Com `stackOnMobile` ou `stackOnNarrow` e a variante `spaced`, a Table avisa no console do desenvolvimento (não trava no tipo).
-- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões centralizados com 8px entre eles, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho preso usa o fundo de `--table-surface`, que por padrão é o `--page`; com a tabela dentro de um Card, defina `--table-surface: var(--card)` no contêiner. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
+- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões centralizados com 8px entre eles, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos (transparente). Quando a tabela rola de lado, defina `--table-surface` no contêiner com a cor que está atrás dela (`var(--page)` na página, `var(--card)` dentro de um Card): o cabeçalho preso fica opaco nessa cor e os rótulos que passam por baixo não aparecem. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
 - O empilhamento usa o `@utility table-stack`, que vem no `css` do item do registry.
 
 ```tsx

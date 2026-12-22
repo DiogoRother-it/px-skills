@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.3 — 2026-12-22
+
+**@cit 72e3606.** Na Table, o cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos, e a ficha passa a dizer 32px nos botões da coluna de ações.
+
 ## 1.38.2 — 2026-12-22
 
 **@cit 406cbbb.** A Table ganha a coluna de ações do ITSM: rótulo "Ações", um CTA Primário só com ícone sempre à vista e o "⋮" Secundário com as outras ações, 32px, 8px entre eles, presa à direita. Todo "Mais ações" do DS passa a usar ⋮ (três pontos na vertical).
