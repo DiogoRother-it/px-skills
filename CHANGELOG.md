@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.7 — 2026-12-22
+
+**@cit b756617.** A porcentagem da pílula de agentes passa a ser a média das tarefas em aberto (com uma só aguardando você, mostrava 100%). A célula de ações da Table tem o mesmo fundo das outras células: não vira bloco no escuro nem corta as divisórias.
+
 ## 1.38.6 — 2026-12-22
 
 **@cit 377c4a3.** A bandeira do idioma no menu da conta passa a 18 por 12px (proporção 3:2) e preenche a caixa, sem a faixa branca em cima nem o corte embaixo.

@@ -147,7 +147,7 @@ Na última coluna, **a coluna de ações** (decidido em 22/12/2026, no modelo do
 | Secundária | Depois do CTA, no máximo uma ação à vista: Button Secundário só com ícone, `icon-sm` (32px), com tooltip. Se for Excluir, Perigo secundário (`destructive-secondary`), que abre Alert Dialog |
 | Mais ações | Por último, o botão "⋮" (três pontos na vertical), Button Secundário só com ícone, `icon-sm` (32px), com tooltip "Mais ações", que abre o Dropdown Menu com as outras ações (Guia 4) |
 | Espaço entre os botões | 8px |
-| Posição | Presa à direita: continua à vista quando a tabela rola de lado. Fundo da linha (o do card, ou `--muted` na linha selecionada) |
+| Posição | Presa à direita: continua à vista quando a tabela rola de lado. O mesmo fundo das outras células da linha, inclusive no hover e na linha selecionada |
 
 **Ordem: CTA, secundária, "⋮"** (decidido em 22/12/2026, depois de pesquisa de mercado). Na linha, a ação mais importante vem primeiro, da esquerda para a direita, e o "⋮" fica sempre no fim.
 
@@ -424,7 +424,7 @@ Partes: `Table`, `TableHeader`, `TableHead`, `TableActionsHead`, `TableActionsCe
 - Barra de ações em lote: a `BulkActionsBar` (ficha própria). A `TableSelectionBar` está `@deprecated`: aceita as mesmas props e monta a `BulkActionsBar` por dentro, até a próxima versão maior.
 - Linha de estado: a `TableStateRow` monta o Empty `section` dentro da célula (ícone em círculo de 48px; no erro, o ícone em `--destructive`).
 - Com `stackOnMobile` ou `stackOnNarrow` e a variante `spaced`, a Table avisa no console do desenvolvimento (não trava no tipo).
-- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões na ordem CTA, secundária e "⋮", com 8px entre eles; `slots` reserva o espaço da linha com mais botões, de 1 a 3, padrão 2, e os botões ficam alinhados à esquerda nele, presa à direita, com o fundo da linha, e o clique nela não chega à linha). O cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos (transparente). Quando a tabela rola de lado, defina `--table-surface` no contêiner com a cor que está atrás dela (`var(--page)` na página, `var(--card)` dentro de um Card): o cabeçalho preso fica opaco nessa cor e os rótulos que passam por baixo não aparecem. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
+- Coluna de ações: `TableActionsHead` (rótulo "Ações", presa à direita) e `TableActionsCell` (botões na ordem CTA, secundária e "⋮", com 8px entre eles; `slots` reserva o espaço da linha com mais botões, de 1 a 3, padrão 2, e os botões ficam alinhados à esquerda nele, presa à direita, com o mesmo fundo das outras células, e o clique nela não chega à linha). O cabeçalho "Ações" tem o mesmo fundo dos outros cabeçalhos (transparente). Quando a tabela rola de lado, defina `--table-surface` no contêiner com a cor que está atrás dela (`var(--page)` na página, `var(--card)` dentro de um Card): o cabeçalho preso fica opaco nessa cor e os rótulos que passam por baixo não aparecem. Dentro: o CTA `<Button size="icon-sm" tooltip="Ver" aria-label="Ver chamado 123">` e o `<DropdownMenuMoreTrigger variant="secondary" aria-label="Mais ações do chamado 123" />` dentro do `DropdownMenu`.
 - O empilhamento usa o `@utility table-stack`, que vem no `css` do item do registry.
 
 ```tsx
