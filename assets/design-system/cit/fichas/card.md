@@ -92,7 +92,7 @@ Uma densidade por grade.
 | Borda | 1px (`elevated` e `flat`); sem borda no `ghost` | | `border` |
 | Barra de acento | 4px | 4px | `w-1` / `h-1` |
 | Variação da métrica | seta de 16px, 4px até o valor | | `gap-1` |
-| Botão "…" no canto | 32px (`icon-sm`), área de toque de 44px | | |
+| Botão "⋮" no canto | 32px (`icon-sm`), área de toque de 44px | | |
 
 **Cores por variante e estado**
 
@@ -135,11 +135,11 @@ Um card tem **um só jeito** de ser usado: ou ele inteiro é o alvo, ou ele tem 
 | Forma | Quando | Como fica |
 |---|---|---|
 | **Clicável inteiro** | O card tem um destino só: abrir o detalhe, o Sheet ou outra página | Cursor de mão, sombra maior no hover, contorno de foco. **Sem botões, links ou campos dentro** |
-| **Com ações** | O card tem mais de uma coisa a fazer, ou a ação não é "abrir" | Card não clicável. Ações no canto do cabeçalho (botão "…" `ghost` `icon-sm` com Dropdown Menu) ou no rodapé (botões) |
+| **Com ações** | O card tem mais de uma coisa a fazer, ou a ação não é "abrir" | Card não clicável. Ações no canto do cabeçalho (botão "⋮" `ghost` `icon-sm` com Dropdown Menu) ou no rodapé (botões) |
 
 - **Clicável que leva a outra página é link** (Guia 5): muda o endereço, então abre com Ctrl+clique em nova aba e é anunciado como link. O card inteiro é um elemento `a` com `href`.
 - **Clicável que abre Sheet ou Dialog é botão** (Guia 5): o card inteiro é um elemento `button` com `type="button"`.
-- **Clicável com uma ação extra:** só o botão "…" no canto do cabeçalho, que não dispara o clique do card, como na linha da Table. Mais que isso, vira card com ações. O alvo é o título (um link), que estende a área de clique ao card todo; a ação do canto fica por cima e não dispara o card.
+- **Clicável com uma ação extra:** só o botão "⋮" no canto do cabeçalho, que não dispara o clique do card, como na linha da Table. Mais que isso, vira card com ações. O alvo é o título (um link), que estende a área de clique ao card todo; a ação do canto fica por cima e não dispara o card.
 - **Seleção** (marcar vários cards) não faz parte do Card: para seleção em lote, use Table. Entra no Card só se um produto pedir.
 
 ## Posição
@@ -172,7 +172,7 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 
 - Grade de cards: 1 coluna abaixo de 640, 2 a partir de 640, 3 a partir de 1024, 4 a partir de 1280, conforme o tamanho do card.
 - No celular, o card ocupa a largura toda e o rodapé empilha os botões, com o primário em cima.
-- Botão "…" no canto (32px) dentro de uma área de toque de 44px.
+- Botão "⋮" no canto (32px) dentro de uma área de toque de 44px.
 
 ## Acessibilidade
 
@@ -211,7 +211,7 @@ O Card não tem desabilitado. Card que não serve agora não aparece.
 - Partes: `CardHeader` (cabeçalho), `CardTitle` (título), `CardDescription` (descrição), `CardAction` (ação no canto), `CardContent` (corpo), `CardFooter` (rodapé), `CardMedia` (capa) e `CardMetricDelta` (variação).
 - Clicável que leva a outra página: `<Card interactive render={<a href="…" />}>`.
 - Clicável que abre Sheet ou Dialog: `<Card interactive render={<button type="button" />}>`.
-- Clicável com o "…": o alvo é o título, `<CardTitle render={<a href="…" />}>`, com um `after` que cobre o card; o `CardAction` fica com `relative z-20`, por cima.
+- Clicável com o "⋮": o alvo é o título, `<CardTitle render={<a href="…" />}>`, com um `after` que cobre o card; o `CardAction` fica com `relative z-20`, por cima.
 - A barra de acento só liga `overflow-hidden` no card quando existe, para não cortar menus e tooltips dos cards sem acento.
 - A tinta usa `color-mix(in oklab, <cor> 8%, var(--card))` no fundo e 25% na borda.
 

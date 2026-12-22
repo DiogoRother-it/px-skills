@@ -8,7 +8,7 @@
 | Use quando | Não use quando, e use |
 |---|---|
 | Um indicador de painel merece destaque próprio (padrão Dashboard) | São vários números do mesmo assunto, lidos juntos → **Stat Group** |
-| Cada indicador tem estado próprio (carrega, falha) ou ação própria ("…") | São registros com os mesmos campos → **Table** |
+| Cada indicador tem estado próprio (carrega, falha) ou ação própria ("⋮") | São registros com os mesmos campos → **Table** |
 | O indicador vem com a forma da série (gráfico com **Sparkline**) | O número é um campo de um registro → **Description List** |
 
 **Parecidos:** é o uso "Resumo (métrica)" da ficha do Card, pronto. Vale tudo o que a ficha do Card diz sobre variante, acento, densidade e grade.
@@ -23,7 +23,7 @@ As do Card (variante, acento, posição do acento e densidade), repassadas. Na g
 
 1. Rótulo: o que mede, como título do card (h3 por padrão; o nível é configurável de h2 a h6).
 2. Descrição opcional.
-3. Ação opcional no canto (o botão "…").
+3. Ação opcional no canto (o botão "⋮").
 4. Valor em destaque, com unidade opcional.
 5. Variação (um **Trend**) e contexto.
 6. Gráfico opcional.

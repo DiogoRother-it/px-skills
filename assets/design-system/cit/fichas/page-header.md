@@ -29,7 +29,7 @@ Nenhuma. O nível do título pode ser 2 quando a página já tem um `<h1>` em ou
 | 3 | **Status** (um Badge), ao lado do título | Não |
 | 4 | **Descrição**, embaixo do título | Não |
 | 5 | **Ações**, à direita; a principal por último | Não |
-| 6 | **Mais ações** ("…"), só abaixo de 768px, antes da principal | Só com ações secundárias |
+| 6 | **Mais ações** ("⋮"), só abaixo de 768px, antes da principal | Só com ações secundárias |
 | 7 | **Conteúdo extra**, embaixo de tudo | Não |
 
 O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele.
@@ -47,7 +47,7 @@ O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele
 | Descrição, linhas | até 2; o resto é cortado com reticências na tela (o leitor de tela lê tudo) | `line-clamp-2` |
 | Espaço entre as ações | 8px | `gap-2` |
 | Botões das ações | 40px, o tamanho padrão do Button | ficha do Button |
-| Botão "…" | o tamanho só com ícone do Button | ficha do Button |
+| Botão "⋮" | o tamanho só com ícone do Button | ficha do Button |
 
 ### Cores
 
@@ -57,7 +57,7 @@ O Page Header fica no conteúdo, abaixo do cabeçalho global, e não dentro dele
 | Descrição | `--muted-foreground` |
 | Ação principal | Button Primário |
 | Ações secundárias | Button Secundário; Excluir em Perigo secundário; também aceita Fantasma |
-| Botão "…" | Button Secundário |
+| Botão "⋮" | Button Secundário |
 
 ### Tipografia
 
@@ -82,19 +82,19 @@ As ações seguem os estados do Button (desabilitado em cores, foco de 2px, deci
 
 - Sem comportamento próprio: **o cabeçalho não fixa no topo ao rolar**, nem em página longa (decidido em 17/12/2026).
 - **Sem botão "Voltar" no detalhe.** A volta para a listagem é só pelo breadcrumb (decidido em 17/12/2026).
-- No celular, **a principal fica à vista e só as secundárias vão para o "…"** ("Mais ações"), como está (decidido em 17/12/2026). O "…" abre um Dropdown Menu com as secundárias; Excluir aparece como item `destructive`.
+- No celular, **a principal fica à vista e só as secundárias vão para o "⋮"** ("Mais ações"), como está (decidido em 17/12/2026). O "⋮" abre um Dropdown Menu com as secundárias; Excluir aparece como item `destructive`.
 
 ## Responsivo
 
 | Largura | Como fica |
 |---|---|
 | A partir de 768px | Título e descrição à esquerda, ações à direita na mesma faixa; quebram para baixo, alinhadas à direita, quando não cabem |
-| Abaixo de 768px | Título na largura toda; embaixo, à direita, o "…" com as secundárias e a principal à vista |
+| Abaixo de 768px | Título na largura toda; embaixo, à direita, o "⋮" com as secundárias e a principal à vista |
 
 ## Acessibilidade
 
 - O título é o `<h1>` da página: um só por página.
-- O "…" é botão só com ícone, com tooltip e nome acessível ("Mais ações", decisão 2).
+- O "⋮" é botão só com ícone, com tooltip e nome acessível ("Mais ações", decisão 2).
 - O breadcrumb tem nome ("Trilha de navegação") e a página atual com `aria-current`.
 
 ## Faça / Não faça
@@ -117,7 +117,7 @@ As ações seguem os estados do Button (desabilitado em cores, foco de 2px, deci
 | `status` | Um `Badge` |
 | `actions` | Lista de `PageHeaderAction`: `id`, `label`, `icon`, `onClick`, `href` (vira link), `primary` (a principal), `variant` (`secondary`, padrão, `destructive-secondary` ou `ghost`), `disabled` |
 | `headingLevel` | 1 (padrão) ou 2 |
-| `moreActionsLabel` | Nome do botão "…" (padrão "Mais ações"), que vira tooltip e nome acessível |
+| `moreActionsLabel` | Nome do botão "⋮" (padrão "Mais ações"), que vira tooltip e nome acessível |
 | `children` | O conteúdo extra |
 
 ```tsx
@@ -133,7 +133,7 @@ As ações seguem os estados do Button (desabilitado em cores, foco de 2px, deci
 
 O que o React já faz sozinho:
 - Põe a principal por último, seja qual for a posição dela em `actions`.
-- Abaixo de 768px, esconde as secundárias e mostra o "…", que abre um `DropdownMenu` com elas; `destructive-secondary` vira item `destructive`.
+- Abaixo de 768px, esconde as secundárias e mostra o "⋮", que abre um `DropdownMenu` com elas; `destructive-secondary` vira item `destructive`.
 - Ação com `href` vira link; desabilitada, perde o endereço e ganha `aria-disabled`.
 - Corta a descrição em 2 linhas (`line-clamp-2`).
 

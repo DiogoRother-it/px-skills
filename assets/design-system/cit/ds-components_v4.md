@@ -916,7 +916,7 @@ Para indicadores e métricas. Anatomia: Container + Título + Valor principal (d
 Leitura de conteúdo, sem ação. Priorizar escaneabilidade e hierarquia clara. Usar quando dados são descritivos, não estruturados em tabela.
 
 **Card Interativo**
-Clicável total ou com ações internas. Deve indicar claramente a interatividade (hover state, cursor). Evitar múltiplos pontos clicáveis conflitantes. Clicável total é `interactive` com `render` de link ou botão; com o "…" no canto, o `CardTitle` é o alvo e o "…" fica por cima.
+Clicável total ou com ações internas. Deve indicar claramente a interatividade (hover state, cursor). Evitar múltiplos pontos clicáveis conflitantes. Clicável total é `interactive` com `render` de link ou botão; com o "⋮" no canto, o `CardTitle` é o alvo e o "⋮" fica por cima.
 
 ---
 
@@ -952,7 +952,7 @@ Data Grid (edição na célula, colunas configuráveis) fica fora do DS até um 
 Leitura passiva, sem interação complexa. Priorizar legibilidade e alinhamento correto de dados: tudo centralizado; em dados quantitativos (valores, quantidades, totais, percentuais), a coluna continua centralizada e os valores ficam alinhados entre si, à direita num bloco centralizado (`TableCell numeric`). Variações: com/sem zebra (`striped`), com/sem footer.
 
 **Table com Interações**
-CRUDs e gestão de dados. Suporta ações por linha (inline ou no "…" da linha, que é um Dropdown Menu; o Context Menu do botão direito só repete essas ações), seleção com checkbox (`useRowSelection`, com "Selecionar todos os N resultados" no `TableSelectAllBanner`), e ordenação por coluna (`useTableSort`). Não sobrecarregar cada linha com excesso de ações.
+CRUDs e gestão de dados. Suporta ações por linha (inline ou no "⋮" da linha, que é um Dropdown Menu; o Context Menu do botão direito só repete essas ações), seleção com checkbox (`useRowSelection`, com "Selecionar todos os N resultados" no `TableSelectAllBanner`), e ordenação por coluna (`useTableSort`). Não sobrecarregar cada linha com excesso de ações.
 
 **Table com Expansão** (a criar, decisão 13)
 Para dados hierárquicos. Clique na linha expande/recolhe conteúdo adicional abaixo. Não esconder informação crítica na expansão. A regra entra na ficha quando for desenhada.

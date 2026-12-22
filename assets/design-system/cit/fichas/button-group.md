@@ -22,7 +22,7 @@
 |---|---|
 | 2 a 5 ações relacionadas, todas visíveis | **Button Group** |
 | Uma ação principal frequente com variações dela (Salvar / Salvar e novo) | Split Button |
-| Lista de ações sobre um item (botão "…" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
+| Lista de ações sobre um item (botão "⋮" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
 | Atalho pelo botão direito | Context Menu, sempre repetindo ações que já estão visíveis em outro lugar |
 
 ## Variantes e tamanhos
@@ -97,7 +97,7 @@ O grupo em si não tem estado. Cada botão segue os estados do Button (padrão, 
 ## Responsivo
 
 - Abaixo de 768px, cada botão tem a área de toque de 44 × 44px do Button (decisão 18), por dentro, sem mudar o desenho.
-- **Quando o grupo não cabe na largura** (no celular ou numa coluna estreita), as ações que sobram vão para o "…", como no Page Header (decidido em 18/12/2026).
+- **Quando o grupo não cabe na largura** (no celular ou numa coluna estreita), as ações que sobram vão para o "⋮", como no Page Header (decidido em 18/12/2026).
 
 ## Acessibilidade
 

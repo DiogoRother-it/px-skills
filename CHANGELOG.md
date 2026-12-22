@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.2 — 2026-12-22
+
+**@cit 406cbbb.** A Table ganha a coluna de ações do ITSM: rótulo "Ações", um CTA Primário só com ícone sempre à vista e o "⋮" Secundário com as outras ações, 32px, 8px entre eles, presa à direita. Todo "Mais ações" do DS passa a usar ⋮ (três pontos na vertical).
+
 ## 1.38.1 — 2026-12-22
 
 **@cit bb93fa1 (depois da 1.8.0).** As fichas trazem o Toggle Group em pílulas para filtros rápidos (soltas, ponta redonda, quebram linha, de 2 a 7, a ligada em verde claro com borda verde, nunca o verde cheio do botão principal), o Batch Toast com Ocultar e Cancelar numa linha abaixo da barra e o tamanho do Switch corrigido (20 × 32).

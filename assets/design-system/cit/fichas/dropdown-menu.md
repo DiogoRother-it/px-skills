@@ -7,14 +7,14 @@
 
 | Use quando | Não use quando, e use |
 |---|---|
-| Várias ações sobre um item: o botão "…" na linha da tabela ou no card | São 2 a 5 ações que cabem e devem ficar visíveis → **Button Group** (Guia 4) |
+| Várias ações sobre um item: o botão "⋮" na linha da tabela ou no card | São 2 a 5 ações que cabem e devem ficar visíveis → **Button Group** (Guia 4) |
 | Ações da página ou da seleção que não cabem no cabeçalho: o botão "Ações" | É a ação principal com variações dela (Salvar / Salvar e novo) → **Split Button** (Guia 4) |
 | Ações raras, que não merecem botão próprio | É escolher o valor de um campo → **Select** ou **Combobox** (Guia 1) |
 | | É ir para outra página → **Link** (Guia 5); menu de navegação → **Navigation Menu** |
 | | É atalho de comandos e busca → **Command** (Guia 1) |
 | | É conteúdo ou formulário rápido → **Popover** (Guia 3) |
 
-**Parecidos:** Guia 4 (ações agrupadas). **Context Menu** é o mesmo menu aberto pelo botão direito: é só atalho e sempre repete ações que já estão visíveis em outro lugar, em geral no "…" da mesma linha. Nunca é o único caminho para uma ação.
+**Parecidos:** Guia 4 (ações agrupadas). **Context Menu** é o mesmo menu aberto pelo botão direito: é só atalho e sempre repete ações que já estão visíveis em outro lugar, em geral no "⋮" da mesma linha. Nunca é o único caminho para uma ação.
 
 ## Variantes
 
@@ -41,7 +41,7 @@ O gatilho segue a ficha do Button:
 
 | Gatilho | Como é | Onde |
 |---|---|---|
-| "…" | Botão só com ícone, `ghost`, ícone de três pontos na horizontal, **com tooltip** "Mais ações" | Linha de tabela (`icon-xs`, 24), card (`icon-sm`, 32) |
+| "⋮" | Botão só com ícone, ícone de três pontos na vertical (decidido em 22/12/2026), **com tooltip** "Mais ações". `secondary` na coluna de ações da Table e nos Cartões; `ghost` no resto | Linha de tabela e card (`icon-sm`, 32) |
 | "Ações" | Botão `secondary` com rótulo e seta para baixo à direita | Cabeçalho da página ou de seção |
 
 ## Especificação
@@ -102,7 +102,7 @@ Sem opacidade no desabilitado (decisão 18). **Item bloqueado** (decidido em 21/
 ## Posição
 
 - O menu abre **embaixo** do gatilho, alinhado ao início (borda esquerda), a 4px dele. Se não há espaço, vira para cima.
-- No "…" da última coluna de uma tabela, alinhar pelo fim (borda direita), para o menu não sair da tela.
+- No "⋮" da última coluna de uma tabela, alinhar pelo fim (borda direita), para o menu não sair da tela.
 - O submenu abre à direita do item.
 
 ## Estados
@@ -138,7 +138,7 @@ Sem opacidade no desabilitado (decisão 18). **Item bloqueado** (decidido em 21/
 ## Responsivo
 
 - No celular, o menu continua ancorado no gatilho; abaixo de 768px, cada item (comum, de marcar, de escolha e o que abre submenu) tem no mínimo 44px de altura, a área de toque da decisão 18. Sem painel vindo de baixo: o Drawer saiu do DS (decisão 10). Menu longo no celular é sinal de que a tela precisa de outra organização.
-- O gatilho "…" de 24px fica dentro de uma área de toque de 44px.
+- O gatilho "⋮" fica dentro de uma área de toque de 44px abaixo de 768px.
 - Context Menu no toque abre por pressão longa; por isso ele nunca pode ser o único caminho.
 - Submenu no celular: evite.
 
@@ -155,9 +155,9 @@ Sem opacidade no desabilitado (decisão 18). **Item bloqueado** (decidido em 21/
 | Faça | Não faça |
 |---|---|
 | Editar, Duplicar, separador, Excluir | Excluir no meio da lista, ou primeiro |
-| "…" com tooltip "Mais ações" na linha da tabela | "…" sem tooltip, ou um ícone diferente em cada tela |
+| "⋮" com tooltip "Mais ações" na linha da tabela | "⋮" sem tooltip, ou um ícone diferente em cada tela |
 | Excluir no menu abrindo o Alert Dialog | Excluir que apaga direto, ao clicar no item |
-| As mesmas ações no "…" e no botão direito | Ação que só existe no botão direito |
+| As mesmas ações no "⋮" e no botão direito | Ação que só existe no botão direito |
 | Item bloqueado com o motivo, quando ele não é óbvio | Item desabilitado sem explicação, que a pessoa não sabe por que não funciona |
 | Split Button para Salvar / Salvar e novo | Dropdown Menu com variações da ação principal |
 | Select para escolher o status do chamado | Dropdown Menu fazendo papel de campo de formulário |
@@ -178,7 +178,7 @@ Arquivo: `registry/cit/ui/dropdown-menu.tsx` (o Context Menu, com as mesmas clas
 | Atalho | `DropdownMenuShortcut` |
 | Recuo | prop `inset` no item e no rótulo |
 | Item bloqueado | `blockedReason` (texto) no `DropdownMenuItem` (decidido em 21/12/2026): o item fica `disabled` no Base UI, que o mantém focável pelas setas com `aria-disabled="true"` e não roda o `onClick`; marca `data-blocked`, devolve o ponteiro ao item e abre um `Tooltip` controlado no hover (500ms) e no foco pelo teclado. O motivo também vai num texto oculto ligado por `aria-describedby` |
-| Gatilho "…" | `DropdownMenuMoreTrigger`: Button `ghost` só com ícone (três pontos), `size` `icon-xs` (linha de tabela) ou `icon-sm` (padrão, card), `label` (tooltip, padrão "Mais ações") e `aria-label` para o nome mais longo, que começa pelo `label` ("Mais ações do chamado 123") |
+| Gatilho "⋮" | `DropdownMenuMoreTrigger`: Button só com ícone (três pontos na vertical), `variant` `ghost` (padrão) ou `secondary` (coluna de ações da Table e Cartões), `size` `icon-sm` (padrão) ou `icon-xs` (lista densa), `label` (tooltip, padrão "Mais ações") e `aria-label` para o nome mais longo, que começa pelo `label` ("Mais ações do chamado 123") |
 | Lista de ações | `DropdownMenuActions` com `actions` (`id`, `label`, `icon`, `onClick`, `variant`, `disabled`, `blockedReason`, `shortcut`): as comuns na ordem da lista, as de perigo no fim, depois de um separador. A mesma lista alimenta o `ContextMenuActions` da mesma linha |
 | Perigo no fim | ao abrir, o `DropdownMenuContent` confere a ordem e avisa no console, só no desenvolvimento, se o item `destructive` não vem por último, depois de um separador |
 

@@ -10,7 +10,7 @@
 | Há uma ação padrão, a mais usada, e variações dela (Salvar, com Salvar e novo e Salvar como rascunho no menu) | Só existe uma ação → **Button** |
 | As ações são da mesma família, com frequências diferentes | As ações do menu não são variações da principal → **Dropdown Menu** (Guia 4) |
 | | São 2 a 5 ações de mesmo peso, todas à vista → **Button Group** (Guia 4) |
-| | Lista de ações sobre um item ("…" na linha) → **Dropdown Menu** (Guia 4) |
+| | Lista de ações sobre um item ("⋮" na linha) → **Dropdown Menu** (Guia 4) |
 | | É ir para outra página → **Link** (Guia 5) |
 
 **Parecidos:** Guia 4 (ações agrupadas). A regra do Guia 4: não use Split Button com ações que não são variações da principal.
@@ -21,7 +21,7 @@
 |---|---|
 | 2 a 5 ações relacionadas, todas visíveis | Button Group |
 | Uma ação principal frequente com variações dela (Salvar / Salvar e novo) | **Split Button** |
-| Lista de ações sobre um item (botão "…" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
+| Lista de ações sobre um item (botão "⋮" na linha ou "Ações" no cabeçalho) | Dropdown Menu |
 | Atalho pelo botão direito | Context Menu, sempre repetindo ações que já estão visíveis em outro lugar |
 
 ## Variantes e tamanhos
