@@ -3,6 +3,10 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.6 — 2026-12-22
+
+**@cit 377c4a3.** A bandeira do idioma no menu da conta passa a 18 por 12px (proporção 3:2) e preenche a caixa, sem a faixa branca em cima nem o corte embaixo.
+
 ## 1.38.5 — 2026-12-22
 
 **@cit 050c371.** No menu da conta do Cabeçalho global, a bandeira do idioma escolhido fica à esquerda, no lugar do ícone, como os outros itens: sem o ícone de idiomas e nunca solta entre o texto e a seta.

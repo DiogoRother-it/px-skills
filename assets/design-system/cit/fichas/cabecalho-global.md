@@ -61,7 +61,7 @@ Nos dois estados oficiais:
 - **A troca de idioma fica só no menu da conta (avatar)**, em Idioma (decidido em 22/12/2026). Nenhuma tela, barra ou cabeçalho do produto tem outro seletor de idioma: nada de fila de botões ou seletor solto. Tela sem o cabeçalho (login, erro solto) segue o idioma guardado da pessoa ou o do navegador.
 - **Itens do menu da conta com ícone** (decidido em 22/12/2026): Idioma leva a bandeira do idioma escolhido **à esquerda, no lugar do ícone**, como os outros itens (sem o ícone de idiomas e nunca solta entre o texto e a seta); Tema, o sol ou a lua do tema atual; Acessibilidade, o ícone de acessibilidade; Ajuda, o ponto de interrogação; Sair, a seta de saída. Dentro do submenu de Idioma, cada idioma tem a bandeira antes do nome; no de Tema, o sol e a lua.
 - **Idiomas obrigatórios:** português (pt-BR, Brasil), inglês (en-US, Estados Unidos), espanhol (es-ES, Espanha) e árabe (ar-SA, Arábia Saudita). Cada um escrito na própria língua ("Português", "English", "Español", "العربية"). Em árabe, a tela vira da direita para a esquerda.
-- **Bandeira em imagem (SVG), nunca em emoji:** o Windows não desenha bandeira em emoji e mostra as letras do país. O @cit traz as bandeiras do pacote `country-flag-icons` (licença MIT), com 16 por 12px e contorno de 1px em `--border`.
+- **Bandeira em imagem (SVG), nunca em emoji:** o Windows não desenha bandeira em emoji e mostra as letras do país. O @cit traz as bandeiras do pacote `country-flag-icons` (licença MIT), com 18 por 12px, a proporção 3:2 do desenho (numa caixa 4:3, sobra uma faixa em cima e embaixo e a bandeira parece cortada), e contorno de 1px em `--border`.
 
 ### Medidas
 
