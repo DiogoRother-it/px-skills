@@ -10,6 +10,10 @@
 //   3. CIT_REGISTRY_TOKEN ausente → local, instantâneo
 //   4. Sandbox no DS antigo (@centralit, descontinuado) → local, instantâneo
 //
+// E um lembrete, só para o Claude: a regra do design system. Vai em toda sessão de projeto
+// com as fichas instaladas, porque telas foram construídas sem ninguém abrir as fichas. A
+// pessoa não vê nada, então não conta como aviso.
+//
 // Regras de ouro deste arquivo:
 //   - SILÊNCIO QUANDO ESTÁ TUDO CERTO. Aviso que aparece toda sessão vira ruído
 //     e as pessoas aprendem a ignorar — que é exatamente a falha que ele existe
@@ -158,12 +162,24 @@ async function main() {
     }
   }
 
-  // Silêncio quando está tudo certo.
-  if (!avisos.length) return
+  // Lembrete da regra do design system: contexto do Claude, sem mensagem para a pessoa.
+  if (!ehDsAntigo() && existsSync(join(RAIZ, "docs", "design-system", "fichas"))) {
+    contexto.push(
+      `Regra deste projeto para qualquer UI (criar, alterar ou testar): rode a skill da etapa ` +
+        `(px-request e px-proto para tela nova, px-change para ajuste) e abra a ficha de cada componente ` +
+        `usado em docs/design-system/fichas/ e o guia do grupo em docs/design-system/guias-de-escolha.md. ` +
+        `A versão vigente é a do ARK, espaço ds-cit. A ficha manda no uso do componente; exceção só com o ok ` +
+        `específico do PX responsável, citando a regra. No fim, diga quais fichas abriu: cit-check e lint não ` +
+        `verificam as regras de uso. Repita isto na instrução de cada subagente que mexer em UI.`,
+    )
+  }
+
+  // Silêncio quando não há nada a dizer.
+  if (!avisos.length && !contexto.length) return
 
   process.stdout.write(
     JSON.stringify({
-      systemMessage: "⚠️  px-skills\n" + avisos.map((l) => "   " + l).join("\n"),
+      ...(avisos.length ? { systemMessage: "⚠️  px-skills\n" + avisos.map((l) => "   " + l).join("\n") } : {}),
       hookSpecificOutput: {
         hookEventName: "SessionStart",
         additionalContext: contexto.join("\n\n"),

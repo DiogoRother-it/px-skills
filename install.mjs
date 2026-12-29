@@ -7,6 +7,7 @@
 
 import { fileURLToPath } from "node:url"
 import { dirname, join, relative } from "node:path"
+import { createHash } from "node:crypto"
 import {
   copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync, statSync,
 } from "node:fs"
@@ -193,29 +194,51 @@ if (settingsOk) {
 }
 
 // 3. Protocolo → <target>/docs/px-protocol.md
+// Cópia sem edição (o hash bate com uma versão que já publicamos) é atualizada. Cópia
+// editada pelo time é mantida: o texto novo não pode apagar trabalho de ninguém.
+const semCR = (t) => t.replace(/\r\n/g, "\n")
+const hash = (t) => createHash("sha256").update(semCR(t)).digest("hex")
 const protoDest = join(TARGET, "docs", "px-protocol.md")
+const protoSrc = join(PKG, "assets", "px-protocol.md")
+const protoNovo = readFileSync(protoSrc, "utf8")
 if (!existsSync(protoDest)) {
   mkdirSync(dirname(protoDest), { recursive: true })
-  copyFileSync(join(PKG, "assets", "px-protocol.md"), protoDest)
+  copyFileSync(protoSrc, protoDest)
   ok("protocolo em docs/px-protocol.md")
 } else {
-  warn("docs/px-protocol.md já existe — mantido (revise manualmente se precisar atualizar)")
+  const atual = hash(readFileSync(protoDest, "utf8"))
+  const publicadas = JSON.parse(readFileSync(join(PKG, "assets", "px-protocol-versoes.json"), "utf8"))
+  if (atual === hash(protoNovo)) info("docs/px-protocol.md já está na versão atual")
+  else if (publicadas.includes(atual)) {
+    copyFileSync(protoSrc, protoDest)
+    ok("docs/px-protocol.md atualizado")
+  } else warn("docs/px-protocol.md tem edição do time: mantido (compare com o do px-skills para atualizar)")
 }
 
-// 4. CLAUDE.md — garante que o projeto aponta para o protocolo
+// 4. CLAUDE.md: ponteiro para o protocolo + bloco do design system
+// O bloco vive entre marcadores e só ele é reescrito a cada instalação. Fora dele,
+// nada do arquivo muda.
 const claudeMd = join(TARGET, "CLAUDE.md")
 const pointer = "\n## Protocolo PX/UX\n\nAs skills PX seguem o **Protocolo de Interação UX** e as **Skill Prompting Conventions** em [`docs/px-protocol.md`](docs/px-protocol.md). Leia antes de qualquer trabalho de UI.\n"
-if (existsSync(claudeMd)) {
-  const cur = readFileSync(claudeMd, "utf8")
-  if (!cur.includes("docs/px-protocol.md")) {
-    writeFileSync(claudeMd, cur.trimEnd() + "\n" + pointer)
-    ok("CLAUDE.md atualizado com ponteiro para o protocolo")
-  } else {
-    info("CLAUDE.md já referencia o protocolo")
-  }
-} else {
-  writeFileSync(claudeMd, `# CLAUDE.md${pointer}`)
-  ok("CLAUDE.md criado com ponteiro para o protocolo")
+const INI = "<!-- px-skills:ds:inicio (gerado pelo instalador; edite fora dos marcadores) -->"
+const FIM = "<!-- px-skills:ds:fim -->"
+const bloco = `${INI}\n${semCR(readFileSync(join(PKG, "assets", "claude-md-ds.md"), "utf8")).trim()}\n${FIM}`
+const claudeExistia = existsSync(claudeMd)
+const claudeCru = claudeExistia ? readFileSync(claudeMd, "utf8") : "# CLAUDE.md\n"
+const crlf = claudeCru.includes("\r\n")
+let claudeTxt = semCR(claudeCru)
+if (!claudeTxt.includes("docs/px-protocol.md")) claudeTxt = claudeTxt.trimEnd() + "\n" + pointer
+const conta = (re) => (claudeTxt.match(re) || []).length
+const nIni = conta(/<!-- px-skills:ds:inicio/g), nFim = conta(/<!-- px-skills:ds:fim -->/g)
+const parDoBloco = /<!-- px-skills:ds:inicio[^\n]*-->[\s\S]*?<!-- px-skills:ds:fim -->/
+if (nIni === 0 && nFim === 0) claudeTxt = claudeTxt.trimEnd() + "\n\n" + bloco + "\n"
+else if (nIni === 1 && nFim === 1 && parDoBloco.test(claudeTxt)) claudeTxt = claudeTxt.replace(parDoBloco, () => bloco)
+else warn("CLAUDE.md: marcadores do bloco px-skills:ds incompletos ou repetidos, bloco não atualizado")
+const claudeFinal = crlf ? claudeTxt.replace(/\n/g, "\r\n") : claudeTxt
+if (claudeFinal === claudeCru && claudeExistia) info("CLAUDE.md já está em dia")
+else {
+  writeFileSync(claudeMd, claudeFinal)
+  ok(claudeExistia ? "CLAUDE.md atualizado (protocolo e regra do design system)" : "CLAUDE.md criado (protocolo e regra do design system)")
 }
 
 log(`\n${c.g}Pronto.${c.x} Abra o Claude Code neste repo e as skills aparecem no menu \`/\`:`)
@@ -231,6 +254,11 @@ log(`${c.d}  estar no repo — ela vem no bundle do design system, não neste pa
 // Ao publicar uma versão nova: acrescente a chave aqui, 1 a 3 linhas de ~74 colunas.
 // Isto é o resumo de leitura rápida; a íntegra vive no CHANGELOG.md.
 const HIGHLIGHTS = {
+  "1.40.0": [
+    "A regra do design system vem no CLAUDE.md, num bloco que se atualiza sozinho.",
+    "Lembrete das fichas ao abrir a sessao, inclusive em worktree.",
+    "Protocolo sem edicao do time passa a ser atualizado na instalacao.",
+  ],
   "1.39.0": [
     "Sheet com botao de expandir: a skill pergunta uma vez e vale para o produto todo.",
     "Menu do avatar: tour fora da Ajuda, e-mail, privacidade e termos.",
