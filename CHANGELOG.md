@@ -3,6 +3,15 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.39.0 — 2026-12-29
+
+**Fichas do @cit f052ee3 e uma pergunta nova, feita uma vez por produto.**
+
+- **Botão de expandir do Sheet:** a `px-kickoff` pergunta se os Sheets do produto têm o botão, e a resposta vale para o produto inteiro. Produto que já passou do kickoff responde na `px-proto` ou na `px-migrar-ds`. Fica nas *Decisões de produto travadas* do `PX-PROGRESS.md` e não é perguntada de novo. Gavetas secundárias, como "Mais filtros", nunca têm o botão.
+- **Cabeçalho global:** Tour guiado sai da Ajuda e vira o primeiro item do menu do avatar; entram o e-mail, a Política de privacidade e os Termos de uso. O "Mais" tem dois formatos, aberto e em colunas, e o produto declara qual usa.
+- **Máscara de duração** no Masked Input: 830 vira 8:30.
+- **Switch em árabe:** a bolinha não sai mais da trilha.
+
 ## 1.38.8 — 2026-12-29
 
 **Textos em dia, sem mudança nos docs do @cit.**

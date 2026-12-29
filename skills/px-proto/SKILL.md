@@ -190,6 +190,18 @@ Use **uma** rodada de `AskUserQuestion` para todos esses casos juntos (até 4 po
 antes de escrever a primeira linha de código. **Ambiguidade resolvida em silêncio =
 retrabalho garantido.**
 
+**Padrão do produto: botão de expandir do Sheet.** Quando a tela tem Sheet pela direita, procure a resposta nas *Decisões de produto travadas* do `PX-PROGRESS.md`. Se estiver lá, siga e não pergunte. Se não, inclua na mesma rodada:
+
+> "Os Sheets deste produto têm o botão de expandir para a largura toda da tela? A resposta vale para o produto inteiro."
+> 1. **Sim, em todos os Sheets principais (Recomendado):** ajuda em tabela, detalhe e formulário longo.
+> 2. **Não, em nenhum:** o Sheet fica sempre no tamanho escolhido.
+
+- **Grave** em *Decisões de produto travadas*: `Botão de expandir do Sheet: sim | não (vale para todo o produto)`.
+- **Aplique uma vez, na raiz do proto:** `<SheetDefaultsProvider expandable={true|false}>`. Não ligue nem desligue Sheet por Sheet.
+- **Gaveta secundária nunca tem o botão**, com qualquer resposta: "Mais filtros", preferências, acessibilidade, painel de apoio. Passe `expandable={false}` e não pergunte.
+- Sheet com formulário usa `<SheetBody form>`. A regra completa está na ficha do Sheet.
+- No **no-pause mode**, siga com "sim" e registre em *Perguntas em aberto*.
+
 **Registrar a escolha.** Toda resolução deste passo entra no inventário do Passo 1b (coluna
 "Escolhido") **com o motivo**, e não só no chat. Escolha sem motivo escrito não sobrevive à
 próxima sessão, e é ela que o `px-story` e o `px-handoff` vão citar.

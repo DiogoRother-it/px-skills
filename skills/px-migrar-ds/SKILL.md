@@ -70,7 +70,7 @@ Passos pequenos, nesta ordem (pule o que a profundidade escolhida não cobre):
 2. Cores e variáveis de design.
 3. Tipografia (Inter e a escala do DS; a fonte de marca só nos usos do styleguide).
 4. Espaçamento, bordas, raios e elevações.
-5. Componentes compartilhados.
+5. Componentes compartilhados. Se o produto tem gaveta lateral e as *Decisões de produto travadas* do `PX-PROGRESS.md` não dizem, pergunte uma vez se os Sheets têm o botão de expandir (Recomendado: sim) e grave lá; vale para o produto inteiro. Gaveta secundária, como "Mais filtros", nunca tem.
 6. Componentes de página.
 7. Estados de interação (hover, foco, ativo, desabilitado, loading, erro).
 8. Identidade aplicada: logo no header, no login e no favicon, marcas dos módulos, ícones de marca nos estados vazios, banners e animações.

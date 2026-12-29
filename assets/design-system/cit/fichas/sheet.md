@@ -43,7 +43,18 @@ Largura, nos lados `right` e `left`, a partir de 640px de tela. **Abaixo de 640p
 
 **Piso de largura:** garante no mínimo 35% da tela a partir de 640px, para o Sheet não virar uma faixa estreita longe do conteúdo. **Ligado por padrão**; desligar só com motivo (decisão da UX, 2026-11-26). Com piso, o piso vence o tamanho.
 
-A documentação antiga fala em Pequeno, Médio, Grande e Full. **Full não existe no código** e não entra: tarefa que pede a tela toda é página própria.
+A documentação antiga fala em Pequeno, Médio, Grande e Full. **Full não existe como tamanho** e não entra: nenhum Sheet abre ocupando a tela toda. Quem expande é a pessoa, pelo botão de expandir. Tarefa que sempre pede a tela toda é página própria.
+
+## Botão de expandir
+
+Leva o Sheet a 100% da largura da tela e, no mesmo botão, volta ao tamanho original (decidido em 29/12/2026).
+
+- **Quem decide é o produto, uma vez só.** O PX escolhe se os Sheets do produto têm o botão, e a resposta vale para todos. O padrão do DS é ter. Não ligue num Sheet e desligue em outro do mesmo tipo.
+- **Gaveta secundária nunca tem o botão**, mesmo no produto que usa. É a que apoia a tela em vez de carregar o item ou a tarefa principal: "Mais filtros", preferências, acessibilidade, tarefas dos agentes. O tamanho `sm` já vem sem o botão.
+- **Só no Sheet da direita.** O da esquerda é menu de navegação.
+- **Abaixo de 640px o botão some**, porque o Sheet já ocupa a largura toda.
+- **Não guarda a escolha:** o Sheet sempre abre no tamanho original.
+- **Formulário expandido** (a partir de 1024px): campos e botões do rodapé ficam em 8 das 12 colunas, no início, como no formulário em página. Tabela e detalhe usam a largura toda.
 
 ## Especificação
 
@@ -52,7 +63,7 @@ A documentação antiga fala em Pequeno, Médio, Grande e Full. **Full não exis
 1. Fundo da tela escurecido.
 2. Painel: encostado na borda do lado de onde entra, na altura toda.
 3. Cabeçalho: título, descrição opcional e a sombra que o separa do corpo.
-4. X do canto: Button `secondary` só com ícone, com tooltip.
+4. Canto: o botão de expandir (quando há) e, à direita dele, o X. Os dois são Button `secondary` só com ícone, com tooltip.
 5. Corpo: a única parte que rola.
 6. Rodapé: os botões da tarefa, fixo no fim do painel.
 
@@ -75,6 +86,10 @@ Largura base: 75% da tela (`w-3/4`). Abaixo de 640px, a largura toda nos dois la
 | Corpo | 16px de espaço interno | `p-4` |
 | Rodapé | 16px de espaço interno, 8px entre os botões; em fila à direita a partir de 768px, empilhados abaixo, com o primário em cima e primeiro no Tab | `p-4`, `gap-2`, `flex-col md:flex-row md:justify-end` |
 | X | 32 × 32px, ícone de 16px, a 16px do topo e do fim | Button `icon-sm`, `top-4 end-4` |
+| Expandir | 32 × 32px, ícone de 16px, a 8px do X. Ícone de setas horizontais para fora (`unfold-horizontal`) e, expandido, para dentro (`fold-horizontal`) | Button `icon-sm`, `top-4 end-14` |
+| Cabeçalho com o botão de expandir | 96px livres no fim, para o título não passar por baixo dos botões | `pe-24` |
+| Expandido | 100% da largura da tela, acima do tamanho e do piso | `w-full`, `max-w-none`, `min-w-0` |
+| Formulário expandido, a partir de 1024px | dois terços da largura útil, alinhado ao início; o rodapé termina na mesma linha | `form` no corpo |
 
 **Cores**
 
@@ -85,7 +100,7 @@ Largura base: 75% da tela (`w-3/4`). Abaixo de 640px, a largura toda nos dois la
 | Cabeçalho | herdado | herdado | sombra `--shadow-header-bottom` embaixo |
 | Título | não se aplica | `--foreground` | não se aplica |
 | Descrição | não se aplica | `--muted-foreground` | não se aplica |
-| X | as do Button `secondary` | idem | idem |
+| Expandir e X | as do Button `secondary` | idem | idem |
 
 **Tipografia:** título em 16/24px, peso 600: o código não dá tamanho ao título, que herda o da página (1rem, com a altura de linha 1,5 da base do Tailwind) (decidido em 21/12/2026); descrição em `text-body` (14/20px, peso 400).
 
@@ -108,6 +123,7 @@ O Sheet tem três partes, nesta ordem:
 - **Título longo** quebra em duas linhas; não corta com reticências.
 - **Rodapé só quando há ação.** Sheet só de leitura (detalhe) não tem rodapé; fecha pelo X.
 - **Rótulo do X:** "Fechar" por padrão. Ele é o tooltip e o nome acessível.
+- **Rótulo do expandir:** "Expandir para a tela inteira" e, expandido, "Voltar ao tamanho original".
 
 ## Posição
 
@@ -123,6 +139,7 @@ O Sheet tem três partes, nesta ordem:
 |---|---|---|
 | Fechado | Não aparece | Padrão |
 | Aberto | Painel na lateral direita, fundo da página escurecido, página atrás sem rolagem | Depois do clique no gatilho |
+| Expandido | Painel na largura toda da tela; o ícone e o rótulo do botão trocam | A pessoa clicou em expandir |
 | Carregando | Skeleton no corpo, com a forma do conteúdo; cabeçalho, X e rodapé já aparecem, com o botão principal desabilitado | O conteúdo vem do servidor (corpo em carregamento) |
 | Vazio | Estado vazio no corpo, com título específico e a ação, se houver | O item não tem o que mostrar |
 | Erro ao carregar | Alert no corpo, com "Tentar novamente" (Guia 8) | O conteúdo não carregou |
@@ -172,6 +189,7 @@ O Sheet tem três partes, nesta ordem:
 ## Acessibilidade
 
 - **Título obrigatório.** É o nome do painel para o leitor de tela. Se o desenho não quer título visível, ele existe só para o leitor de tela.
+- O botão de expandir vem antes do X no Tab, e o foco fica nele depois do clique. O nome muda com o estado, então o leitor de tela sabe o que o próximo clique faz.
 - O X tem tooltip e nome acessível ("Fechar"). Não tire o X, mesmo com Cancelar no rodapé.
 - Foco preso no painel enquanto aberto, e devolvido ao gatilho ao fechar.
 - Esc sempre fecha (ou abre o aviso de descarte), também com o foco no X do canto e o tooltip dele aberto: um Esc só fecha o painel (corrigido em 21/12/2026).
@@ -186,6 +204,7 @@ O Sheet tem três partes, nesta ordem:
 | Excluir (Perigo secundário) no rodapé, que abre o Alert Dialog por cima | Excluir com Perigo cheio ao lado do Salvar |
 | Aviso de descarte ao fechar com alterações | Fechar no clique fora e perder o que foi digitado |
 | Tamanho `2xl` para o Sheet que tem tabela | Tabela rolando de lado dentro de um Sheet `default` |
+| Uma resposta só sobre o botão de expandir para o produto inteiro | Botão de expandir em "Mais filtros" ou em outra gaveta secundária |
 | Página própria para o fluxo de várias etapas | Wizard dentro do Sheet |
 | Alert Dialog por cima do Sheet | Sheet por cima de Sheet, ou Dialog que abre Sheet |
 
@@ -197,6 +216,10 @@ Arquivo: `registry/cit/ui/sheet.tsx` (o aviso de descarte em `registry/cit/ui/un
 |---|---|
 | Painel, lado e tamanho | `SheetContent` com `side` (padrão `right`; `left` só para a navegação no celular; `top` e `bottom` marcados `@deprecated`, saem na próxima versão maior), `size` (padrão `default`) e `floor` (piso, padrão `true`) |
 | X do canto | `showCloseButton` (padrão `true`) e `closeLabel` (padrão "Fechar") no `SheetContent` |
+| Botão de expandir, padrão do produto | `SheetDefaultsProvider` na raiz do app, com `expandable` (padrão `true`) e `labels` (`expand`, `collapse`) para o idioma |
+| Botão de expandir, um Sheet | `expandable` no `SheetContent`; `false` em toda gaveta secundária. `FilterPanel` e `AccessibilitySheet` já vêm sem |
+| Cabeçalho que desenha o próprio X | `showCloseButton={false}` e o `SheetExpandButton` antes do X |
+| Formulário | `form` no `SheetBody` |
 | Cabeçalho | `SheetHeader`, com `SheetTitle` e `SheetDescription` |
 | Corpo | `SheetBody`; carregando com `loading`, esqueleto em `fallback` (padrão `FormSkeleton`; `DetailSkeleton` para detalhe) e `loadingLabel` |
 | Rodapé | `SheetFooter`; Excluir ou a informação de apoio vêm antes, com `className="md:me-auto"` |

@@ -117,6 +117,11 @@ Quando há artefato, os blocos B2–B9 abaixo viram **confirmação do que foi e
 **Por que importa:** o DS trava grid de 8px (4px = mínimo), com lint automático. Só confirmar.
 **Perguntar/afirmar:** "Mantemos o grid de 8px do DS (recomendado, é enforced)?" — *default: sim.*
 
+## B8b — Padrões de interface do produto
+**Por que importa:** o que muda de Sheet para Sheet confunde quem usa. Decidir aqui, uma vez, padroniza o produto inteiro.
+**Perguntar (estruturada):** "Os Sheets (gavetas laterais) deste produto têm o botão de expandir para a largura toda da tela?" — *Sim, em todos os principais (Recomendado) · Não, em nenhum.* Gavetas secundárias, como "Mais filtros", nunca têm.
+**Gravar** em *Decisões de produto travadas* do `PX-PROGRESS.md`: `Botão de expandir do Sheet: sim | não (vale para todo o produto)`. As próximas skills leem de lá e não perguntam de novo.
+
 ## B9 — Contraste / acessibilidade
 **Por que importa:** texto sobre cor precisa passar em contraste AA senão fica ilegível pra parte dos usuários. A IA verifica, não o líder.
 **Fazer:** calcular o contraste de cada par cor/fundo. Regra de decisão quando fica no limite:
@@ -133,6 +138,7 @@ Quando há artefato, os blocos B2–B9 abaixo viram **confirmação do que foi e
 ## Definition of Ready do kickoff (trava)
 - [ ] Todos os públicos com A2–A6 preenchidos + conflitos/prioridade (A7) + persona (A8)
 - [ ] Primary, semânticas, neutros/modo escuro, tipografia, radius, espaçamento definidos
+- [ ] Botão de expandir do Sheet decidido e gravado nas *Decisões de produto travadas*
 - [ ] Contraste AA verificado
 - [ ] UI KIT aprovado pelo líder e aplicado ao `index.css`
 - [ ] `uikit-<projeto>.html` gerado e conferido

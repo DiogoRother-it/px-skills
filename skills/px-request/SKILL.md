@@ -71,7 +71,7 @@ Segue `Skill Prompting Conventions` do `CLAUDE.md`. Estruturada para decisões e
 **Fazer:** antes do Bloco 1, leia o que a cadeia já decidiu e preencha o artefato com isso:
 - **Semente do épico** (`planning/<iniciativa>/epics/NN-…/NN-<tela>.md` e o `00-overview.md`): objetivo da tela → B1; público(s) → B2; jornada e telas vizinhas → B3; família provável → ponto de partida do B6.
 - **`publico-alvo.md`**: familiaridade e prioridade de cada público → B2.
-- **`PX-PROGRESS.md`**, seção *Decisões de produto travadas*: o que já vale para todas as telas (rota base, padrão de navegação, idioma, responsividade).
+- **`PX-PROGRESS.md`**, seção *Decisões de produto travadas*: o que já vale para todas as telas (rota base, padrão de navegação, idioma, responsividade, botão de expandir do Sheet).
 - **Fichas, guias e decisões do DS**: variação recomendada, estados, textos padrão e acessibilidade de cada componente → B6, B7, B8 e B10.
 
 O que vier daqui é proposta com fonte, não pergunta. A rodada de perguntas fica só com o que faltar.
