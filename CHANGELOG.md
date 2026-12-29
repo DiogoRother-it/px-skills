@@ -3,6 +3,15 @@
 Todas as versões instaláveis via `npx github:DiogoRother-it/px-skills` / `npx @centralit/px-skills`.
 O instalador imprime só a versão mais recente no terminal — o histórico completo vive aqui.
 
+## 1.38.8 — 2026-12-29
+
+**Textos em dia, sem mudança nos docs do @cit.**
+
+- **PM no lugar de PO** nas skills e no protocolo: o papel de PO não existe mais. O arquivo da `px-preview` passa a se chamar `<Projeto>-Preview-PM-<AAAA-MM-DD>.html`.
+- **`px-tour` fora da cadeia no protocolo.** Ela está suspensa desde a 1.24.0, mas o protocolo ainda a listava como etapa. Volta quando o Onboarding Guiado existir no `@cit`.
+- **README e terminal do instalador** passam a citar as 22 skills `pm-*` e a `px-draw`; o README também ganha a `px-change`, e o terminal deixa de listar a `px-tour`.
+- O instalador não sobrescreve `docs/px-protocol.md`: quem já tem o arquivo precisa trocá-lo à mão para receber a correção.
+
 ## 1.38.7 — 2026-12-22
 
 **@cit b756617.** A porcentagem da pílula de agentes passa a ser a média das tarefas em aberto (com uma só aguardando você, mostrava 100%). A célula de ações da Table tem o mesmo fundo das outras células: não vira bloco no escuro nem corta as divisórias.

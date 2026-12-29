@@ -22,7 +22,7 @@ Uma pergunta de cada vez. Explique o porquê em uma linha, dê um exemplo e um p
 13. **Animações.** Onde a marca anima (carregamento, abertura, login) e se algum módulo tem um movimento próprio. *Por quê:* animação sem lugar definido vira enfeite que atrapalha a tela de trabalho.
 14. **Campos opcionais do styleguide.** Mostre a lista de [`campos-do-styleguide.md`](campos-do-styleguide.md) (`AskUserQuestion` com `multiSelect`) e grave os escolhidos em `familia.campos`.
 15. **Estilo de partida.** Se o UX já tem um estilo em mente (geométrico, contorno, arredondado, gradiente, monograma, desenho livre), registre; se não, ele se decide na fase 3 a partir do logo. Não assuma o estilo do CITSmart X AI.
-16. **Quem valida.** Nome de quem aprova a família (o dono da marca-mãe, o PO). Vai para o README e para as pendências.
+16. **Quem valida.** Nome de quem aprova a família (o dono da marca-mãe, o PM). Vai para o README e para as pendências.
 
 ## Saída
 

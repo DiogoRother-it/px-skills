@@ -6,7 +6,16 @@ traz só a stack de componentes; as skills não vêm com ela).
 
 ## O que instala
 
-- **13 skills de entrevista** (`px-*`) em `.claude/skills/`: `px-setup`, `px-start`, `px-audit`, `px-intake`, `px-kickoff`, `px-epic`, `px-proto`, `px-request`, `px-story`, `px-tour`, `px-handoff`, `px-preview`, `px-sync`
+São **42 skills**, todas em `.claude/skills/`:
+
+- **15 skills da cadeia PX** (`px-*`): `px-setup`, `px-start`, `px-audit`, `px-intake`, `px-draw`, `px-kickoff`, `px-epic`, `px-request`, `px-change`, `px-proto`, `px-story`, `px-handoff`, `px-preview`, `px-sync` e `px-tour` (⚠️ suspensa, ver abaixo)
+- **22 skills de produto** (`pm-*`), para o PM: a entrada é sempre a `pm-context`, que indica a próxima.
+  - Contexto: `pm-context`, `pm-discovery`, `pm-heritage`, `pm-update`
+  - Pesquisa e mercado: `pm-research`, `pm-market`, `pm-competitive`
+  - Estratégia e decisão: `pm-strategy`, `pm-objective`, `pm-architecture`, `pm-viability`
+  - IA: `pm-ai-gate`, `pm-ai-approach`, `pm-ai-evals`
+  - Escopo: `pm-proto`, `pm-prd`, `pm-roadmap`
+  - Comunicação e ciclo de vida: `pm-brief`, `pm-stakeholder`, `pm-gtm`, `pm-retrospective`, `pm-sunset`
 - **2 skills de execução** (`ux-*`): `ux-flows` (registra uma jornada real como flow executável) e `ux-persona` (percorre o flow simulando uma persona — sente e depois diagnostica pela rubrica de usabilidade). Diferente das `px-*`, não são entrevista: rodam sobre o produto ao vivo (repo local ou URL), dentro do `px-audit` ou depois do handoff, junto do Playwright do dev.
 - **2 skills de migração e identidade:** `px-migrar-ds` (leva um produto de outra área para o `@cit` sem redesenhar, com baseline visual e passos validados) e `styleguide-de-produto` (logo, marcas dos módulos, cores, tipografia e ícones de marca, banners e animações, em qualquer estilo; também roda sozinha). Os scripts precisam de `python3`; a baseline usa o `playwright` do projeto.
 - **1 skill de documentação:** `ark-produto` (leva o conteúdo comercial de um produto para o ARK no formato do Hyper Agents: páginas markdown, demo e calculadora em HTML, check-in, preço restrito e os banners do ecossistema CITSmart AI). Precisa do MCP do ARK conectado e de `python3`.
@@ -67,7 +76,8 @@ npx @centralit/px-skills
 ```
 
 Depois, abra o Claude Code nesse repo — as skills aparecem no menu `/`:
-`/px-setup · /px-start · /px-audit · /px-intake · /px-kickoff · /px-epic · /px-proto · /px-request · /px-story · /px-tour · /px-handoff · /px-preview · /px-sync`
+`/px-setup · /px-start · /px-audit · /px-intake · /px-draw · /px-kickoff · /px-epic · /px-request · /px-change · /px-proto · /px-story · /px-handoff · /px-preview · /px-sync`
+`/pm-context` e as outras 21 `pm-*`
 `/px-migrar-ds · /styleguide-de-produto`
 `/ark-produto`
 `/ux-flows · /ux-persona`

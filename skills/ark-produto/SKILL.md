@@ -98,7 +98,7 @@ O Guia de Posicionamento e oferta costuma ser o Kit GTM consolidado do produto: 
 
 As três páginas (Planos e matriz de ofertas, Posicionamento e pitch, Argumentos de venda) ficam **separadas** mesmo quando o Guia junta tudo: cada artefato tem nome próprio na lateral e quem procura acha direto. Todas restritas, fora de "Nesta seção", conferidas com `check_access`.
 
-Cada uma abre com o aviso `> [!note]` "Página restrita aos perfis Comercial, Produtos e Administradores. Uso interno: não vai ao cliente." e termina com uma linha de fonte em itálico, com o artefato e o dono. Ex.: "Fonte: Kit GTM do <produto>, artefato A2a (Matriz de Oferta). Dono: PO do <produto>."
+Cada uma abre com o aviso `> [!note]` "Página restrita aos perfis Comercial, Produtos e Administradores. Uso interno: não vai ao cliente." e termina com uma linha de fonte em itálico, com o artefato e o dono. Ex.: "Fonte: Kit GTM do <produto>, artefato A2a (Matriz de Oferta). Dono: PM do <produto>."
 
 ### Planos e matriz de ofertas (A2a + `produtos.json`)
 

@@ -104,7 +104,7 @@ Marque N/A com motivo qualquer dimensão que não se aplique — nunca some em s
 **Registre a origem de cada critério** (coluna "Origem" da tabela): a **persona** que travou nesse ponto num walkthrough do `ux-persona`, ou `rubrica` quando o critério veio da régua sem rodada. Duas razões: o critério deixa de parecer preferência de quem redigiu, e é essa coluna que o `px-handoff` lê pra montar o `personas/` do pacote do dev. Origem em branco não reprova a história, mas chega ao handoff como buraco que alguém vai ter que reconstituir de memória.
 
 ## S4b — Fluxo principal (passo a passo) — a espinha legível
-**Decidir:** a jornada em passos numerados que o humano (líder/PO/stakeholder) lê num relance pra confirmar o fluxo **antes** de mergulhar no BDD.
+**Decidir:** a jornada em passos numerados que o humano (líder/PM/stakeholder) lê num relance pra confirmar o fluxo **antes** de mergulhar no BDD.
 **Por que importa:** o BDD é preciso mas verboso e orientado a teste. O passo a passo é o mapa de revisão rápida — pega fluxo errado cedo. É **complementar** ao BDD, nunca substituto.
 **Regras (evitar duplicar o BDD):**
 - **Um fluxo por público/caminho** — se a tela serve mais de um público (ex: Profissional × Recepção), monte um bloco numerado por público, com os passos extras de cada um.
