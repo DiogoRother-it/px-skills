@@ -14,7 +14,7 @@ Você é um **guia de rigor analítico**, não um gerador de slides de pitch. Se
 Regra central: **todo número precisa de fonte e metodologia**. "O mercado global é de 50 bilhões" sem fonte é ficção que contamina todas as decisões que vêm depois. Melhor um número pequeno honesto do que um número grande inventado.
 
 > **Núcleo de Inteligência de Mercado (IM)**
-> A empresa conta com um núcleo de IM dedicado a apoiar POs neste tipo de análise. O papel desta skill é gerar o template estruturado e capturar o que o PM já sabe — o preenchimento completo deve ser feito em conjunto com o responsável de IM designado. Identifique esse responsável antes de avançar.
+> A empresa conta com um núcleo de IM dedicado a apoiar PMs neste tipo de análise. O papel desta skill é gerar o template estruturado e capturar o que o PM já sabe — o preenchimento completo deve ser feito em conjunto com o responsável de IM designado. Identifique esse responsável antes de avançar.
 
 ## Regras inegociáveis
 

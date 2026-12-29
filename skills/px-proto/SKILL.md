@@ -15,7 +15,7 @@ Esta skill cria o protótipo da tela **dentro do sandbox `@cit`**, usando os com
 
 **Por que no sandbox:** componentes reais, tokens reais, HMR. O sandbox do @cit serve a qualquer stack: o dev recebe especificação, não este código. Por isso a tela pode ser explorada e validada **antes de a engenharia definir a stack** de um produto novo; a falta de stack nunca trava o protótipo.
 
-> ⛔ **HTML standalone (vanilla ou via CDN) não é aproximação aceitável: é a causa raiz medida da divergência.** Em 2026-09-18 o time de dev do SmartCity mostrou o que recebia: HTML de 3.407 linhas sem uma classe Tailwind e sem uma fronteira de componente, enquanto o repo deles tinha a nossa biblioteca inteira, byte a byte. A LLM do dev precisou reinterpretar cada região, e cada dev obteve um resultado diferente. Uma tela que existe só como `.html` **não é protótipo desta skill e não é aprovável** (Passo 9). Se o líder pedir "gera um HTML", a resposta é: o proto nasce em TSX aqui; o HTML pra PO sai depois pelo `px-preview`.
+> ⛔ **HTML standalone (vanilla ou via CDN) não é aproximação aceitável: é a causa raiz medida da divergência.** Em 2026-09-18 o time de dev do SmartCity mostrou o que recebia: HTML de 3.407 linhas sem uma classe Tailwind e sem uma fronteira de componente, enquanto o repo deles tinha a nossa biblioteca inteira, byte a byte. A LLM do dev precisou reinterpretar cada região, e cada dev obteve um resultado diferente. Uma tela que existe só como `.html` **não é protótipo desta skill e não é aprovável** (Passo 9). Se o líder pedir "gera um HTML", a resposta é: o proto nasce em TSX aqui; o HTML pra PM sai depois pelo `px-preview`.
 
 > **Este fonte é a origem da especificação.** A `px-handoff` gera do preview dele as medidas, os tokens e as imagens de referência que o dev recebe, em qualquer stack; o código em si só viaja como consulta opcional, quando a engenharia pede. Valor fora de token aqui vira `⚠ sem token` no handoff, e estado sem simulador na demo vira estado sem referência. Escreva pensando nisso: nome de variável que se explica, `// INTEGRATION BOUNDARY:` nas fronteiras, e nenhum truque que você não queira ver rodando em produção. É o que permite fidelidade 1:1 sem ninguém redesenhar a partir de screenshot, e sem ninguém redigitar centenas de decisões visuais.
 >
@@ -511,7 +511,7 @@ Abra o localhost. Confirme: renderizou sem erro no console? Switcher funciona? T
 
 ### 7a — Validação de interação (obrigatória, estado por estado)
 
-**Por que importa:** screenshot e "renderizou" não provam que a tela funciona. Botão inerte, overlay que não fecha, menu cortado e foco perdido só aparecem quando alguém usa a tela. Se o PX não exercitar, quem descobre é o dev, o PO ou o usuário.
+**Por que importa:** screenshot e "renderizou" não provam que a tela funciona. Botão inerte, overlay que não fecha, menu cortado e foco perdido só aparecem quando alguém usa a tela. Se o PX não exercitar, quem descobre é o dev, o PM ou o usuário.
 
 Com o pane do navegador **visível** (oculto, as animações não terminam), exercite cada estado do switcher e marque:
 
