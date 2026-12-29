@@ -9,7 +9,7 @@
 |---|---|
 | Só a hora importa: início de expediente, horário de uma janela de manutenção, hora de corte | Data e hora juntas → **Date Time Picker** |
 | A pessoa sabe a hora e quer digitar rápido | A hora tem que sair de uma lista fechada (horários livres de uma agenda) → **Select** ou **Combobox** |
-| | Uma duração ("2h30 de atendimento") → **Number input** com unidade |
+| | Uma duração em horas e minutos ("2h30 de atendimento") → **Masked input** com a predefinição `duracao`; com uma unidade só ("30 minutos") → **Number input** com unidade |
 
 ## Variantes
 

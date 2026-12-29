@@ -106,13 +106,22 @@
       "type": "object",
       "description": "O navegador do \"Mais\" no fim das abas. Ausente: o \"Mais\" não aparece.",
       "required": [
+        "formato",
         "modulos"
       ],
       "additionalProperties": false,
       "properties": {
+        "formato": {
+          "type": "string",
+          "enum": [
+            "aberto",
+            "colunas"
+          ],
+          "description": "O formato do painel, declarado pelo produto. \"aberto\": até cerca de 100 telas e três camadas. \"colunas\": acima disso."
+        },
         "acessoRapido": {
           "type": "array",
-          "description": "Telas soltas, com ícone, na primeira coluna. Opcional.",
+          "description": "Telas soltas, com ícone, antes dos módulos. Opcional.",
           "items": {
             "$ref": "#/$defs/noDoMais"
           }
@@ -356,6 +365,10 @@
             },
             "foto": {
               "type": "string"
+            },
+            "email": {
+              "type": "string",
+              "description": "Aparece embaixo do nome."
             }
           }
         },
@@ -387,12 +400,32 @@
     },
     "ajuda": {
       "type": "object",
-      "description": "Submenu Ajuda dentro da conta.",
+      "description": "Tour guiado (primeiro item da conta) e o submenu Ajuda. Item sem o dado não aparece.",
       "additionalProperties": false,
       "properties": {
+        "tour": {
+          "type": "boolean",
+          "description": "O produto tem tour guiado."
+        },
         "central-de-ajuda": {
           "type": "string",
           "description": "Destino da Central de Ajuda do produto."
+        },
+        "notas-de-atualizacao": {
+          "type": "boolean",
+          "description": "O produto tem notas de atualização."
+        },
+        "atalhos-de-teclado": {
+          "type": "boolean",
+          "description": "O produto tem a lista de atalhos."
+        },
+        "politica-de-privacidade": {
+          "type": "string",
+          "description": "Destino da Política de privacidade."
+        },
+        "termos-de-uso": {
+          "type": "string",
+          "description": "Destino dos Termos de uso."
         }
       }
     },

@@ -13,7 +13,7 @@ Esta ficha cobre a família: o Date Picker (uma data), o Date Range Picker (per�
 | O valor é um período: abertos entre duas datas, vigência de um contrato | Só a hora importa (início de expediente, hora de corte) → **Time picker** |
 | O valor é um momento: agendar o atendimento num dia e numa hora | A grade do mês fica sempre aberta na tela, fora de campo → **Calendar** |
 | | A data só é exibida e nunca editada → texto comum, formatado no idioma (ficha [Formatos regionais](formatos-regionais.md)) |
-| | Uma duração ("3 dias", "2h30") → **Number input** com unidade |
+| | Uma duração com uma unidade só ("3 dias") → **Number input** com unidade; em horas e minutos ("2h30") → **Masked input** com a predefinição `duracao` |
 
 **Parecidos:** Calendar, Masked input (data digitada) e Time picker.
 

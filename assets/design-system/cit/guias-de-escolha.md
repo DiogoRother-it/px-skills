@@ -16,6 +16,8 @@ Fichas de cada componente: [`fichas/`](fichas/README.md). Decisões numeradas: [
 | Várias opções de uma lista | Multi-select |
 | Vários valores que a pessoa digita (e-mails, etiquetas) | Tag input |
 | Um valor livre, sem lista | Input |
+| Uma duração em horas e minutos (2:30, 128:00) | Masked input, predefinição `duracao` |
+| Uma duração com uma unidade só (3 dias, 30 minutos) | Number input com unidade |
 | Atalho de comandos e navegação, fora de formulário | Command |
 
 Regra da UX: **toda lista que abre ganha campo de busca a partir de 8 opções**, e sempre que as opções vêm do servidor, em qualquer quantidade. Até 7 opções fixas, abre sem busca. Vale também para o Multi-select. O limite segue o 7 que o DS já usa para rádio e abas, e é onde a lista aberta começa a rolar. Não use Select para 2 ou 3 opções que cabem na tela (use Radio), nem Command como campo de formulário.

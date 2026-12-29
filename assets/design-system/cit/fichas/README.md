@@ -74,7 +74,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Signature pad](signature-pad.md) | capturar uma assinatura feita à mão, com o mouse, a caneta ou o dedo, e guardar como imagem. | `stable` |
 | [Unsaved Guard](unsaved-guard.md) | avisar a pessoa antes de fechar um Sheet ou um Dialog em que ela mexeu e não salvou, para ela não perder o que digitou sem querer. | `stable` |
 | [Input Group](input-group.md) | um campo com peças coladas: o campo de pergunta da IA com anexar e enviar, ou um campo com ícone, texto ou botão dentro. | `stable` |
-| [Masked input](masked-input.md) | receber um valor brasileiro de formato fixo (CPF, CNPJ, CEP, telefone, data, hora), com a máscara enquanto a pessoa digita e o valor limpo saindo do campo. | `stable` |
+| [Masked input](masked-input.md) | receber um valor brasileiro de formato fixo (CPF, CNPJ, CEP, telefone, data, hora, duração), com a máscara enquanto a pessoa digita e o valor limpo saindo do campo. | `stable` |
 | [Number input](number-input.md) | receber um número, um valor em dinheiro ou um percentual, com o separador e o símbolo do idioma (pt-BR por padrão). | `stable` |
 | [Time picker](time-picker.md) | receber um horário de 24 horas (hh:mm) digitado do jeito que a pessoa escreve: 930, 9:30 e 9h30 viram 09:30. | `stable` |
 | [Validações BR](validacoes-br.md) | validar e formatar os dados brasileiros (CPF, CNPJ, CEP, telefone, datas, números, moeda, senha e arquivo) com as mesmas regras e mensagens em qualquer tela e em qualquer stack, e buscar endereço e empresa pelo fornecedor do produto. | `stable` |

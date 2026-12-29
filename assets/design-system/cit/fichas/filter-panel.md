@@ -35,7 +35,7 @@
 **Painel (Filter Panel):**
 
 1. **Botão "Filtros"**: Secundário, com ícone de ajustes e a contagem de ativos num Badge.
-2. **Sheet** pela direita, tamanho `sm`.
+2. **Sheet** pela direita, tamanho `sm`, sem o botão de expandir (gaveta secundária, decidido em 29/12/2026).
 3. **Título** "Filtros" e descrição opcional.
 4. **Campos**.
 5. **Rodapé**: "2 filtros ativos" à esquerda, "Limpar" (Secundário) e "Aplicar" (Primário) por último.

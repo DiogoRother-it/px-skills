@@ -126,7 +126,7 @@ Um só componente, com dois tipos de passo:
 - **O alvo não recebe clique durante o tour:** o escurecimento cobre a tela inteira, inclusive o recorte.
 - **O escurecimento e o balão ficam por cima da página inteira**, fora do bloco em que o tour foi colocado: um bloco com contenção ou transformação não tira o recorte e o balão do lugar do alvo. Quando a página ou um bloco rola, ou a janela muda de tamanho, o recorte e o balão acompanham o alvo (corrigido em 20/12/2026).
 - **O gatilho sempre recomeça do primeiro passo.**
-- **O tour só começa pelo gatilho "Tour guiado"**, na Ajuda, dentro do menu da conta do Cabeçalho global. Nunca começa sozinho (decidido em 18/12/2026).
+- **O tour só começa pelo gatilho "Tour guiado"**, o primeiro item do menu da conta do Cabeçalho global, fora da Ajuda (decidido em 29/12/2026). Nunca começa sozinho (decidido em 18/12/2026).
 
 **Teclado:**
 - **Esc** fecha o tour.

@@ -24,7 +24,7 @@ Cada dado tem quatro operações:
 | **Conferir** | Diz se o valor é válido: sim ou não |
 | **Validar** | Devolve a mensagem de erro, pronta para o erro do Field, ou nada quando o valor está certo |
 
-Os dados cobertos: CPF, CNPJ (numérico e alfanumérico), CPF ou CNPJ, CEP, telefone, data, período, hora, número (decimal, moeda e percentual), senha e arquivo (tipo e tamanho). Além disso, o preenchimento assistido busca o endereço pelo CEP e a empresa pelo CNPJ, pelo fornecedor do produto.
+Os dados cobertos: CPF, CNPJ (numérico e alfanumérico), CPF ou CNPJ, CEP, telefone, data, período, hora, duração, número (decimal, moeda e percentual), senha e arquivo (tipo e tamanho). Além disso, o preenchimento assistido busca o endereço pelo CEP e a empresa pelo CNPJ, pelo fornecedor do produto.
 
 ## Como a validação responde
 
@@ -48,6 +48,7 @@ Na máscara, `9` é um dígito, `A` é uma letra (A a Z, sem acento) ou um dígi
 | Celular | `(99) 99999-9999` | DDD e número, só dígitos | 11 |
 | Data | `99/99/9999` | aaaa-mm-dd | 8 dígitos digitados |
 | Hora | `99:99` | hh:mm | 4 dígitos digitados |
+| Duração | `9:99` a `999:99`, os dois últimos dígitos são os minutos | h:mm | até 5 dígitos digitados |
 
 **Como a máscara é aplicada:** percorre a máscara da esquerda para a direita, com um ponteiro no valor limpo. Posição `9` ou `A`: se o próximo caractere do valor serve, ele entra e o ponteiro anda; se não serve, a máscara para ali. Posição fixa: o caractere fixo entra. Quando o valor acaba, a máscara para, sem fixo pendurado no fim. Exemplos com `99999-999`: "12345678" vira "12345-678"; "1234" fica "1234"; "123456" vira "12345-6".
 
@@ -120,6 +121,13 @@ DDDs em uso (Anatel): 11 a 19; 21, 22, 24, 27, 28; 31 a 35, 37, 38; 41 a 49; 51,
    - 3 ou 4 dígitos sem separador, em que os 2 últimos são os minutos: "930", "0930", "1430".
 2. Hora de 0 a 23 e minuto de 0 a 59. Sai sempre como hh:mm com dois dígitos ("930" vira "09:30"; "9h" vira "09:00").
 3. Recusa "24:00", "9:75" e "14:3" (pode ser 14:03 ou 14:30).
+
+### Duração
+
+1. **Enquanto digita:** só dígitos, até 5. A partir do 3º, os dois últimos são os minutos e os dois pontos entram antes deles ("830" é 8:30; "12800" é 128:00). Os minutos não são corrigidos aqui.
+2. **Completa:** um ou dois dígitos são horas ("8" vira 8:00); minutos acima de 59 viram 59 (1:90 vira 1:59); o zero à esquerda das horas sai (08:30 vira 8:30). O valor normalizado é sempre o completo.
+3. **Em minutos:** horas vezes 60 mais os minutos (2:30 é 150), nos dois sentidos.
+4. **Validação:** vazio passa, a menos que seja obrigatório. 0:00 passa, a menos que a tela não aceite zero.
 
 ### Número, moeda e percentual
 
@@ -198,10 +206,11 @@ A validação devolve a mensagem da **primeira** regra não cumprida. Senha vazi
 | Idade | "É preciso ter pelo menos 18 anos." · "A idade precisa ser de até 120 anos." |
 | Período | "O início precisa ser antes do fim." · "Informe o início e o fim do período." · "O início e o fim precisam ser em dias diferentes." |
 | Hora | "Hora inválida. Use hh:mm, de 00:00 a 23:59." |
+| Duração | "A duração precisa ser maior que zero." |
 | Número | "Valor inválido. Use só números." · "O valor precisa ser a partir de 1." · "O valor precisa ser até R$ 100.000,00." · "Use um número inteiro, sem casas decimais." |
 | Senha | A primeira regra não cumprida: "A senha precisa ter pelo menos 8 caracteres." · "A senha precisa ter pelo menos uma letra maiúscula." · "A senha precisa ter pelo menos uma letra minúscula." · "A senha precisa ter pelo menos um número." · "A senha precisa ter pelo menos um caractere especial (como !, @, #)." |
 | Arquivo | "Tipo de arquivo não aceito. Use PDF, imagem." · "O arquivo passa de 5 MB. Escolha um arquivo menor." |
-| Obrigatório | "Informe o CPF.", "Informe o CNPJ.", "Informe o CPF ou o CNPJ.", "Informe o CEP.", "Informe o telefone.", "Informe a data.", "Informe a hora.", "Informe o valor.", "Informe a senha.", "Escolha um arquivo." |
+| Obrigatório | "Informe o CPF.", "Informe o CNPJ.", "Informe o CPF ou o CNPJ.", "Informe o CEP.", "Informe o telefone.", "Informe a data.", "Informe a hora.", "Informe a duração.", "Informe o valor.", "Informe a senha.", "Escolha um arquivo." |
 
 Estes textos são a redação aprovada pela UX (decidido em 17/12/2026). O produto pode trocá-los pela troca de mensagens da validação.
 
@@ -247,7 +256,7 @@ O endereço a partir do CEP e a razão social a partir do CNPJ.
 | Arquivo | Funções |
 |---|---|
 | `documentos.ts` | CPF, CNPJ (numérico e alfanumérico), CPF ou CNPJ, CEP e telefone: `formatarX`, `normalizarX`, `xValido`, `validarX`; `somenteDigitos`, `somenteAlfanumericos`, `aplicarMascara`, `tipoCpfCnpj`, `DDDS_VALIDOS`, `PADRAO_CPF`, `PADRAO_CNPJ`, `PADRAO_CEP`, `PADRAO_TELEFONE_FIXO`, `PADRAO_TELEFONE_CELULAR` |
-| `datas.ts` | `lerData` (dd/mm/aaaa ou ISO), `dataValida`, `validarData` (mínima, máxima, idade mínima e máxima), `calcularIdade`, `validarPeriodo`, `lerHora` ("930" e "9:30"), `horaValida`, `validarHora`, `formatarDataDigitada`, `formatarHoraDigitada`, `formatarData`, `formatarHora`, `dataParaIso`, `dataParaTexto` |
+| `datas.ts` | `lerData` (dd/mm/aaaa ou ISO), `dataValida`, `validarData` (mínima, máxima, idade mínima e máxima), `calcularIdade`, `validarPeriodo`, `lerHora` ("930" e "9:30"), `horaValida`, `validarHora`, `formatarDataDigitada`, `formatarHoraDigitada`, `formatarDuracaoDigitada`, `completarDuracao`, `duracaoEmMinutos`, `minutosEmDuracao`, `validarDuracao` (aceita zero ou não), `formatarData`, `formatarHora`, `dataParaIso`, `dataParaTexto` |
 | `numeros.ts` | `formatarNumero` e `formatarMoeda` (BRL padrão), as duas com `abreviar: true` para o abreviado (notação compacta do `Intl.NumberFormat`, `casasMaximas` padrão 1), `formatarPercentual`, `lerNumero`, `validarNumero` (mínimo, máximo, inteiro), `separadores`, `simboloMoeda`, `arredondar`, `limitar` |
 | `regras.ts` | `validarSenha` e `conferirSenha` (as regras do PasswordInput), `validarArquivo` (tipo e tamanho), `tipoDeArquivoAceito`, `formatarTamanho`, `KB`, `MB`, `GB` |
 | `preenchimento.ts` | `buscarCep`, `buscarCnpj`, `cepParaBusca`, `cnpjParaBusca`, `preencherVazios` (junta o que chegou só nos campos vazios) e os tipos `FornecedorCep`, `FornecedorCnpj`, `Endereco` e `Empresa` |
