@@ -8,20 +8,24 @@
 
 ## Hierarquia de documentos
 
-1. `docs/design-system/ds-foundations_v4.md` — tokens, escalas, princípios de base
-2. `docs/design-system/ds-components_v4.md` — specs de componente + árvores "Qual usar?" + mapeamento shadcn/ui
-3. `docs/design-system/ds-patterns.md` — estruturas de tela reutilizáveis
-4. `docs/design-system/Engineering-directives_v4.md` — como as regras viram código
-5. `src/index.css` — tokens visuais reais do projeto (prevalece para valor de cor)
-6. `src/components/ui/<componente>.tsx` — **a fonte de anatomia**, e a mais atual das seis
-7. `src/showcase/` — exemplo de composição. **Auditável, nunca verdade**
+1. `docs/design-system/fichas/<componente>.md` — **a regra de uso de cada componente**: quando usar, partes, medidas, estados, textos, acessibilidade
+2. `docs/design-system/guias-de-escolha.md` — qual componente usar, por grupo
+3. `docs/design-system/ds-foundations_v4.md` — tokens, escalas, princípios de base
+4. `docs/design-system/ds-components_v4.md` — visão geral + mapeamento shadcn/ui
+5. `docs/design-system/ds-patterns.md` — estruturas de tela reutilizáveis
+6. `docs/design-system/Engineering-directives_v4.md` — como as regras viram código
+7. `src/index.css` — tokens visuais reais do projeto (prevalece para valor de cor)
+8. `src/components/ui/<componente>.tsx` — **a fonte de anatomia no código**
+9. `src/showcase/` — exemplo de composição. **Auditável, nunca verdade**
+
+**A versão vigente das fichas e dos guias é a do ARK, espaço `ds-cit`.** A pasta `docs/design-system/` é uma cópia da data da instalação: na dúvida, ou se faltar o componente, consulte o ARK.
 
 **Em conflito, por tipo de pergunta:**
 
 | A pergunta é sobre | Manda |
 |---|---|
 | Anatomia (partes, props, o que já vem pronto) | o `.tsx` do componente |
-| Comportamento e regra de uso | os documentos de DS |
+| Comportamento e regra de uso | a ficha do componente; entre componentes, o guia de escolha |
 | Valor de cor | o `src/index.css` |
 | Exemplo de composição | o `showcase/`, conferido contra os dois de cima |
 
@@ -45,7 +49,8 @@
 - Sem travessão e sem caixa alta total em texto de interface.
 - Apenas 1 botão primário por tela/contexto.
 - **Tabela sem rolagem horizontal** — se as colunas não cabem, reduzir/realocar colunas (priorizar, expansão, drawer de detalhe), nunca ativar `overflow-x`. Ver Table família em `ds-components_v4.md`.
-- **Um overlay por vez, nunca empilhar** — proibido Modal sobre Modal, Popover sobre Modal, Popover sobre Drawer; sempre *switch* (fecha um, abre o outro). Única sobreposição aceita: **Drawer pode disparar Modal/Dialog**. Ver Overlay/Surface em `ds-components_v4.md`.
+- **Um overlay por vez, nunca empilhar** — sempre *switch* (fecha um, abre o outro). Única sobreposição aceita: **Sheet pode abrir Dialog ou Alert Dialog**. Popover e as listas dos campos podem abrir dentro de Dialog e de Sheet, mas não abrem overlay. Ver o Guia 3 em `guias-de-escolha.md`.
+- **Ficha aberta para cada componente.** Toda UI criada, alterada ou testada confere contra a ficha, e a entrega lista quais fichas foram abertas. Exceção só com o ok específico do PX responsável, citando a regra.
 - Componente sem equivalente no shadcn/Radix: compor com primitivas e documentar (exceção: Data Grid avançado via TanStack Table).
 - **Divergência do design system é declarada com motivo, ou é defeito.** Vale para componente que está **dentro** do catálogo e é usado diferente do que a spec ou o `.tsx` mandam: default trocado, parte omitida, anatomia alterada, composição à mão onde existe componente pronto. Onde declarar: `px-request` Bloco 11c e `px-proto` Passo 4b. O gate ⚠️ cobre o que **não** existe no catálogo; este cobre o que existe.
 

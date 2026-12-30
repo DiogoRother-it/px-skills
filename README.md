@@ -21,7 +21,7 @@ São **42 skills**, todas em `.claude/skills/`:
 - **1 skill de documentação:** `ark-produto` (leva o conteúdo comercial de um produto para o ARK no formato do Hyper Agents: páginas markdown, demo e calculadora em HTML, check-in, preço restrito e os banners do ecossistema CITSmart AI). Precisa do MCP do ARK conectado e de `python3`.
 - **Docs de design system** em `docs/design-system/` (foundations, components, patterns, engineering), **do design system `@cit`**, com um `ORIGEM.md` dizendo de onde vieram
 - **Protocolo** em `docs/px-protocol.md` (Protocolo de Interação UX + Skill Prompting Conventions)
-- Um ponteiro pro protocolo no `CLAUDE.md` do repo (cria se não existir)
+- No `CLAUDE.md` do repo (cria se não existir): um ponteiro pro protocolo e o bloco **"O Design System é obrigatório em toda UI"**, entre marcadores `px-skills:ds`. A cada instalação só o bloco é reescrito; o resto do arquivo não muda
 - Um **hook de sessão** em `.claude/hooks/check-versao.mjs`, declarado como `SessionStart` no `.claude/settings.json` do repo
 
 O pacote é **autossuficiente**: leva as skills e suas dependências de documentação juntas, então
@@ -47,6 +47,10 @@ Ao abrir o Claude Code no repo, o hook checa três coisas e **só fala se alguma
 
 "Sandbox do PX" é detectado pelo bloco `registries.@cit` no `components.json` — num repo
 qualquer as checagens de sandbox nem rodam.
+
+Em projeto com as fichas instaladas, o hook também passa ao Claude, em toda sessão, um lembrete da regra do
+design system (rodar a skill da etapa, abrir a ficha de cada componente, listar as fichas no fim). A pessoa não vê
+nada: é contexto da sessão, e não aviso.
 
 **Silêncio quando está tudo certo é regra, não economia.** Um aviso que aparece toda sessão vira
 ruído e as pessoas aprendem a ignorar, que é exatamente a falha que ele existe para evitar.
@@ -125,6 +129,7 @@ está suspensa até ele ser reconstruído no `@cit`.
 
 **Fluxo de edição:**
 - **Regra de componente** → edite **no repositório do DS** (`docs/design-system/` do `centralit/shadcn`) → aqui, rode `node scripts/sync-ds.mjs` antes de publicar a versão. **Nunca** edite `assets/design-system/<ds>/*.md` à mão: some no próximo sync. `node scripts/sync-ds.mjs --verificar` diz se está atrás da fonte.
-- **Protocolo** → edite **aqui** (`assets/px-protocol.md`).
+- **Protocolo** → edite **aqui** (`assets/px-protocol.md`). Depois, `node --test scripts/*.test.mjs` cobra o hash dele em `assets/px-protocol-versoes.json`: é essa lista que deixa o instalador atualizar uma cópia sem edição e preservar uma cópia editada. Acrescente o hash novo e nunca tire os antigos.
+- **Regra do design system no `CLAUDE.md`** → edite `assets/claude-md-ds.md`.
 - **Skill** → edite **aqui** (`skills/`) e faça as três coisas, na ordem: (1) suba a versão no `package.json` — **fonte única**, o `install.mjs` lê dela e nunca tem número escrito à mão; (2) escreva a entrada no `CHANGELOG.md`, que é a íntegra; (3) acrescente a chave da versão em `HIGHLIGHTS`, no fim do `install.mjs`, com **1 a 3 linhas de até ~74 colunas** — é o resumo curto que o UX lê no terminal ao puxar as skills. Não precisa propagar pra lugar nenhum, o próximo `npx` já leva a versão nova.
 

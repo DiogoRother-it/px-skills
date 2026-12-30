@@ -71,6 +71,7 @@ Cobertura: todo componente do catálogo tem regra, numa ficha ou em [`ds-compone
 | [Switch](switch.md) | ligar ou desligar uma configuração com efeito imediato, sem botão Salvar. | `stable` |
 | [Calendar](calendar.md) | mostrar um mês e deixar a pessoa escolher um dia, vários dias ou um período, clicando na grade. | `stable` |
 | [Rich text editor](rich-text-editor.md) | receber um texto de várias linhas com formatação mínima (negrito, itálico, listas e link), para um texto que será lido depois. | `stable` |
+| [Code editor](code-editor.md) | escrever ou ler um trecho de código, com números de linha e cores da sintaxe: o script que roda no servidor, uma expressão, uma configuração em texto. | `beta` |
 | [Signature pad](signature-pad.md) | capturar uma assinatura feita à mão, com o mouse, a caneta ou o dedo, e guardar como imagem. | `stable` |
 | [Unsaved Guard](unsaved-guard.md) | avisar a pessoa antes de fechar um Sheet ou um Dialog em que ela mexeu e não salvou, para ela não perder o que digitou sem querer. | `stable` |
 | [Input Group](input-group.md) | um campo com peças coladas: o campo de pergunta da IA com anexar e enviar, ou um campo com ícone, texto ou botão dentro. | `stable` |

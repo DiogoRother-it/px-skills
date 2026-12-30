@@ -37,10 +37,19 @@ Varre `.tsx`, `.ts`, `.jsx`, `.js`, `.vue`, `.svelte`, `.html`, `.css` e `.scss`
 | `raio-fora-da-escala` | Raio escrito à mão: `rounded-[10px]`. Valor a partir de `var(--radius)` passa | `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-full` | Fundamentos, seção 6 |
 | `travessao` | Travessão (— ou –) no texto da interface | Vírgula, dois-pontos ou ponto | Diretrizes de engenharia |
 | `componente-que-saiu` | Import de `drawer`, `toast`, `native-select` ou `spinner` | `sheet`, `sonner`, `select`, `loading` | Fichas, nomes antigos |
+| `tema-desatualizado` | Um componente em `components/ui/` usa um token do @cit que o CSS do produto não define: `--z-overlay`, `--duration-base`. O navegador não avisa; a camada, a animação ou a cor só não aparece | Atualize o tema (`npx shadcn add @cit/theme`) e confira se as cores do produto continuam | Fundamentos, tokens |
+
+A regra `tema-desatualizado` só roda quando a pasta conferida tem o CSS do tema (algum arquivo que define `--primary`).
+
+## Lint do produto
+
+Alguns componentes exportam, no mesmo arquivo, o componente e um hook ou uma constante dele. O `react-refresh/only-export-components` acusa isso, e não é defeito: só afeta a atualização da tela durante o desenvolvimento. Desligue a regra para `components/ui/`, em vez de separar os arquivos do DS. Faça o mesmo com o `react-hooks/set-state-in-effect`, que acusa componentes que leem a tela ao montar (o Combobox e o Cabeçalho global, por exemplo).
 
 ## O que ele não confere
 
-Regra que depende de contexto fica com a ficha e com quem revisa: qual componente usar (guias de escolha), a ordem dos botões, o texto de cada estado, a acessibilidade de teclado e de leitor de tela, e se a tela usa a Casca de página e o Cabeçalho global.
+Regra que depende de contexto fica com a ficha e com quem revisa: qual componente usar (guias de escolha), um overlay por vez, a ordem dos botões, o texto de cada estado, a acessibilidade de teclado e de leitor de tela, e se a tela usa a Casca de página e o Cabeçalho global. Zero problema aqui não quer dizer que a tela segue as fichas: a última linha do resultado lembra isso.
+
+**Overlay sobre overlay** é avisado em outro lugar: o próprio Sheet, Dialog ou Alert Dialog escreve no console, só em desenvolvimento, quando abre sobre outro fora da exceção do Guia 3. Assim o aviso aparece mesmo quando o segundo painel vem de outro componente.
 
 ## Quem roda
 
