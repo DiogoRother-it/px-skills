@@ -244,6 +244,20 @@ Em resumo, o produto preenche só isto:
 
 **Quando falta um dado:** a parte correspondente não aparece. Sem itens de criar, o "+" não aparece; sem tarefas, a pílula não aparece.
 
+**Menu da conta: o PX informa o que o produto já tem** (decidido em 29/12/2026). O que o produto ainda não tem fica oculto: nada de item desabilitado, "em breve" ou link vazio. Quando o conteúdo ficar pronto, o item aparece no lugar dele. O PX responde, por produto:
+
+| Item | O que informar |
+|---|---|
+| Tour guiado | Se o produto tem um tour pronto |
+| Itens próprios (Meu perfil, Configurações) | Nome, ícone, endereço e quem pode ver |
+| Central de Ajuda | O endereço, se existir |
+| Notas de atualização | Se o produto publica as notas |
+| Atalhos de teclado | Se o produto tem atalhos |
+| Política de privacidade | O endereço, se existir |
+| Termos de uso | O endereço, se existir |
+
+Se nenhum item da Ajuda existir, a Ajuda some inteira. A linha entre os blocos só aparece quando há conteúdo dos dois lados.
+
 ## Acessibilidade
 
 - A barra é um `<header>`, e o menu do produto fica num `<nav>` com nome ("Navegação do {Produto}").

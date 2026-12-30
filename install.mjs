@@ -258,6 +258,7 @@ const HIGHLIGHTS = {
     "A regra do design system vem no CLAUDE.md, num bloco que se atualiza sozinho.",
     "Lembrete das fichas ao abrir a sessao, inclusive em worktree.",
     "Protocolo sem edicao do time passa a ser atualizado na instalacao.",
+    "Ficha nova: Code Editor, para script e codigo (@cit 65abd4c).",
   ],
   "1.39.0": [
     "Sheet com botao de expandir: a skill pergunta uma vez e vale para o produto todo.",

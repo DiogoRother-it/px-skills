@@ -48,7 +48,7 @@ Não use Tabs para filtrar uma lista (use Toggle Group), nem Switch dentro de fo
 | Explicar um elemento, sem interação | Tooltip |
 | Fluxo longo, várias etapas | Página própria |
 
-Um overlay por vez. A única exceção é o Sheet, que pode abrir um Dialog ou um Alert Dialog por cima. **Muda a regra atual:** a confirmação destrutiva dentro de um modal passa a ser sempre um Alert Dialog, que substitui o modal (troca), e não uma confirmação no próprio modal.
+Um overlay por vez. A única exceção é o Sheet, que pode abrir um Dialog ou um Alert Dialog por cima. **Muda a regra atual:** a confirmação destrutiva dentro de um modal passa a ser sempre um Alert Dialog, que substitui o modal (troca), e não uma confirmação no próprio modal. Em desenvolvimento, o componente avisa no console quando um overlay abre sobre outro fora dessa exceção.
 
 ## Guia 4, ações agrupadas
 
@@ -83,8 +83,9 @@ Se muda o endereço, é Link; se faz algo na tela, é Button. A aparência não 
 | Texto de várias linhas sem formatação (observação, justificativa, comentário) | Textarea |
 | Texto que será lido depois e fica mais claro com negrito, listas e links (descrição de chamado, comunicado) | Rich Text Editor, barra curta |
 | Documento completo, com títulos, tabelas e imagens (artigo de conhecimento) | Rich Text Editor, barra completa |
+| Código, script ou configuração em texto | Code Editor |
 
-Não use editor rico para comentário curto, nem a barra completa onde a curta basta.
+Não use editor rico para comentário curto, nem a barra completa onde a curta basta. Script nunca vai em editor rico: a formatação entra no meio do código.
 
 ## Guia 7, abrir e fechar conteúdo
 

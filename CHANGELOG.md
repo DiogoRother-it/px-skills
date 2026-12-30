@@ -11,6 +11,7 @@ O instalador imprime só a versão mais recente no terminal — o histórico com
 - **Lembrete ao abrir a sessão:** o hook passa a regra ao Claude em projeto com as fichas instaladas, inclusive em worktree. A pessoa não vê aviso novo.
 - **Protocolo:** as fichas, os guias de escolha e o ARK entram na hierarquia de documentos, e a regra de um overlay por vez fica igual à do Guia 3.
 - **Protocolo atualizado sozinho:** cópia sem edição em `docs/px-protocol.md` é trocada pela atual. Cópia editada pelo time é mantida, com aviso.
+- **Fichas do @cit 65abd4c:** ficha nova do **Code Editor** (campo de código com números de linha e cores; script nunca vai em editor rico, Guia 6), e o verificador passa a apontar token do tema que falta no produto.
 
 ## 1.39.0 — 2026-12-29
 
